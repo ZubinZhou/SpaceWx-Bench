@@ -23,7 +23,8 @@ The paper table and numeric checks are written under work-run/replay. To score a
 
 | Experiment | Starting point |
 |---|---|
-| Prospective C1 on-time issuance and paired verification | [Preregistered protocol and 54 issue times](prospective/c1-v1/README.md) |
+| C5 missing verification targets and possible changes in model ranking | [Analysis protocol, code and results](c5-missing-truth/README.md) |
+| C1 prospective pilot, withdrawn before its first issue | [Withdrawal notice and archived protocol](prospective/c1-v1/README.md) |
 | Rebuild the two C1 frozen image encoders, Wind readouts and spatial control | [Reproduction package](companions/c1-spatial-control/README.md) · [coverage counts](companions/c1-spatial-control/coverage/denominators.csv) |
 | Compare actual missing forecasts with random masks and masks matched on issue-time conditions | [Protocol, commands and results](missingness/README.md) |
 | Compare full and incomplete local spacecraft histories using orbit-weighted errors | [Input-gap experiment](c5-input-gaps/README.md) |

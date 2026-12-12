@@ -1,0 +1,15 @@
+{
+  "study": "prospective_c1_20261212",
+  "status": "withdrawn_by_owner",
+  "stopped_utc": "2026-12-12T11:00:23.203551+00:00",
+  "verified_utc": "2026-12-12T11:00:23.493467+00:00",
+  "first_issue_utc": "2026-12-13T00:00:00+00:00",
+  "cron_remaining": 0,
+  "processes_remaining": 0,
+  "forecasts": 0,
+  "witnessed": 0,
+  "truths": 0,
+  "issued_method_values": 0,
+  "paired_method_values": 0,
+  "archived_registration_commit": "9d3076c4ff4ecaa6ef6607a74770b60e9b676e1e"
+}

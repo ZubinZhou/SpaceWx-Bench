@@ -1,0 +1,729 @@
+{
+  "registration": "Space Weather Forecast Benchmark v1.1.0",
+  "protocol_sha256": "5c5f2306017504219f7c26f5979b0c7c6e0a48a4818a38b86584e48e084c7f73",
+  "analysis_sha256": "b5603cfaf019a14024cbb45adb3284434d8aeaed38b9fb2802ea29b320c5c7a1",
+  "input_fingerprints": {
+    "kit/c5/core/build.py": "1d1a1e53a39da5f657720bfcd49c94c3575992c38d32325a1b822e2465348fed",
+    "kit/c5/score.py": "9e21320c070da70107379c7cc22c73f150afc32e1b61ae707ad756779a5695bc",
+    "kit/c5/core/results/receipts.json": "ca2a713d2a5b7ea0a797c72d8e9498e1bc403a6e777126b50ebcf86461e11602",
+    "replay/c5/base/orbits.csv": "66dae4853ffb9a63259d0f3fded5734b67f1464e8c81ee3cc72b8d279384d1a9",
+    "replay/c5/base/daily_roster.csv": "23706b494d62ed3fa07732917763151ce2d57493fde9adb4fdae8f890272217d",
+    "replay/c5/base/daily_pairs.csv": "b2c815c54784152099f59cd6098b59573845ee7bfee2fb565c8873aa08e1ce64",
+    "replay/c5/frozen/chronos2.csv": "4d634a38af65fe435243887875021b6bf3c9d76702f9976790ee3de5b4a94007",
+    "replay/c5/frozen/score.json": "c994d751a71c7e32437c4bb4e924b63dcc90ff64db37eb818ec25ae197b16e57",
+    "protocol.md": "5c5f2306017504219f7c26f5979b0c7c6e0a48a4818a38b86584e48e084c7f73"
+  },
+  "sign": "Chronos-2 minus source AR; a positive full-roster MSE difference favors AR.",
+  "missing_verification_treatment": "No filled labels. Bounds are sharp conditional contrasts, not measurements.",
+  "directions": {
+    "solo": {
+      "source_training": {
+        "source": "psp",
+        "n": 119,
+        "training_orbits": [
+          "psp_20190405",
+          "psp_20190901",
+          "psp_20200129",
+          "psp_20200607",
+          "psp_20200927",
+          "psp_20210117",
+          "psp_20210809",
+          "psp_20220225",
+          "psp_20220602",
+          "psp_20220906"
+        ],
+        "training_cutoff_utc": "2023-01-01T00:00:00+00:00",
+        "target_utc_span": [
+          "2019-03-12T00:00:00+00:00",
+          "2022-10-22T00:00:00+00:00"
+        ],
+        "training_time_value_sha256": "5c96d62478fc15ecea81168909ab6104a41c9b6cd5063ccb5d52af820a7552f1",
+        "source_bytes_sha256": {
+          "psp_merged_hr2019.txt": "8205f4a4c88abbceead4a212d35724c109fae6ac9e2e89130358b794690d726a",
+          "psp_merged_hr2020.txt": "c51c3afcb5d9a145aaa68d2726837a08c401b2819733a3d10ca9b8c6ede624cc",
+          "psp_merged_hr2021.txt": "4728199b8dfa6fdf2e8ca8faea345f24ab4e25aa193c52826853bfb8c5dcb35e",
+          "psp_merged_hr2022.txt": "c047e026d44bb0912fa83ee5ed8b7a4cc8cb3a4efbc34b54b01de0310e4a188d"
+        },
+        "ranges_kms": {
+          "source_minmax": [
+            244.7,
+            602.1
+          ],
+          "source_p01_p99": [
+            264.53200000000004,
+            590.18
+          ],
+          "registered_qc": [
+            125.0,
+            1000.0
+          ]
+        }
+      },
+      "orbit_counts": {
+        "solo_20230410": {
+          "eligible": 51,
+          "verified": 44
+        },
+        "solo_20231007": {
+          "eligible": 68,
+          "verified": 55
+        },
+        "solo_20240404": {
+          "eligible": 83,
+          "verified": 73
+        },
+        "solo_20240930": {
+          "eligible": 83,
+          "verified": 69
+        },
+        "solo_20250331": {
+          "eligible": 80,
+          "verified": 71
+        },
+        "solo_20250916": {
+          "eligible": 78,
+          "verified": 69
+        }
+      },
+      "full": {
+        "eligible": 443,
+        "verified": 381,
+        "missing": 62,
+        "orbits": 6,
+        "verified_ar_rmse_kms": 95.25054661806921,
+        "verified_chronos2_rmse_kms": 101.60486425715153,
+        "verified_delta_rmse_kms": 6.354317639082325,
+        "full_weight_known_contribution_kms2": 1078.9953816780019,
+        "full_weight_missing_fraction": 0.14091210240660984,
+        "missing_break_even_delta_mse_kms2": -7657.222930110714,
+        "scenarios": {
+          "source_minmax": {
+            "missing_conditional_delta_mse_kms2": [
+              -7276.774220037237,
+              15654.68211280417
+            ],
+            "full_delta_mse_kms2": [
+              53.609827594336366,
+              3284.9295507003862
+            ],
+            "ordering": "ar_lower_throughout"
+          },
+          "source_p01_p99": {
+            "missing_conditional_delta_mse_kms2": [
+              -6415.503737865115,
+              14478.684543828045
+            ],
+            "full_delta_mse_kms2": [
+              174.97326197796463,
+              3119.2172608308983
+            ],
+            "ordering": "ar_lower_throughout"
+          },
+          "registered_qc": {
+            "missing_conditional_delta_mse_kms2": [
+              -29415.0512950702,
+              26726.59473524942
+            ],
+            "full_delta_mse_kms2": [
+              -3065.9413387086115,
+              4845.096035991427
+            ],
+            "ordering": "either_order_possible"
+          }
+        },
+        "observed_targets_outside_source_minmax": 39
+      },
+      "omit_one_orbit": {
+        "solo_20230410": {
+          "verified_delta_rmse_kms": 6.963404555426024,
+          "missing_break_even_delta_mse_kms2": -8605.677462578047,
+          "scenarios": {
+            "source_minmax": {
+              "full_delta_mse_kms2": [
+                210.24512627664467,
+                3337.5988039894364
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "source_p01_p99": {
+              "full_delta_mse_kms2": [
+                330.8595869858723,
+                3180.3740538012466
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "registered_qc": {
+              "full_delta_mse_kms2": [
+                -2697.971413111299,
+                4958.532414529139
+              ],
+              "ordering": "either_order_possible"
+            }
+          }
+        },
+        "solo_20231007": {
+          "verified_delta_rmse_kms": 6.734095037807435,
+          "missing_break_even_delta_mse_kms2": -8872.933724541568,
+          "scenarios": {
+            "source_minmax": {
+              "full_delta_mse_kms2": [
+                142.99315464198958,
+                3235.178339199256
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "source_p01_p99": {
+              "full_delta_mse_kms2": [
+                259.22785806987474,
+                3076.6982581278053
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "registered_qc": {
+              "full_delta_mse_kms2": [
+                -2838.827087467498,
+                4731.5759245291665
+              ],
+              "ordering": "either_order_possible"
+            }
+          }
+        },
+        "solo_20240404": {
+          "verified_delta_rmse_kms": 6.710946729652946,
+          "missing_break_even_delta_mse_kms2": -8102.352328383803,
+          "scenarios": {
+            "source_minmax": {
+              "full_delta_mse_kms2": [
+                95.85473660553657,
+                3539.11581587664
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "source_p01_p99": {
+              "full_delta_mse_kms2": [
+                221.7536861456133,
+                3359.1098247647406
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "registered_qc": {
+              "full_delta_mse_kms2": [
+                -3348.724709240184,
+                5081.195392500766
+              ],
+              "ordering": "either_order_possible"
+            }
+          }
+        },
+        "solo_20240930": {
+          "verified_delta_rmse_kms": 5.904824521052362,
+          "missing_break_even_delta_mse_kms2": -7435.243377541631,
+          "scenarios": {
+            "source_minmax": {
+              "full_delta_mse_kms2": [
+                55.9426282547405,
+                3289.8773463758143
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "source_p01_p99": {
+              "full_delta_mse_kms2": [
+                174.77964021751473,
+                3121.4063136553746
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "registered_qc": {
+              "full_delta_mse_kms2": [
+                -3158.420012821138,
+                4759.019490133365
+              ],
+              "ordering": "either_order_possible"
+            }
+          }
+        },
+        "solo_20250331": {
+          "verified_delta_rmse_kms": 6.660251121238929,
+          "missing_break_even_delta_mse_kms2": -7644.930212241743,
+          "scenarios": {
+            "source_minmax": {
+              "full_delta_mse_kms2": [
+                93.9557372048389,
+                3396.607520942306
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "source_p01_p99": {
+              "full_delta_mse_kms2": [
+                219.94044343686755,
+                3229.17924609646
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "registered_qc": {
+              "full_delta_mse_kms2": [
+                -3026.1707751456083,
+                5059.504408878688
+              ],
+              "ordering": "either_order_possible"
+            }
+          }
+        },
+        "solo_20250916": {
+          "verified_delta_rmse_kms": 5.055141145933803,
+          "missing_break_even_delta_mse_kms2": -5423.771167573639,
+          "scenarios": {
+            "source_minmax": {
+              "full_delta_mse_kms2": [
+                -277.332417417732,
+                2911.199477818867
+              ],
+              "ordering": "either_order_possible"
+            },
+            "source_p01_p99": {
+              "full_delta_mse_kms2": [
+                -156.7216429879552,
+                2748.535868539766
+              ],
+              "ordering": "either_order_possible"
+            },
+            "registered_qc": {
+              "full_delta_mse_kms2": [
+                -3325.53403446594,
+                4480.74858537744
+              ],
+              "ordering": "either_order_possible"
+            }
+          }
+        }
+      }
+    },
+    "psp": {
+      "source_training": {
+        "source": "solo",
+        "n": 84,
+        "training_orbits": [
+          "solo_20210912",
+          "solo_20220326"
+        ],
+        "training_cutoff_utc": "2023-01-01T00:00:00+00:00",
+        "target_utc_span": [
+          "2021-07-29T00:00:00+00:00",
+          "2022-05-13T00:00:00+00:00"
+        ],
+        "training_time_value_sha256": "ab7a8ca4ca85c26a4e8b444278d1506333ab48838e47242ab3047eaa7d2a2eec",
+        "source_bytes_sha256": {
+          "solo_merged_hr2021.txt": "dc708e8981b01960747e30cae417c2eb0e1cd3e9bfb5f101a70a7472002dab7c",
+          "solo_merged_hr2022.txt": "afccc3d08f559bed9e7c13bb4d614aabcb244dbb0b7c33445c9333d84a4e44e4"
+        },
+        "ranges_kms": {
+          "source_minmax": [
+            257.2,
+            633.1
+          ],
+          "source_p01_p99": [
+            265.251,
+            589.2760000000001
+          ],
+          "registered_qc": [
+            125.0,
+            1000.0
+          ]
+        }
+      },
+      "orbit_counts": {
+        "psp_20230317": {
+          "eligible": 23,
+          "verified": 22
+        },
+        "psp_20230622": {
+          "eligible": 10,
+          "verified": 9
+        },
+        "psp_20230928": {
+          "eligible": 14,
+          "verified": 10
+        },
+        "psp_20231229": {
+          "eligible": 15,
+          "verified": 10
+        },
+        "psp_20240330": {
+          "eligible": 29,
+          "verified": 26
+        },
+        "psp_20240630": {
+          "eligible": 30,
+          "verified": 27
+        },
+        "psp_20240930": {
+          "eligible": 24,
+          "verified": 19
+        },
+        "psp_20241224": {
+          "eligible": 22,
+          "verified": 18
+        },
+        "psp_20250323": {
+          "eligible": 33,
+          "verified": 27
+        },
+        "psp_20250619": {
+          "eligible": 31,
+          "verified": 24
+        },
+        "psp_20250915": {
+          "eligible": 37,
+          "verified": 32
+        }
+      },
+      "full": {
+        "eligible": 268,
+        "verified": 224,
+        "missing": 44,
+        "orbits": 11,
+        "verified_ar_rmse_kms": 80.49372740055104,
+        "verified_chronos2_rmse_kms": 91.94733349231602,
+        "verified_delta_rmse_kms": 11.453606091764982,
+        "full_weight_known_contribution_kms2": 1634.2799285987937,
+        "full_weight_missing_fraction": 0.17262594904518078,
+        "missing_break_even_delta_mse_kms2": -9467.174185794393,
+        "scenarios": {
+          "source_minmax": {
+            "missing_conditional_delta_mse_kms2": [
+              -7217.938510438922,
+              12577.934597573621
+            ],
+            "full_delta_mse_kms2": [
+              388.27644308451636,
+              3805.557825533154
+            ],
+            "ordering": "ar_lower_throughout"
+          },
+          "source_p01_p99": {
+            "missing_conditional_delta_mse_kms2": [
+              -5977.938693289406,
+              11086.061795733647
+            ],
+            "full_delta_mse_kms2": [
+              602.3325883358023,
+              3548.0218672608353
+            ],
+            "ordering": "ar_lower_throughout"
+          },
+          "registered_qc": {
+            "missing_conditional_delta_mse_kms2": [
+              -19533.645609346997,
+              26546.13350613843
+            ],
+            "full_delta_mse_kms2": [
+              -1737.7341830269604,
+              6216.831418576013
+            ],
+            "ordering": "either_order_possible"
+          }
+        },
+        "observed_targets_outside_source_minmax": 6
+      },
+      "omit_one_orbit": {
+        "psp_20230317": {
+          "verified_delta_rmse_kms": 11.599175109955468,
+          "missing_break_even_delta_mse_kms2": -8934.199957408922,
+          "scenarios": {
+            "source_minmax": {
+              "full_delta_mse_kms2": [
+                328.9094863654809,
+                3897.4490621020864
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "source_p01_p99": {
+              "full_delta_mse_kms2": [
+                542.1654603802806,
+                3618.238980007984
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "registered_qc": {
+              "full_delta_mse_kms2": [
+                -1823.7925912779065,
+                6482.863776824061
+              ],
+              "ordering": "either_order_possible"
+            }
+          }
+        },
+        "psp_20230622": {
+          "verified_delta_rmse_kms": 11.834010259877346,
+          "missing_break_even_delta_mse_kms2": -9517.757253726437,
+          "scenarios": {
+            "source_minmax": {
+              "full_delta_mse_kms2": [
+                447.36639343134766,
+                3923.2543774125397
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "source_p01_p99": {
+              "full_delta_mse_kms2": [
+                676.764275867856,
+                3672.972320585882
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "registered_qc": {
+              "full_delta_mse_kms2": [
+                -1791.6744861575517,
+                6299.31244117297
+              ],
+              "ordering": "either_order_possible"
+            }
+          }
+        },
+        "psp_20230928": {
+          "verified_delta_rmse_kms": 11.247083955765731,
+          "missing_break_even_delta_mse_kms2": -9868.814933629254,
+          "scenarios": {
+            "source_minmax": {
+              "full_delta_mse_kms2": [
+                378.1118549409621,
+                3822.3564583719935
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "source_p01_p99": {
+              "full_delta_mse_kms2": [
+                585.1653125585959,
+                3554.096830586636
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "registered_qc": {
+              "full_delta_mse_kms2": [
+                -1707.6492693044504,
+                6309.67988207132
+              ],
+              "ordering": "either_order_possible"
+            }
+          }
+        },
+        "psp_20231229": {
+          "verified_delta_rmse_kms": 11.594442046322357,
+          "missing_break_even_delta_mse_kms2": -11008.066338246868,
+          "scenarios": {
+            "source_minmax": {
+              "full_delta_mse_kms2": [
+                553.2362882201821,
+                3597.1366989682883
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "source_p01_p99": {
+              "full_delta_mse_kms2": [
+                765.8681502752512,
+                3389.7038262333663
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "registered_qc": {
+              "full_delta_mse_kms2": [
+                -1484.5829381800024,
+                5600.846323337936
+              ],
+              "ordering": "either_order_possible"
+            }
+          }
+        },
+        "psp_20240330": {
+          "verified_delta_rmse_kms": 10.811060263075234,
+          "missing_break_even_delta_mse_kms2": -8628.586766840135,
+          "scenarios": {
+            "source_minmax": {
+              "full_delta_mse_kms2": [
+                228.1431186176319,
+                3829.083428766718
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "source_p01_p99": {
+              "full_delta_mse_kms2": [
+                458.2498509912298,
+                3562.2527347264195
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "registered_qc": {
+              "full_delta_mse_kms2": [
+                -2041.9557210101248,
+                6340.121351031508
+              ],
+              "ordering": "either_order_possible"
+            }
+          }
+        },
+        "psp_20240630": {
+          "verified_delta_rmse_kms": 11.47553237233565,
+          "missing_break_even_delta_mse_kms2": -9152.634110777397,
+          "scenarios": {
+            "source_minmax": {
+              "full_delta_mse_kms2": [
+                355.68061772177316,
+                3925.993616293855
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "source_p01_p99": {
+              "full_delta_mse_kms2": [
+                575.2359284289139,
+                3652.8381347665545
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "registered_qc": {
+              "full_delta_mse_kms2": [
+                -1838.7247305136507,
+                6472.059716814287
+              ],
+              "ordering": "either_order_possible"
+            }
+          }
+        },
+        "psp_20240930": {
+          "verified_delta_rmse_kms": 12.122363880333651,
+          "missing_break_even_delta_mse_kms2": -10338.831204936087,
+          "scenarios": {
+            "source_minmax": {
+              "full_delta_mse_kms2": [
+                498.09543949746444,
+                3954.369385982276
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "source_p01_p99": {
+              "full_delta_mse_kms2": [
+                714.4321208839692,
+                3693.7329070232117
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "registered_qc": {
+              "full_delta_mse_kms2": [
+                -1651.11142845652,
+                6394.218987010919
+              ],
+              "ordering": "either_order_possible"
+            }
+          }
+        },
+        "psp_20241224": {
+          "verified_delta_rmse_kms": 11.694713081002561,
+          "missing_break_even_delta_mse_kms2": -9599.060663835535,
+          "scenarios": {
+            "source_minmax": {
+              "full_delta_mse_kms2": [
+                383.2161941458792,
+                3761.600046906244
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "source_p01_p99": {
+              "full_delta_mse_kms2": [
+                588.7743912335229,
+                3500.9340823499833
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "registered_qc": {
+              "full_delta_mse_kms2": [
+                -1678.8269745323323,
+                6185.195029099802
+              ],
+              "ordering": "either_order_possible"
+            }
+          }
+        },
+        "psp_20250323": {
+          "verified_delta_rmse_kms": 11.882297681517372,
+          "missing_break_even_delta_mse_kms2": -9896.209727061261,
+          "scenarios": {
+            "source_minmax": {
+              "full_delta_mse_kms2": [
+                437.2987426732625,
+                3906.8142702023233
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "source_p01_p99": {
+              "full_delta_mse_kms2": [
+                644.1773164207555,
+                3634.892317239069
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "registered_qc": {
+              "full_delta_mse_kms2": [
+                -1652.6514676673419,
+                6423.501994923581
+              ],
+              "ordering": "either_order_possible"
+            }
+          }
+        },
+        "psp_20250619": {
+          "verified_delta_rmse_kms": 10.838634009548898,
+          "missing_break_even_delta_mse_kms2": -9290.165909637019,
+          "scenarios": {
+            "source_minmax": {
+              "full_delta_mse_kms2": [
+                315.67565768905456,
+                3600.9534303721566
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "source_p01_p99": {
+              "full_delta_mse_kms2": [
+                507.9720867251044,
+                3339.8745349657065
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "registered_qc": {
+              "full_delta_mse_kms2": [
+                -1639.698285638025,
+                6007.596343512585
+              ],
+              "ordering": "either_order_possible"
+            }
+          }
+        },
+        "psp_20250915": {
+          "verified_delta_rmse_kms": 10.878048178690534,
+          "missing_break_even_delta_mse_kms2": -8201.976844534282,
+          "scenarios": {
+            "source_minmax": {
+              "full_delta_mse_kms2": [
+                345.3070806266401,
+                3642.1253054862127
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "source_p01_p99": {
+              "full_delta_mse_kms2": [
+                566.8535779283447,
+                3408.7038713843785
+              ],
+              "ordering": "ar_lower_throughout"
+            },
+            "registered_qc": {
+              "full_delta_mse_kms2": [
+                -1804.408120558662,
+                5869.749758537177
+              ],
+              "ordering": "either_order_possible"
+            }
+          }
+        }
+      }
+    }
+  }
+}

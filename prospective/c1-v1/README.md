@@ -1,5 +1,7 @@
 # Prospective C1 pilot
 
+**Withdrawn on 12 December 2026, before the first scheduled issue.** The observation and forecast jobs were stopped at 11:00:23 UTC. The forecast ledger contained zero predictions, verified targets or paired scores. The pilot contributed no outcomes to the historical benchmark. The protocol below documents the original registration. [Withdrawal record](withdrawal.json) · [Registered version](https://github.com/Jokerzhouzhibin/space-weather-forecast-bench/tree/9d3076c4ff4ecaa6ef6607a74770b60e9b676e1e/prospective/c1-v1)
+
 The question is whether three fixed historical Wind forecasts can be issued with inputs actually received on time, and how they compare on the issues that can be verified. The study targets the Wind/MFI hourly magnetic-field magnitude beginning 72 hours after issue. The historical four-fold table is a separate result.
 
 ## Cohort and clocks
