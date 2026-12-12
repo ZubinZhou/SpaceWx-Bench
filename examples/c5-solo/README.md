@@ -1,6 +1,6 @@
 # Submit a Solar Orbiter wind speed forecast from public data
 
-This example predicts local radial solar-wind speed 24 hours ahead on Solar Orbiter for the cross-spacecraft wind speed task. It takes the median of valid Solar Orbiter speeds in the registered hourly window from issue minus 25 hours through issue minus two hours. The rule uses no fitted parameters. A second submission applies the same rule only when all 24 observations are available, to show how the scorer handles partial coverage. This is a historical replay using the benchmark's archive timing proxy.
+This example predicts local radial solar-wind speed 24 hours ahead on Solar Orbiter for D3 (Cross-Spacecraft Radial Solar Wind Speed) in the PSP → Solar Orbiter direction. It takes the median of valid Solar Orbiter speeds in the registered hourly window from issue minus 25 hours through issue minus two hours. The rule uses no fitted parameters. A second submission applies the same rule only when all 24 observations are available, to show how the scorer handles partial coverage. This is a historical replay using the benchmark's archive timing proxy.
 
 ## Run in a new directory
 

@@ -2,7 +2,7 @@
 
 **A benchmark for space weather forecasts under unequal coverage.**
 
-**Wind |B|** forecasts near-Earth solar-wind magnetic-field magnitude. **Dst** forecasts the geomagnetic disturbance storm time index. **Cross-spacecraft wind speed** evaluates transfer of local radial solar-wind speed forecasts between Parker Solar Probe (PSP) and Solar Orbiter. Two separately scored event extensions cover next-day solar energetic particle (SEP) onsets and near-Earth shock arrival associated with coronal mass ejections (CME).
+The three core datasets cover near-Earth solar-wind magnetic-field magnitude (D1), the geomagnetic disturbance storm time index (D2), and transfer of local radial solar-wind speed forecasts between Parker Solar Probe (PSP) and Solar Orbiter (D3). Two separately scored event extensions cover next-day solar energetic particle (SEP) onsets and near-Earth shock arrival associated with coronal mass ejections (CME).
 
 A forecast can be missing, or it can exist while the verifying observation is missing. The benchmark records both kinds of coverage on a fixed list of eligible forecast times and compares methods on the same issue and target times. When every eligible issue has an observation, a fixed fallback lets us score the whole list even if a model skips some issues. Where observations are missing, sensitivity bounds show how the unknown outcomes could affect the ranking.
 
@@ -14,16 +14,16 @@ A forecast can be missing, or it can exist while the verifying observation is mi
 
 ## Datasets
 
-### Continuous core tasks
+### Continuous core datasets
 
-| Task | Data type | Data sources | Forecast target | Lead | Eligible | Observed | Test groups |
+| Dataset | Data type | Data sources | Forecast target | Lead | Eligible | Observed | Test groups |
 | --- | --- | --- | --- | ---: | ---: | ---: | --- |
-| **Wind \|B\|** | Image + time series | Wind MFI/SWE (NASA SPDF) · SDO AIA/HMI (optional) | Near-Earth solar-wind magnetic-field magnitude (nT) | 72 h | 491 | 491 | 4 year folds |
-| **Dst** | Image + time series | NASA OMNI2 / WDC Kyoto · SDO AIA/HMI (optional) | Geomagnetic Dst (nT) | 24 h | 8,055 | 8,055 | 3 year folds |
-| **Cross-spacecraft wind speed**<br>PSP → Solar Orbiter | Time series | PSP and Solar Orbiter (NASA COHOWeb) · JPL Horizons | Solar Orbiter radial proton speed (km/s) | 24 h | 443 | 381 | 6 orbits |
-| **Cross-spacecraft wind speed**<br>Solar Orbiter → PSP | Time series | PSP and Solar Orbiter (NASA COHOWeb) · JPL Horizons | PSP radial proton speed (km/s) | 24 h | 268 | 224 | 11 orbits |
+| **D1 — Near-Earth Solar Wind Magnetic-Field Magnitude** | Image + time series | Wind MFI/SWE (NASA SPDF) · SDO AIA/HMI (optional) | Near-Earth solar-wind magnetic-field magnitude (nT) | 72 h | 491 | 491 | 4 year folds |
+| **D2 — Geomagnetic Disturbance Storm Time Index** | Image + time series | NASA OMNI2 / WDC Kyoto · SDO AIA/HMI (optional) | Geomagnetic Dst (nT) | 24 h | 8,055 | 8,055 | 3 year folds |
+| **D3 — Cross-Spacecraft Radial Solar Wind Speed**<br>PSP → Solar Orbiter | Time series | PSP and Solar Orbiter (NASA COHOWeb) · JPL Horizons | Solar Orbiter radial proton speed (km/s) | 24 h | 443 | 381 | 6 orbits |
+| **D3 — Cross-Spacecraft Radial Solar Wind Speed**<br>Solar Orbiter → PSP | Time series | PSP and Solar Orbiter (NASA COHOWeb) · JPL Horizons | PSP radial proton speed (km/s) | 24 h | 268 | 224 | 11 orbits |
 
-Observed counts issues with a verifying measurement. The table shows the public Dst roster. The full historical Dst roster has 10,066 eligible issues. The arrows indicate transfer from the training spacecraft to the test spacecraft.
+Observed counts issues with a verifying measurement. The table shows the public D2 roster. Its full historical roster has 10,066 eligible issues. D3 arrows run from the training spacecraft to the test spacecraft.
 
 ### Separately scored event extensions
 
@@ -34,7 +34,7 @@ Observed counts issues with a verifying measurement. The table shows the public 
 
 SEP requires 72 quiet hours. CME includes confirmed single-source shocks. [Dataset sources and credits](SOURCES.md)
 
-**Registered release IDs.** The v1.1.0 kit uses `c1`, `c2`, `c5-solo`, and `c5-psp` in replay paths and score files. The spacecraft task is labeled `C5` in older documents. The scorer also accepts the earlier `c3-solo` and `c3-psp` aliases. The companion archives use `C3` for SEP and `C4` for CME.
+**Registered release IDs.** In v1.1.0 paths and score files, D1 maps to `c1`, D2 to `c2`, and D3 to `c5-solo` (PSP → Solar Orbiter) or `c5-psp` (Solar Orbiter → PSP). Older documents refer to D3 as `C5`. The scorer also accepts `c3-solo` and `c3-psp`. The SEP and CME companion archives use `C3` and `C4`, respectively.
 
 ## Quick start
 
@@ -48,7 +48,7 @@ python -B examples/c5-solo/onboard.py --kit .replay/artifacts/AlphaSolar-Bench-v
 
 The run writes `score.json` and `score-complete-history.json` to `.replay/solar-orbiter-run/`. It pairs 381 issues when using all registered inputs and 304 when requiring complete input windows. [Solar Orbiter forecast example](examples/c5-solo/README.md)
 
-To score your own forecast, use the registered times in [`benchmark/origins/`](benchmark/origins/) and a CSV with `issue_utc,target_utc,prediction`. After running the example, score a new submission on the same Solar Orbiter task as follows. Add `--partial` if you issue on a subset of eligible cases.
+To score your own forecast, use the registered times in [`benchmark/origins/`](benchmark/origins/) and a CSV with `issue_utc,target_utc,prediction`. After running the example, score a new D3 submission for Solar Orbiter as follows. Add `--partial` if you issue on a subset of eligible cases.
 
 ```sh
 python -B benchmark/score.py --kit .replay/solar-orbiter-run/kit --task psp-to-solo --run .replay/solar-orbiter-run --csv my-forecasts.csv --out .replay/my-score.json
@@ -67,14 +67,14 @@ The scores are saved to `.replay/run/replay/main.csv`. [Replay guide](reproduce/
 
 ## What coverage changes
 
-- **Wind |B|, missing forecasts.** The frozen Surya readout appeared to lower RMSE by **13.6%** when compared with a Wind-only reference scored over all 491 issues. On the 346 shared issues, its RMSE was **0.054 nT higher**, with a paired interval spanning zero. The reference's own RMSE fell from 4.671 to 3.984 nT on those dates. [Coverage audit](experiments/c1-spatial-control/coverage/README.md)
-- **Dst, a fixed fallback.** Using the Surya readout where it issued and the scalar tree on the remaining issues increased RMSE by **0.387 nT** compared with using the tree on all 8,055 issues. [Fallback results](experiments/scalar-fallback/README.md)
-- **Cross-spacecraft wind speed, missing verifying observations.** Both methods have forecasts for all 711 eligible issues. Only 605 have verifying speeds. A source-trained autoregression beat Chronos-2 on those measured cases in both transfer directions. The ranking extends to all issues if the missing speeds lie within the source-training ranges. Under the wider registered bounds of 125 to 1,000 km/s, either method could rank first. [Missing-observation analysis](experiments/c5-missing-truth/README.md)
+- **D1, missing forecasts.** The frozen Surya readout appeared to lower RMSE by **13.6%** when compared with a Wind-only reference scored over all 491 issues. On the 346 shared issues, its RMSE was **0.054 nT higher**, with a paired interval spanning zero. The reference's own RMSE fell from 4.671 to 3.984 nT on those dates. [Coverage audit](experiments/c1-spatial-control/coverage/README.md)
+- **D2, a fixed fallback.** Using the Surya readout where it issued and the scalar tree on the remaining issues increased RMSE by **0.387 nT** compared with using the tree on all 8,055 issues. [Fallback results](experiments/scalar-fallback/README.md)
+- **D3, missing verifying observations.** Both methods have forecasts for all 711 eligible issues. Only 605 have verifying speeds. A source-trained autoregression beat Chronos-2 on those measured cases in both transfer directions. The ranking extends to all issues if the missing speeds lie within the source-training ranges. Under the wider registered bounds of 125 to 1,000 km/s, either method could rank first. [Missing-observation analysis](experiments/c5-missing-truth/README.md)
 
 ## Related benchmarks
 
-- **SuryaBench** provides standardized SDO imagery and task datasets. Its solar-wind experiments evaluate near-Earth background wind speed. Wind |B| evaluates the magnetic-field magnitude measured by Wind. Cross-spacecraft wind speed uses local radial speed at Parker Solar Probe and Solar Orbiter and tests transfer on held-out orbits. [SuryaBench paper](https://www.nature.com/articles/s41597-026-06552-5) · [Cross-spacecraft historical protocol](benchmark/c5/README.md)
-- **NOAA MagNet** evaluates Dst at the current hour and one hour ahead using real-time solar-wind input streams. SpaceWx-Bench's core Dst task uses a 24-hour lead in a historical replay. The separate MagNet +1 h check applies the coverage protocol to the official test archive. The strict-input method's RMSE difference moved from **1.149 nT lower** with a full-roster reference to **0.377 nT higher** on the 20,526 shared issues, with a paired interval spanning zero. [MagNet competition](https://www.drivendata.org/competitions/73/noaa-magnetic-forecasting/) · [Replay protocol and results](experiments/magnet/README.md)
+- **SuryaBench** provides standardized SDO imagery and task datasets. Its solar-wind experiments evaluate near-Earth background wind speed. D1 evaluates the magnetic-field magnitude measured by Wind. D3 uses local radial speed at Parker Solar Probe and Solar Orbiter and tests transfer on held-out orbits. [SuryaBench paper](https://www.nature.com/articles/s41597-026-06552-5) · [Cross-spacecraft historical protocol](benchmark/c5/README.md)
+- **NOAA MagNet** evaluates Dst at the current hour and one hour ahead using real-time solar-wind input streams. D2 uses a 24-hour lead in a historical replay. The separate MagNet +1 h check applies the coverage protocol to the official test archive. The strict-input method's RMSE difference moved from **1.149 nT lower** with a full-roster reference to **0.377 nT higher** on the 20,526 shared issues, with a paired interval spanning zero. [MagNet competition](https://www.drivendata.org/competitions/73/noaa-magnetic-forecasting/) · [Replay protocol and results](experiments/magnet/README.md)
 - **CLEAR-SRAG and NASA CCMC.** CLEAR-SRAG publishes historical GOES proton-event data. The Earth CME Scoreboard collects forecasts before CME arrival for subsequent validation. The SEP and CME extensions use fixed historical cohorts to score next-day proton onsets and the timing of confirmed shocks, respectively. [CLEAR-SRAG SEP dataset](https://ccmc.gsfc.nasa.gov/swxcoe/clear/benchmark.php) · [Earth CME Scoreboard](https://ccmc.gsfc.nasa.gov/scoreboards/cme/earth/)
 
 ## Repository guide

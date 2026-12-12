@@ -1,6 +1,6 @@
-# Cross-spacecraft wind speed input gaps
+# D3 input gaps
 
-Use the public v1.1.0 kit and its reconstructed output folder. PLOT_PYTHON is the interpreter from the release plotting environment. The script checks the registered hashes and reproduces the full and complete-window orbit-weighted scores before evaluating randomized masks.
+This experiment tests D3 (Cross-Spacecraft Radial Solar Wind Speed). Use the public v1.1.0 kit and its reconstructed output folder. PLOT_PYTHON is the interpreter from the release plotting environment. The script checks the registered hashes and reproduces the full and complete-window orbit-weighted scores before evaluating randomized masks.
 
     PLOT_PYTHON -B evaluate.py --kit KIT --run REPLAY --out new_result.json
 
