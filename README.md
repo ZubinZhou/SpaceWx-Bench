@@ -53,6 +53,16 @@ To score your own forecast, use the registered times in [`benchmark/origins/`](b
 python -B benchmark/score.py --kit .replay/solar-orbiter-run/kit --task psp-to-solo --run .replay/solar-orbiter-run --csv my-forecasts.csv --out .replay/my-score.json
 ```
 
+### Compare two submissions
+
+Use two CSVs to report issuance, known targets, shared scores and a fixed reference fallback. D3 also reports how unknown observations affect the ranking at 24 h or jointly at 24, 48 and 72 h. After the quick start, run the following example with two partial submissions.
+
+```sh
+python -B benchmark/compare.py --kit .replay/solar-orbiter-run/kit --run .replay/solar-orbiter-run --task psp-to-solo --a examples/compare-d3/a.csv --b examples/compare-d3/b.csv --fallback registered-reference --out .replay/d3-comparison.json
+```
+
+Both methods issue on four cases, two of which have verifying observations. The fallback comparison covers all 381 observed cases. [Submission contract](benchmark/README.md#compare-two-models) · [Single- and multi-lead examples](examples/compare-d3/README.md)
+
 ## Reproduce the registered evaluation
 
 The public Windows x64 workflow rebuilds the registered scalar references and the 26 paired comparisons. Replace `PY39` and `PY311` with the paths of your Python 3.9 and 3.11 executables. The runner creates isolated environments and needs network access to retrieve the pinned dependencies and observations.
@@ -72,13 +82,15 @@ The scores are saved to `.replay/run/replay/main.csv`. [Replay guide](reproduce/
 
 ### Research follow-up
 
-- **Operational Ap forecasts.** An independent 2010–2022 replay compares Australian ASWFC and NOAA daily Ap forecasts against definitive GFZ observations. At midnight the comparisons favor ASWFC under all three scoring rules. At 23:45 UTC the apparent advantage of **0.687 Ap units** falls to **0.203** on common days and **0.163** with fixed fallback, with both adjusted intervals spanning zero. Equal-count omission controls quantify how the retained dates affected the reference error.
-- **D3 across lead times.** Sharing one unknown value among forecasts of the same spacecraft and target hour narrows the 24/48/72 h joint error-difference bounds by **14.3%** on the original PSP cohort, **15.5%** on Solar Orbiter, and **7.7%** on the two additional PSP orbits. All three bounds still include zero under the registered quality-control range.
-- **Surya image age.** On matched 2023–2024 issues, the same frozen Surya pipeline compared images observed within 72 hours before issue with registered 21–35-day images. The old-minus-recent RMSE difference was **−0.065 nT** on D1 (39/308 issues) and **−1.022 nT** on D2 (585/5,335 issues). Both paired 95% intervals span zero. [Historical replay and version-clock audit](https://github.com/ZubinZhou/SpaceWx-Bench/tree/00d97c598dfee7479df773b9bdcbd0ba9ad22725/companions/surya-image-age)
+- **Ap product sensitivity.** With a 23:45 UTC cutoff, pairing reduces Australia's apparent RMSE advantage from **0.687 to 0.203 Ap** in the original replay. On 2,397 matched dates the midnight fallback difference (ASWFC minus NOAA) changes from **−0.402** with RSGA to **−0.111 Ap** with daypre. Only the second interval includes zero. [Product audit and replay](https://github.com/ZubinZhou/SpaceWx-Bench/tree/cdc32c43a5fa4e074556f2bb9b5dee3d3b72aaaf/companions/verification-followup/ap)
+- **D3 missing observations.** With 10% of measured hours hidden on the original PSP sample, using one verifying speed per spacecraft hour across three leads raises the share of masks with a definite ranking from **83.3–91.1% to 97.2–99.6%**. On six independent Helios 2 orbits, the primary mask gives **20.62%** narrower bounds and the close comparison remains unresolved in all 6,000 trials. [Masking and recovery](https://github.com/ZubinZhou/SpaceWx-Bench/tree/cdc32c43a5fa4e074556f2bb9b5dee3d3b72aaaf/companions/verification-followup/d3) · [Original bounds](https://github.com/ZubinZhou/SpaceWx-Bench/tree/ab5c51613697aa0900ef33b42e2c4ef739dcb74a/companions/coverage-followup/d3)
+- **Surya image age.** On matched 2023–2024 issues, the same frozen Surya pipeline compared images observed within 72 hours before issue with registered 21–35-day images. The old-minus-recent RMSE difference was **−0.065 nT** on D1 (39/308 issues) and **−1.022 nT** on D2 (585/5,335 issues). Both paired 95% intervals span zero. [Historical replay and version-clock audit](https://github.com/ZubinZhou/SpaceWx-Bench/tree/00d97c598dfee7479df773b9bdcbd0ba9ad22725/companions/surya-image-age) The D2 image-age panel covers 0 of 58 issues with verifying Dst ≤ −100 nT. A separate outcome-selected check covers 6 cases. [Storm coverage](https://github.com/ZubinZhou/SpaceWx-Bench/tree/cdc32c43a5fa4e074556f2bb9b5dee3d3b72aaaf/companions/verification-followup/storm)
 
-[Research draft, Overleaf source and offline score replays](https://github.com/ZubinZhou/SpaceWx-Bench/tree/ab5c51613697aa0900ef33b42e2c4ef739dcb74a/companions/coverage-followup)
+[Revised research draft, Overleaf source and reproduction guides](https://github.com/ZubinZhou/SpaceWx-Bench/tree/cdc32c43a5fa4e074556f2bb9b5dee3d3b72aaaf/companions/verification-followup)
 
 ## Related benchmarks
+
+Solar flare comparisons already use common samples and explicit treatments for missed forecasts. SpaceWx-Bench measures how selection changes reference error and bounds paired loss when several forecasts share an unobserved outcome. [Barnes et al. (2016)](https://doi.org/10.3847/0004-637X/829/2/89) · [Leka et al. (2019)](https://doi.org/10.3847/1538-4365/ab2e12)
 
 - **SuryaBench** provides standardized SDO imagery and task datasets. Its solar-wind experiments evaluate near-Earth background wind speed. D1 evaluates the magnetic-field magnitude measured by Wind. D3 uses local radial speed at Parker Solar Probe and Solar Orbiter and tests transfer on held-out orbits. [SuryaBench paper](https://www.nature.com/articles/s41597-026-06552-5) · [Cross-spacecraft historical protocol](benchmark/c5/README.md)
 - **NOAA MagNet** evaluates Dst at the current hour and one hour ahead using real-time solar-wind input streams. D2 uses a 24-hour lead in a historical replay. The separate MagNet +1 h check applies the coverage protocol to the official test archive. The strict-input method's RMSE difference moved from **1.149 nT lower** with a full-roster reference to **0.377 nT higher** on the 20,526 shared issues, with a paired interval spanning zero. [MagNet competition](https://www.drivendata.org/competitions/73/noaa-magnetic-forecasting/) · [Replay protocol and results](experiments/magnet/README.md)

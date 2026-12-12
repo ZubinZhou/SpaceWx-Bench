@@ -43,6 +43,35 @@ Use a new destination for every result. Full coverage is required by default, in
 
 Delta is submitted RMSE minus matched reference RMSE. A negative value favors the submitted model. For D3, the scorer averages squared errors within each orbit, weights represented orbits equally, and takes the square root. It resamples paired orbits 10,000 times. An interval with fewer than two groups is null. Orbit counts are small. In D3, supervision transfers between spacecraft, while inputs come from the target's own past through issue minus 2 h. local_ridge is a target-trained control.
 
+## Compare two models
+
+Use two CSV submissions and choose the registered reference as the fallback before scoring. The report gives each model's issuance, eligible and observed counts, the reference RMSE on each model's subset, paired forecast scores on the common observed rows, and paired fallback-policy scores on all eligible observed rows. For D1 and D2 it uses the original 27-day and 28-day paired procedures. For D3 it resamples test orbits. A negative A-minus-B error difference favors A on the reported scope.
+
+```sh
+python -B benchmark/compare.py --kit KIT --run REPLAY --task wind-field --a model-a.csv --b model-b.csv --fallback registered-reference --out comparison.json
+```
+
+Use `wind-field`, `dst`, `psp-to-solo` or `solo-to-psp` as the task. The same three-column header and exact UTC keys are required. Use nT for D1/D2 and km/s for D3. Omit an unissued row. An empty submission with just the header represents a model that issued nothing. `paired_forecast_scores` has no point estimate when there are no shared, observed rows. The fixed policy fills each unissued row with the task's registered prediction. The fallback and forecast comparisons answer different questions. [Runnable D3 example](../examples/compare-d3/README.md)
+
+### D3 multi-horizon comparison
+
+The default D3 scorer uses the registered 24-hour release. The opt-in comparison can also evaluate 48 and 72 hours on the original held-out orbits. It keeps the original input-eligible issue times and only includes a target hour that ends within the assigned orbit. A blank observed speed in the registry indicates missing verification. The supplementary 2026 and Helios cohorts are outside this entry point.
+
+Build the double-checked registry and blank submission templates once from the public D3 source cache. This uses the released D3 Python requirements and the D3 daily pair file under `REPLAY/c5/base`. A full replay with default paths stores sources under `REPLAY/downloads-c5`. The Solar Orbiter onboarding replay stores them under `REPLAY/downloaded-inputs`. Use the corresponding path in place of `D3_CACHE`.
+
+```sh
+python -B benchmark/build_d3_horizons.py --kit KIT --run REPLAY --data D3_CACHE --out .replay/d3-horizons
+python -B benchmark/compare.py --kit KIT --run REPLAY --task psp-to-solo --d3-horizons .replay/d3-horizons --a model-a.csv --b model-b.csv --fallback registered-reference --out comparison-24-48-72.json
+```
+
+Use the same three CSV columns for all leads. The `issue_utc,target_utc` pair is unique and determines the lead. One issue can have up to three rows. Fill the matching `d3-solo-origins.csv` or `d3-psp-origins.csv` template with forecasts. The registry and all fallback predictions are fixed. The builder verifies source hashes and the registered +24 h rows. It fits a source-spacecraft-only AR from the original training eligibility and cutoff at each longer lead, with equal weight per training orbit. The comparator verifies the resulting registry digest.
+
+The JSON includes separate lead reports and a joint report. The joint report weights represented leads equally, then orbits equally within each lead, then rows equally within an orbit and lead. The common-forecast and fixed-fallback scopes get their own weights and denominators. The known-truth interval uses the same paired test-orbit draws across leads. If a represented lead has fewer than two test orbits on a scoring scope, the joint interval is null. `test_orbits_by_lead` reports the counts on that scope. `valid_orbit_draw_fraction` reports the fraction of 10,000 draws representing every participating lead when the orbit requirement is met. A scope that cannot run the bootstrap reports zero and an `interval_status` explaining why.
+
+For D3 the conditional ranking calculation uses the QC range [125, 1,000] km/s for unknown truth. Every row verifying on the same target spacecraft and UTC target hour uses one physical speed. The shared interval is a sharp MSE-gap bound under this range. Multi-horizon results also give the independent-row bound. Exact rational arithmetic on the decimal values and count weights determines the sign of the endpoints. A strictly positive lower endpoint favors B throughout the range, a strictly negative upper endpoint favors A, and two exact zero endpoints give a tie. Any other interval that includes zero leaves the strict ranking unresolved. The bound describes sensitivity to missing truth. The sampling interval describes uncertainty on known truth.
+
+`paired_issue_target_sha256` identifies the multi-horizon rows where both models issued a prediction and the target was observed. Sort by issue time and then target time, convert both UTC times to nanoseconds since the Unix epoch, and encode each pair consecutively as two little-endian signed 64-bit integers. `paired_issues_sha256` continues to encode only the issue column, including repeated issue times in the multi-horizon report. Each submission SHA-256 identifies the exact bytes parsed and scored for that submission.
+
 ## Provenance
 
-See [Archived R2 sources](r2/DATA_SOURCES.md), [Archived R2 citation](r2/CITATION.md), [Archived cross-spacecraft core](c5/core/README.md), [Archived forecast definition](c5/core/forecast_protocol.md) and [Archived cross-spacecraft models](c5/protocol.md). Preserve original data credits and terms. SHA256SUMS lists each shipped file except itself. Verify the outer archive digest independently. The SEP and CME extensions have separate event protocols.
+Use the main branch wrappers with the extracted v1.1.0 kit. Its SHA256SUMS manifest covers the frozen kit, including data assets available through the release downloader. The SEP and CME extensions have separate event protocols. Preserve the original credits and terms. [Archived R2 sources](r2/DATA_SOURCES.md) · [Archived R2 citation](r2/CITATION.md) · [Archived cross-spacecraft core](c5/core/README.md) · [Archived forecast definition](c5/core/forecast_protocol.md) · [Archived cross-spacecraft models](c5/protocol.md)
