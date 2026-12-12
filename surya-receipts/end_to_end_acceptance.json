@@ -1,0 +1,93 @@
+{
+  "archive_sha256": "8c04844f8f5c8d345fc4bbbb85eb3116d5353bf28724d7dd74db786c660af163",
+  "returned_bundle_sha256": "6cf844aeea5847c5a473c680eb5c3b11076316037e658be599858baa15b3a756",
+  "pretraining_exposure": "unknown",
+  "scope": "historical archive",
+  "label_and_scalar_mode": "freshly downloaded public R2 inputs",
+  "readout_mode": "CPU, restored public fold map and independently reconstructed per-issue inputs",
+  "image_mode": "previously retrieved public objects, rehashed in fresh extraction",
+  "range_verified": 232,
+  "inputs": 232,
+  "input_bytes": 129022137425,
+  "anchors": 116,
+  "max_abs_component_error": 0.0,
+  "all_feature_hashes_exact": true,
+  "components_checked": 148480,
+  "official_source_files": 75,
+  "tasks": {
+    "c1": {
+      "matched": 346,
+      "max_per_forecast_difference_nt": 8.464340339742193e-13,
+      "score": {
+        "version": "1.1.0",
+        "task": "c1",
+        "lead_hours": 72,
+        "units": "nT",
+        "weighting": "issue",
+        "eligible": 491,
+        "submitted": 346,
+        "scorable": 491,
+        "matched": 346,
+        "coverage": 0.7046843177189409,
+        "rmse": 4.0375639854136045,
+        "baseline": "ridge96",
+        "matched_reference": 3.983825814695806,
+        "delta": 0.05373817071779863,
+        "ci95": [
+          -0.11876147075006531,
+          0.22351338692511838
+        ],
+        "group": "27_day_calendar",
+        "groups": 32,
+        "paired_issues_sha256": "aa02700dcb3e5a0fa0579e76c66af4a732519644208675ad9b1eb0b2a5aeed69"
+      },
+      "submission_sha256": "a8ff33b1ef343d576775bd13c1f914dd8a7f5636228a589a4403107966e829eb"
+    },
+    "c2": {
+      "matched": 6058,
+      "max_per_forecast_difference_nt": 3.069544618483633e-12,
+      "score": {
+        "version": "1.1.0",
+        "task": "c2",
+        "lead_hours": 24,
+        "units": "nT",
+        "weighting": "issue",
+        "eligible": 8055,
+        "submitted": 6058,
+        "scorable": 8055,
+        "matched": 6058,
+        "coverage": 0.7520794537554314,
+        "rmse": 21.260608418768854,
+        "baseline": "tree",
+        "matched_reference": 20.75782070523471,
+        "delta": 0.5027877135341434,
+        "ci95": [
+          0.1826696081524425,
+          0.8740853790529287
+        ],
+        "group": "28_day_calendar",
+        "groups": 32,
+        "paired_issues_sha256": "60f53c2d68a7af7af9dab202778bcdbfa74380b8f90f420fe9b6e5663eeff0be"
+      },
+      "submission_sha256": "cd1efceca2b9b04972429ec608fbeee21e21753ab2262e47e5a51848142b7ecf"
+    }
+  },
+  "stages": {
+    "range_probe": "New one-byte HTTP reads for 232 public S3 objects. Verified ETag and length for every request.",
+    "model": "New official source ZIP, configuration and scalers verified online. Weight size checked via HTTP range. SHA-256 of cached checkpoint verified before the GPU run.",
+    "images": "Existing exact 232-NetCDF public-source cache. Re-read in full and verified by SHA-256 in a fresh 116-pair extraction.",
+    "features": "New 116 vectors from fresh GPU inference, then compared with registered reference hashes.",
+    "scalars": "All 235 candidate public scalar files freshly acquired this run. Training inputs and targets reconstructed on both tasks from the required subsets.",
+    "readout": "New PCA and Ridge fits in each frozen fold. Scored newly generated predictions on common issues."
+  },
+  "public_evidence": [
+    "encoding_audit.json",
+    "public_object_checks.json",
+    "public_model_checks.json",
+    "source_timing.json",
+    "c1/receipt.json",
+    "c2/receipt.json",
+    "c1/submission.csv",
+    "c2/submission.csv"
+  ]
+}

@@ -26,7 +26,7 @@ The paper table and numeric checks are written under work-run/replay. To score a
 | Compare actual missing forecasts with random masks and masks matched on issue-time conditions | [Protocol, commands and results](missingness/README.md) |
 | Compare full and incomplete local spacecraft histories using orbit-weighted errors | [Input-gap experiment](c5-input-gaps/README.md) |
 | Evaluate all issues with a scalar reference when a Surya forecast is unavailable | [Routing rule and scores](fallback/README.md) |
-| Rebuild the study's Surya representation and readouts | [Surya reconstruction](surya/README.md) |
+| Rebuild the study's Surya representation and readouts | [Surya reconstruction](surya/README.md) · [end-to-end verification](surya-receipts/end_to_end_acceptance.json) · [source timing](surya-receipts/source_timing.json) |
 | Examine the influence of shared training/test image pairs | [Audit code](audit/anchor_reuse.py) · [registered comparisons](audit/anchor_reuse.json) |
 | Reproduce the fixed C3 proton-event cohort and the C4 CME-arrival cohort | [C3 archive](releases/AlphaSolar-Bench-C3-public-replay-v0.1.zip) · [C4 archive](releases/AlphaSolar-C4-public-replay-v0.1.zip) |
 

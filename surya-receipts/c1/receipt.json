@@ -1,0 +1,62 @@
+{
+  "task": "c1",
+  "folds": {
+    "2023": {
+      "train_origins": 765,
+      "train_anchors": 55,
+      "test_origins": 154,
+      "fit_issue_sha256": "81d2de32293e40d38d85c0d38da24ce4209a04e84e259517aa3feb37a56aba5a",
+      "fit_target_sha256": "53a429b74c10e3647afdcd5a69832cf58ab27d5bd7f7d19f71c89a2c389f6a12",
+      "fit_scalar_sha256": "adb6393c5cdab7cf4a1b909e839cbb11c1ce57eac66640540c30b9aa63a3607b",
+      "test_scalar_sha256": "75048cb33fe1ad8faed068e44942c6eeb1d7d9c76b6b37e8557a97c81782b5d6"
+    },
+    "2024": {
+      "train_origins": 916,
+      "train_anchors": 67,
+      "test_origins": 154,
+      "fit_issue_sha256": "e73ca862d2846cb4997b2e70f86dd73cf4eaefb7478e8cec9844051f767c877f",
+      "fit_target_sha256": "54d753b37f4eccb01f50d81e32fa265792480d26034bf11440dd733c378fecdf",
+      "fit_scalar_sha256": "7427eb29ef81b5ed2d1c9913f71023177eb8b5fd32e56704347d10d168b78abc",
+      "test_scalar_sha256": "06b694b1a3952300e852e7379695a06f70f1247a2e84b612a268b65f016cfc20"
+    },
+    "2025": {
+      "train_origins": 1071,
+      "train_anchors": 79,
+      "test_origins": 38,
+      "fit_issue_sha256": "a110c0035438d7bc23b097be36d88caab028be345db323ec798a983daea4f3ca",
+      "fit_target_sha256": "81cbf62cbc26817dbf5a873cc2cc7faf6b58f0c9d9bc9c14ef5c88e73fceccaf",
+      "fit_scalar_sha256": "644748c3b61910aab16c009a3a85eaa300aa0338fabfa7a01f1ba1990d1b74df",
+      "test_scalar_sha256": "6753f012828d631fe00abfab2ec4a141976dd0226ebb21a563a552501b990a62"
+    }
+  },
+  "versions": {
+    "exact_files": 219,
+    "missing_exact_files": []
+  },
+  "score": {
+    "version": "1.1.0",
+    "task": "c1",
+    "lead_hours": 72,
+    "units": "nT",
+    "weighting": "issue",
+    "eligible": 491,
+    "submitted": 346,
+    "scorable": 491,
+    "matched": 346,
+    "coverage": 0.7046843177189409,
+    "rmse": 4.0375639854136045,
+    "baseline": "ridge96",
+    "matched_reference": 3.983825814695806,
+    "delta": 0.05373817071779863,
+    "ci95": [
+      -0.11876147075006531,
+      0.22351338692511838
+    ],
+    "group": "27_day_calendar",
+    "groups": 32,
+    "paired_issues_sha256": "aa02700dcb3e5a0fa0579e76c66af4a732519644208675ad9b1eb0b2a5aeed69"
+  },
+  "max_abs_difference_to_registered_forecasts_nt": 8.464340339742193e-13,
+  "absolute_forecast_tolerance_nt": 1e-05,
+  "within_tolerance": true
+}

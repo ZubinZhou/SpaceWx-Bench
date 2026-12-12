@@ -1,0 +1,86 @@
+{
+  "task": "c2",
+  "folds": {
+    "2023": {
+      "train_origins": 13195,
+      "train_anchors": 83,
+      "test_origins": 2690,
+      "fit_issue_sha256": "1fd4a6faef0d1b33d849ec0c5ead7f807fd6ee15a88cf89d94f6b20a1996ebd3",
+      "fit_target_sha256": "b736b44d14724c8fb6f0485860d2fd4330baeef358943e8479151bc3bc561190",
+      "fit_scalar_sha256": "394b5f8ca6b97f6fbe969ec1dab9757a3f969c137e8354835a88db323611e2b7",
+      "test_scalar_sha256": "965a164be0796b28e4ae99ff2a03d6d30d9d9fb06613c040137cea7ae622565b"
+    },
+    "2024": {
+      "train_origins": 15876,
+      "train_anchors": 100,
+      "test_origins": 2645,
+      "fit_issue_sha256": "e2482ceaa860ef2168c0d374cacef2c630b568f143fa3d272d39a5dd8cf98dd8",
+      "fit_target_sha256": "c0bb31143fe14bd44b4426132fa1ef7f495b3a0edeaea8ed561225ebf5fb4dda",
+      "fit_scalar_sha256": "d6d58173553a679ea1ca788a30512cf6bf92b311ddb72a5760262951a0262363",
+      "test_scalar_sha256": "8966e0a838e5ae9eade6838869da21e5423cf243b13b09e00870b5ec0e9670c1"
+    },
+    "2025": {
+      "train_origins": 18511,
+      "train_anchors": 116,
+      "test_origins": 723,
+      "fit_issue_sha256": "4b31503b6ca63b0b0ec8e7f3b10003d1f1b0a57d00d10908091b458656c91aca",
+      "fit_target_sha256": "6ae14efc47e642ec76c4799b5dd2e02fe842c9e4fbe3a5b7179a5914159db57b",
+      "fit_scalar_sha256": "dde2c666f5ece91c133adcdd47fd33fb1d0c3f3d2d415d3bc64181b9782a3989",
+      "test_scalar_sha256": "8920da04deb3d97bb323a9320234072eca8fdd3ca3a90b93fc17b86875baa511"
+    }
+  },
+  "versions": {
+    "exact_omni_years": [
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "lagged_features": [
+      "dst__dst",
+      "omni__plasma_speed",
+      "omni__proton_density",
+      "omni__bz_gsm",
+      "omni__field_mag_avg"
+    ],
+    "gfz_model_input": false
+  },
+  "score": {
+    "version": "1.1.0",
+    "task": "c2",
+    "lead_hours": 24,
+    "units": "nT",
+    "weighting": "issue",
+    "eligible": 8055,
+    "submitted": 6058,
+    "scorable": 8055,
+    "matched": 6058,
+    "coverage": 0.7520794537554314,
+    "rmse": 21.260608418768854,
+    "baseline": "tree",
+    "matched_reference": 20.75782070523471,
+    "delta": 0.5027877135341434,
+    "ci95": [
+      0.1826696081524425,
+      0.8740853790529287
+    ],
+    "group": "28_day_calendar",
+    "groups": 32,
+    "paired_issues_sha256": "60f53c2d68a7af7af9dab202778bcdbfa74380b8f90f420fe9b6e5663eeff0be"
+  },
+  "max_abs_difference_to_registered_forecasts_nt": 3.069544618483633e-12,
+  "absolute_forecast_tolerance_nt": 1e-05,
+  "within_tolerance": true
+}

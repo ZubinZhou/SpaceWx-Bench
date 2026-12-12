@@ -114,7 +114,7 @@ def run(args):
     max_abs=float(np.max(np.abs(np.array([x[2] for x in rows])-np.array([float(x["prediction_nt"]) for x in expected]))))
     report=dict(task=args.task,folds=receipt,versions=versions,score=score,
                 max_abs_difference_to_registered_forecasts_nt=max_abs,
-                reproduced_within_1e5_nt=max_abs<1e-5)
+                absolute_forecast_tolerance_nt=1e-5,within_tolerance=max_abs<1e-5)
     benchmark.save(args.out/"receipt.json",report)
     print(args.task,score["matched"],score["delta"],max_abs,flush=True)
     if max_abs>=1e-5:
