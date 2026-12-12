@@ -1,54 +1,74 @@
 # Space Weather Forecast Benchmark
 
-Evaluate forecasts on matched historical issues. The benchmark counts eligible issues, predictions issued, targets observed, and cases usable for paired comparison. It reports both the matched error and the effect of a predeclared fallback policy. The archived core release is AlphaSolar-Bench v1.1.0.
+Evaluate historical space-weather forecasts on the same issue and target times. The benchmark measures accuracy on shared cases and tracks how often forecasts are issued, how often outcomes can be verified, and how a fixed fallback performs across the full roster.
 
-| Task | Target and lead | Eligible / verifiable | Reference |
-|---|---|---:|---|
-| C1 | Wind magnetic-field magnitude, +72 h | 491 / 491 | Wind-only Ridge |
-| C2 | Kyoto Dst, +24 h | 8,055 / 8,055 | Scalar gradient-boosted tree |
-| C5 Solar Orbiter | Local radial proton speed, +24 h | 443 / 381 | Autoregression fit on PSP |
-| C5 PSP | Local radial proton speed, +24 h | 268 / 224 | Autoregression fit on Solar Orbiter |
+[Datasets](#datasets) · [Quick start](#quick-start) · [Reproduce the evaluation](#reproduce-the-registered-evaluation) · [Full materials](https://github.com/Jokerzhouzhibin/Space-Weather-Forecast-Bench/blob/full-materials/MATERIALS.md)
+
+![Three observed data streams showing an SDO/AIA 193 Å solar image, the May 2024 Kyoto Dst storm profile, and September 2025 radial solar-wind speeds from Solar Orbiter and Parker Solar Probe.](docs/assets/benchmark-observations.png)
+
+*Examples of real observations. The panels use separate historical periods. Gaps in the spacecraft traces are missing or filtered measurements.* [Figure sources and credits](docs/assets/benchmark-observations.md)
+
+## Datasets
+
+| Task | Forecast target | Lead | Eligible issues | Verifiable targets | Main archive streams |
+| --- | --- | ---: | ---: | ---: | --- |
+| **C1** | Magnetic-field magnitude at Wind (nT) | 72 h | 491 | 491 | Wind magnetic field and plasma, SDO/AIA imagery |
+| **C2** | Kyoto Dst (nT) | 24 h | 8,055 | 8,055 | OMNI2 solar wind and Kyoto Dst, SDO/AIA imagery |
+| **C5 Solar Orbiter** | Local radial proton speed (km/s) | 24 h | 443 | 381 | COHOWeb and JPL Horizons. Train on Parker Solar Probe, test on 6 Solar Orbiter orbits |
+| **C5 Parker Solar Probe** | Local radial proton speed (km/s) | 24 h | 268 | 224 | COHOWeb and JPL Horizons. Train on Solar Orbiter, test on 11 Parker Solar Probe orbits |
+
+The table uses the public evaluation rosters. C2 has 10,066 eligible cases in the full historical roster. Each evaluation reports issued forecasts and paired cases separately.
+
+| Additional study | Target and cohort |
+| --- | --- |
+| **C3 proton onset** | GOES proton onset on the next UTC day. 830 labeled days, with 616 eligible after 72 quiet hours and 21 strict onsets |
+| **C4 shock arrival** | Near-Earth shock arrival time. 58 confirmed single-source shocks and 39 timing pairs, including 16 qualifying updates |
+| **MagNet independent check** | One-hour Dst forecasts. 25,266 issues with observations across 39 blocks, with 20,526 strict forecasts paired to the reference |
+
+## Quick start
+
+Use Python 3.11 in a fresh virtual environment. This example downloads the pinned benchmark kit, generates Solar Orbiter forecasts from public data, and scores both a full and a partial submission.
+
+```sh
+python reproduce/fetch_release.py core
+python -m pip install -r examples/c5-solo/requirements.txt
+python -B examples/c5-solo/onboard.py --kit .replay/artifacts/AlphaSolar-Bench-v1.1.0.zip --run .replay/solar-orbiter-run
+```
+
+The run writes `score.json` and `score-complete-history.json` to `.replay/solar-orbiter-run/`. It pairs 381 issues when using all registered inputs and 304 when requiring complete input windows. [C5 example](examples/c5-solo/README.md)
+
+To score your own forecast, use the registered times in [`benchmark/origins/`](benchmark/origins/) and a CSV with `issue_utc,target_utc,prediction`. After the C5 example run, score a new submission on the same Solar Orbiter task as follows. Add `--partial` if you issue on a subset of eligible cases.
+
+```sh
+python -B .replay/solar-orbiter-run/kit/benchmark.py score --task c5-solo --run .replay/solar-orbiter-run --csv my-forecasts.csv --out .replay/my-score.json
+```
 
 ## Reproduce the registered evaluation
 
-The repository contains scoring, fitting and acquisition code. The archived packages supply registered rosters, frozen forecast outputs and exact dependencies for reproduction. The downloader verifies the SHA-256 of each immutable package. Observation and third-party weight retrieval follows the manifests in those packages. [Artifact registry](ARTIFACTS.json) · [Source terms](SOURCES.md)
+The public Windows x64 workflow rebuilds the registered scalar references and the 26 paired comparisons. Replace `PY39` and `PY311` with the paths of your Python 3.9 and 3.11 executables. The runner creates isolated environments and needs network access to retrieve the pinned dependencies and observations.
 
 ```sh
-python tools/fetch_release.py core
+PY311 -B reproduce/fetch_release.py core
+PY39 -B reproduce/public_reproduce.py --kit .replay/artifacts/AlphaSolar-Bench-v1.1.0.zip --python39 PY39 --python311 PY311 --work .replay/run
 ```
 
-On Windows x64, use Python 3.9 to launch reproduction and provide the paths of Python 3.9 and 3.11. The command builds isolated environments and uses a clean working directory. Replace `PY39` and `PY311` with the corresponding executables.
+The scores are saved to `.replay/run/replay/main.csv`. [Replay guide](reproduce/README.md) · [Submission contract](benchmark/README.md) · [Artifact registry](ARTIFACTS.json)
 
-```sh
-PY39 -B online/public_reproduce.py --kit .replay/artifacts/AlphaSolar-Bench-v1.1.0.zip --python39 PY39 --python311 PY311 --work .replay/run
-```
+## Why compare forecasts on shared issues?
 
-The run writes the 26 paired comparisons to `.replay/run/replay/main.csv`. The produced `kit` includes the scoring entry point and input templates. [Reproduction guide](online/README.md) · [Published checks and scores](https://github.com/Jokerzhouzhibin/Space-Weather-Forecast-Bench/tree/3236245f4a8993cec14ebafa350dd997f4122d08/online)
+In the independent MagNet replay, the strict-input forecaster appeared to reduce RMSE by 1.149 nT when compared with a reference scored on every issue. On the 20,526 shared issues, its RMSE was 0.377 nT higher and the interval crossed zero. The reference RMSE fell by 1.526 nT on the shared roster. Reporting matched error and full-roster fallback separately makes that coverage effect visible. [MagNet protocol and results](experiments/magnet/README.md)
 
-## Score a new submission
+## Repository guide
 
-Use the registered issue and target times in `core/origins/`. Submit one finite prediction per issued case in `issue_utc,target_utc,prediction` format. Run the scorer from the verified kit with the output directory of the registered replay. Use the environment built under `run/env/plot` as `PLOT`. Add `--partial` when an input gap prevents issuance.
+| Directory | Start here for |
+| --- | --- |
+| [`benchmark/`](benchmark/) | Scoring code, task setup, registered issues and submission contract |
+| [`reproduce/`](reproduce/) | Checksum-verified downloads and public replay |
+| [`examples/`](examples/) | A complete forecast submission from public observations |
+| [`experiments/`](experiments/) | Coverage masks, fallback, spatial controls, missing verification and the MagNet replay |
 
-```sh
-PLOT -B .replay/run/kit/benchmark.py score --task c5-solo --run .replay/run/replay --csv submission.csv --out .replay/score.json
-```
+The [full-materials branch](https://github.com/Jokerzhouzhibin/Space-Weather-Forecast-Bench/blob/full-materials/MATERIALS.md) holds the benchmark archives and supporting material. The [v1.1.0 release](https://github.com/Jokerzhouzhibin/Space-Weather-Forecast-Bench/tree/v1.1.0) remains available for exact replay. Released packages are pinned by commit and SHA-256 in [`ARTIFACTS.json`](ARTIFACTS.json).
 
-For a small Python 3.11 example that generates forecasts from public Solar Orbiter data and compares full versus partial submission, start with the C5 example. [Submission contract](core/README.md) · [C5 example](examples/c5-solo/README.md)
+## Citation and data terms
 
-## Additional experiments
-
-| Experiment | Entry point |
-|---|---|
-| Independent Dst +1 h coverage check on MagNet | [Protocol and executable replay](companions/magnet/README.md) |
-| C1 original images and mean-flat images | [C1 control](companions/c1-spatial-control/README.md) |
-| C1 and C2 observed forecast gaps, comparison masks and routing | [Coverage analysis](missingness/README.md) · [Fixed fallback](fallback/README.md) |
-| C5 incomplete input histories and unobserved verifying targets | [Input gaps](c5-input-gaps/README.md) · [Missing truth](c5-missing-truth/README.md) |
-| Surya representation and fold-specific readouts | [Surya replay](surya/README.md) |
-| C3 energetic-proton event evaluation | `python tools/fetch_release.py c3-events --extract .replay/c3` |
-| C4 CME arrival evaluation | `python tools/fetch_release.py c4-events --extract .replay/c4` |
-
-The main tasks use archived data and registered clock rules. The event studies use their own protocols and denominators. [Archived forecast catalog](https://github.com/Jokerzhouzhibin/Space-Weather-Forecast-Bench/tree/3236245f4a8993cec14ebafa350dd997f4122d08/data) · [Earlier release](https://github.com/Jokerzhouzhibin/Space-Weather-Forecast-Bench/tree/v1.1.0)
-
-## Citation
-
-The project code is MIT licensed. Cite the benchmark and the providers associated with each data product or checkpoint. [License](LICENSE) · [Citation](CITATION.cff) · [Provider terms and credits](SOURCES.md)
+Project code is MIT licensed. Cite the benchmark and the providers whose observations or checkpoints you use. [License](LICENSE) · [Citation](CITATION.cff) · [Provider terms and credits](SOURCES.md)
