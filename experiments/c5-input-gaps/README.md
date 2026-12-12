@@ -1,10 +1,10 @@
-# C5 input gaps and the full-history issuance rule
+# C3 input gaps and the full-history issuance rule
 
-Use the public v1.1.0 kit and its reconstructed output folder. PLOT_PYTHON is the interpreter from the release plotting environment. The script checks the registered hashes and reproduces the full and complete-window orbit-weighted scores before evaluating randomized masks.
+Use the public v1.1.0 kit and its reconstructed output folder. The registered kit calls this task C5. PLOT_PYTHON is the interpreter from the release plotting environment. The script checks the registered hashes and reproduces the full and complete-window orbit-weighted scores before evaluating randomized masks.
 
     PLOT_PYTHON -B evaluate.py --kit KIT --run REPLAY --out new_result.json
 
-The full C5 method pair supplies all 711 input-eligible forecasts. Under the retrospective alternative, a forecast is issued only when all 24 allowed input bins are present. Evaluate these genuine measurement gaps using the original predictions. Draw all simulated masks on the eligible roster before consulting future label availability.
+The full C3 method pair supplies all 711 input-eligible forecasts. Under the retrospective alternative, a forecast is issued only when all 24 allowed input bins are present. Evaluate these genuine measurement gaps using the original predictions. Draw all simulated masks on the eligible roster before consulting future label availability.
 
 |Target spacecraft|Eligible, verified|Issued under strict rule, verified|AR RMSE shift|Chronos-2 RMSE shift|Shift in their matched difference|
 |---|---:|---:|---:|---:|---:|
