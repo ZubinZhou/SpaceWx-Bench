@@ -1,6 +1,6 @@
 # D1 frozen solar-image control
 
-This experiment tests D1 (Near-Earth Solar Wind Magnetic-Field Magnitude). Download and unpack the [complete solar-image companion](https://github.com/ZubinZhou/SpaceWx-Bench/blob/3236245f4a8993cec14ebafa350dd997f4122d08/releases/Space-Weather-Forecast-Benchmark-C1-images-v0.1.zip) and follow its README. It contains the AIA and Wind acquisition code, projection and encoder code, two project-trained frozen checkpoints, the fold-specific fitting and scoring entry point, and verification records. Its SHA-256 is `85efe0fbf6f2f06c495ed0e8139905c09f189df41bc30ccb708e4a9b0448d612`. The core protocol is pinned to [v1.1.0](https://github.com/ZubinZhou/SpaceWx-Bench/tree/v1.1.0).
+This experiment tests D1 (Solar Wind Magnetic Field Forecasting). Download and unpack the [complete solar-image companion](https://github.com/ZubinZhou/SpaceWx-Bench/blob/3236245f4a8993cec14ebafa350dd997f4122d08/releases/Space-Weather-Forecast-Benchmark-C1-images-v0.1.zip) and follow its README. It contains the AIA and Wind acquisition code, projection and encoder code, two project-trained frozen checkpoints, the fold-specific fitting and scoring entry point, and verification records. Its SHA-256 is `85efe0fbf6f2f06c495ed0e8139905c09f189df41bc30ccb708e4a9b0448d612`. The core protocol is pinned to [v1.1.0](https://github.com/ZubinZhou/SpaceWx-Bench/tree/v1.1.0).
 
 | Method | Common D1 issues | Pooled RMSE (nT) |
 |---|---:|---:|

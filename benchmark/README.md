@@ -1,6 +1,6 @@
 # SpaceWx-Bench scoring protocol
 
-The benchmark scores D1 (Near-Earth Solar Wind Magnetic-Field Magnitude), D2 (Geomagnetic Disturbance Storm Time Index), and D3 (Cross-Spacecraft Radial Solar Wind Speed). D3 scores Solar Orbiter and Parker Solar Probe separately. Use the downloader from the repository root to obtain and extract the archive with its checksum-verified scorer, frozen forecasts and manifest. [Archive registry](../ARTIFACTS.json)
+The benchmark scores D1 (Solar Wind Magnetic Field Forecasting), D2 (Geomagnetic Index Forecasting), and D3 (Cross-Spacecraft Wind Forecasting). D3 scores Solar Orbiter and Parker Solar Probe separately. Use the downloader from the repository root to obtain and extract the archive with its checksum-verified scorer, frozen forecasts and manifest. [Archive registry](../ARTIFACTS.json)
 
 ```sh
 python reproduce/fetch_release.py core --extract .replay/kit

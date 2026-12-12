@@ -1,6 +1,6 @@
 # Historical forecast gaps in SpaceWx-Bench
 
-This experiment uses the v1.1.0 kit for D1 (Near-Earth Solar Wind Magnetic-Field Magnitude) and D2 (Geomagnetic Disturbance Storm Time Index). Run the unified source replay first, retaining the reconstructed references, issued forecasts and exact public downloads. The source ZIP and frozen model outputs are documented in the parent release.
+This experiment uses the v1.1.0 kit for D1 (Solar Wind Magnetic Field Forecasting) and D2 (Geomagnetic Index Forecasting). Run the unified source replay first, retaining the reconstructed references, issued forecasts and exact public downloads. The source ZIP and frozen model outputs are documented in the parent release.
 
     C1_PYTHON -B compare.py --kit KIT --run REPLAY --source-r2 R2_EXACT --out mask_run
     PLOT_PYTHON -B plot.py --report mask_run/mask_report.json --out mask_effects.pdf
