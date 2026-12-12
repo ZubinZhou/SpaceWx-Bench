@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "study": "Space Weather Forecast Benchmark prospective C1 pilot",
+  "historical_core_commit": "a97dd4cff3f97086f24f1f705c979948cc85e176",
+  "historical_image_commit": "f5d54748b23f06142b39d54e815a631cca36fd79",
+  "task": "Hourly Wind/MFI magnetic-field magnitude in nT, bin beginning t+72h",
+  "phase_origin": "2023-01-01T00:00:00Z",
+  "first_issue": "2026-12-13T00:00:00Z",
+  "issue_count": 54,
+  "stride_hours": 48,
+  "lead_hours": 72,
+  "label_bin_hours": 1,
+  "verification_grace_days": 90,
+  "issue_advance_window_minutes": 15,
+  "final_close_utc": "2027-06-30T01:00:00Z",
+  "methods": [
+    "wind_ridge96",
+    "wind_real",
+    "wind_flat",
+    "train_mean",
+    "rtsw_last_hour",
+    "rtsw_24h_mean"
+  ],
+  "comparisons": [
+    [
+      "wind_real",
+      "wind_ridge96"
+    ],
+    [
+      "wind_flat",
+      "wind_ridge96"
+    ],
+    [
+      "wind_flat",
+      "wind_real"
+    ],
+    [
+      "rtsw_last_hour",
+      "train_mean"
+    ],
+    [
+      "rtsw_24h_mean",
+      "train_mean"
+    ],
+    [
+      "rtsw_24h_mean",
+      "rtsw_last_hour"
+    ]
+  ],
+  "three_way": [
+    "wind_ridge96",
+    "wind_real",
+    "wind_flat"
+  ],
+  "forecast_origin_rule": "The forecast payload is durably written and its completion witnessed strictly before UTC issue, using only locally received inputs by prediction start. An eligible payload can be committed during the preceding 15 minutes. Late or unwitnessed attempts are abstentions. No replacement after commitment.",
+  "proxy": "NOAA operational primary L1 magnetic magnitude. Require active=true, overall_quality=0, and finite 0 <= bt < 10000 nT. Each hourly mean needs at least 45 unique qualifying complete minutes from a single named spacecraft. A minute with discordant values or spacecraft IDs across received snapshots is discarded. Last eligible hour is t-2h. The 24-hour proxy requires complete t-25h through t-2h support. Verification uses Wind/MFI.",
+  "primary_inputs": "2026 forward fold Ridge parameters frozen before launch. MFI field and GSM Bz plus COHO proton speed/density for all 24 required hours. For the two image methods use the latest eligible 16-frame window of common-visible archived 171/193/304 AIA Monday frames, with all exact inputs locally received by cutoff and registered archive-time gates. Both seeds averaged.",
+  "truth_rule": "First finite native Wind/MFI magnitude for the registered bin received after bin close and by bin close +90 days. Capture timestamps refer to completed receipt of exact bytes. No substitution of an L1 proxy for target.",
+  "reporting": "Report planned, elapsed, confirmed issuance, observed truth, pending/expired truth, common support, per-method RMSE and MAE; signed paired RMSE differences on exactly matched issues and original-arm triple intersection. Count source and technical abstentions. Four approximate rotations make this a descriptive feasibility pilot without confirmatory significance or equivalence testing.",
+  "revision": "Calibration, forecasts, issue grid and score rules frozen before first issue. Any later change needs a separately identified version and preserves earlier evidence."
+}
