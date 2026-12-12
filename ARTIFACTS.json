@@ -1,0 +1,27 @@
+{
+  "core": {
+    "file": "AlphaSolar-Bench-v1.1.0.zip",
+    "commit": "a97dd4cff3f97086f24f1f705c979948cc85e176",
+    "sha256": "4d4a0ff1c7d8a08c4a4bbb20f7fdbdffdd2ae160ea62df0e364162d94470b9ba"
+  },
+  "c1-images": {
+    "file": "Space-Weather-Forecast-Benchmark-C1-images-v0.1.zip",
+    "commit": "3236245f4a8993cec14ebafa350dd997f4122d08",
+    "sha256": "85efe0fbf6f2f06c495ed0e8139905c09f189df41bc30ccb708e4a9b0448d612"
+  },
+  "c3-events": {
+    "file": "AlphaSolar-Bench-C3-public-replay-v0.1.zip",
+    "commit": "3236245f4a8993cec14ebafa350dd997f4122d08",
+    "sha256": "3a9337c36a741f88add47d631e4ea1099818646198ac035b3df94791847593d3"
+  },
+  "c4-events": {
+    "file": "AlphaSolar-C4-public-replay-v0.1.zip",
+    "commit": "3236245f4a8993cec14ebafa350dd997f4122d08",
+    "sha256": "95976b2e67fc27f28dfc744bea48c6770f037fa1a16300fe942ef629d62f0b0c"
+  },
+  "surya": {
+    "file": "AlphaSolar-Surya-end-to-end-v0.1.zip",
+    "commit": "3236245f4a8993cec14ebafa350dd997f4122d08",
+    "sha256": "8c04844f8f5c8d345fc4bbbb85eb3116d5353bf28724d7dd74db786c660af163"
+  }
+}

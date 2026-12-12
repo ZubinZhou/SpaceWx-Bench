@@ -10,3 +10,12 @@ public_input/
 *.pt
 *.safetensors
 *.nc
+*.h5
+*.pth
+*.onnx
+*.fits
+*.cdf
+*.zip
+*.tar.gz
+solar-orbiter-run/
+panel/

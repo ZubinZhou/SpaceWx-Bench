@@ -5,7 +5,7 @@ type: software
 authors:
   - name: "AlphaSolar-Bench contributors"
 version: "1.1.0"
-repository-code: "https://github.com/Jokerzhouzhibin/space-weather-forecast-bench"
+repository-code: "https://github.com/Jokerzhouzhibin/Space-Weather-Forecast-Bench"
 license: MIT
 abstract: "A historical forecast benchmark for near-Earth solar wind magnetic-field magnitude, geomagnetic Dst, cross-spacecraft radial wind speed, energetic proton events and CME arrival forecasts. The versioned core software carries the AlphaSolar-Bench identifier."
 keywords:

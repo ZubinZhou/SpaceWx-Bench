@@ -1,10 +1,10 @@
 # Public-source reproduction of AlphaSolar-Bench 1.1.0
 
-The registered historical release covers Wind magnetic magnitude at +72 hours, Kyoto Dst at +24 hours and local radial proton speed on two held-out spacecraft at +24 hours. The complete package digest is 4d4a0ff1c7d8a08c4a4bbb20f7fdbdffdd2ae160ea62df0e364162d94470b9ba. This companion starts from the original ZIP, separately installed Python 3.9 and 3.11 interpreters, and Internet access to PyPI and the public NASA data services.
+The registered historical release covers Wind magnetic magnitude at +72 hours, Kyoto Dst at +24 hours and local radial proton speed on two held-out spacecraft at +24 hours. Run `python tools/fetch_release.py core` from the repository root to obtain the original ZIP. This companion also uses separately installed Python 3.9 and 3.11 interpreters and Internet access to PyPI and the public NASA data services.
 
 ## Reproduce from an empty directory
 
-On 64-bit Windows, use executable paths for PY39 and PY311, the v1.1.0 ZIP path for KIT, and a previously unused output directory for WORK. No project checkout or prior data directory is needed.
+On 64-bit Windows, run the commands below inside `online/`. Use executable paths for PY39 and PY311, the v1.1.0 ZIP path for KIT, and a previously unused output directory for WORK.
 
     PY39 -B public_reproduce.py --kit KIT --work WORK --python39 PY39 --python311 PY311
     PY39 -B collect.py --kit KIT --work WORK --out NEW_RECEIPTS
@@ -15,20 +15,20 @@ collect.py checks every downloaded file against the original package, inspects a
 
 ## Verification files
 
-- [acceptance.json](acceptance.json) gives the acquired input count, exact matches, total size and comparison checks.
-- [source_receipts.json.gz](source_receipts.json.gz) gives each registered target, public URL, response digest, size and identity check. R2 includes tried responses. For JPL's generated replies the receipt also records the SHA-256 of the vector section between the SOE and EOE markers. The current response envelope can have a different hash.
-- [environments.json](environments.json) records pinned and installed versions and interpreter versions.
-- [wheel_receipts.json](wheels/wheel_receipts.json) records public PyPI release URLs and verified SHA-256 digests for the actual Windows wheel filenames identified in the installation logs. The preparation command uses the pinned requirements shipped in the v1.1.0 ZIP. To install the same Windows wheels with explicit pip hash enforcement in separately created environments, use the following commands with the appropriate interpreter.
+- [acceptance.json](https://github.com/Jokerzhouzhibin/Space-Weather-Forecast-Bench/blob/3236245f4a8993cec14ebafa350dd997f4122d08/online/acceptance.json) gives the acquired input count, exact matches, total size and comparison checks.
+- [source_receipts.json.gz](https://github.com/Jokerzhouzhibin/Space-Weather-Forecast-Bench/blob/3236245f4a8993cec14ebafa350dd997f4122d08/online/source_receipts.json.gz) gives each registered target, public URL, response digest, size and identity check. R2 includes tried responses. For JPL's generated replies the receipt also records the SHA-256 of the vector section between the SOE and EOE markers. The current response envelope can have a different hash.
+- [environments.json](https://github.com/Jokerzhouzhibin/Space-Weather-Forecast-Bench/blob/3236245f4a8993cec14ebafa350dd997f4122d08/online/environments.json) records pinned and installed versions and interpreter versions.
+- [wheel_receipts.json](https://github.com/Jokerzhouzhibin/Space-Weather-Forecast-Bench/blob/3236245f4a8993cec14ebafa350dd997f4122d08/online/wheels/wheel_receipts.json) records public PyPI release URLs and verified SHA-256 digests for the actual Windows wheel filenames identified in the installation logs. The preparation command uses the pinned requirements shipped in the v1.1.0 ZIP. To install the same Windows wheels with explicit pip hash enforcement in separately created environments, use the following commands with the appropriate interpreter.
 
       C1PY -m pip --isolated install --no-cache-dir --require-hashes --only-binary=:all: --index-url https://pypi.org/simple -r wheels/requirements-c1-win64.lock
       C2PY -m pip --isolated install --no-cache-dir --require-hashes --only-binary=:all: --index-url https://pypi.org/simple -r wheels/requirements-c2-win64.lock
       PLOTPY -m pip --isolated install --no-cache-dir --require-hashes --only-binary=:all: --index-url https://pypi.org/simple -r wheels/requirements-plot-win64.lock
 
-- [main.csv](main.csv), [checks.json](checks.json), [R2 verification](r2_verification.json) and [C5 verification](c5_verification.json) contain the rebuilt results and checks. The R2 component records cache use during its scoring stage. Its cache was populated directly from official public URLs earlier in the same empty-directory experiment.
+- [main.csv](https://github.com/Jokerzhouzhibin/Space-Weather-Forecast-Bench/blob/3236245f4a8993cec14ebafa350dd997f4122d08/online/main.csv), [checks.json](https://github.com/Jokerzhouzhibin/Space-Weather-Forecast-Bench/blob/3236245f4a8993cec14ebafa350dd997f4122d08/online/checks.json), [R2 verification](https://github.com/Jokerzhouzhibin/Space-Weather-Forecast-Bench/blob/3236245f4a8993cec14ebafa350dd997f4122d08/online/r2_verification.json) and [C5 verification](https://github.com/Jokerzhouzhibin/Space-Weather-Forecast-Bench/blob/3236245f4a8993cec14ebafa350dd997f4122d08/online/c5_verification.json) contain the rebuilt results and checks. The R2 component records cache use during its scoring stage. Its cache was populated directly from official public URLs earlier in the same empty-directory experiment.
 - [wheel_locks.py](wheel_locks.py) can regenerate the three Windows lockfiles and verify the individual wheel downloads using the public PyPI release API and the installation logs in WORK.
 
       PY39 -B wheel_locks.py --work WORK --out NEW_WHEEL_RECEIPTS
 
-R2 evaluates the public Dst cohort of 8,055 issues. The full historical cohort also needs the original versions of the 2026 OMNI2 annual file and the GFZ consolidated series. A separate check of the listed URLs and official mirrors on 12 December 2026 returned different versions for both files. The 251 acquired inputs exclude those two out-of-scope files. The historical release also includes 491 Wind issues, 443 eligible Solar Orbiter issues and 268 eligible PSP issues. The C5 verifying target exists for 381 and 224 issues, respectively. Each direction uses its own orbit-weighted score. [Two source checks](full_scope_probe.json) · [Probe script](probe_full_scope.py)
+R2 evaluates the public Dst cohort of 8,055 issues. The full historical cohort also needs the original versions of the 2026 OMNI2 annual file and the GFZ consolidated series. A separate check of the listed URLs and official mirrors on 12 December 2026 returned different versions for both files. The 251 acquired inputs exclude those two out-of-scope files. The historical release also includes 491 Wind issues, 443 eligible Solar Orbiter issues and 268 eligible PSP issues. The C5 verifying target exists for 381 and 224 issues, respectively. Each direction uses its own orbit-weighted score. [Two source checks](https://github.com/Jokerzhouzhibin/Space-Weather-Forecast-Bench/blob/3236245f4a8993cec14ebafa350dd997f4122d08/online/full_scope_probe.json) · [Probe script](probe_full_scope.py)
 
 This companion covers the continuous tasks. C3 and C4 have their own event protocols and public-source replay artifacts. The paper's use of model forecasts and the verified participant subsets is documented in the core release.

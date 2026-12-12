@@ -1,6 +1,12 @@
-# AlphaSolar-Bench 1.1.0 release candidate
+# AlphaSolar-Bench 1.1.0 scoring protocol
 
-Historical forecast replay on three tasks with four separately scored targets. Keep R2 v1.0.0 and C5 v0.2 under their own protocols. The added root entry point never takes an average across tasks, units, directions or submissions. The release is local pending a persistent public archive. The package ships model outputs and clock rosters, excluding observations, truth packets, model weights and pretraining data.
+Historical forecast replay on three tasks with four separately scored targets. R2 v1.0.0 and C5 v0.2 keep their own protocols, units and reference scores. These instructions apply to the full registered archive. The source tree retains the evaluator and submission templates, and the archived package supplies the frozen forecasts and manifest required by its checksum gate. Use the downloader from the repository root to obtain and extract the verified package. [Archive registry](../ARTIFACTS.json)
+
+```sh
+python tools/fetch_release.py core --extract .replay/kit
+```
+
+Run the commands below inside `.replay/kit` after installing the listed requirements. Use a short absolute path for replay outputs on Windows.
 
 ## Reproduce the paper table
 
