@@ -6,14 +6,25 @@ import subprocess
 import sys
 
 
-TASK_ALIASES = {"c3-solo": "c5-solo", "c3-psp": "c5-psp"}
+REGISTERED_TASKS = ("c1", "c2", "c5-solo", "c5-psp")
+TASK_ALIASES = {
+    "wind-field": "c1",
+    "dst": "c2",
+    "psp-to-solo": "c5-solo",
+    "solo-to-psp": "c5-psp",
+    "c3-solo": "c5-solo",
+    "c3-psp": "c5-psp",
+}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--kit", type=Path, required=True, help="Extracted v1.1.0 benchmark kit")
-    parser.add_argument("--task", choices=("c1", "c2", *TASK_ALIASES, *TASK_ALIASES.values()), required=True)
-    parser.add_argument("--run", type=Path, required=True, help="Completed benchmark replay or C3 example run")
+    parser.add_argument(
+        "--task", choices=(*TASK_ALIASES, *REGISTERED_TASKS), required=True,
+        help="Forecast task name or a compatible release ID",
+    )
+    parser.add_argument("--run", type=Path, required=True, help="Completed benchmark replay or Task 3 example run")
     parser.add_argument("--csv", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--partial", action="store_true")

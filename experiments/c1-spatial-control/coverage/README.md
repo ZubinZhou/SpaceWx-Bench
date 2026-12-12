@@ -4,13 +4,13 @@ Each of the 26 rows in [the denominator table](https://github.com/ZubinZhou/Spac
 
 | Column | Definition |
 |---|---|
-| eligible | Number of unique issue times in the public C1 or C2 roster, or the C3 input-eligible target-mission roster |
+| eligible | Number of unique issue times in the public Task 1 or Task 2 roster, or the Task 3 input-eligible target-mission roster |
 | issued | Eligible issues with a finite submitted prediction |
 | truth_available | Eligible issues with a finite observed target |
 | matched | Eligible issues with an observed target and finite predictions from both the method and its reference |
 | issued_rate, truth_available_rate, matched_rate | The corresponding count divided by eligible |
 
-C1 and C2 use a public roster curated for available verification. Surya covers 346 of 491 C1 and 6,058 of 8,055 C2 origins. For C3 all 443 Solar Orbiter and 268 PSP origins receive forecasts. Verification is possible for 381 and 224 respectively. The 106 remaining forecasts have unknown errors. The registered CSV uses `c5-solo` and `c5-psp` for C3.
+Task 1 and Task 2 use a public roster curated for available verification. Surya covers 346 of 491 Task 1 and 6,058 of 8,055 Task 2 origins. For Task 3 all 443 Solar Orbiter and 268 PSP origins receive forecasts. Verification is possible for 381 and 224 respectively. The 106 remaining forecasts have unknown errors. The CSV uses the [registered release IDs](../../../README.md#datasets).
 
 ## Regenerate from public inputs
 

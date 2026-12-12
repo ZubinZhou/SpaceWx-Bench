@@ -1,6 +1,6 @@
-# C3 missing verification sensitivity
+# Task 3 missing verification sensitivity
 
-The registered v1.1.0 kit calls this task C5. Both spacecraft cohorts have forecasts for every eligible issue. Solar Orbiter has measured radial wind speeds for 381 of 443 issues, and PSP for 224 of 268. This companion asks how different the forecast errors on the remaining 62 and 44 issues would have to be to reverse the observed ordering of source-trained autoregression (AR) and Chronos-2. The [protocol](protocol.md) fixes the ranges, weights and contrasts.
+Both spacecraft cohorts have forecasts for every eligible issue. Solar Orbiter has measured radial wind speeds for 381 of 443 issues, and PSP for 224 of 268. This companion asks how different the forecast errors on the remaining 62 and 44 issues would have to be to reverse the observed ordering of source-trained autoregression (AR) and Chronos-2. The [protocol](protocol.md) fixes the ranges, weights and contrasts.
 
 | Target | Verified-only RMSE, AR / Chronos-2 (km/s) | Mean Chronos-2 MSE advantage required on missing issues to tie AR ((km/s)²) | Source training range (km/s) | Full-cohort MSE difference under that range ((km/s)²) |
 |---|---:|---:|---:|---:|

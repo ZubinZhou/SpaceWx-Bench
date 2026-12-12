@@ -1,6 +1,6 @@
-# Submit a C3 Solar Orbiter forecast from public data
+# Submit a Task 3 Solar Orbiter forecast from public data
 
-This example predicts local radial solar-wind speed 24 hours ahead on Solar Orbiter (C3). The registered v1.1.0 kit uses task ID `c5-solo`. It takes the median of valid Solar Orbiter speeds in the registered hourly window from issue minus 25 hours through issue minus two hours. The rule uses no fitted parameters. A second submission applies the same rule only when all 24 observations are available, to show how the scorer handles partial coverage. This is a historical replay using the benchmark's archive timing proxy.
+This example predicts local radial solar-wind speed 24 hours ahead on Solar Orbiter (Task 3). It takes the median of valid Solar Orbiter speeds in the registered hourly window from issue minus 25 hours through issue minus two hours. The rule uses no fitted parameters. A second submission applies the same rule only when all 24 observations are available, to show how the scorer handles partial coverage. This is a historical replay using the benchmark's archive timing proxy.
 
 ## Run in a new directory
 
@@ -28,7 +28,7 @@ The two submissions give identical forecasts wherever they overlap. The forecast
 Replace the example's prediction rule with your own and write `issue_utc,target_utc,prediction` using the registered issue and target timestamps and units of km/s. If an input window is unavailable, omit its row and add `--partial` to the score command. The SHA-256 of the matched origins identifies the exact comparison set.
 
 ```sh
-python -B benchmark/score.py --kit .replay/solar-orbiter-run/kit --task c3-solo --run .replay/solar-orbiter-run --csv my-forecasts.csv --out .replay/my-score.json
+python -B benchmark/score.py --kit .replay/solar-orbiter-run/kit --task psp-to-solo --run .replay/solar-orbiter-run --csv my-forecasts.csv --out .replay/my-score.json
 ```
 
 Report all four counts with any error difference. The methods may have different matched issues when you compare separate `--partial` submissions. [Scoring contract](../../benchmark/README.md#score-a-new-model)
