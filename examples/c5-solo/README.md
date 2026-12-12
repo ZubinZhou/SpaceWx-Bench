@@ -7,7 +7,7 @@ This example predicts local radial solar-wind speed 24 hours ahead on AlphaSolar
 Use Python 3.11 and network access to PyPI, GitHub, NASA SPDF and JPL Horizons. Run from the repository root in an isolated Python environment.
 
 ```sh
-python tools/fetch_release.py core
+python reproduce/fetch_release.py core
 python -m pip install -r examples/c5-solo/requirements.txt
 python -B examples/c5-solo/onboard.py --kit .replay/artifacts/AlphaSolar-Bench-v1.1.0.zip --run .replay/solar-orbiter-run
 ```
