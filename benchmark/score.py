@@ -24,7 +24,7 @@ def main():
         "--task", choices=(*TASK_ALIASES, *REGISTERED_TASKS), required=True,
         help="Forecast task name or a compatible release ID",
     )
-    parser.add_argument("--run", type=Path, required=True, help="Completed benchmark replay or Task 3 example run")
+    parser.add_argument("--run", type=Path, required=True, help="Completed benchmark replay or Solar Orbiter example run")
     parser.add_argument("--csv", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--partial", action="store_true")

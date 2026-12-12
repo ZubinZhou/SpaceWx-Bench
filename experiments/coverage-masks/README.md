@@ -17,9 +17,9 @@ Each task uses the frozen Surya issue roster as the empirical coverage mask. The
 
 ## Findings
 
-Surya kept 346/491 origins on Task 1 and 6,058/8,055 on Task 2. The anchor coverage effect is the RMSE on retained issues minus its RMSE on the full public roster.
+Surya kept 346/491 origins on Wind |B| and 6,058/8,055 on Dst. The anchor coverage effect is the RMSE on retained issues minus its RMSE on the full public roster.
 
-|Mask|Task 1 Wind Ridge (nT)|Task 2 Dst tree (nT)|
+|Mask|Wind \|B\| Ridge (nT)|Dst tree (nT)|
 |---|---:|---:|
 |Observed mask, point and time-block interval|−0.688 [−1.972, 0.205]|+0.425 [−1.150, 1.705]|
 |Uniform random, mean and central range|−0.030 [−1.061, 0.529]|−0.003 [−0.749, 0.629]|
@@ -27,10 +27,10 @@ Surya kept 346/491 origins on Task 1 and 6,058/8,055 on Task 2. The anchor cover
 |Same years, wind-speed bin and measured activity|−0.594 [−0.707, −0.486]|+0.684 [0.442, 0.969]|
 |Within-year circular shifts|−0.606 [−0.741, −0.474]|+0.650 [0.272, 1.246]|
 
-The year controls reproduce much of the observed Task 1 point shift. Task 1 retained all 308 eligible origins in 2023–2024, 38/76 in 2025 and 0/107 in 2026. Removing 2026 from both cohorts reduces the observed shift to −0.108 nT. The all-roster Wind Ridge score was 4.671 nT and its retained score was 3.984 nT. Comparing the Surya forecast to the former gives a difference of −0.634 nT, while the matched difference is +0.054 nT [−0.119, 0.224].
+The year controls reproduce much of the observed Wind |B| point shift. The observed mask retained all 308 eligible Wind |B| origins in 2023–2024, 38/76 in 2025 and 0/107 in 2026. Removing 2026 from both cohorts reduces the observed shift to −0.108 nT. The all-roster Wind Ridge score was 4.671 nT and its retained score was 3.984 nT. Comparing the Surya forecast to the former gives a difference of −0.634 nT, while the matched difference is +0.054 nT [−0.119, 0.224].
 
-The Task 2 tree scores 20.333 nT on all origins and 20.758 nT on retained origins. Surya’s matched contrast is +0.503 [0.183, 0.874] nT. All Task 2 gaps occur in 2025 (723/2,720 origins kept in that year). Among the 4,000 independently sampled activity-matched masks, 1.4% produce an anchor effect at or below the observed value. The fraction is 32.9% when shifting the real gap runs within each year. Gap clustering matters for the reference distribution. Both empirical anchor effects have time-block intervals crossing zero.
+The Dst tree scores 20.333 nT on all origins and 20.758 nT on retained origins. Surya’s matched contrast is +0.503 [0.183, 0.874] nT. All Dst forecast gaps occur in 2025 (723/2,720 origins kept in that year). Among the 4,000 independently sampled activity-matched masks, 1.4% produce an anchor effect at or below the observed value. The fraction is 32.9% when shifting the real gap runs within each year. Gap clustering matters for the reference distribution. Both empirical anchor effects have time-block intervals crossing zero.
 
-The Task 1 image model has slightly lower full-roster RMSE than the flat control (4.5344 versus 4.5355 nT). Their order reverses on the observed mask (3.8484 versus 3.8335 nT). The flat control ranks first on 44.5% of uniform draws and 99.925% of activity-matched draws. On Task 2 the order of the four complete models is preserved under the empirical mask. These point rankings depend on the specific methods and historical years.
+The Wind |B| image model has slightly lower full-roster RMSE than the flat control (4.5344 versus 4.5355 nT). Their order reverses on the observed mask (3.8484 versus 3.8335 nT). The flat control ranks first on 44.5% of uniform draws and 99.925% of activity-matched draws. On Dst the order of the four complete models is preserved under the empirical mask. These point rankings depend on the specific methods and historical years.
 
-Measured activity refers to Wind Bz in Task 1 and OMNI2 Dst in Task 2, both at t−2 under the historical availability proxy. Cell matching controls those variables and the issue year and speed bin. Only the 2025 roster permits within-year substitutions in either task. Forecast generation on unavailable inputs, counterfactual Surya error, active real-time availability and causality remain unidentified. Additional solar conditions can jointly change coverage and forecast difficulty.
+Measured activity refers to Wind Bz for Wind |B| and OMNI2 Dst for Dst, both at t−2 under the historical availability proxy. Cell matching controls those variables and the issue year and speed bin. Only the 2025 roster permits within-year substitutions in either task. Forecast generation on unavailable inputs, counterfactual Surya error, active real-time availability and causality remain unidentified. Additional solar conditions can jointly change coverage and forecast difficulty.

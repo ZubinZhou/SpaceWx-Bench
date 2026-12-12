@@ -1,4 +1,4 @@
-# Task 3 missing verification sensitivity
+# Missing verification for cross-spacecraft wind speed
 
 Both spacecraft cohorts have forecasts for every eligible issue. Solar Orbiter has measured radial wind speeds for 381 of 443 issues, and PSP for 224 of 268. This companion asks how different the forecast errors on the remaining 62 and 44 issues would have to be to reverse the observed ordering of source-trained autoregression (AR) and Chronos-2. The [protocol](protocol.md) fixes the ranges, weights and contrasts.
 
