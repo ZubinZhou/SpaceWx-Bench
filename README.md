@@ -23,6 +23,7 @@ The paper table and numeric checks are written under work-run/replay. To score a
 
 | Experiment | Starting point |
 |---|---|
+| Rebuild the two C1 frozen image encoders, Wind readouts and spatial control | [Reproduction package](companions/c1-spatial-control/README.md) · [coverage counts](companions/c1-spatial-control/coverage/denominators.csv) |
 | Compare actual missing forecasts with random masks and masks matched on issue-time conditions | [Protocol, commands and results](missingness/README.md) |
 | Compare full and incomplete local spacecraft histories using orbit-weighted errors | [Input-gap experiment](c5-input-gaps/README.md) |
 | Evaluate all issues with a scalar reference when a Surya forecast is unavailable | [Routing rule and scores](fallback/README.md) |
