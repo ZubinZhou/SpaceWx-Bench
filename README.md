@@ -16,15 +16,13 @@ A forecast can be missing, or it can exist while the verifying observation is mi
 
 ### Continuous core datasets
 
-| ID | Application | Broader topic | Data type | Data sources | Forecast target | Lead | Eligible / observed | Test groups |
-| --- | --- | --- | --- | --- | --- | ---: | ---: | --- |
-| **D1** | Solar Wind Magnetic Field Forecasting | Near-Earth solar wind | Image + time series | Wind MFI/SWE (NASA SPDF) · SDO AIA/HMI (optional) | Near-Earth solar-wind magnetic-field magnitude (nT) | 72 h | 491 / 491 | 4 year folds |
-| **D2** | Geomagnetic Index Forecasting | Geomagnetic storms | Image + time series | NASA OMNI2 / WDC Kyoto · SDO AIA/HMI (optional) | Geomagnetic Dst (nT) | 24 h | 8,055 / 8,055 | 3 year folds |
-| **D3** | Cross-Spacecraft Wind Forecasting | Inner heliosphere | Time series | PSP and Solar Orbiter (NASA COHOWeb) · JPL Horizons |  | 24 h |  |  |
-|  | *PSP → Solar Orbiter* |  |  |  | Solar Orbiter radial proton speed (km/s) |  | 443 / 381 | 6 orbits |
-|  | *Solar Orbiter → PSP* |  |  |  | PSP radial proton speed (km/s) |  | 268 / 224 | 11 orbits |
+| ID | Application | Broader topic | Data type | Data sources | Forecast target | Lead | Evaluation cohort |
+| --- | --- | --- | --- | --- | --- | ---: | --- |
+| **D1** | Solar Wind Magnetic Field Forecasting | Near-Earth solar wind | Image + time series | Wind MFI/SWE (NASA SPDF) · SDO AIA/HMI (optional) | Near-Earth solar-wind magnetic-field magnitude (nT) | 72 h | 491/491 · 4 year folds |
+| **D2** | Geomagnetic Index Forecasting | Geomagnetic storms | Image + time series | NASA OMNI2 / WDC Kyoto · SDO AIA/HMI (optional) | Geomagnetic Dst (nT) | 24 h | 8,055/8,055 · 3 year folds |
+| **D3** | Cross-Spacecraft Wind Forecasting | Inner heliosphere | Time series | PSP and Solar Orbiter (NASA COHOWeb) · JPL Horizons | Radial proton speed at the test spacecraft (km/s) | 24 h | Parker Solar Probe → Solar Orbiter · 443/381 · 6 orbits<br>Solar Orbiter → Parker Solar Probe · 268/224 · 11 orbits |
 
-Counts are eligible issues and issues with a verifying measurement, respectively. The table shows the public D2 roster. Its full historical roster has 10,066 eligible issues. D3 directions run from the training spacecraft to the test spacecraft.
+Counts are shown as eligible / observed issues. Observed issues have a verifying measurement. The table shows the public D2 roster. Its full historical roster has 10,066 eligible issues. D3 directions run from the training spacecraft to the test spacecraft.
 
 ### Separately scored event extensions
 
