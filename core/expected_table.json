@@ -1,0 +1,242 @@
+[
+  {
+    "task": "c1",
+    "method": "Real images + Wind",
+    "fit": "Fold fit",
+    "scored": 491,
+    "eligible": 491,
+    "rmse": 4.534379933778952,
+    "reference": 4.671387133361547,
+    "delta": -0.13700719958259455,
+    "ci95": [
+      -0.22578416659027933,
+      -0.06102988678112057
+    ],
+    "id": "ridge160_real"
+  },
+  {
+    "task": "c1",
+    "method": "Flat images + Wind",
+    "fit": "Fold fit",
+    "scored": 491,
+    "eligible": 491,
+    "rmse": 4.535464223921974,
+    "reference": 4.671387133361547,
+    "delta": -0.1359229094395733,
+    "ci95": [
+      -0.2089116857464806,
+      -0.07471666619951266
+    ],
+    "id": "ridge160_flat"
+  },
+  {
+    "task": "c1",
+    "method": "Surya + Wind",
+    "fit": "Fitted readout",
+    "scored": 346,
+    "eligible": 491,
+    "rmse": 4.037563985413592,
+    "reference": 3.983825814695806,
+    "delta": 0.05373817071778619,
+    "ci95": [
+      -0.11876147075007655,
+      0.22351338692509687
+    ],
+    "id": "surya_plus_scalar_ridge"
+  },
+  {
+    "task": "c2",
+    "method": "GRU",
+    "fit": "Fold fit",
+    "scored": 8055,
+    "eligible": 8055,
+    "rmse": 20.267168332741683,
+    "reference": 20.333050630522163,
+    "delta": -0.0658822977804796,
+    "ci95": [
+      -0.2449902641141099,
+      0.13421114809532694
+    ],
+    "id": "lag_gru"
+  },
+  {
+    "task": "c2",
+    "method": "AIA residual",
+    "fit": "Fold fit",
+    "scored": 8055,
+    "eligible": 8055,
+    "rmse": 20.653276447134466,
+    "reference": 20.333050630522163,
+    "delta": 0.32022581661230376,
+    "ci95": [
+      0.10534288847703595,
+      0.5455161997342173
+    ],
+    "id": "real_aia_residual"
+  },
+  {
+    "task": "c2",
+    "method": "Surya + scalars",
+    "fit": "Fitted readout",
+    "scored": 6058,
+    "eligible": 8055,
+    "rmse": 21.260608418768868,
+    "reference": 20.75782070523471,
+    "delta": 0.5027877135341576,
+    "ci95": [
+      0.18266960815244995,
+      0.8740853790529289
+    ],
+    "id": "surya_plus_scalar_ridge"
+  },
+  {
+    "task": "c5-solo",
+    "method": "Persistence",
+    "fit": "None",
+    "scored": 381,
+    "eligible": 443,
+    "rmse": 100.76379214790771,
+    "reference": 95.2505466180692,
+    "delta": 5.513245529838514,
+    "ci95": [
+      2.2616384559550085,
+      9.248807499684375
+    ],
+    "id": "last"
+  },
+  {
+    "task": "c5-solo",
+    "method": "Ridge",
+    "fit": "Source fit",
+    "scored": 381,
+    "eligible": 443,
+    "rmse": 95.3922904458048,
+    "reference": 95.2505466180692,
+    "delta": 0.14174382773560978,
+    "ci95": [
+      -1.5177318029028157,
+      2.1134201444167715
+    ],
+    "id": "ridge"
+  },
+  {
+    "task": "c5-solo",
+    "method": "GRU",
+    "fit": "Source fit",
+    "scored": 381,
+    "eligible": 443,
+    "rmse": 99.12415682221764,
+    "reference": 95.2505466180692,
+    "delta": 3.8736102041484486,
+    "ci95": [
+      0.7892140193640529,
+      6.440868641326475
+    ],
+    "id": "gru"
+  },
+  {
+    "task": "c5-solo",
+    "method": "Chronos-Bolt Tiny",
+    "fit": "Zero-shot",
+    "scored": 381,
+    "eligible": 443,
+    "rmse": 101.93768138494465,
+    "reference": 95.2505466180692,
+    "delta": 6.6871347668754595,
+    "ci95": [
+      1.94018357266134,
+      10.621897115853224
+    ],
+    "id": "bolt"
+  },
+  {
+    "task": "c5-solo",
+    "method": "Chronos-2",
+    "fit": "Zero-shot",
+    "scored": 381,
+    "eligible": 443,
+    "rmse": 101.60486425715153,
+    "reference": 95.2505466180692,
+    "delta": 6.354317639082339,
+    "ci95": [
+      3.8862425021775806,
+      8.924035582877323
+    ],
+    "id": "chronos2"
+  },
+  {
+    "task": "c5-psp",
+    "method": "Persistence",
+    "fit": "None",
+    "scored": 224,
+    "eligible": 268,
+    "rmse": 93.59710222567196,
+    "reference": 80.49372740055104,
+    "delta": 13.103374825120923,
+    "ci95": [
+      9.959594754539992,
+      16.197592616468736
+    ],
+    "id": "last"
+  },
+  {
+    "task": "c5-psp",
+    "method": "Ridge",
+    "fit": "Source fit",
+    "scored": 224,
+    "eligible": 268,
+    "rmse": 83.75321003243748,
+    "reference": 80.49372740055104,
+    "delta": 3.259482631886442,
+    "ci95": [
+      1.6530115614962841,
+      4.925300185900568
+    ],
+    "id": "ridge"
+  },
+  {
+    "task": "c5-psp",
+    "method": "GRU",
+    "fit": "Source fit",
+    "scored": 224,
+    "eligible": 268,
+    "rmse": 97.41794343309077,
+    "reference": 80.49372740055104,
+    "delta": 16.924216032539732,
+    "ci95": [
+      10.358279470516695,
+      24.57606200254701
+    ],
+    "id": "gru"
+  },
+  {
+    "task": "c5-psp",
+    "method": "Chronos-Bolt Tiny",
+    "fit": "Zero-shot",
+    "scored": 224,
+    "eligible": 268,
+    "rmse": 91.11783103683138,
+    "reference": 80.49372740055104,
+    "delta": 10.624103636280338,
+    "ci95": [
+      7.760769996087064,
+      13.530389180613344
+    ],
+    "id": "bolt"
+  },
+  {
+    "task": "c5-psp",
+    "method": "Chronos-2",
+    "fit": "Zero-shot",
+    "scored": 224,
+    "eligible": 268,
+    "rmse": 91.94733349231602,
+    "reference": 80.49372740055104,
+    "delta": 11.453606091764982,
+    "ci95": [
+      8.887589600114117,
+      14.000220781373134
+    ],
+    "id": "chronos2"
+  }
+]

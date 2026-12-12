@@ -1,0 +1,74 @@
+{
+  "paper_rows": 16,
+  "numeric_checks": 80,
+  "max_error": 0.0,
+  "all_rows": 26,
+  "table_sha256": "408b9b28c71b2fe8b6a23b76690f3f0fd655e285796ba63859c5f93fd350ba62",
+  "tasks": {
+    "c1": {
+      "eligible": 491,
+      "matched": 491,
+      "order_invariant": true,
+      "one_group_no_interval": true,
+      "rejected": [
+        "duplicate",
+        "wrong_lead",
+        "nonfinite",
+        "unregistered",
+        "empty",
+        "wrong_zone",
+        "not_full"
+      ]
+    },
+    "c2": {
+      "eligible": 8055,
+      "matched": 8055,
+      "order_invariant": true,
+      "one_group_no_interval": true,
+      "rejected": [
+        "duplicate",
+        "wrong_lead",
+        "nonfinite",
+        "unregistered",
+        "empty",
+        "wrong_zone",
+        "not_full"
+      ]
+    },
+    "c5-solo": {
+      "eligible": 443,
+      "matched": 381,
+      "order_invariant": true,
+      "one_group_no_interval": true,
+      "rejected": [
+        "duplicate",
+        "wrong_lead",
+        "nonfinite",
+        "unregistered",
+        "empty",
+        "wrong_zone",
+        "not_full",
+        "drop_unscorable",
+        "only_unscorable"
+      ]
+    },
+    "c5-psp": {
+      "eligible": 268,
+      "matched": 224,
+      "order_invariant": true,
+      "one_group_no_interval": true,
+      "rejected": [
+        "duplicate",
+        "wrong_lead",
+        "nonfinite",
+        "unregistered",
+        "empty",
+        "wrong_zone",
+        "not_full",
+        "drop_unscorable",
+        "only_unscorable"
+      ]
+    }
+  },
+  "passed": true
+}

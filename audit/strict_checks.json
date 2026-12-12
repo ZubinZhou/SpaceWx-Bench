@@ -1,0 +1,23 @@
+{
+  "heldout_readout_labels": "no test label call in fit/predict",
+  "input_manifest_schema": "keys, byte lengths, object & feature digests only",
+  "labels_calls": [
+    "labels(tr)"
+  ],
+  "rejected_cases": {
+    "feature_value": "Representation differs from the registered reference",
+    "half_precision": "Mismatched representation",
+    "input_hash": "Mismatched inputs",
+    "unknown_extractor": "Unknown extraction procedure",
+    "unknown_weight": "Mismatched model",
+    "wrong_anchor": "Mismatched inputs"
+  },
+  "source_modules_sha256": {
+    "extract_surya_queued.py": "1154a47c527987844fc45c47ae043b4d26166c9ff98df2b498b6226ce8372ea1",
+    "fetch_surya_assets.py": "43f804e00d3b423aae037016b7eaf1ecc51bf2ef8a93027c0f9e049e042aa0cd",
+    "readout.py": "a57ba6077adece00e4275a7f13e0d920d5fa923b99b9b62483dd6885b8d465ac",
+    "reproduce.py": "0373d869e8c544fc74e314b83a9d730fdebaf984bfef9de797c2f6a1488afcce"
+  },
+  "training_manifest_schema": "fold cutoff and two issue-to-anchor mappings",
+  "verified_features": 116
+}

@@ -1,0 +1,21 @@
+{
+  "code/official-source.zip": {
+    "url": "https://codeload.github.com/NASA-IMPACT/Surya/zip/78b827e4c9e01343210d4c896d6e915c0e03003e",
+    "sha256": "625e4c167b6f4d9c6fd2235a5db111e81937251e910457884e0acdce9159dbf5",
+    "size": 7201945
+  },
+  "code/config.yaml": {
+    "url": "https://huggingface.co/nasa-ibm-ai4science/Surya-1.0/resolve/5cc4b5386d5f78fda3896b1389589d4e173bf212/config.yaml",
+    "sha256": "628c2189aa3e45081852a5265c575c9fbcadac1dbe37796cd7c5e72a882058b9",
+    "size": 680
+  },
+  "code/scalers.yaml": {
+    "url": "https://huggingface.co/nasa-ibm-ai4science/Surya-1.0/resolve/5cc4b5386d5f78fda3896b1389589d4e173bf212/scalers.yaml",
+    "sha256": "a944e8f1bcdc2e5ed9b30cb53e0525ec40625515d09cc8745647111015b2b487",
+    "size": 3835
+  },
+  "transformations_module": {
+    "file": "Surya-78b827e4c9e01343210d4c896d6e915c0e03003e/surya/datasets/transformations.py",
+    "sha256": "1978fc0962d11c2d8e09440e91baf8f7f8f54a9c1fa8a97d781e9ba4d0cb4575"
+  }
+}

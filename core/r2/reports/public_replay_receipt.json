@@ -1,0 +1,325 @@
+{
+  "as_of_Shanghai": "2026-12-05T16:02:25+08:00",
+  "board_replay": {
+    "status": "verified",
+    "numpy": "2.0.2",
+    "coverage": {
+      "c1": {
+        "full": 491,
+        "recurrence_common": 481,
+        "surya_common": 346,
+        "parker_speed_common": 458,
+        "hmi_parker_common": 307,
+        "hmi_recent_common": 455,
+        "all_nonbusiness_common": 221,
+        "noaa_cme_common": 17,
+        "all_methods_common": 0
+      },
+      "c2": {
+        "full": 10066,
+        "surya_common": 6058,
+        "physical_recurrence_common": 9130,
+        "all_methods_common": 5531
+      }
+    },
+    "r2_expected_scores_sha256": "befc821aa673b9c22f414089b8cd2a5a6c57ba7246cfaec278562b496801389e",
+    "recomputed_scores_sha256": "befc821aa673b9c22f414089b8cd2a5a6c57ba7246cfaec278562b496801389e",
+    "fixed_parker_replay_verified": true,
+    "input": "frozen R2 candidate prediction/label packet; local research artifact"
+  },
+  "clean_python_dependencies": {
+    "installed_from": "https://pypi.org/simple",
+    "python_versions": [
+      "3.9",
+      "3.11"
+    ]
+  },
+  "raw_public_only_acceptance": {
+    "candidate_sha256": "da79ac169a395ce5defe3594f289ef717de41c7a10705e21c455cb0925962ac2",
+    "started_utc": "2026-12-05T07:58:58.621145+00:00",
+    "status": "blocked_before_scoring",
+    "tasks": {
+      "c1": {
+        "python": [
+          3,
+          9,
+          2
+        ]
+      },
+      "c2": {
+        "python": [
+          3,
+          11,
+          14
+        ]
+      }
+    },
+    "input_counts": {
+      "input_1": 235,
+      "missing_exact_version": 2
+    },
+    "rejected_versions": [],
+    "finished_utc": "2026-12-05T07:59:01.832756+00:00"
+  },
+  "public_source_census_sha256": "683120a27e7bd00f2dc04d291dc30f1b28d8a2129605de962d0accad923b188a",
+  "missing_exact": {
+    "omni/omni2_2026.dat": {
+      "expected_sha256": "54581d0a551dd035940c2c8966fc89ff173a59e5e9f06a51ae38d00d83683e9d",
+      "status": "version_mismatch",
+      "responses": [
+        {
+          "url": "https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/omni2_2026.dat",
+          "status": 200,
+          "response_url": "https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/omni2_2026.dat",
+          "last_modified": "Wed, 25 Nov 2026 19:08:39 GMT",
+          "content_type": null,
+          "etag": "\"2bd7c0-6611e8e069e05\"",
+          "bytes": 2873280,
+          "sha256": "e6e51b6722801b4f7c81f3d7ef1e59fa79d7670ac78c09330d5d78ef0b321356"
+        },
+        {
+          "url": "https://cdaweb.gsfc.nasa.gov/pub/data/omni/low_res_omni/omni2_2026.dat",
+          "status": 200,
+          "response_url": "https://cdaweb.gsfc.nasa.gov/pub/data/omni/low_res_omni/omni2_2026.dat",
+          "last_modified": "Wed, 25 Nov 2026 19:08:39 GMT",
+          "content_type": null,
+          "etag": "\"2bd7c0-6611e8e069e05\"",
+          "bytes": 2873280,
+          "sha256": "e6e51b6722801b4f7c81f3d7ef1e59fa79d7670ac78c09330d5d78ef0b321356"
+        }
+      ]
+    },
+    "kp_f107/Kp_ap_Ap_SN_F107_since_1932.txt": {
+      "expected_sha256": "04dac84823cc3c790ab3f662665ac6f51ecfb8260fe836428b0d4a16e8121dc4",
+      "status": "version_mismatch",
+      "responses": [
+        {
+          "url": "https://kp.gfz-potsdam.de/app/files/Kp_ap_Ap_SN_F107_since_1932.txt",
+          "status": 200,
+          "response_url": "https://kp.gfz.de/app/files/Kp_ap_Ap_SN_F107_since_1932.txt",
+          "last_modified": "Fri, 04 Dec 2026 23:04:08 GMT",
+          "content_type": "text/plain; charset=utf-8",
+          "etag": null,
+          "bytes": 5516440,
+          "sha256": "4cddb29c7e87c873f2666c70d4b8ba6d15994b021aa09ed35b8ec648bde11f03"
+        },
+        {
+          "url": "https://www-app3.gfz-potsdam.de/kp_index/Kp_ap_Ap_SN_F107_since_1932.txt",
+          "status": 200,
+          "response_url": "https://www-app3.gfz-potsdam.de/kp_index/Kp_ap_Ap_SN_F107_since_1932.txt",
+          "last_modified": "Sat, 05 Dec 2026 00:01:27 GMT",
+          "content_type": "text/plain",
+          "etag": "\"542c98-661d7b1aeee55\"",
+          "bytes": 5516440,
+          "sha256": "4cddb29c7e87c873f2666c70d4b8ba6d15994b021aa09ed35b8ec648bde11f03"
+        }
+      ]
+    }
+  },
+  "public_baseline_reports_sha256": {
+    "c1": "b1c3896cef3a72066f260c45f69e02b26e9a8c08d3153420289c87b92057a281",
+    "c2": "7c533f52dc30c719493854f43f16459a8644b788c06c269ba5d5a8ebbd0b7b2d"
+  },
+  "public_fit_and_scores": {
+    "c1": {
+      "task": "c1_wind_b72",
+      "lead_hours": 72,
+      "baseline": "ridge96",
+      "interpretation": "public historical archive replay",
+      "r2_n": 491,
+      "scope_n": 491,
+      "n": 491,
+      "coverage": {
+        "by_issue_year": {
+          "2023": 154,
+          "2024": 154,
+          "2025": 76,
+          "2026": 107
+        },
+        "by_issue_speed_km_s": {
+          ">=550": 65,
+          "400–<550": 225,
+          "<400": 201
+        },
+        "carrington_rotations": 45,
+        "dst_episodes_at_target": 31
+      },
+      "folds": {
+        "2023": {
+          "r2_test_n": 154,
+          "test_n": 154,
+          "r2_fit_n": 1428,
+          "fit_n": 1428,
+          "fit_issue_sha256": "5d188defef0422ee446c61769293d51948bcbf581d87279541e2975d164a92e5",
+          "rmse_nt": 3.5055698901776493
+        },
+        "2024": {
+          "r2_test_n": 154,
+          "test_n": 154,
+          "r2_fit_n": 1579,
+          "fit_n": 1579,
+          "fit_issue_sha256": "712095d8e533bcdb75e4f9f204f655929dae0c2a129c5716bffaa4c379c8f295",
+          "rmse_nt": 4.497680635470764
+        },
+        "2025": {
+          "r2_test_n": 76,
+          "test_n": 76,
+          "r2_fit_n": 1734,
+          "fit_n": 1734,
+          "fit_issue_sha256": "32ee07e5763a0f2741d329db3132b4f16b27c9523125f06412c3855d2c4f992d",
+          "rmse_nt": 4.322824581354411
+        },
+        "2026": {
+          "r2_test_n": 107,
+          "test_n": 107,
+          "r2_fit_n": 1824,
+          "fit_n": 1824,
+          "fit_issue_sha256": "931d264c57144f9bee74a01a4449dced3e561151bb1693971a3d4fc5c8040b4f",
+          "rmse_nt": 6.329384895197428
+        }
+      },
+      "rmse_nt": 4.671387133361546,
+      "sources": {
+        "exact_files": 219,
+        "missing_exact_files": []
+      },
+      "issue_sha256": "b87e4b8f9d196fc1eeb78be2b09d68a1e059bcfa8687027feb0be27f8c7c4eae",
+      "target_sha256": "1244f68bca607b19819e6b6ecbe2a6527ac8e5040bb44ad2ef44f7c3abce87a8",
+      "prediction_sha256": "21c75467aeca5c168708460390eb0e66cdd0e9076aa3526669d1df5b099e7f7e",
+      "parent_r2_on_same_origins": {
+        "target_values_differ": 0,
+        "predictions_differ": 0,
+        "forecast_max_absolute_difference_nt": 0.0,
+        "rmse_against_rebuilt_truth_nt": 4.671387133361546
+      }
+    },
+    "c2": {
+      "task": "c2_dst24",
+      "lead_hours": 24,
+      "baseline": "tree",
+      "interpretation": "public historical archive replay",
+      "r2_n": 10066,
+      "scope_n": 8055,
+      "n": 8055,
+      "coverage": {
+        "by_issue_year": {
+          "2023": 2690,
+          "2024": 2645,
+          "2025": 2720
+        },
+        "by_issue_speed_km_s": {
+          ">=550": 1110,
+          "400–<550": 3638,
+          "<400": 3307
+        },
+        "carrington_rotations": 42,
+        "dst_episodes_at_target": 70
+      },
+      "folds": {
+        "2023": {
+          "r2_test_n": 2690,
+          "test_n": 2690,
+          "r2_fit_n": 73606,
+          "fit_n": 73606,
+          "fit_issue_sha256": "59ae6fc3559961d64f27d51c7757441cd0795a43fe06d5e6feb90c014f0c3e92",
+          "rmse_nt": 18.98600851572708
+        },
+        "2024": {
+          "r2_test_n": 2645,
+          "test_n": 2645,
+          "r2_fit_n": 81653,
+          "fit_n": 81653,
+          "fit_issue_sha256": "df9156ca2fa1cda64032bb1e0cf1bb71936dd750a681c157cb1a0c27ec1a89e2",
+          "rmse_nt": 23.48201235302399
+        },
+        "2025": {
+          "r2_test_n": 2728,
+          "test_n": 2720,
+          "r2_fit_n": 89553,
+          "fit_n": 89553,
+          "fit_issue_sha256": "54473b7a5493cf8e08294164b12989d66b58aee02c8c77f959d14d4efdd755ac",
+          "rmse_nt": 18.21114020658656
+        },
+        "2026": {
+          "r2_test_n": 2003,
+          "test_n": 0,
+          "r2_fit_n": 97777,
+          "fit_n": 0,
+          "fit_issue_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "rmse_nt": null
+        }
+      },
+      "rmse_nt": 20.333050630522116,
+      "sources": {
+        "exact_omni_years": [
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "lagged_features": [
+          "dst__dst",
+          "omni__plasma_speed",
+          "omni__proton_density",
+          "omni__bz_gsm",
+          "omni__field_mag_avg"
+        ],
+        "gfz_model_input": false
+      },
+      "issue_sha256": "ff2f4c14e63b567ae91669d6b1d3fdd8af33cf4ea5382812a50fa4913604d4e6",
+      "target_sha256": "d85a6e1c35941ee939f6404505a0dd6c8bbb15d948f171cf1f848b0d49957783",
+      "prediction_sha256": "263caca7ac424e0fb4daed5a04eec4c868dec349b6d60cd6e0e303272c5ef633",
+      "parent_r2_on_same_origins": {
+        "target_values_differ": 0,
+        "predictions_differ": 0,
+        "forecast_max_absolute_difference_nt": 0.0,
+        "rmse_against_rebuilt_truth_nt": 20.333050630522116
+      }
+    }
+  },
+  "gfz_independence_control": {
+    "public_gfz_projection": {
+      "source": {
+        "url": "https://kp.gfz-potsdam.de/app/files/Kp_ap_Ap_SN_F107_since_1932.txt",
+        "status": 200,
+        "response_url": "https://kp.gfz.de/app/files/Kp_ap_Ap_SN_F107_since_1932.txt",
+        "last_modified": "Fri, 04 Dec 2026 23:04:08 GMT",
+        "content_type": "text/plain; charset=utf-8",
+        "etag": null,
+        "bytes": 5516440,
+        "sha256": "4cddb29c7e87c873f2666c70d4b8ba6d15994b021aa09ed35b8ec648bde11f03"
+      },
+      "source_license_header": "# LICENSE: CC BY 4.0, except for the sunspot numbers contained in this file, which have the CC BY-NC 4.0 license",
+      "projection_license": "CC BY 4.0",
+      "columns": [
+        "kp",
+        "f107_adj"
+      ],
+      "rows": 46752,
+      "missing_values": {
+        "kp": 0,
+        "f107_adj": 88
+      },
+      "first_utc": "2010-01-01 00:00:00+00:00",
+      "last_utc": "2025-12-31 21:00:00+00:00",
+      "sha256": "ae6166e3f9166778fa65b756b1e3b257775ad2e68471a6ddadcdf1ec3d150d21",
+      "citation": [
+        "GFZ Potsdam, https://doi.org/10.5880/Kp.0001",
+        "Natural Resources Canada, F10.7 solar radio flux, https://doi.org/10.1002/swe.20064"
+      ]
+    },
+    "score_matched_without_gfz": true
+  }
+}

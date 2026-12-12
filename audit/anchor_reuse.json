@@ -1,0 +1,260 @@
+{
+  "age": "issue minus nominal latest frame UTC, hours, weighted by test issue",
+  "folds_sha256": "93fc4d5f4883fad3e97b3d7b77bf8b8367e3d2fc8e035dcab58d01342ef6eee7",
+  "input_manifest_sha256": "71599b7bfdb201acc53786f7a1889d1b5293303bea8f57f17617ca827c2478ac",
+  "rule": "Within each fold exclude test issues whose exact two-frame anchor occurred at least once in that fold's train set",
+  "scope": "historical Surya study forecast and registered reference on matched public issues",
+  "tasks": {
+    "c1": {
+      "fold_new_score": {
+        "baseline": "ridge96",
+        "ci95": [
+          -0.11013946032837818,
+          0.2611002703816205
+        ],
+        "coverage": 0.6272912423625254,
+        "delta": 0.07777900724239384,
+        "eligible": 491,
+        "group": "27_day_calendar",
+        "groups": 28,
+        "lead_hours": 72,
+        "matched": 308,
+        "matched_reference": 4.0322544161801614,
+        "paired_issues_sha256": "2acedeac1f4da69c7c70099b1673cb4ddae485ecc38a5f922a87fbb25aa79a10",
+        "rmse": 4.110033423422555,
+        "scorable": 491,
+        "submitted": 308,
+        "task": "c1",
+        "units": "nT",
+        "version": "1.1.0",
+        "weighting": "issue"
+      },
+      "folds": {
+        "2023": {
+          "details": [],
+          "fold_new_anchors": 13,
+          "fold_new_test_image_age_hours": {
+            "max": 1104.0,
+            "median": 612.0,
+            "min": 216.0
+          },
+          "shared_anchors": 0,
+          "test_image_age_hours": {
+            "max": 1104.0,
+            "median": 612.0,
+            "min": 216.0
+          },
+          "test_issues": 154,
+          "test_issues_on_fold_new_anchor": 154,
+          "test_issues_on_shared_anchor": 0,
+          "train_issues": 765,
+          "unique_test_anchors": 13,
+          "unique_train_anchors": 55
+        },
+        "2024": {
+          "details": [],
+          "fold_new_anchors": 12,
+          "fold_new_test_image_age_hours": {
+            "max": 1536.0,
+            "median": 696.0,
+            "min": 240.0
+          },
+          "shared_anchors": 0,
+          "test_image_age_hours": {
+            "max": 1536.0,
+            "median": 696.0,
+            "min": 240.0
+          },
+          "test_issues": 154,
+          "test_issues_on_fold_new_anchor": 154,
+          "test_issues_on_shared_anchor": 0,
+          "train_issues": 916,
+          "unique_test_anchors": 12,
+          "unique_train_anchors": 67
+        },
+        "2025": {
+          "details": [
+            {
+              "anchor": "2024-10-28T00:00:00Z",
+              "test": {
+                "first": "2025-01-04T00:00:00Z",
+                "issues": 38,
+                "last": "2025-04-06T00:00:00Z"
+              },
+              "train": {
+                "first": "2024-11-09T00:00:00Z",
+                "issues": 12,
+                "last": "2024-12-01T00:00:00Z"
+              }
+            }
+          ],
+          "fold_new_anchors": 0,
+          "fold_new_test_image_age_hours": null,
+          "shared_anchors": 1,
+          "test_image_age_hours": {
+            "max": 3840.0,
+            "median": 2616.0,
+            "min": 1632.0
+          },
+          "test_issues": 38,
+          "test_issues_on_fold_new_anchor": 0,
+          "test_issues_on_shared_anchor": 38,
+          "train_issues": 1071,
+          "unique_test_anchors": 1,
+          "unique_train_anchors": 79
+        }
+      },
+      "kept_forecast_sha256": "067892f8aa0d7cd603aae2f9c72904234f963583dd51340b54e6f430442f357e",
+      "original_score": {
+        "baseline": "ridge96",
+        "ci95": [
+          -0.11876147075007655,
+          0.22351338692509687
+        ],
+        "coverage": 0.7046843177189409,
+        "delta": 0.05373817071778619,
+        "eligible": 491,
+        "group": "27_day_calendar",
+        "groups": 32,
+        "lead_hours": 72,
+        "matched": 346,
+        "matched_reference": 3.983825814695806,
+        "paired_issues_sha256": "aa02700dcb3e5a0fa0579e76c66af4a732519644208675ad9b1eb0b2a5aeed69",
+        "rmse": 4.037563985413592,
+        "scorable": 491,
+        "submitted": 346,
+        "task": "c1",
+        "units": "nT",
+        "version": "1.1.0",
+        "weighting": "issue"
+      },
+      "submitted_forecast_sha256": "79ee2635a7439921fd7ecf0058d73cf0e1dffdbc00579e884b304b6a7abad9fb"
+    },
+    "c2": {
+      "fold_new_score": {
+        "baseline": "tree",
+        "ci95": [
+          0.19746022906364633,
+          0.9474708191089458
+        ],
+        "coverage": 0.6623215394165115,
+        "delta": 0.5479341352712694,
+        "eligible": 8055,
+        "group": "28_day_calendar",
+        "groups": 28,
+        "lead_hours": 24,
+        "matched": 5335,
+        "matched_reference": 21.333810033002194,
+        "paired_issues_sha256": "cb5f7729fa6a7fc49e2d44da05226b8b4f7213bd058d4f072a0200d2d130e056",
+        "rmse": 21.881744168273464,
+        "scorable": 8055,
+        "submitted": 5335,
+        "task": "c2",
+        "units": "nT",
+        "version": "1.1.0",
+        "weighting": "issue"
+      },
+      "folds": {
+        "2023": {
+          "details": [],
+          "fold_new_anchors": 18,
+          "fold_new_test_image_age_hours": {
+            "max": 1122.0,
+            "median": 630.0,
+            "min": 192.0
+          },
+          "shared_anchors": 0,
+          "test_image_age_hours": {
+            "max": 1122.0,
+            "median": 630.0,
+            "min": 192.0
+          },
+          "test_issues": 2690,
+          "test_issues_on_fold_new_anchor": 2690,
+          "test_issues_on_shared_anchor": 0,
+          "train_issues": 13195,
+          "unique_test_anchors": 18,
+          "unique_train_anchors": 83
+        },
+        "2024": {
+          "details": [],
+          "fold_new_anchors": 16,
+          "fold_new_test_image_age_hours": {
+            "max": 1557.0,
+            "median": 705.0,
+            "min": 213.0
+          },
+          "shared_anchors": 0,
+          "test_image_age_hours": {
+            "max": 1557.0,
+            "median": 705.0,
+            "min": 213.0
+          },
+          "test_issues": 2645,
+          "test_issues_on_fold_new_anchor": 2645,
+          "test_issues_on_shared_anchor": 0,
+          "train_issues": 15876,
+          "unique_test_anchors": 16,
+          "unique_train_anchors": 100
+        },
+        "2025": {
+          "details": [
+            {
+              "anchor": "2024-10-28T00:00:00Z",
+              "test": {
+                "first": "2025-01-01T00:00:00Z",
+                "issues": 723,
+                "last": "2025-04-07T21:00:00Z"
+              },
+              "train": {
+                "first": "2024-11-07T21:00:00Z",
+                "issues": 192,
+                "last": "2024-12-01T18:00:00Z"
+              }
+            }
+          ],
+          "fold_new_anchors": 0,
+          "fold_new_test_image_age_hours": null,
+          "shared_anchors": 1,
+          "test_image_age_hours": {
+            "max": 3885.0,
+            "median": 2739.0,
+            "min": 1560.0
+          },
+          "test_issues": 723,
+          "test_issues_on_fold_new_anchor": 0,
+          "test_issues_on_shared_anchor": 723,
+          "train_issues": 18511,
+          "unique_test_anchors": 1,
+          "unique_train_anchors": 116
+        }
+      },
+      "kept_forecast_sha256": "40a17e0f07a4ed3c1372067703cce681f0c314b8d99a819ab3a9f0caf406c2e6",
+      "original_score": {
+        "baseline": "tree",
+        "ci95": [
+          0.18266960815244995,
+          0.8740853790529289
+        ],
+        "coverage": 0.7520794537554314,
+        "delta": 0.5027877135341576,
+        "eligible": 8055,
+        "group": "28_day_calendar",
+        "groups": 32,
+        "lead_hours": 24,
+        "matched": 6058,
+        "matched_reference": 20.75782070523471,
+        "paired_issues_sha256": "60f53c2d68a7af7af9dab202778bcdbfa74380b8f90f420fe9b6e5663eeff0be",
+        "rmse": 21.260608418768868,
+        "scorable": 8055,
+        "submitted": 6058,
+        "task": "c2",
+        "units": "nT",
+        "version": "1.1.0",
+        "weighting": "issue"
+      },
+      "submitted_forecast_sha256": "92342ffca8e519c525fdea69d1236628cd9f5430c3f3f96f638fc4b177a632d3"
+    }
+  },
+  "unit": "one anchor is a pair of native 4096 x 4096 frames, 13 channels each, at anchor minus 60 minutes and anchor"
+}

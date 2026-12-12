@@ -1,0 +1,47 @@
+{
+  "weights": {
+    "chronos_public/chronos_forecasting-2.3.2-py3-none-any.whl": "0f0d9a1972f252d6cf584b9fa749bd1b389b3c1cf05a889c4130cb10652c2117",
+    "chronos_public/einops-0.8.2-py3-none-any.whl": "54058201ac7087911181bfec4af6091bb59380360f069276601256a76af08193",
+    "chronos2_public/config.json": "ef1143bfdc9c0376d9a056eefca46cb4b1ec3d0ffacd541ff56feb40fb708031",
+    "chronos2_public/model.safetensors": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42"
+  },
+  "version": [
+    "amazon/chronos-2",
+    "29ec3766d36d6f73f0696f85560a422f50e8498c"
+  ],
+  "single_vs_batch_abs_errors": {
+    "solo": [
+      0.0,
+      0.0,
+      3.0517578125e-05,
+      0.0
+    ],
+    "psp": [
+      6.103515625e-05,
+      0.0,
+      0.0,
+      3.0517578125e-05
+    ]
+  },
+  "horizon_steps": 26,
+  "cross_learning": false,
+  "point": "p50",
+  "protocol": "fef2c09675a48c1343883971ef37ccb4066820f205a52c7b96974a8330c023d6",
+  "code": "f1372764e5ff59bff779226990b9f75a3e4d355e206105d35d443f55c8c7dbbb",
+  "prediction_sha256": "4d634a38af65fe435243887875021b6bf3c9d76702f9976790ee3de5b4a94007",
+  "n": 711,
+  "packages": {
+    "torch": "2.5.1",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.7.2",
+    "transformers": "5.2.0",
+    "accelerate": "1.12.0",
+    "safetensors": "0.7.0"
+  },
+  "inputs": {
+    "psp": "0e31de35a831127405a1f843dddd6378a201687fac9148b2ebadf51cb113690a",
+    "solo": "9694bfcd585e9736fcbbf415161939bae84714452538779bf294c2f38b49ea32"
+  }
+}

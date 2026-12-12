@@ -1,0 +1,2 @@
+# Preserve the exact bytes checked by the scientific package manifests on every OS.
+* -text

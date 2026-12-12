@@ -1,0 +1,17 @@
+{
+  "artifact_version": "1.0.0",
+  "status": "verified",
+  "source_mode": "existing public downloads reverified at rebuild",
+  "public_origins": {
+    "c1": 491,
+    "c2": 8055
+  },
+  "package_manifest_sha256": "40840079cff589394309e9719c1602d4e6d9226290d608429c3b933ee20542d7",
+  "prediction_manifest_sha256": "7863d68740d70b2821bb584812755cb48d625f0cfb2aa0397d0fe7986b12f4c3",
+  "verified_outputs_sha256": {
+    "coverage_bias.json": "2d0da2c02248fab0cbd281c4ba27a084850da7a12f546d11a06dfdd3374135bf",
+    "coverage_bias.csv": "78e967bd5ef31044a08d5a6ba4fa1bdbc5987cfac5a1eb699ce6f397f50631c0",
+    "coverage_bias.pdf": "3f5d331fc6aa069ce929d2149b6374dcd827cf6f24115f45220c6f46ed65ee73",
+    "coverage_bias.png": "b2384ab0845e166e9928f5303a2700f7275f885d3a28b4d2ce0b5e83d3046834"
+  }
+}

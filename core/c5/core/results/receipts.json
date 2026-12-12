@@ -1,0 +1,180 @@
+{
+  "counts": {
+    "psp": {
+      "n_input_hours": 63576,
+      "n_complete_orbits": 24,
+      "coho_jpl_radius_p95_abs_au": 0.00486009747567126,
+      "n_usable_hours": {
+        "test": 11166,
+        "train": 8430
+      },
+      "radius_span_au": [
+        0.09004322014641691,
+        0.7874229672034463
+      ]
+    },
+    "solo": {
+      "n_input_hours": 51624,
+      "n_complete_orbits": 10,
+      "coho_jpl_radius_p95_abs_au": 0.004780308496542205,
+      "n_usable_hours": {
+        "test": 22608,
+        "train": 7954
+      },
+      "radius_span_au": [
+        0.2925832546624575,
+        1.0150729395337363
+      ]
+    }
+  },
+  "panel_sha256": "5a275c5fa4273df9e8fe560b6c000b420616ab5a57c1ae3de43ce5052593db4a",
+  "reference_sha256": "6f61e81352ff5786452a8a2639955cde86350cd6f53f0c076fff9546390b29e4",
+  "files": {
+    "psp_orbits": {
+      "role": "psp_orbits",
+      "file": "psp_orbits.json",
+      "sha256": "6ffcd070c5261ab58a78bf4ae12bf888db364acde2b66862765f506b594bfae2",
+      "bytes": 2085668,
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27-96%27&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=%27500%4010%27&TIME_TYPE=%27TDB%27&OUT_UNITS=%27KM-S%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27&STEP_SIZE=%276+h%27&STOP_TIME=%272026-01-01+00%3A01%3A09.184%27&START_TIME=%272018-10-01+00%3A01%3A09.184%27",
+      "retrieved_utc": "2026-12-01T13:20:54+00:00"
+    },
+    "psp_annual_2018": {
+      "role": "psp_annual_2018",
+      "file": "psp_merged_hr2018.txt",
+      "sha256": "af28866d28ab2cc27d6ce8333474b129c010a0940658a6a5983987a3b31c3f18",
+      "bytes": 298080,
+      "url": "https://spdf.gsfc.nasa.gov/pub/data/psp/coho1hr_magplasma/ascii/psp_merged_hr2018.txt",
+      "retrieved_utc": "2026-12-01T13:19:03+00:00",
+      "last_modified": "Fri, 14 Feb 2025 17:36:10 GMT"
+    },
+    "psp_annual_2019": {
+      "role": "psp_annual_2019",
+      "file": "psp_merged_hr2019.txt",
+      "sha256": "8205f4a4c88abbceead4a212d35724c109fae6ac9e2e89130358b794690d726a",
+      "bytes": 1182600,
+      "url": "https://spdf.gsfc.nasa.gov/pub/data/psp/coho1hr_magplasma/ascii/psp_merged_hr2019.txt",
+      "retrieved_utc": "2026-12-01T13:19:04+00:00",
+      "last_modified": "Fri, 14 Feb 2025 17:36:10 GMT"
+    },
+    "psp_annual_2020": {
+      "role": "psp_annual_2020",
+      "file": "psp_merged_hr2020.txt",
+      "sha256": "c51c3afcb5d9a145aaa68d2726837a08c401b2819733a3d10ca9b8c6ede624cc",
+      "bytes": 1185840,
+      "url": "https://spdf.gsfc.nasa.gov/pub/data/psp/coho1hr_magplasma/ascii/psp_merged_hr2020.txt",
+      "retrieved_utc": "2026-12-01T13:19:03+00:00",
+      "last_modified": "Fri, 14 Feb 2025 17:36:10 GMT"
+    },
+    "psp_annual_2021": {
+      "role": "psp_annual_2021",
+      "file": "psp_merged_hr2021.txt",
+      "sha256": "4728199b8dfa6fdf2e8ca8faea345f24ab4e25aa193c52826853bfb8c5dcb35e",
+      "bytes": 1182600,
+      "url": "https://spdf.gsfc.nasa.gov/pub/data/psp/coho1hr_magplasma/ascii/psp_merged_hr2021.txt",
+      "retrieved_utc": "2026-12-01T13:19:00+00:00",
+      "last_modified": "Fri, 14 Feb 2025 17:36:10 GMT"
+    },
+    "psp_annual_2022": {
+      "role": "psp_annual_2022",
+      "file": "psp_merged_hr2022.txt",
+      "sha256": "c047e026d44bb0912fa83ee5ed8b7a4cc8cb3a4efbc34b54b01de0310e4a188d",
+      "bytes": 1182600,
+      "url": "https://spdf.gsfc.nasa.gov/pub/data/psp/coho1hr_magplasma/ascii/psp_merged_hr2022.txt",
+      "retrieved_utc": "2026-12-01T13:19:04+00:00",
+      "last_modified": "Fri, 14 Feb 2025 17:36:10 GMT"
+    },
+    "psp_annual_2023": {
+      "role": "psp_annual_2023",
+      "file": "psp_merged_hr2023.txt",
+      "sha256": "ef274c0140d050fbfe91a18afe42a96a0b4b6b8fafac8260d861c8fcd8e0dcbb",
+      "bytes": 1182600,
+      "url": "https://spdf.gsfc.nasa.gov/pub/data/psp/coho1hr_magplasma/ascii/psp_merged_hr2023.txt",
+      "retrieved_utc": "2026-12-01T13:19:03+00:00",
+      "last_modified": "Fri, 14 Feb 2025 17:36:10 GMT"
+    },
+    "psp_annual_2024": {
+      "role": "psp_annual_2024",
+      "file": "psp_merged_hr2024.txt",
+      "sha256": "1cb18bb722d55c65aece84ea83c006df6ee7b40e357687bf34313406ed7d07de",
+      "bytes": 1185840,
+      "url": "https://spdf.gsfc.nasa.gov/pub/data/psp/coho1hr_magplasma/ascii/psp_merged_hr2024.txt",
+      "retrieved_utc": "2026-12-01T13:19:03+00:00",
+      "last_modified": "Tue, 09 Sep 2025 13:34:12 GMT"
+    },
+    "psp_annual_2025": {
+      "role": "psp_annual_2025",
+      "file": "psp_merged_hr2025.txt",
+      "sha256": "436dd8e5c76c2054f81c0b91fd4730d97332c32b920372f08a4a975c45815663",
+      "bytes": 1182600,
+      "url": "https://spdf.gsfc.nasa.gov/pub/data/psp/coho1hr_magplasma/ascii/psp_merged_hr2025.txt",
+      "retrieved_utc": "2026-12-01T13:19:03+00:00",
+      "last_modified": "Mon, 26 Oct 2026 18:48:10 GMT"
+    },
+    "solo_orbits": {
+      "role": "solo_orbits",
+      "file": "solo_orbits.json",
+      "sha256": "baf6269e9a0724b15f32b95e22d88287325ea808a564771135d50258d37098b9",
+      "bytes": 1608357,
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27-144%27&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=%27500%4010%27&TIME_TYPE=%27TDB%27&OUT_UNITS=%27KM-S%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27&STEP_SIZE=%276+h%27&STOP_TIME=%272026-01-01+00%3A01%3A09.184%27&START_TIME=%272020-06-01+00%3A01%3A09.184%27",
+      "retrieved_utc": "2026-12-01T13:20:45+00:00"
+    },
+    "solo_annual_2020": {
+      "role": "solo_annual_2020",
+      "file": "solo_merged_hr2020.txt",
+      "sha256": "d87ca77a8ca0d25a7210acb383538c24706dc4ad48cb56293d6c3a4eeeef8ee3",
+      "bytes": 1053000,
+      "url": "https://spdf.gsfc.nasa.gov/pub/data/solar-orbiter/coho1hr_magplasma/ascii/solo_merged_hr2020.txt",
+      "retrieved_utc": "2026-12-01T13:19:14+00:00",
+      "last_modified": "Wed, 05 Feb 2025 12:38:03 GMT"
+    },
+    "solo_annual_2021": {
+      "role": "solo_annual_2021",
+      "file": "solo_merged_hr2021.txt",
+      "sha256": "dc708e8981b01960747e30cae417c2eb0e1cd3e9bfb5f101a70a7472002dab7c",
+      "bytes": 1182600,
+      "url": "https://spdf.gsfc.nasa.gov/pub/data/solar-orbiter/coho1hr_magplasma/ascii/solo_merged_hr2021.txt",
+      "retrieved_utc": "2026-12-01T13:19:14+00:00",
+      "last_modified": "Wed, 05 Feb 2025 12:38:04 GMT"
+    },
+    "solo_annual_2022": {
+      "role": "solo_annual_2022",
+      "file": "solo_merged_hr2022.txt",
+      "sha256": "afccc3d08f559bed9e7c13bb4d614aabcb244dbb0b7c33445c9333d84a4e44e4",
+      "bytes": 1182600,
+      "url": "https://spdf.gsfc.nasa.gov/pub/data/solar-orbiter/coho1hr_magplasma/ascii/solo_merged_hr2022.txt",
+      "retrieved_utc": "2026-12-01T13:19:14+00:00",
+      "last_modified": "Wed, 05 Feb 2025 12:38:04 GMT"
+    },
+    "solo_annual_2023": {
+      "role": "solo_annual_2023",
+      "file": "solo_merged_hr2023.txt",
+      "sha256": "b1c1de1b94560b40d12047c757445bd5a2443bd28d51a7fe9d8c7c49902b1875",
+      "bytes": 1182600,
+      "url": "https://spdf.gsfc.nasa.gov/pub/data/solar-orbiter/coho1hr_magplasma/ascii/solo_merged_hr2023.txt",
+      "retrieved_utc": "2026-12-01T13:19:18+00:00",
+      "last_modified": "Wed, 05 Feb 2025 12:38:04 GMT"
+    },
+    "solo_annual_2024": {
+      "role": "solo_annual_2024",
+      "file": "solo_merged_hr2024.txt",
+      "sha256": "d327745c99250a67a68465fc7ef3b05ae9d159178bba960417e58b2d61367f0c",
+      "bytes": 1185840,
+      "url": "https://spdf.gsfc.nasa.gov/pub/data/solar-orbiter/coho1hr_magplasma/ascii/solo_merged_hr2024.txt",
+      "retrieved_utc": "2026-12-01T13:19:14+00:00",
+      "last_modified": "Mon, 16 Jun 2025 13:44:33 GMT"
+    },
+    "solo_annual_2025": {
+      "role": "solo_annual_2025",
+      "file": "solo_merged_hr2025.txt",
+      "sha256": "3b539b0eb9f8ae8ac7b04ebb003c1ba6eeca1d87a9dd70bf4af9fae6c4bd61df",
+      "bytes": 1182600,
+      "url": "https://spdf.gsfc.nasa.gov/pub/data/solar-orbiter/coho1hr_magplasma/ascii/solo_merged_hr2025.txt",
+      "retrieved_utc": "2026-12-01T13:19:15+00:00",
+      "last_modified": "Thu, 28 May 2026 13:49:26 GMT"
+    }
+  },
+  "rows": 361,
+  "checked_original_table": true,
+  "reference_rebuilt": true,
+  "protocol_sha256": "993699936a0ac92d4b6ca5f2970577dd09c15496397cb9c4c9c7f3023950920e"
+}

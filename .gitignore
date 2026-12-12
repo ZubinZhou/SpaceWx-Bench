@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+work-run/
+.replay/
+raw/
+weights/
+public_input/
+*.npz
+*.pt
+*.safetensors
+*.nc

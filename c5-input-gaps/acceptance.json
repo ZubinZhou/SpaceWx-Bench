@@ -1,0 +1,7 @@
+{
+  "status": "verified",
+  "current_and_previous_outputs_sha256": "34f38cc4f258759a6a9efa65c5425726b7cda1bd4c90d8f8f2a50ac8b5ebb01a",
+  "compared_official_full_and_complete": true,
+  "replicate_count": 32000,
+  "pointwise_orbit_bootstrap_draws": 10000
+}

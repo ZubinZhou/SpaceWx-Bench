@@ -1,0 +1,1609 @@
+{
+  "scope": "Historical R2 replay. Public scored origins and frozen forecast arms.",
+  "bootstrap": {
+    "c1": "Registered 2,000 draws, 27-day calendar blocks stratified by year",
+    "c2": "Registered 4,000 draws, 28-day circular window on the within-year 3-hour grid"
+  },
+  "delta": "Model RMSE minus reference RMSE. Positive values indicate higher error.",
+  "coverage": "Fast wind is issue wind speed at least 550 km/s. Associated Dst episodes are distinct metadata IDs.",
+  "tasks": {
+    "c1": {
+      "task": "c1_wind_b72",
+      "lead_hours": 72,
+      "registered_baseline": "ridge96",
+      "public": {
+        "scored_origin_sha256": "b87e4b8f9d196fc1eeb78be2b09d68a1e059bcfa8687027feb0be27f8c7c4eae",
+        "coverage": {
+          "n": 491,
+          "by_year": {
+            "2023": 154,
+            "2024": 154,
+            "2025": 76,
+            "2026": 107
+          },
+          "by_speed_bin_km_s": {
+            ">=550": 65,
+            "400\u2013<550": 225,
+            "<400": 201
+          },
+          "carrington_rotations": 45,
+          "associated_dst_episodes": 31
+        },
+        "scores": {
+          "pooled": {
+            "n": 491,
+            "rmse_nt": {
+              "ridge96": 4.671387133361547,
+              "ridge160_real": 4.534379933778952,
+              "ridge160_flat": 4.535464223921974,
+              "ridge160_zero": 4.690788607423655
+            },
+            "contrasts": {
+              "ridge160_real": {
+                "delta_rmse_nt": -0.13700719958259455,
+                "relative_rmse_gain_percent": 2.9329018484495317,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      -0.21117448201884628,
+                      -0.06472780081010168
+                    ],
+                    "relative_gain_ci95_percent": [
+                      1.4712776836218124,
+                      5.091436046265921
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.22578416659027933,
+                      -0.06102988678112057
+                    ],
+                    "relative_gain_ci95_percent": [
+                      1.3337645658717603,
+                      5.3595162324880965
+                    ]
+                  }
+                }
+              },
+              "ridge160_flat": {
+                "delta_rmse_nt": -0.1359229094395733,
+                "relative_rmse_gain_percent": 2.9096905385737726,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      -0.19682720667132453,
+                      -0.0794699150467885
+                    ],
+                    "relative_gain_ci95_percent": [
+                      1.6797313056007586,
+                      4.785902537098011
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.2089116857464806,
+                      -0.07471666619951266
+                    ],
+                    "relative_gain_ci95_percent": [
+                      1.581941159752921,
+                      5.128409293158387
+                    ]
+                  }
+                }
+              },
+              "ridge160_zero": {
+                "delta_rmse_nt": 0.019401474062108015,
+                "relative_rmse_gain_percent": -0.4153257588853876,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      -0.0003593408918728832,
+                      0.042334283569968566
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -1.079001259198467,
+                      0.006985253832279945
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      0.00011636190846674455,
+                      0.04232001525333383
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -1.070352888609959,
+                      -0.0018951325063932918
+                    ]
+                  }
+                }
+              },
+              "ridge160_flat_minus_ridge160_real": {
+                "delta_rmse_nt": 0.0010842901430212493,
+                "relative_rmse_gain_percent": -0.023912644261314675,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      -0.028670273481832632,
+                      0.02692974370246243
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -0.6166852512213272,
+                      0.7165113105324739
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.028656613770797933,
+                      0.027298796955807284
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -0.6313836114431398,
+                      0.690973939373966
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "2023": {
+            "n": 154,
+            "rmse_nt": {
+              "ridge96": 3.5055698901776498,
+              "ridge160_real": 3.3474846986789886,
+              "ridge160_flat": 3.3407587042249856,
+              "ridge160_zero": 3.539482002509133
+            },
+            "contrasts": {
+              "ridge160_real": {
+                "delta_rmse_nt": -0.15808519149866118,
+                "relative_rmse_gain_percent": 4.50954328258023,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      -0.2949067581634142,
+                      0.02414071586543019
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -0.7917965810252209,
+                      8.369206415986694
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.2701662145193201,
+                      0.018483121822928723
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -0.6093244629172462,
+                      7.8099048335611885
+                    ]
+                  }
+                }
+              },
+              "ridge160_flat": {
+                "delta_rmse_nt": -0.1648111859526642,
+                "relative_rmse_gain_percent": 4.701409217783759,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      -0.2535081330396541,
+                      -0.04148522290547149
+                    ],
+                    "relative_gain_ci95_percent": [
+                      1.2964813960732446,
+                      7.3240601539053936
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.2337384353968577,
+                      -0.0475936978386967
+                    ],
+                    "relative_gain_ci95_percent": [
+                      1.6618136631612026,
+                      7.030416952132701
+                    ]
+                  }
+                }
+              },
+              "ridge160_zero": {
+                "delta_rmse_nt": 0.03391211233148317,
+                "relative_rmse_gain_percent": -0.9673780125309284,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      0.006301952166846248,
+                      0.05834233085375189
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -1.7349849603850536,
+                      -0.1939673623064053
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      0.0026525743855489894,
+                      0.05729427078155855
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -1.6383701358522134,
+                      -0.08570084938482309
+                    ]
+                  }
+                }
+              },
+              "ridge160_flat_minus_ridge160_real": {
+                "delta_rmse_nt": -0.006725994454003015,
+                "relative_rmse_gain_percent": 0.20092681698163917,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      -0.07717424537663131,
+                      0.04887963862886223
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -1.4891938091754175,
+                      2.5723789267904054
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.07612134008079141,
+                      0.042200392214200556
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -1.2680331304857888,
+                      2.719985948088452
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "2024": {
+            "n": 154,
+            "rmse_nt": {
+              "ridge96": 4.497680635470763,
+              "ridge160_real": 4.379280930492692,
+              "ridge160_flat": 4.3538154677781815,
+              "ridge160_zero": 4.522698832060272
+            },
+            "contrasts": {
+              "ridge160_real": {
+                "delta_rmse_nt": -0.11839970497807073,
+                "relative_rmse_gain_percent": 2.6324613634039817,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      -0.3095760343651511,
+                      0.07315705425031613
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -1.9552382372779442,
+                      7.426001308484002
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.3641495481866392,
+                      0.10275701403208379
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -2.9110829330619796,
+                      8.254823025817942
+                    ]
+                  }
+                }
+              },
+              "ridge160_flat": {
+                "delta_rmse_nt": -0.1438651676925815,
+                "relative_rmse_gain_percent": 3.198652357795151,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      -0.2878359846955723,
+                      0.023800265669373807
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -0.6711559841785175,
+                      6.446581452864557
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.3266675703964147,
+                      0.05895978832285388
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -1.7303977639908323,
+                      7.293655313900738
+                    ]
+                  }
+                }
+              },
+              "ridge160_zero": {
+                "delta_rmse_nt": 0.025018196589509323,
+                "relative_rmse_gain_percent": -0.5562466216966211,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      -0.014326841770868992,
+                      0.05462479008642704
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -1.2364125626093003,
+                      0.3714545205281149
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.01243482149982451,
+                      0.054679204150244784
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -1.3362616179499769,
+                      0.30882591020838923
+                    ]
+                  }
+                }
+              },
+              "ridge160_flat_minus_ridge160_real": {
+                "delta_rmse_nt": -0.025465462714510778,
+                "relative_rmse_gain_percent": 0.5814987236191227,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      -0.07666486665690875,
+                      0.04475180717831794
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -1.2920856232957045,
+                      1.6267416349530666
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.08067310482254735,
+                      0.04532223627501969
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -1.1696508671818455,
+                      1.6522417478035214
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "2025": {
+            "n": 76,
+            "rmse_nt": {
+              "ridge96": 4.3228245813544115,
+              "ridge160_real": 4.044277648429056,
+              "ridge160_flat": 4.097652044750883,
+              "ridge160_zero": 4.380344633899012
+            },
+            "contrasts": {
+              "ridge160_real": {
+                "delta_rmse_nt": -0.27854693292535515,
+                "relative_rmse_gain_percent": 6.443632575950653,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      -0.3736702376399192,
+                      -0.16718523420893988
+                    ],
+                    "relative_gain_ci95_percent": [
+                      4.494974198972272,
+                      8.287601743589283
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.3810218021116038,
+                      -0.12287600956784894
+                    ],
+                    "relative_gain_ci95_percent": [
+                      3.460053570466748,
+                      8.330192714549094
+                    ]
+                  }
+                }
+              },
+              "ridge160_flat": {
+                "delta_rmse_nt": -0.22517253660352843,
+                "relative_rmse_gain_percent": 5.208921443973513,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      -0.31438396264786855,
+                      -0.13306077813955258
+                    ],
+                    "relative_gain_ci95_percent": [
+                      3.385342697063141,
+                      7.364864606858993
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.33336917195240795,
+                      -0.07009738136556223
+                    ],
+                    "relative_gain_ci95_percent": [
+                      1.9298188051110823,
+                      7.661435513635781
+                    ]
+                  }
+                }
+              },
+              "ridge160_zero": {
+                "delta_rmse_nt": 0.05752005254460091,
+                "relative_rmse_gain_percent": -1.3306126922822958,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      -0.01971282483474407,
+                      0.15453652900761689
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -4.008178907644608,
+                      0.4480988602601742
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.01949110201774662,
+                      0.1402365315829721
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -3.5720296194543977,
+                      0.44053920203120284
+                    ]
+                  }
+                }
+              },
+              "ridge160_flat_minus_ridge160_real": {
+                "delta_rmse_nt": 0.05337439632182672,
+                "relative_rmse_gain_percent": -1.3197510399059587,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      0.0029774141521885624,
+                      0.0901166372148094
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -2.1097355825801345,
+                      -0.08440529117953376
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      0.0033498697983707863,
+                      0.08345013620433199
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -2.02589336537915,
+                      -0.10024019633416703
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "2026": {
+            "n": 107,
+            "rmse_nt": {
+              "ridge96": 6.329384895197429,
+              "ridge160_real": 6.245063215069782,
+              "ridge160_flat": 6.254766092987038,
+              "ridge160_zero": 6.3143006075686685
+            },
+            "contrasts": {
+              "ridge160_real": {
+                "delta_rmse_nt": -0.08432168012764762,
+                "relative_rmse_gain_percent": 1.3322255088583534,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      -0.1498880715523533,
+                      0.030970587094709522
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -0.9886979009930236,
+                      3.1513299305119538
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.14221732036025264,
+                      0.02247933479305697
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -0.6857365948947475,
+                      3.255268005885582
+                    ]
+                  }
+                }
+              },
+              "ridge160_flat": {
+                "delta_rmse_nt": -0.07461880221039152,
+                "relative_rmse_gain_percent": 1.178926601019481,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      -0.12629560261454847,
+                      -0.0053222426424851255
+                    ],
+                    "relative_gain_ci95_percent": [
+                      0.17285183323446004,
+                      3.350893962736238
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.12617028384391277,
+                      0.0034689169144086554
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -0.08977399251999083,
+                      3.4469828876946407
+                    ]
+                  }
+                }
+              },
+              "ridge160_zero": {
+                "delta_rmse_nt": -0.015084287628760684,
+                "relative_rmse_gain_percent": 0.23832154116912863,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      -0.033872892362383375,
+                      0.020906212912835502
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -0.6819899160183929,
+                      0.6419542590751286
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.034120696529708214,
+                      0.01722238675609295
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -0.5534469880969267,
+                      0.7784114736365964
+                    ]
+                  }
+                }
+              },
+              "ridge160_flat_minus_ridge160_real": {
+                "delta_rmse_nt": 0.009702877917256103,
+                "relative_rmse_gain_percent": -0.1553687702286588,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      -0.05485803791696189,
+                      0.03697533310878
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -0.45900479814467376,
+                      1.8749513330891707
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.04536406022621838,
+                      0.03404373142083178
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -0.6058268652522475,
+                      1.55171413764366
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "surya_common": {
+        "scored_origin_sha256": "aa02700dcb3e5a0fa0579e76c66af4a732519644208675ad9b1eb0b2a5aeed69",
+        "coverage": {
+          "n": 346,
+          "by_year": {
+            "2023": 154,
+            "2024": 154,
+            "2025": 38
+          },
+          "by_speed_bin_km_s": {
+            ">=550": 32,
+            "400\u2013<550": 147,
+            "<400": 167
+          },
+          "carrington_rotations": 32,
+          "associated_dst_episodes": 22
+        },
+        "scores": {
+          "pooled": {
+            "n": 346,
+            "rmse_nt": {
+              "ridge96": 3.983825814695806,
+              "surya_plus_scalar_ridge": 4.037563985413592,
+              "matched_train_scalar_ridge": 4.072143520988264
+            },
+            "contrasts": {
+              "surya_plus_scalar_ridge": {
+                "delta_rmse_nt": 0.05373817071778619,
+                "relative_rmse_gain_percent": -1.3489086425303443,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      -0.10019419530640677,
+                      0.2126593924771921
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -5.572526181589664,
+                      2.6179233140091727
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.11876147075007655,
+                      0.22351338692509687
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -6.114855757357466,
+                      3.0071152461933663
+                    ]
+                  }
+                }
+              },
+              "matched_train_scalar_ridge": {
+                "delta_rmse_nt": 0.08831770629245783,
+                "relative_rmse_gain_percent": -2.2169068227497757,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      0.010275725531609959,
+                      0.17208189062898535
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -4.859195663064197,
+                      -0.24260185946262994
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.003917335961450008,
+                      0.19711339645098436
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -5.491632307571577,
+                      0.09049998273421653
+                    ]
+                  }
+                }
+              },
+              "surya_plus_scalar_ridge_minus_matched_train_scalar_ridge": {
+                "delta_rmse_nt": -0.03457953557467164,
+                "relative_rmse_gain_percent": 0.8491728102520191,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      -0.16570835727807667,
+                      0.09806148557195463
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -2.333340316990625,
+                      4.266982492689436
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.18944955739356156,
+                      0.12099217466940154
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -3.0345501350703783,
+                      4.776018315997079
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "2023": {
+            "n": 154,
+            "rmse_nt": {
+              "ridge96": 3.5055698901776498,
+              "surya_plus_scalar_ridge": 3.5466112754886336,
+              "matched_train_scalar_ridge": 3.6772330992817173
+            },
+            "contrasts": {
+              "surya_plus_scalar_ridge": {
+                "delta_rmse_nt": 0.04104138531098389,
+                "relative_rmse_gain_percent": -1.1707478839882546,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      -0.17130713797533204,
+                      0.2948486199133552
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -9.814618865102878,
+                      4.794233499442841
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.15956829969822744,
+                      0.30121411989784996
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -10.852394668488433,
+                      4.519583985211826
+                    ]
+                  }
+                }
+              },
+              "matched_train_scalar_ridge": {
+                "delta_rmse_nt": 0.17166320910406752,
+                "relative_rmse_gain_percent": -4.896870251683061,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      0.051867693647781994,
+                      0.27810880522037523
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -8.561618269251909,
+                      -1.5971922927937203
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      0.0226747744048173,
+                      0.3056265832437157
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -10.09393913157219,
+                      -0.7202266765333438
+                    ]
+                  }
+                }
+              },
+              "surya_plus_scalar_ridge_minus_matched_train_scalar_ridge": {
+                "delta_rmse_nt": -0.13062182379308362,
+                "relative_rmse_gain_percent": 3.552176875015034,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      -0.2892498500230245,
+                      0.07337874469942596
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -2.212521340389296,
+                      7.674746373321267
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.2745016048589196,
+                      0.0849371622976741
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -2.774641355766596,
+                      6.640863266124468
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "2024": {
+            "n": 154,
+            "rmse_nt": {
+              "ridge96": 4.497680635470763,
+              "surya_plus_scalar_ridge": 4.60502963550485,
+              "matched_train_scalar_ridge": 4.5512914407677565
+            },
+            "contrasts": {
+              "surya_plus_scalar_ridge": {
+                "delta_rmse_nt": 0.10734900003408665,
+                "relative_rmse_gain_percent": -2.386763506227707,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      -0.1587523931666888,
+                      0.34027694919921275
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -8.847001738822435,
+                      3.931489701051988
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.19047596204685374,
+                      0.39061574071699967
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -10.784585754146104,
+                      4.362112393991962
+                    ]
+                  }
+                }
+              },
+              "matched_train_scalar_ridge": {
+                "delta_rmse_nt": 0.05361080529699347,
+                "relative_rmse_gain_percent": -1.1919655849771615,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      -0.05728301725317904,
+                      0.1930033385583574
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -5.547929305436365,
+                      1.2827109120875877
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.0703950721022742,
+                      0.23611683147963156
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -6.884366507410316,
+                      1.4394148441745886
+                    ]
+                  }
+                }
+              },
+              "surya_plus_scalar_ridge_minus_matched_train_scalar_ridge": {
+                "delta_rmse_nt": 0.05373819473709318,
+                "relative_rmse_gain_percent": -1.180724096368313,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      -0.1696276736322057,
+                      0.24416116337093968
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -5.724763110905926,
+                      4.277105948804967
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.22341825400750265,
+                      0.2891518439479832
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -6.507822242921679,
+                      5.122740117004903
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "2025": {
+            "n": 38,
+            "rmse_nt": {
+              "ridge96": 3.567119808604757,
+              "surya_plus_scalar_ridge": 3.3935461794354476,
+              "matched_train_scalar_ridge": 3.4985122516291467
+            },
+            "contrasts": {
+              "surya_plus_scalar_ridge": {
+                "delta_rmse_nt": -0.1735736291693093,
+                "relative_rmse_gain_percent": 4.865932138040552,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      -0.4681451591085655,
+                      0.141534492001973
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -4.727083660035002,
+                      12.722194635471528
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.6074067460924875,
+                      0.40561286205996305
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -19.11518661235061,
+                      15.343996966294227
+                    ]
+                  }
+                }
+              },
+              "matched_train_scalar_ridge": {
+                "delta_rmse_nt": -0.06860755697561016,
+                "relative_rmse_gain_percent": 1.923332006121914,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      -0.2568077579272377,
+                      0.1722678457323473
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -5.7903334174074415,
+                      6.549877547849448
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.18383420866946842,
+                      0.09252653826060975
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -3.3841399170905895,
+                      4.9333191560640195
+                    ]
+                  }
+                }
+              },
+              "surya_plus_scalar_ridge_minus_matched_train_scalar_ridge": {
+                "delta_rmse_nt": -0.10496607219369913,
+                "relative_rmse_gain_percent": 3.0003059770569496,
+                "paired_intervals": {
+                  "14_origin": {
+                    "delta_rmse_ci95_nt": [
+                      -0.3274756225201562,
+                      0.09823619162468673
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -2.793126344876525,
+                      9.727703015647835
+                    ]
+                  },
+                  "27_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.45633346134162256,
+                      0.3386482820010781
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -15.47112776923738,
+                      11.985051088222331
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "coverage_retention": {
+        "origins": {
+          "common_n": 346,
+          "public_n": 491,
+          "fraction": 0.7046843177189409
+        },
+        "fast_wind_origins": {
+          "common_n": 32,
+          "public_n": 65,
+          "fraction": 0.49230769230769234
+        },
+        "associated_dst_episodes": {
+          "common_n": 22,
+          "public_n": 31,
+          "fraction": 0.7096774193548387
+        }
+      },
+      "invalid_cross_support_comparison": {
+        "description": "Illustration comparing different rosters; this is not a model effect estimate.",
+        "public_baseline_rmse_nt": 4.671387133361547,
+        "common_surya_rmse_nt": 4.037563985413592,
+        "apparent_delta_rmse_nt": -0.6338231479479548,
+        "apparent_relative_rmse_change_pct": -13.56819997686326
+      }
+    },
+    "c2": {
+      "task": "c2_dst24",
+      "lead_hours": 24,
+      "registered_baseline": "tree",
+      "public": {
+        "scored_origin_sha256": "ff2f4c14e63b567ae91669d6b1d3fdd8af33cf4ea5382812a50fa4913604d4e6",
+        "coverage": {
+          "n": 8055,
+          "by_year": {
+            "2023": 2690,
+            "2024": 2645,
+            "2025": 2720
+          },
+          "by_speed_bin_km_s": {
+            ">=550": 1110,
+            "400\u2013<550": 3638,
+            "<400": 3307
+          },
+          "carrington_rotations": 42,
+          "associated_dst_episodes": 70
+        },
+        "scores": {
+          "pooled": {
+            "n": 8055,
+            "rmse_nt": {
+              "tree": 20.333050630522163,
+              "lag_gru": 20.267168332741683,
+              "real_aia_residual": 20.653276447134466,
+              "zero_aia_residual": 20.410773504994882
+            },
+            "contrasts": {
+              "lag_gru": {
+                "delta_rmse_nt": -0.0658822977804796,
+                "relative_rmse_gain_percent": 0.32401580548657716,
+                "paired_intervals": {
+                  "28_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.2449902641141099,
+                      0.13421114809532694
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -0.6460973947901244,
+                      1.2509816155035927
+                    ]
+                  }
+                }
+              },
+              "real_aia_residual": {
+                "delta_rmse_nt": 0.32022581661230376,
+                "relative_rmse_gain_percent": -1.574902961838931,
+                "paired_intervals": {
+                  "28_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      0.10534288847703595,
+                      0.5455161997342173
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -2.7799202985792424,
+                      -0.5326864270574959
+                    ]
+                  }
+                }
+              },
+              "zero_aia_residual": {
+                "delta_rmse_nt": 0.07772287447271964,
+                "relative_rmse_gain_percent": -0.382248959514464,
+                "paired_intervals": {
+                  "28_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.06943668545876917,
+                      0.21063705281116496
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -1.0155838725185806,
+                      0.3580702309330419
+                    ]
+                  }
+                }
+              },
+              "real_aia_residual_minus_zero_aia_residual": {
+                "delta_rmse_nt": 0.24250294213958412,
+                "relative_rmse_gain_percent": -1.1881124548280386,
+                "paired_intervals": {
+                  "28_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      0.08085565106188426,
+                      0.433213059746855
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -2.272029108849611,
+                      -0.3837894421602683
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "2023": {
+            "n": 2690,
+            "rmse_nt": {
+              "tree": 18.986008515727075,
+              "lag_gru": 19.134403867410754,
+              "real_aia_residual": 19.51093680894889,
+              "zero_aia_residual": 19.28899295817798
+            },
+            "contrasts": {
+              "lag_gru": {
+                "delta_rmse_nt": 0.14839535168367846,
+                "relative_rmse_gain_percent": -0.7816037349859695,
+                "paired_intervals": {
+                  "28_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.09509526768800977,
+                      0.3806674542841457
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -2.106079006204084,
+                      0.48079196785024336
+                    ]
+                  }
+                }
+              },
+              "real_aia_residual": {
+                "delta_rmse_nt": 0.5249282932218158,
+                "relative_rmse_gain_percent": -2.7648164846602263,
+                "paired_intervals": {
+                  "28_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      0.10940059501204438,
+                      0.9692983110086695
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -5.202991026638474,
+                      -0.5692283457731788
+                    ]
+                  }
+                }
+              },
+              "zero_aia_residual": {
+                "delta_rmse_nt": 0.3029844424509065,
+                "relative_rmse_gain_percent": -1.5958301198481406,
+                "paired_intervals": {
+                  "28_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      0.048228457513754465,
+                      0.5066012807412192
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -2.523547134494487,
+                      -0.2844617684703788
+                    ]
+                  }
+                }
+              },
+              "real_aia_residual_minus_zero_aia_residual": {
+                "delta_rmse_nt": 0.22194385077090928,
+                "relative_rmse_gain_percent": -1.150624354792007,
+                "paired_intervals": {
+                  "28_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.08860384643443604,
+                      0.5699571065396611
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -3.1542668311666793,
+                      0.44244842625756653
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "2024": {
+            "n": 2645,
+            "rmse_nt": {
+              "tree": 23.482012353024007,
+              "lag_gru": 23.285113543599415,
+              "real_aia_residual": 23.665835213015075,
+              "zero_aia_residual": 23.49583209848129
+            },
+            "contrasts": {
+              "lag_gru": {
+                "delta_rmse_nt": -0.19689880942459226,
+                "relative_rmse_gain_percent": 0.8385090956620544,
+                "paired_intervals": {
+                  "28_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.4943953287496579,
+                      0.20836452540745581
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -0.9272258573024322,
+                      2.328596658889453
+                    ]
+                  }
+                }
+              },
+              "real_aia_residual": {
+                "delta_rmse_nt": 0.18382285999106784,
+                "relative_rmse_gain_percent": -0.7828241346078402,
+                "paired_intervals": {
+                  "28_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.10749514215518631,
+                      0.44673917311462924
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -2.1458909862254023,
+                      0.4901964693440632
+                    ]
+                  }
+                }
+              },
+              "zero_aia_residual": {
+                "delta_rmse_nt": 0.013819745457283261,
+                "relative_rmse_gain_percent": -0.05885247503287783,
+                "paired_intervals": {
+                  "28_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.2970706257783161,
+                      0.2599648759526659
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -1.126390216028829,
+                      1.5026868446541326
+                    ]
+                  }
+                }
+              },
+              "real_aia_residual_minus_zero_aia_residual": {
+                "delta_rmse_nt": 0.17000311453378458,
+                "relative_rmse_gain_percent": -0.7235458349430957,
+                "paired_intervals": {
+                  "28_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.07468826212412435,
+                      0.47706756807785383
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -2.490751116519225,
+                      0.31778168630292986
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "2025": {
+            "n": 2720,
+            "rmse_nt": {
+              "tree": 18.211140206586567,
+              "lag_gru": 18.085473749665873,
+              "real_aia_residual": 18.4959584881411,
+              "zero_aia_residual": 18.136245990927915
+            },
+            "contrasts": {
+              "lag_gru": {
+                "delta_rmse_nt": -0.125666456920694,
+                "relative_rmse_gain_percent": 0.6900526573028309,
+                "paired_intervals": {
+                  "28_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.524482308588613,
+                      0.22199191689038617
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -1.0806323085138774,
+                      3.1956819606481255
+                    ]
+                  }
+                }
+              },
+              "real_aia_residual": {
+                "delta_rmse_nt": 0.28481828155453215,
+                "relative_rmse_gain_percent": -1.5639783029703924,
+                "paired_intervals": {
+                  "28_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.17926730543290764,
+                      0.737622175753099
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -4.316590520041034,
+                      1.0059777746722236
+                    ]
+                  }
+                }
+              },
+              "zero_aia_residual": {
+                "delta_rmse_nt": -0.07489421565865229,
+                "relative_rmse_gain_percent": 0.41125495059097794,
+                "paired_intervals": {
+                  "28_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.3026252339697798,
+                      0.11293600640304417
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -0.5750914769661009,
+                      1.8034562798427711
+                    ]
+                  }
+                }
+              },
+              "real_aia_residual_minus_zero_aia_residual": {
+                "delta_rmse_nt": 0.35971249721318443,
+                "relative_rmse_gain_percent": -1.9833900433039897,
+                "paired_intervals": {
+                  "28_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      0.05233686930392959,
+                      0.7254645776986047
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -4.269858139536997,
+                      -0.29899219605456306
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "surya_common": {
+        "scored_origin_sha256": "60f53c2d68a7af7af9dab202778bcdbfa74380b8f90f420fe9b6e5663eeff0be",
+        "coverage": {
+          "n": 6058,
+          "by_year": {
+            "2023": 2690,
+            "2024": 2645,
+            "2025": 723
+          },
+          "by_speed_bin_km_s": {
+            ">=550": 535,
+            "400\u2013<550": 2578,
+            "<400": 2945
+          },
+          "carrington_rotations": 32,
+          "associated_dst_episodes": 49
+        },
+        "scores": {
+          "pooled": {
+            "n": 6058,
+            "rmse_nt": {
+              "tree": 20.75782070523471,
+              "surya_plus_scalar_ridge": 21.260608418768868,
+              "matched_train_scalar_ridge": 21.173804461193964
+            },
+            "contrasts": {
+              "surya_plus_scalar_ridge": {
+                "delta_rmse_nt": 0.5027877135341576,
+                "relative_rmse_gain_percent": -2.4221604024519117,
+                "paired_intervals": {
+                  "28_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      0.18266960815244995,
+                      0.8740853790529289
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -4.25608205839699,
+                      -0.937789363264374
+                    ]
+                  }
+                }
+              },
+              "matched_train_scalar_ridge": {
+                "delta_rmse_nt": 0.4159837559592532,
+                "relative_rmse_gain_percent": -2.003985687449128,
+                "paired_intervals": {
+                  "28_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      0.0529939346667896,
+                      0.7958107788358036
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -3.7269023915858353,
+                      -0.27051405358859937
+                    ]
+                  }
+                }
+              },
+              "surya_plus_scalar_ridge_minus_matched_train_scalar_ridge": {
+                "delta_rmse_nt": 0.08680395757490444,
+                "relative_rmse_gain_percent": -0.40995919148112403,
+                "paired_intervals": {
+                  "28_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.0927959885473303,
+                      0.29412823966469454
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -1.5489705538592728,
+                      0.41553120849614905
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "2023": {
+            "n": 2690,
+            "rmse_nt": {
+              "tree": 18.986008515727075,
+              "surya_plus_scalar_ridge": 19.552997474033386,
+              "matched_train_scalar_ridge": 19.35067948715614
+            },
+            "contrasts": {
+              "surya_plus_scalar_ridge": {
+                "delta_rmse_nt": 0.566988958306311,
+                "relative_rmse_gain_percent": -2.986351543225352,
+                "paired_intervals": {
+                  "28_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      0.13927290628611033,
+                      0.9663603229172225
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -5.181458661684041,
+                      -0.7846954234170125
+                    ]
+                  }
+                }
+              },
+              "matched_train_scalar_ridge": {
+                "delta_rmse_nt": 0.3646709714290637,
+                "relative_rmse_gain_percent": -1.9207353200489052,
+                "paired_intervals": {
+                  "28_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.08726197270001092,
+                      0.7617637528922346
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -3.9676550847135617,
+                      0.4562680496253385
+                    ]
+                  }
+                }
+              },
+              "surya_plus_scalar_ridge_minus_matched_train_scalar_ridge": {
+                "delta_rmse_nt": 0.20231798687724734,
+                "relative_rmse_gain_percent": -1.0455342770342213,
+                "paired_intervals": {
+                  "28_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.09551208118949037,
+                      0.505275839401655
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -2.7060680890889954,
+                      0.505295569732731
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "2024": {
+            "n": 2645,
+            "rmse_nt": {
+              "tree": 23.482012353024007,
+              "surya_plus_scalar_ridge": 24.019645492604297,
+              "matched_train_scalar_ridge": 24.0175568943771
+            },
+            "contrasts": {
+              "surya_plus_scalar_ridge": {
+                "delta_rmse_nt": 0.53763313958029,
+                "relative_rmse_gain_percent": -2.289553090670493,
+                "paired_intervals": {
+                  "28_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      0.017516499102534677,
+                      1.2222596690624337
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -5.36835473872522,
+                      -0.09167702427182231
+                    ]
+                  }
+                }
+              },
+              "matched_train_scalar_ridge": {
+                "delta_rmse_nt": 0.5355445413530937,
+                "relative_rmse_gain_percent": -2.280658630537369,
+                "paired_intervals": {
+                  "28_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.07470097709237321,
+                      1.2090902148091287
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -5.104371491352772,
+                      0.372877191711334
+                    ]
+                  }
+                }
+              },
+              "surya_plus_scalar_ridge_minus_matched_train_scalar_ridge": {
+                "delta_rmse_nt": 0.0020885982271963144,
+                "relative_rmse_gain_percent": -0.008696131069374502,
+                "paired_intervals": {
+                  "28_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.2528156067429272,
+                      0.33265621346658514
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -1.73987368682394,
+                      0.9982203747556114
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "2025": {
+            "n": 723,
+            "rmse_nt": {
+              "tree": 15.87415442568977,
+              "surya_plus_scalar_ridge": 15.946069649319606,
+              "matched_train_scalar_ridge": 15.908017515724335
+            },
+            "contrasts": {
+              "surya_plus_scalar_ridge": {
+                "delta_rmse_nt": 0.07191522362983527,
+                "relative_rmse_gain_percent": -0.45303341331650593,
+                "paired_intervals": {
+                  "28_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.6249058653333746,
+                      0.6203258000699459
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -3.991677614593908,
+                      3.3492534721208465
+                    ]
+                  }
+                }
+              },
+              "matched_train_scalar_ridge": {
+                "delta_rmse_nt": 0.03386309003456489,
+                "relative_rmse_gain_percent": -0.21332216587084396,
+                "paired_intervals": {
+                  "28_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.769783506103372,
+                      0.5593567687194292
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -3.5607353842788547,
+                      3.9560462580438047
+                    ]
+                  }
+                }
+              },
+              "surya_plus_scalar_ridge_minus_matched_train_scalar_ridge": {
+                "delta_rmse_nt": 0.03805213359527038,
+                "relative_rmse_gain_percent": -0.23920097873701973,
+                "paired_intervals": {
+                  "28_day_calendar": {
+                    "delta_rmse_ci95_nt": [
+                      -0.12266457983955509,
+                      0.2441105255421797
+                    ],
+                    "relative_gain_ci95_percent": [
+                      -1.184828508586474,
+                      0.8917552676789795
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "coverage_retention": {
+        "origins": {
+          "common_n": 6058,
+          "public_n": 8055,
+          "fraction": 0.7520794537554314
+        },
+        "fast_wind_origins": {
+          "common_n": 535,
+          "public_n": 1110,
+          "fraction": 0.481981981981982
+        },
+        "associated_dst_episodes": {
+          "common_n": 49,
+          "public_n": 70,
+          "fraction": 0.7
+        }
+      },
+      "invalid_cross_support_comparison": {
+        "description": "Illustration comparing different rosters; this is not a model effect estimate.",
+        "public_baseline_rmse_nt": 20.333050630522163,
+        "common_surya_rmse_nt": 21.260608418768868,
+        "apparent_delta_rmse_nt": 0.9275577882467054,
+        "apparent_relative_rmse_change_pct": 4.561823039255786
+      }
+    }
+  }
+}

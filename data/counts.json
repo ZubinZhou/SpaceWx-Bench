@@ -1,0 +1,96 @@
+{
+  "issues": 9257,
+  "forecast_rows": 35597,
+  "per_task_method": [
+    {
+      "task": "c1",
+      "method": "ridge160_flat",
+      "count": 491
+    },
+    {
+      "task": "c1",
+      "method": "ridge160_real",
+      "count": 491
+    },
+    {
+      "task": "c1",
+      "method": "ridge160_zero",
+      "count": 491
+    },
+    {
+      "task": "c1",
+      "method": "surya_plus_scalar_ridge",
+      "count": 346
+    },
+    {
+      "task": "c2",
+      "method": "lag_gru",
+      "count": 8055
+    },
+    {
+      "task": "c2",
+      "method": "real_aia_residual",
+      "count": 8055
+    },
+    {
+      "task": "c2",
+      "method": "surya_plus_scalar_ridge",
+      "count": 6058
+    },
+    {
+      "task": "c2",
+      "method": "zero_aia_residual",
+      "count": 8055
+    },
+    {
+      "task": "c5-psp",
+      "method": "bolt",
+      "count": 268
+    },
+    {
+      "task": "c5-psp",
+      "method": "chronos2",
+      "count": 268
+    },
+    {
+      "task": "c5-psp",
+      "method": "forest",
+      "count": 268
+    },
+    {
+      "task": "c5-psp",
+      "method": "gru",
+      "count": 268
+    },
+    {
+      "task": "c5-psp",
+      "method": "hgb",
+      "count": 268
+    },
+    {
+      "task": "c5-solo",
+      "method": "bolt",
+      "count": 443
+    },
+    {
+      "task": "c5-solo",
+      "method": "chronos2",
+      "count": 443
+    },
+    {
+      "task": "c5-solo",
+      "method": "forest",
+      "count": 443
+    },
+    {
+      "task": "c5-solo",
+      "method": "gru",
+      "count": 443
+    },
+    {
+      "task": "c5-solo",
+      "method": "hgb",
+      "count": 443
+    }
+  ]
+}

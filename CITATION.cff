@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Cite the benchmark release and the data providers listed in SOURCES.md."
+title: "Space Weather Forecast Benchmark"
+type: software
+authors:
+  - name: "AlphaSolar-Bench contributors"
+version: "1.1.0"
+repository-code: "https://github.com/Jokerzhouzhibin/space-weather-forecast-bench"
+license: MIT
+abstract: "A historical forecast benchmark for near-Earth solar wind magnetic-field magnitude, geomagnetic Dst, cross-spacecraft radial wind speed, energetic proton events and CME arrival forecasts. The versioned core software carries the AlphaSolar-Bench identifier."
+keywords:
+  - space weather
+  - historical forecast evaluation
+  - solar wind
+  - geomagnetic activity
+  - solar energetic particles
+  - coronal mass ejections

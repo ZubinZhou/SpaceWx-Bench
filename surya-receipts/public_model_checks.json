@@ -1,0 +1,49 @@
+[
+  {
+    "name": "code/official-source.zip",
+    "proofs": [
+      {
+        "url": "https://codeload.github.com/NASA-IMPACT/Surya/zip/78b827e4c9e01343210d4c896d6e915c0e03003e",
+        "http": 200,
+        "verified": true,
+        "bytes_read": 7201945,
+        "sha256": "625e4c167b6f4d9c6fd2235a5db111e81937251e910457884e0acdce9159dbf5"
+      }
+    ]
+  },
+  {
+    "name": "code/config.yaml",
+    "proofs": [
+      {
+        "url": "https://huggingface.co/nasa-ibm-ai4science/Surya-1.0/resolve/5cc4b5386d5f78fda3896b1389589d4e173bf212/config.yaml",
+        "http": 200,
+        "verified": true,
+        "bytes_read": 680,
+        "sha256": "628c2189aa3e45081852a5265c575c9fbcadac1dbe37796cd7c5e72a882058b9"
+      }
+    ]
+  },
+  {
+    "name": "code/scalers.yaml",
+    "proofs": [
+      {
+        "url": "https://huggingface.co/nasa-ibm-ai4science/Surya-1.0/resolve/5cc4b5386d5f78fda3896b1389589d4e173bf212/scalers.yaml",
+        "http": 200,
+        "verified": true,
+        "bytes_read": 3835,
+        "sha256": "a944e8f1bcdc2e5ed9b30cb53e0525ec40625515d09cc8745647111015b2b487"
+      }
+    ]
+  },
+  {
+    "name": "assets/surya.366m.v1.pt",
+    "proofs": [
+      {
+        "url": "https://huggingface.co/nasa-ibm-ai4science/Surya-1.0/resolve/5cc4b5386d5f78fda3896b1389589d4e173bf212/surya.366m.v1.pt",
+        "http": 206,
+        "verified": true,
+        "range": "bytes 0-0/1800384309"
+      }
+    ]
+  }
+]

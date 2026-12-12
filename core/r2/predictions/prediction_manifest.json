@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "scope": "Study-generated, frozen retrospective model forecasts on the registered public rosters.",
+  "contents": "Finite model forecasts and their issue and target clocks. Verification uses official-source reconstruction.",
+  "units": "nT",
+  "columns": [
+    "issue_utc",
+    "target_utc",
+    "prediction_nt"
+  ],
+  "r2_board_sha256": "8f4df46f8707a41878a8464130e4a7a2146b2ad724ec3cdef35d533b5d8e5540",
+  "public_evaluator_sha256": "702ced7aa04b0088bd7e7081698a95c2e599133fbc952fc80372ba576d6903d7",
+  "tasks": {
+    "c1": {
+      "task": "c1_wind_b72",
+      "lead_hours": 72,
+      "public_roster_n": 491,
+      "public_issue_sha256": "b87e4b8f9d196fc1eeb78be2b09d68a1e059bcfa8687027feb0be27f8c7c4eae",
+      "methods": {
+        "surya_plus_scalar_ridge": {
+          "path": "predictions/c1/surya_plus_scalar_ridge.csv",
+          "n": 346,
+          "sha256": "bf3cd0856a76897b6e38e99527b0e961f2cafec1c61feadfb908cb46c2677f79",
+          "issue_sha256": "aa02700dcb3e5a0fa0579e76c66af4a732519644208675ad9b1eb0b2a5aeed69",
+          "prediction_sha256": "069b8593d7db2d7589f846d85a364161b40eabcc1a59e765d82db6d1b76f8498",
+          "frozen_board": {
+            "array": "inputs/c1_predictions.npz:surya_plus_scalar_ridge",
+            "n": 346,
+            "origin_sha256": "aa02700dcb3e5a0fa0579e76c66af4a732519644208675ad9b1eb0b2a5aeed69",
+            "prediction_sha256": "069b8593d7db2d7589f846d85a364161b40eabcc1a59e765d82db6d1b76f8498",
+            "upstream_registry_source": "surya",
+            "upstream_registry_member": "scores/c1/predictions.npz"
+          },
+          "provenance": {
+            "recipe": "Frozen two-frame Surya 1.0 spatial-mean features, fold-fitted rank-16 PCA and scalar-lag Ridge.",
+            "model": "surya.366m.v1",
+            "model_card": "https://huggingface.co/nasa-ibm-ai4science/Surya-1.0",
+            "model_card_license": "Apache-2.0",
+            "checkpoint_sha256": "7cac7599a371a3a1c61ba133aa192db987fa9efb0ab88a0ccc3119220c498bf1",
+            "fit_plan_sha256": "ea0718e7c4bc084c238b8b78eae7b62330dc7d71dfd533985f56bb9079ac56ec",
+            "feature_plan_sha256": "77c988a960c56b0fd7a61e2fc14ad69f50e48ab591b52e93131fef9e03999a33",
+            "receipt": "AlphaSolar-Surya-paired-scores-20261205.zip"
+          }
+        },
+        "ridge160_real": {
+          "path": "predictions/c1/ridge160_real.csv",
+          "n": 491,
+          "sha256": "03b2e152adc8bc83590fd6d52c568e5acdbfeb2d69847de64a30ccff3cfb122f",
+          "issue_sha256": "b87e4b8f9d196fc1eeb78be2b09d68a1e059bcfa8687027feb0be27f8c7c4eae",
+          "prediction_sha256": "51b8befdc09c80d2d37869e84dbaf74b321449fbc985d721fe621348582dc897",
+          "frozen_board": {
+            "array": "inputs/c1_predictions.npz:ridge160_real",
+            "n": 491,
+            "origin_sha256": "b87e4b8f9d196fc1eeb78be2b09d68a1e059bcfa8687027feb0be27f8c7c4eae",
+            "prediction_sha256": "51b8befdc09c80d2d37869e84dbaf74b321449fbc985d721fe621348582dc897",
+            "upstream_registry_source": "candidate",
+            "upstream_registry_member": "predictions/c1_wind_b72_predictions.npz"
+          },
+          "provenance": {
+            "recipe": "Wind-lag Ridge with frozen real AIA features and the registered fixed Parker configuration.",
+            "seed_frozen_encoder_sha256": [
+              "6224f17d67585e74a3e835b48eb84109200ce6096422c729a21ce6446c7d020a",
+              "2c8211c181cbd67cb387d8c58a45099c637edc855b3826518ba884fcdf9ae10d"
+            ],
+            "receipt": "AlphaSolar-Bench-baseline-replay-20261204.zip and the matched flat-control encoder receipts"
+          }
+        },
+        "ridge160_flat": {
+          "path": "predictions/c1/ridge160_flat.csv",
+          "n": 491,
+          "sha256": "e3eea1d463baecfbf711b2c611d2ec6a915a8805f1632bb516ec4218d7a363f2",
+          "issue_sha256": "b87e4b8f9d196fc1eeb78be2b09d68a1e059bcfa8687027feb0be27f8c7c4eae",
+          "prediction_sha256": "25ad3e50d8067551bb0596b9a4fd4cf243527a12b53da3cf64a50a06396eb0ab",
+          "frozen_board": {
+            "array": "inputs/c1_predictions.npz:ridge160_flat",
+            "n": 491,
+            "origin_sha256": "b87e4b8f9d196fc1eeb78be2b09d68a1e059bcfa8687027feb0be27f8c7c4eae",
+            "prediction_sha256": "25ad3e50d8067551bb0596b9a4fd4cf243527a12b53da3cf64a50a06396eb0ab",
+            "upstream_registry_source": "flat",
+            "upstream_registry_member": "score_predictions.npz"
+          },
+          "provenance": {
+            "recipe": "Matched to the real AIA arm. Fill visible pixels by each frame's normalized disk mean. Average per-issue predictions across the two frozen encoders.",
+            "seed_frozen_encoder_sha256": [
+              "6224f17d67585e74a3e835b48eb84109200ce6096422c729a21ce6446c7d020a",
+              "2c8211c181cbd67cb387d8c58a45099c637edc855b3826518ba884fcdf9ae10d"
+            ],
+            "receipt": "AlphaSolar-C1-mean-flat-control-20261204.zip"
+          }
+        },
+        "ridge160_zero": {
+          "path": "predictions/c1/ridge160_zero.csv",
+          "n": 491,
+          "sha256": "df0d5b54692836ab67528bbe7d79dd4cae3bb0442fb074042a4345660131ea5d",
+          "issue_sha256": "b87e4b8f9d196fc1eeb78be2b09d68a1e059bcfa8687027feb0be27f8c7c4eae",
+          "prediction_sha256": "5db230c9c768d51f6c5e8f1c5ee2bdd645aa36dded3e04f02237e1e010b2c995",
+          "frozen_board": {
+            "array": "inputs/c1_predictions.npz:ridge160_zero",
+            "n": 491,
+            "origin_sha256": "b87e4b8f9d196fc1eeb78be2b09d68a1e059bcfa8687027feb0be27f8c7c4eae",
+            "prediction_sha256": "5db230c9c768d51f6c5e8f1c5ee2bdd645aa36dded3e04f02237e1e010b2c995",
+            "upstream_registry_source": "candidate",
+            "upstream_registry_member": "predictions/c1_wind_b72_predictions.npz"
+          },
+          "provenance": {
+            "recipe": "Registered Wind/AIA Ridge zero-image control.",
+            "receipt": "AlphaSolar-Bench-baseline-replay-20261204.zip"
+          }
+        }
+      }
+    },
+    "c2": {
+      "task": "c2_dst24",
+      "lead_hours": 24,
+      "public_roster_n": 8055,
+      "public_issue_sha256": "ff2f4c14e63b567ae91669d6b1d3fdd8af33cf4ea5382812a50fa4913604d4e6",
+      "methods": {
+        "surya_plus_scalar_ridge": {
+          "path": "predictions/c2/surya_plus_scalar_ridge.csv",
+          "n": 6058,
+          "sha256": "5b59ca44d4072d543f4652c26a9af8224946bddcff27e961abee7ebcf3946d9c",
+          "issue_sha256": "60f53c2d68a7af7af9dab202778bcdbfa74380b8f90f420fe9b6e5663eeff0be",
+          "prediction_sha256": "73a7e6101486457d8ca32d47916ba61979e55b97c01e1d5b7240e19a1c1c9115",
+          "frozen_board": {
+            "array": "inputs/c2_predictions.npz:surya_plus_scalar_ridge",
+            "n": 6058,
+            "origin_sha256": "60f53c2d68a7af7af9dab202778bcdbfa74380b8f90f420fe9b6e5663eeff0be",
+            "prediction_sha256": "73a7e6101486457d8ca32d47916ba61979e55b97c01e1d5b7240e19a1c1c9115",
+            "upstream_registry_source": "surya",
+            "upstream_registry_member": "scores/c2/predictions.npz"
+          },
+          "provenance": {
+            "recipe": "Frozen two-frame Surya 1.0 spatial-mean features, fold-fitted rank-16 PCA and scalar-lag Ridge.",
+            "model": "surya.366m.v1",
+            "model_card": "https://huggingface.co/nasa-ibm-ai4science/Surya-1.0",
+            "model_card_license": "Apache-2.0",
+            "checkpoint_sha256": "7cac7599a371a3a1c61ba133aa192db987fa9efb0ab88a0ccc3119220c498bf1",
+            "fit_plan_sha256": "ea0718e7c4bc084c238b8b78eae7b62330dc7d71dfd533985f56bb9079ac56ec",
+            "feature_plan_sha256": "77c988a960c56b0fd7a61e2fc14ad69f50e48ab591b52e93131fef9e03999a33",
+            "receipt": "AlphaSolar-Surya-paired-scores-20261205.zip"
+          }
+        },
+        "lag_gru": {
+          "path": "predictions/c2/lag_gru.csv",
+          "n": 8055,
+          "sha256": "1799d050fa4737c74c5dabe8d3719abd55346469e630bf7df12eb478448047ef",
+          "issue_sha256": "ff2f4c14e63b567ae91669d6b1d3fdd8af33cf4ea5382812a50fa4913604d4e6",
+          "prediction_sha256": "b17757db3813900ec494ae7813165c3f8ccf9ec3cbf770fc00f3f85ccac09a08",
+          "frozen_board": {
+            "array": "inputs/c2_predictions.npz:lag_gru",
+            "n": 10066,
+            "origin_sha256": "e33d088faaa4f0ea60bab2410237ffd040ebfacc985e839727a0cb78312bc0db",
+            "prediction_sha256": "fe0db23b33a6ed8a32faf7d5bb01506a08939655d3291aa9fce62bb63c8f3157",
+            "upstream_registry_source": "second",
+            "upstream_registry_member": "gru_c2_predictions.npz"
+          },
+          "provenance": {
+            "recipe": "Lightweight scalar-lag GRU. Average seed 0 and seed 1 predictions per issue.",
+            "history_hours": 24,
+            "newest_input_lag_hours": 2,
+            "hidden_size": 24,
+            "parameters": 2257,
+            "training_steps_per_fold": 400,
+            "batch_size": 512,
+            "receipt": "AlphaSolar-Bench-model-comparison-round2-20261204.zip"
+          }
+        },
+        "real_aia_residual": {
+          "path": "predictions/c2/real_aia_residual.csv",
+          "n": 8055,
+          "sha256": "62abf80d7ab8bcb88e6ddd0b78222cc6c8bc16e0edfc41eb116bedf3a80b846c",
+          "issue_sha256": "ff2f4c14e63b567ae91669d6b1d3fdd8af33cf4ea5382812a50fa4913604d4e6",
+          "prediction_sha256": "6f27d083eb53bf692f9499984dc1cc34eb30f2043a51da9f46d7571f80b33600",
+          "frozen_board": {
+            "array": "inputs/c2_predictions.npz:real_aia_residual",
+            "n": 10066,
+            "origin_sha256": "e33d088faaa4f0ea60bab2410237ffd040ebfacc985e839727a0cb78312bc0db",
+            "prediction_sha256": "e8725cf2719edcca8f64dd3a3c1d718524537afdb1e59c119a358c67a839d7c7",
+            "upstream_registry_source": "candidate",
+            "upstream_registry_member": "predictions/c2_dst24_predictions.npz"
+          },
+          "provenance": {
+            "recipe": "Dense HistGBDT reference plus fold-fitted Ridge residual readout with registered real AIA features.",
+            "receipt": "AlphaSolar-Bench-baseline-replay-20261204.zip"
+          }
+        },
+        "zero_aia_residual": {
+          "path": "predictions/c2/zero_aia_residual.csv",
+          "n": 8055,
+          "sha256": "f20c8594f0ce8ef2bce7ab84512c41c249e69d6a33363575506b09c9e59eae8b",
+          "issue_sha256": "ff2f4c14e63b567ae91669d6b1d3fdd8af33cf4ea5382812a50fa4913604d4e6",
+          "prediction_sha256": "1a1790040335fc32f2df9d759154565b96eadc1396e41d43c480fde683eac48d",
+          "frozen_board": {
+            "array": "inputs/c2_predictions.npz:zero_aia_residual",
+            "n": 10066,
+            "origin_sha256": "e33d088faaa4f0ea60bab2410237ffd040ebfacc985e839727a0cb78312bc0db",
+            "prediction_sha256": "30d3c9e7dded7111a914d6129f2353f62eb4379ed3b3841b2448327dab03ee8a",
+            "upstream_registry_source": "candidate",
+            "upstream_registry_member": "predictions/c2_dst24_predictions.npz"
+          },
+          "provenance": {
+            "recipe": "Dense HistGBDT reference plus matched Ridge residual readout with image stream zeroed.",
+            "receipt": "AlphaSolar-Bench-baseline-replay-20261204.zip"
+          }
+        }
+      }
+    }
+  }
+}

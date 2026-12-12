@@ -1,0 +1,95 @@
+{
+  "task": "c2_dst24",
+  "lead_hours": 24,
+  "baseline": "tree",
+  "interpretation": "public historical archive replay",
+  "r2_n": 10066,
+  "scope_n": 8055,
+  "n": 8055,
+  "coverage": {
+    "by_issue_year": {
+      "2023": 2690,
+      "2024": 2645,
+      "2025": 2720
+    },
+    "by_issue_speed_km_s": {
+      ">=550": 1110,
+      "400\u2013<550": 3638,
+      "<400": 3307
+    },
+    "carrington_rotations": 42,
+    "dst_episodes_at_target": 70
+  },
+  "folds": {
+    "2023": {
+      "r2_test_n": 2690,
+      "test_n": 2690,
+      "r2_fit_n": 73606,
+      "fit_n": 73606,
+      "fit_issue_sha256": "59ae6fc3559961d64f27d51c7757441cd0795a43fe06d5e6feb90c014f0c3e92",
+      "rmse_nt": 18.98600851572708
+    },
+    "2024": {
+      "r2_test_n": 2645,
+      "test_n": 2645,
+      "r2_fit_n": 81653,
+      "fit_n": 81653,
+      "fit_issue_sha256": "df9156ca2fa1cda64032bb1e0cf1bb71936dd750a681c157cb1a0c27ec1a89e2",
+      "rmse_nt": 23.48201235302399
+    },
+    "2025": {
+      "r2_test_n": 2728,
+      "test_n": 2720,
+      "r2_fit_n": 89553,
+      "fit_n": 89553,
+      "fit_issue_sha256": "54473b7a5493cf8e08294164b12989d66b58aee02c8c77f959d14d4efdd755ac",
+      "rmse_nt": 18.21114020658656
+    },
+    "2026": {
+      "r2_test_n": 2003,
+      "test_n": 0,
+      "r2_fit_n": 97777,
+      "fit_n": 0,
+      "fit_issue_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rmse_nt": null
+    }
+  },
+  "rmse_nt": 20.333050630522116,
+  "sources": {
+    "exact_omni_years": [
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "lagged_features": [
+      "dst__dst",
+      "omni__plasma_speed",
+      "omni__proton_density",
+      "omni__bz_gsm",
+      "omni__field_mag_avg"
+    ],
+    "gfz_model_input": false
+  },
+  "issue_sha256": "ff2f4c14e63b567ae91669d6b1d3fdd8af33cf4ea5382812a50fa4913604d4e6",
+  "target_sha256": "d85a6e1c35941ee939f6404505a0dd6c8bbb15d948f171cf1f848b0d49957783",
+  "prediction_sha256": "263caca7ac424e0fb4daed5a04eec4c868dec349b6d60cd6e0e303272c5ef633",
+  "parent_r2_on_same_origins": {
+    "target_values_differ": 0,
+    "predictions_differ": 0,
+    "forecast_max_absolute_difference_nt": 0.0,
+    "rmse_against_rebuilt_truth_nt": 20.333050630522116
+  }
+}

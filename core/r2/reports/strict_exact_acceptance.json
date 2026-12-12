@@ -1,0 +1,27 @@
+{
+  "candidate_sha256": "da79ac169a395ce5defe3594f289ef717de41c7a10705e21c455cb0925962ac2",
+  "started_utc": "2026-12-05T07:58:58.621145+00:00",
+  "status": "blocked_before_scoring",
+  "tasks": {
+    "c1": {
+      "python": [
+        3,
+        9,
+        2
+      ]
+    },
+    "c2": {
+      "python": [
+        3,
+        11,
+        14
+      ]
+    }
+  },
+  "input_counts": {
+    "input_1": 235,
+    "missing_exact_version": 2
+  },
+  "rejected_versions": [],
+  "finished_utc": "2026-12-05T07:59:01.832756+00:00"
+}

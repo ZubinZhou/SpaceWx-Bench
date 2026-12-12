@@ -1,0 +1,72 @@
+{
+  "task": "c1_wind_b72",
+  "lead_hours": 72,
+  "baseline": "ridge96",
+  "interpretation": "public historical archive replay",
+  "r2_n": 491,
+  "scope_n": 491,
+  "n": 491,
+  "coverage": {
+    "by_issue_year": {
+      "2023": 154,
+      "2024": 154,
+      "2025": 76,
+      "2026": 107
+    },
+    "by_issue_speed_km_s": {
+      ">=550": 65,
+      "400\u2013<550": 225,
+      "<400": 201
+    },
+    "carrington_rotations": 45,
+    "dst_episodes_at_target": 31
+  },
+  "folds": {
+    "2023": {
+      "r2_test_n": 154,
+      "test_n": 154,
+      "r2_fit_n": 1428,
+      "fit_n": 1428,
+      "fit_issue_sha256": "5d188defef0422ee446c61769293d51948bcbf581d87279541e2975d164a92e5",
+      "rmse_nt": 3.5055698901776493
+    },
+    "2024": {
+      "r2_test_n": 154,
+      "test_n": 154,
+      "r2_fit_n": 1579,
+      "fit_n": 1579,
+      "fit_issue_sha256": "712095d8e533bcdb75e4f9f204f655929dae0c2a129c5716bffaa4c379c8f295",
+      "rmse_nt": 4.497680635470764
+    },
+    "2025": {
+      "r2_test_n": 76,
+      "test_n": 76,
+      "r2_fit_n": 1734,
+      "fit_n": 1734,
+      "fit_issue_sha256": "32ee07e5763a0f2741d329db3132b4f16b27c9523125f06412c3855d2c4f992d",
+      "rmse_nt": 4.322824581354411
+    },
+    "2026": {
+      "r2_test_n": 107,
+      "test_n": 107,
+      "r2_fit_n": 1824,
+      "fit_n": 1824,
+      "fit_issue_sha256": "931d264c57144f9bee74a01a4449dced3e561151bb1693971a3d4fc5c8040b4f",
+      "rmse_nt": 6.329384895197428
+    }
+  },
+  "rmse_nt": 4.671387133361546,
+  "sources": {
+    "exact_files": 219,
+    "missing_exact_files": []
+  },
+  "issue_sha256": "b87e4b8f9d196fc1eeb78be2b09d68a1e059bcfa8687027feb0be27f8c7c4eae",
+  "target_sha256": "1244f68bca607b19819e6b6ecbe2a6527ac8e5040bb44ad2ef44f7c3abce87a8",
+  "prediction_sha256": "21c75467aeca5c168708460390eb0e66cdd0e9076aa3526669d1df5b099e7f7e",
+  "parent_r2_on_same_origins": {
+    "target_values_differ": 0,
+    "predictions_differ": 0,
+    "forecast_max_absolute_difference_nt": 0.0,
+    "rmse_against_rebuilt_truth_nt": 4.671387133361546
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "status": "verified",
+  "unpacked_candidate_sha256": "28258fb4a14bde07b3e618ac0f3331ba0b9bc9289414d0af652d0d660fae65a4",
+  "environment": "Fresh isolated Python 3.9 and 3.11 on x64 Windows. Installed pinned public wheels offline.",
+  "data_inputs": "235 previously downloaded exact public source files. Every input was re-hashed by the rebuild.",
+  "public_download_receipt_sha256": "9b60945cc9f6992c57a1724e3029ca1b2a196d4fafc257cb34174451b3e618a7",
+  "tasks": {
+    "c1": {
+      "full_n": 491,
+      "external_demo": {
+        "n": 491,
+        "rmse_nt": {
+          "submission": 5.356742851398849,
+          "baseline": 4.671387133361547
+        },
+        "contrasts": {
+          "submission_minus_baseline": {
+            "delta_rmse_nt": 0.685355718037302,
+            "relative_rmse_gain_percent": -14.671353464642479,
+            "paired_intervals": {
+              "14_origin": {
+                "delta_rmse_ci95_nt": [
+                  0.17639517634806107,
+                  1.414426388597762
+                ],
+                "relative_gain_ci95_percent": [
+                  -37.10796989992937,
+                  -3.189563917951026
+                ]
+              },
+              "27_day_calendar": {
+                "delta_rmse_ci95_nt": [
+                  0.17618283313740032,
+                  1.427892472631431
+                ],
+                "relative_gain_ci95_percent": [
+                  -38.47046392605543,
+                  -3.190324797423542
+                ]
+              }
+            }
+          }
+        },
+        "occupied_calendar_blocks": 45,
+        "interval_status": "computed"
+      },
+      "public_coverage": {
+        "n": 491,
+        "by_issue_year": {
+          "2023": 154,
+          "2024": 154,
+          "2025": 76,
+          "2026": 107
+        },
+        "by_issue_speed_km_s": {
+          ">=550": 65,
+          "400–<550": 225,
+          "<400": 201
+        },
+        "carrington_rotations": 45,
+        "associated_dst_episodes": 31
+      },
+      "reversed_row_order_parity": true,
+      "one_row_paired_baseline_parity": true,
+      "negative_cases": {
+        "duplicate": {
+          "exit": 2,
+          "reason": "duplicate issue"
+        },
+        "wrong_horizon": {
+          "exit": 2,
+          "reason": "verifying hour differs"
+        },
+        "non_utc": {
+          "exit": 2,
+          "reason": "unregistered UTC issue"
+        },
+        "nonfinite": {
+          "exit": 2,
+          "reason": "prediction_nt must be finite"
+        },
+        "empty": {
+          "exit": 2,
+          "reason": "CSV contains no registered predictions"
+        },
+        "missing_when_full_required": {
+          "exit": 2,
+          "reason": "Full coverage requested"
+        },
+        "reference_tampered": {
+          "exit": 2,
+          "reason": "Registered prediction checksum differs"
+        }
+      }
+    },
+    "c2": {
+      "full_n": 8055,
+      "external_demo": {
+        "n": 8055,
+        "rmse_nt": {
+          "submission": 26.4746990601112,
+          "baseline": 20.333050630522163
+        },
+        "contrasts": {
+          "submission_minus_baseline": {
+            "delta_rmse_nt": 6.141648429589036,
+            "relative_rmse_gain_percent": -30.20524829840212,
+            "paired_intervals": {
+              "28_day_calendar": {
+                "delta_rmse_ci95_nt": [
+                  4.552921241246563,
+                  7.892097361684034
+                ],
+                "relative_gain_ci95_percent": [
+                  -38.94568317874307,
+                  -23.876181548207246
+                ]
+              }
+            }
+          }
+        },
+        "occupied_calendar_blocks": 41,
+        "interval_status": "computed"
+      },
+      "public_coverage": {
+        "n": 8055,
+        "by_issue_year": {
+          "2023": 2690,
+          "2024": 2645,
+          "2025": 2720
+        },
+        "by_issue_speed_km_s": {
+          ">=550": 1110,
+          "400–<550": 3638,
+          "<400": 3307
+        },
+        "carrington_rotations": 42,
+        "associated_dst_episodes": 70
+      },
+      "reversed_row_order_parity": true,
+      "one_row_paired_baseline_parity": true,
+      "negative_cases": {
+        "duplicate": {
+          "exit": 2,
+          "reason": "duplicate issue"
+        },
+        "wrong_horizon": {
+          "exit": 2,
+          "reason": "verifying hour differs"
+        },
+        "non_utc": {
+          "exit": 2,
+          "reason": "unregistered UTC issue"
+        },
+        "nonfinite": {
+          "exit": 2,
+          "reason": "prediction_nt must be finite"
+        },
+        "empty": {
+          "exit": 2,
+          "reason": "CSV contains no registered predictions"
+        },
+        "outside_public_subset": {
+          "exit": 2,
+          "reason": "unregistered UTC issue"
+        },
+        "missing_when_full_required": {
+          "exit": 2,
+          "reason": "Full coverage requested"
+        },
+        "reference_tampered": {
+          "exit": 2,
+          "reason": "Registered prediction checksum differs"
+        }
+      }
+    }
+  }
+}

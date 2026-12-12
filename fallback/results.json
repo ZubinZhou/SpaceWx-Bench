@@ -1,0 +1,58 @@
+[
+  {
+    "surya_n": 346,
+    "fallback_n": 145,
+    "mse_delta_full": 0.3037575678357989,
+    "mse_delta_available": 0.4310548144721925,
+    "source_sha256": "bf3cd0856a76897b6e38e99527b0e961f2cafec1c61feadfb908cb46c2677f79",
+    "version": "1.1.0",
+    "task": "c1",
+    "lead_hours": 72,
+    "units": "nT",
+    "weighting": "issue",
+    "eligible": 491,
+    "submitted": 491,
+    "scorable": 491,
+    "matched": 491,
+    "coverage": 1.0,
+    "rmse": 4.703787337621845,
+    "baseline": "ridge96",
+    "matched_reference": 4.671387133361547,
+    "delta": 0.03240020426029844,
+    "ci95": [
+      -0.07784874156200135,
+      0.14286860485155
+    ],
+    "group": "27_day_calendar",
+    "groups": 45,
+    "paired_issues_sha256": "b87e4b8f9d196fc1eeb78be2b09d68a1e059bcfa8687027feb0be27f8c7c4eae"
+  },
+  {
+    "surya_n": 6058,
+    "fallback_n": 1997,
+    "mse_delta_full": 15.888693696815892,
+    "mse_delta_available": 21.12634990555433,
+    "source_sha256": "5b59ca44d4072d543f4652c26a9af8224946bddcff27e961abee7ebcf3946d9c",
+    "version": "1.1.0",
+    "task": "c2",
+    "lead_hours": 24,
+    "units": "nT",
+    "weighting": "issue",
+    "eligible": 8055,
+    "submitted": 8055,
+    "scorable": 8055,
+    "matched": 8055,
+    "coverage": 1.0,
+    "rmse": 20.720078224760485,
+    "baseline": "tree",
+    "matched_reference": 20.333050630522163,
+    "delta": 0.38702759423832234,
+    "ci95": [
+      0.13640907245687642,
+      0.6705216429365937
+    ],
+    "group": "28_day_calendar",
+    "groups": 41,
+    "paired_issues_sha256": "ff2f4c14e63b567ae91669d6b1d3fdd8af33cf4ea5382812a50fa4913604d4e6"
+  }
+]
