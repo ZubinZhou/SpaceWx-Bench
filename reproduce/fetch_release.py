@@ -1,4 +1,4 @@
-"""Fetch or verify an immutable Space Weather Forecast Benchmark archive."""
+"""Fetch or verify an immutable SpaceWx-Bench archive."""
 
 import argparse
 from hashlib import sha256
@@ -12,7 +12,7 @@ from zipfile import ZipFile
 
 
 REGISTRY = Path(__file__).resolve().parents[1] / "ARTIFACTS.json"
-PUBLIC_PREFIX = "https://raw.githubusercontent.com/Jokerzhouzhibin/Space-Weather-Forecast-Bench"
+PUBLIC_PREFIX = "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench"
 
 
 def digest(path):

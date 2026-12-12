@@ -12,7 +12,7 @@ python -m pip install -r examples/c5-solo/requirements.txt
 python -B examples/c5-solo/onboard.py --kit .replay/artifacts/AlphaSolar-Bench-v1.1.0.zip --run .replay/solar-orbiter-run
 ```
 
-The runner verifies the ZIP, then uses the release's C5 downloader to validate 14 annual files and two ephemeris vector tables. When the registered source files are already available, add `--cache DIRECTORY` to reuse them with the same checks. The provider filenames and digests are in `c5/core/results/receipts.json` inside the ZIP. [Release and observation credits](https://github.com/Jokerzhouzhibin/Space-Weather-Forecast-Bench/tree/a97dd4cff3f97086f24f1f705c979948cc85e176)
+The runner verifies the ZIP, then uses the release's C5 downloader to validate 14 annual files and two ephemeris vector tables. When the registered source files are already available, add `--cache DIRECTORY` to reuse them with the same checks. The provider filenames and digests are in `c5/core/results/receipts.json` inside the ZIP. [Release and observation credits](https://github.com/ZubinZhou/SpaceWx-Bench/tree/a97dd4cff3f97086f24f1f705c979948cc85e176)
 
 `median.csv` and `median-complete-history.csv` contain newly generated predictions in the three-column submission format. They are written before the scoring panel is rebuilt. `score.json` and `score-complete-history.json` contain the four counts, the orbit-weighted RMSE, the matched PSP-trained autoregressive reference, and a 95% interval from paired orbit resampling. The partial submission still uses the full eligible denominator, while the reference RMSE uses its matched issues. `receipt.json` records versions and output digests. If a stage fails, consult its `.log` file and use a fresh output directory after resolving the cause.
 
@@ -31,4 +31,4 @@ Replace the example's prediction rule with your own and write `issue_utc,target_
 python -B .replay/solar-orbiter-run/kit/benchmark.py score --task c5-solo --run .replay/solar-orbiter-run --csv my-forecasts.csv --out .replay/my-score.json
 ```
 
-Report all four counts with any error difference. The methods may have different matched issues when you compare separate `--partial` submissions. [Scoring contract](https://github.com/Jokerzhouzhibin/Space-Weather-Forecast-Bench/blob/3236245f4a8993cec14ebafa350dd997f4122d08/core/README.md)
+Report all four counts with any error difference. The methods may have different matched issues when you compare separate `--partial` submissions. [Scoring contract](https://github.com/ZubinZhou/SpaceWx-Bench/blob/3236245f4a8993cec14ebafa350dd997f4122d08/core/README.md)

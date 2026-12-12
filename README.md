@@ -1,10 +1,10 @@
-# SpaceWxVerify
+# SpaceWx-Bench
 
 **A benchmark for space weather forecasts under unequal coverage.**
 
 Evaluate historical space-weather forecasts on the same issue and target times. The benchmark measures accuracy on shared cases and tracks how often forecasts are issued, how often outcomes can be verified, and how a fixed fallback performs across the full roster.
 
-[Datasets](#datasets) · [Quick start](#quick-start) · [Reproduce the evaluation](#reproduce-the-registered-evaluation) · [Full materials](https://github.com/Jokerzhouzhibin/Space-Weather-Forecast-Bench/blob/full-materials/MATERIALS.md)
+[Datasets](#datasets) · [Quick start](#quick-start) · [Reproduce the evaluation](#reproduce-the-registered-evaluation) · [Full materials](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/MATERIALS.md)
 
 ![Three observed data streams showing an SDO/AIA 193 Å solar image, the May 2024 Kyoto Dst storm profile, and September 2025 radial solar-wind speeds from Solar Orbiter and Parker Solar Probe.](docs/assets/benchmark-observations.png)
 
@@ -71,7 +71,7 @@ In the independent MagNet replay, the strict-input forecaster appeared to reduce
 | [`examples/`](examples/) | A complete forecast submission from public observations |
 | [`experiments/`](experiments/) | Coverage masks, fallback, spatial controls, missing verification and the MagNet replay |
 
-The [full-materials branch](https://github.com/Jokerzhouzhibin/Space-Weather-Forecast-Bench/blob/full-materials/MATERIALS.md) holds the benchmark archives and supporting material. The [v1.1.0 release](https://github.com/Jokerzhouzhibin/Space-Weather-Forecast-Bench/tree/v1.1.0) remains available for exact replay. Released packages are pinned by commit and SHA-256 in [`ARTIFACTS.json`](ARTIFACTS.json).
+The [full-materials branch](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/MATERIALS.md) holds the benchmark archives and supporting material. The [v1.1.0 release](https://github.com/ZubinZhou/SpaceWx-Bench/tree/v1.1.0) remains available for exact replay. Released packages are pinned by commit and SHA-256 in [`ARTIFACTS.json`](ARTIFACTS.json).
 
 ## Citation and data terms
 
