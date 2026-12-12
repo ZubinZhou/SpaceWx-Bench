@@ -68,7 +68,14 @@ The scores are saved to `.replay/run/replay/main.csv`. [Replay guide](reproduce/
 
 - **D1, missing forecasts.** The frozen Surya readout appeared to lower RMSE by **13.6%** when compared with a Wind-only reference scored over all 491 issues. On the 346 shared issues, its RMSE was **0.054 nT higher**, with a paired interval spanning zero. The reference's own RMSE fell from 4.671 to 3.984 nT on those dates. [Coverage audit](experiments/c1-spatial-control/coverage/README.md)
 - **D2, a fixed fallback.** Using the Surya readout where it issued and the scalar tree on the remaining issues increased RMSE by **0.387 nT** compared with using the tree on all 8,055 issues. [Fallback results](experiments/scalar-fallback/README.md)
-- **D3, missing verifying observations.** Both methods have forecasts for all 711 eligible issues. Only 605 have verifying speeds. A source-trained autoregression beat Chronos-2 on those measured cases in both transfer directions. The ranking extends to all issues if the missing speeds lie within the source-training ranges. Under the wider registered bounds of 125 to 1,000 km/s, either method could rank first. [Missing-observation analysis](experiments/c5-missing-truth/README.md)
+- **D3, missing verifying observations.** At the registered 24-hour lead, both methods have forecasts for all 711 eligible issues. Only 605 have verifying speeds. A source-trained autoregression beat Chronos-2 on those measured cases in both transfer directions. The ranking extends to all issues if the missing speeds lie within the source-training ranges. Under the wider registered bounds of 125 to 1,000 km/s, either method could rank first. [Missing-observation analysis](experiments/c5-missing-truth/README.md)
+
+### Research follow-up
+
+- **Operational Ap forecasts.** An independent 2010–2022 replay compares Australian ASWFC and NOAA daily Ap forecasts against definitive GFZ observations. At midnight the comparisons favor ASWFC under all three scoring rules. At 23:45 UTC the apparent advantage of **0.687 Ap units** falls to **0.203** on common days and **0.163** with fixed fallback, with both adjusted intervals spanning zero. Equal-count omission controls quantify how the retained dates affected the reference error.
+- **D3 across lead times.** Sharing one unknown value among forecasts of the same spacecraft and target hour narrows the 24/48/72 h joint error-difference bounds by **14.3%** on the original PSP cohort, **15.5%** on Solar Orbiter, and **7.7%** on the two additional PSP orbits. All three bounds still include zero under the registered quality-control range.
+
+[Research draft, Overleaf source and offline score replays](https://github.com/ZubinZhou/SpaceWx-Bench/tree/ab5c51613697aa0900ef33b42e2c4ef739dcb74a/companions/coverage-followup)
 
 ## Related benchmarks
 
