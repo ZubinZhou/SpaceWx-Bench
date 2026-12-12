@@ -1,4 +1,6 @@
-# Space Weather Forecast Benchmark
+# SpaceWxVerify
+
+**A benchmark for space weather forecasts under unequal coverage.**
 
 Evaluate historical space-weather forecasts on the same issue and target times. The benchmark measures accuracy on shared cases and tracks how often forecasts are issued, how often outcomes can be verified, and how a fixed fallback performs across the full roster.
 
@@ -10,20 +12,22 @@ Evaluate historical space-weather forecasts on the same issue and target times. 
 
 ## Datasets
 
-| Task | Forecast target | Lead | Eligible issues | Verifiable targets | Main archive streams |
-| --- | --- | ---: | ---: | ---: | --- |
-| **C1** | Magnetic-field magnitude at Wind (nT) | 72 h | 491 | 491 | Wind magnetic field and plasma, SDO/AIA imagery |
-| **C2** | Kyoto Dst (nT) | 24 h | 8,055 | 8,055 | OMNI2 solar wind and Kyoto Dst, SDO/AIA imagery |
-| **C5 Solar Orbiter** | Local radial proton speed (km/s) | 24 h | 443 | 381 | COHOWeb and JPL Horizons. Train on Parker Solar Probe, test on 6 Solar Orbiter orbits |
-| **C5 Parker Solar Probe** | Local radial proton speed (km/s) | 24 h | 268 | 224 | COHOWeb and JPL Horizons. Train on Solar Orbiter, test on 11 Parker Solar Probe orbits |
+| Task | Data type | Target | Lead | Eligible | Observed | Test groups |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| **C1** | Image + time series | Wind magnetic magnitude (nT) | 72 h | 491 | 491 | 4 year folds |
+| **C2** | Image + time series | Kyoto Dst (nT) | 24 h | 8,055 | 8,055 | 3 year folds |
+| **C5 PSP → Solar Orbiter** | Time series | Radial proton speed (km/s) | 24 h | 443 | 381 | 6 orbits |
+| **C5 Solar Orbiter → PSP** | Time series | Radial proton speed (km/s) | 24 h | 268 | 224 | 11 orbits |
 
-The table uses the public evaluation rosters. C2 has 10,066 eligible cases in the full historical roster. Each evaluation reports issued forecasts and paired cases separately.
+Observed counts forecast issues with verification labels. Images are optional in C1 and C2. The C2 public roster is shown here, and the full historical roster has 10,066 eligible issues. C5 arrows go from training to test spacecraft.
 
-| Additional study | Target and cohort |
-| --- | --- |
-| **C3 proton onset** | GOES proton onset on the next UTC day. 830 labeled days, with 616 eligible after 72 quiet hours and 21 strict onsets |
-| **C4 shock arrival** | Near-Earth shock arrival time. 58 confirmed single-source shocks and 39 timing pairs, including 16 qualifying updates |
-| **MagNet independent check** | One-hour Dst forecasts. 25,266 issues with observations across 39 blocks, with 20,526 strict forecasts paired to the reference |
+| Additional study | Data type | Target | Evaluation counts |
+| --- | --- | --- | --- |
+| **C3 event extension** | Time series + event labels | Next-day GOES proton onset | 830 labeled days · 616 eligible · 21 strict onsets |
+| **C4 event extension** | Event records | Near-Earth shock arrival | 58 shocks · 39 timing pairs · 16 qualifying updates |
+| **MagNet external check** | Time series | 1 h Dst | 25,266 observed · 20,526 paired · 39 blocks |
+
+C3 requires 72 quiet hours. C4 includes confirmed single-source shocks. [Dataset sources and credits](SOURCES.md)
 
 ## Quick start
 
