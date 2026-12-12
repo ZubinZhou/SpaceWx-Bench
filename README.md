@@ -2,15 +2,19 @@
 
 **A benchmark for space weather forecasts under unequal coverage.**
 
-Evaluate historical space-weather forecasts on the same issue and target times. The benchmark measures accuracy on shared cases and tracks how often forecasts are issued, how often outcomes can be verified, and how a fixed fallback performs across the full roster.
+The three core tasks forecast near-Earth solar-wind magnetic-field magnitude (C1), geomagnetic Dst (C2), and local solar-wind speed across spacecraft (C5). Two separately scored event extensions cover next-day solar energetic proton onsets (C3) and the arrival of CME-driven shocks near Earth (C4).
 
-[Datasets](#datasets) · [Quick start](#quick-start) · [Reproduce the evaluation](#reproduce-the-registered-evaluation) · [Full materials](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/MATERIALS.md)
+A forecast can be missing, or it can exist while the verifying observation is missing. The benchmark records both kinds of coverage on a fixed list of eligible forecast times and compares methods on the same issue and target times. When every eligible issue has an observation, a fixed fallback lets us score the whole list even if a model skips some issues. Where observations are missing, sensitivity bounds show how the unknown outcomes could affect the ranking.
+
+[Datasets](#datasets) · [Findings](#what-coverage-changes) · [Related benchmarks](#related-benchmarks) · [Quick start](#quick-start) · [Reproduce the evaluation](#reproduce-the-registered-evaluation) · [Full materials](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/MATERIALS.md)
 
 ![Three observed data streams showing an SDO/AIA 193 Å solar image, the May 2024 Kyoto Dst storm profile, and September 2025 radial solar-wind speeds from Solar Orbiter and Parker Solar Probe.](docs/assets/benchmark-observations.png)
 
 *Examples of real observations. The panels use separate historical periods. Gaps in the spacecraft traces are missing or filtered measurements.* [Figure sources and credits](docs/assets/benchmark-observations.md)
 
 ## Datasets
+
+### Continuous core tasks
 
 | Task | Data type | Target | Lead | Eligible | Observed | Test groups |
 | --- | --- | --- | ---: | ---: | ---: | --- |
@@ -21,11 +25,12 @@ Evaluate historical space-weather forecasts on the same issue and target times. 
 
 Observed counts forecast issues with verification labels. Images are optional in C1 and C2. The C2 public roster is shown here, and the full historical roster has 10,066 eligible issues. C5 arrows go from training to test spacecraft.
 
-| Additional study | Data type | Target | Evaluation counts |
+### Separately scored event extensions
+
+| Extension | Data type | Target | Evaluation counts |
 | --- | --- | --- | --- |
 | **C3 event extension** | Time series + event labels | Next-day GOES proton onset | 830 labeled days · 616 eligible · 21 strict onsets |
 | **C4 event extension** | Event records | Near-Earth shock arrival | 58 shocks · 39 timing pairs · 16 qualifying updates |
-| **MagNet external check** | Time series | 1 h Dst | 25,266 observed · 20,526 paired · 39 blocks |
 
 C3 requires 72 quiet hours. C4 includes confirmed single-source shocks. [Dataset sources and credits](SOURCES.md)
 
@@ -58,9 +63,17 @@ PY39 -B reproduce/public_reproduce.py --kit .replay/artifacts/AlphaSolar-Bench-v
 
 The scores are saved to `.replay/run/replay/main.csv`. [Replay guide](reproduce/README.md) · [Submission contract](benchmark/README.md) · [Artifact registry](ARTIFACTS.json)
 
-## Why compare forecasts on shared issues?
+## What coverage changes
 
-In the independent MagNet replay, the strict-input forecaster appeared to reduce RMSE by 1.149 nT when compared with a reference scored on every issue. On the 20,526 shared issues, its RMSE was 0.377 nT higher and the interval crossed zero. The reference RMSE fell by 1.526 nT on the shared roster. Reporting matched error and full-roster fallback separately makes that coverage effect visible. [MagNet protocol and results](experiments/magnet/README.md)
+- **C1, missing forecasts.** The frozen Surya readout appeared to lower RMSE by **13.6%** when compared with a Wind-only reference scored over all 491 issues. On the 346 shared issues, its RMSE was **0.054 nT higher**, with a paired interval spanning zero. The reference's own RMSE fell from 4.671 to 3.984 nT on those dates. [Coverage audit](experiments/c1-spatial-control/coverage/README.md)
+- **C2, a fixed fallback.** Using the Surya readout where it issued and the scalar tree on the remaining issues increased RMSE by **0.387 nT** compared with using the tree on all 8,055 issues. [Fallback results](experiments/scalar-fallback/README.md)
+- **C5, missing verifying observations.** Both methods have forecasts for all 711 eligible issues. Only 605 have verifying speeds. A source-trained autoregression beat Chronos-2 on those measured cases in both transfer directions. The ranking extends to all issues if the missing speeds lie within the source-training ranges. Under the wider registered bounds of 125 to 1,000 km/s, either method could rank first. [Missing-observation analysis](experiments/c5-missing-truth/README.md)
+
+## Related benchmarks
+
+- **SuryaBench** provides standardized SDO imagery and task datasets. Its solar-wind experiments evaluate near-Earth background wind speed. C1 evaluates the magnetic-field magnitude measured by Wind. C5 uses local radial speed at Parker Solar Probe and Solar Orbiter and tests transfer on held-out orbits. [SuryaBench paper](https://www.nature.com/articles/s41597-026-06552-5) · [C5 protocol](benchmark/c5/README.md)
+- **NOAA MagNet** evaluates Dst at the current hour and one hour ahead using real-time solar-wind input streams. SpaceWx-Bench's core Dst task uses a 24-hour lead in a historical replay. The separate MagNet +1 h check applies the coverage protocol to the official test archive. The strict-input method's RMSE difference moved from **1.149 nT lower** with a full-roster reference to **0.377 nT higher** on the 20,526 shared issues, with a paired interval spanning zero. [MagNet competition](https://www.drivendata.org/competitions/73/noaa-magnetic-forecasting/) · [Replay protocol and results](experiments/magnet/README.md)
+- **CLEAR-SRAG and NASA CCMC.** CLEAR-SRAG publishes historical GOES proton-event data. The Earth CME Scoreboard collects forecasts before CME arrival for subsequent validation. C3 and C4 use fixed historical cohorts to score next-day proton onsets and the timing of confirmed shocks, respectively. [CLEAR-SRAG SEP dataset](https://ccmc.gsfc.nasa.gov/swxcoe/clear/benchmark.php) · [Earth CME Scoreboard](https://ccmc.gsfc.nasa.gov/scoreboards/cme/earth/)
 
 ## Repository guide
 
