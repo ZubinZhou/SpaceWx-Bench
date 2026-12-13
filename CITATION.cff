@@ -1,10 +1,9 @@
 cff-version: 1.2.0
-message: "Cite the benchmark release and the data providers listed in SOURCES.md."
+message: "Cite the exact SpaceWx-Bench commit or versioned release and the data providers listed in SOURCES.md."
 title: "SpaceWx-Bench"
 type: software
 authors:
   - name: "SpaceWx-Bench contributors"
-version: "1.1.0"
 repository-code: "https://github.com/ZubinZhou/SpaceWx-Bench"
 license: MIT
 abstract: "SpaceWx-Bench evaluates historical space weather forecasts under unequal coverage. It covers near-Earth solar wind magnetic-field magnitude, geomagnetic Dst, cross-spacecraft radial wind speed, energetic proton events and CME arrival forecasts."

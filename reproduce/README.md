@@ -1,4 +1,8 @@
-# Public-source reproduction of AlphaSolar-Bench 1.1.0
+# Reproduce SpaceWx-Bench
+
+For the current paper, follow the [fixed-calendar guide](CALENDAR.md). The combined replay builds D1, D2 and both D3 transfer directions. Use [selection analysis](../experiments/calendar-selection/README.md) to reproduce the loss accounting and [archived submissions](../experiments/archive-transfer/README.md) to compare denominators.
+
+## Original v1.1.0 release
 
 The registered historical release covers Wind magnetic-field magnitude at +72 hours (D1), Kyoto Dst at +24 hours (D2), and local radial proton speed on two held-out spacecraft at +24 hours (D3). Run `python reproduce/fetch_release.py core` from the repository root to obtain the original ZIP. The [archive registry](../ARTIFACTS.json) lists the other downloadable studies and their checksums. This workflow also uses separately installed Python 3.9 and 3.11 interpreters and Internet access to PyPI and the public NASA data services.
 

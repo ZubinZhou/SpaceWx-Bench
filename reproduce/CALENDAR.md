@@ -1,0 +1,87 @@
+# Evaluate SpaceWx-Bench on fixed issue calendars
+
+Start with all eligible forecast times. Keep a row even if the model abstains or the instrument never measures the target. Report how often each method issued a forecast, its error on shared cases and its error with an explicit fallback.
+
+One run covers three datasets and four targets. D3 names give the training spacecraft first and the test spacecraft second. Each task link opens an empty submission template.
+
+| Dataset and target | Task | Lead | Scheduled | Measured | Passed old input rule | Original roster |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| D1 Wind magnetic field magnitude (nT) | [wind-field-grid](../benchmark/origins/wind-field-grid.csv) | 72 h | 692 | 671 | 500 | 491 |
+| D2 Dst index (nT) | [dst-grid](../benchmark/origins/dst-grid.csv) | 24 h | 8,760 | 8,760 | 8,055 | 8,055 |
+| D3 Solar Orbiter radial speed (km/s) | [psp-to-solo-grid](../benchmark/origins/psp-to-solo-grid.csv) | 24 h | 522 | 419 | 443 | 443 |
+| D3 Parker Solar Probe radial speed (km/s) | [solo-to-psp-grid](../benchmark/origins/solo-to-psp-grid.csv) | 24 h | 818 | 349 | 268 | 268 |
+
+The D1 release also required a measured target. Nine of its 500 complete histories lack one. The D3 rosters include unmeasured targets, with 381 and 224 measured under the old rule. The original [release](../ARTIFACTS.json) stays separate.
+
+## Rebuild and check
+
+Run from the repository root. Replace `PY39` and `PY311` with the Python executables in two isolated environments. The tested CPU setup used Windows x64, Python 3.9.2 for D1 reconstruction and 3.11.14 for everything else. Use fresh output paths.
+
+```sh
+PY39 -m pip install -r benchmark/r2/requirements-c1.txt
+PY311 -m pip install -r benchmark/r2/requirements-c2.txt -r benchmark/c5/core/requirements.txt
+PY311 -B reproduce/run_calendar.py replay --python-d1 PY39 --run .replay/calendar
+PY311 -B reproduce/check_calendar.py --run .replay/calendar --out .replay/calendar-check.json
+```
+
+The replay verifies the v1.1.0 core ZIP, reconstructs the calendars, checks the eight study prediction files and scores five policy comparisons. Default downloads use the [release manifest](../ARTIFACTS.json) and [provider archives](../SOURCES.md). The files include 219 Wind files, 14 COHOWeb annual files, two JPL Horizons vector tables and 16 OMNI2 annual files for 2010–2025. Source revisions or different numerical results can stop verification. Preserve matching inputs.
+
+For an offline replay, point the following placeholders to your exact cached files. The spacecraft folder must include its receipt files. Omit any source option to use that source's downloader.
+
+```sh
+PY311 -B reproduce/run_calendar.py replay --python-d1 PY39 --run .replay/offline --kit CORE_ZIP --wind WIND_DIR --spacecraft SPACECRAFT_DIR --omni OMNI_DIR
+```
+
+`--cache DIR` changes the Wind and spacecraft download location from `.replay/observations`, with subdirectories `wind` and `spacecraft`. The core ZIP goes under `RUN/artifacts`, the extracted kit under `RUN/kit` and OMNI2 under `RUN/dst-grid/source/omni`.
+
+To regenerate the tables without rebuilding inputs, use **one** of the following commands. The second accepts the existing [D1 and D3](../benchmark/issue_grid/README.md) and [D2](../benchmark/dst_grid/README.md) replay directories.
+
+```sh
+PY311 -B reproduce/run_calendar.py summary --run .replay/calendar --out .replay/tables
+PY311 -B reproduce/run_calendar.py summary --input-grid .replay/calendar/input-grid --dst-grid .replay/calendar/dst-grid --out .replay/tables-again
+```
+
+## Submit a forecast
+
+Use the task template above with the exact UTF-8 CSV header `issue_utc,target_utc,prediction`. Preserve both UTC timestamps. Give a finite prediction in the target unit for each issued row. Omit the entire row to abstain. A partial single submission needs `--partial`. A two-model comparison accepts partial submissions directly.
+
+Generate a three-hour Dst mean from forecast-time inputs and score it against the strict tree. Substitute your own CSV and task to use the same command for any target.
+
+```sh
+PY311 -B benchmark/dst_grid/example.py --inputs .replay/calendar/dst-grid/inputs --out .replay/mean.csv
+PY311 -B reproduce/run_calendar.py score --run .replay/calendar --task dst-grid --csv .replay/mean.csv --out .replay/mean.json
+```
+
+These examples compare two submitted files. The first changes the D1 fallback and the second uses the default D3 fallback.
+
+```sh
+PY311 -B reproduce/run_calendar.py compare --run .replay/calendar --task wind-field-grid --a .replay/calendar/input-grid/d1/filled.csv --b .replay/calendar/input-grid/d1/strict.csv --fallback field-ridge --out .replay/wind.json
+PY311 -B reproduce/run_calendar.py compare --run .replay/calendar --task solo-to-psp-grid --a .replay/calendar/input-grid/d3/psp-relaxed_ar_kms.csv --b .replay/calendar/input-grid/d3/psp-ar_kms.csv --out .replay/psp.json
+```
+
+Use the following inputs under the run directory. For issue time *t*, the latest observation bin starts at *t* − 2 h. Respect the task's training cutoff and use only information available by issuance. Keep later rows, target values, verification masks, event membership and scoring ledgers out of the model. Public retrospective data cannot establish when observations reached an operational forecaster.
+
+| Dataset | Input files |
+| --- | --- |
+| D1 | `input-grid/d1/features.csv` contains 24 lags of four Wind quantities. |
+| D2 | `dst-grid/inputs/` contains `issues.csv`, `features_warmup.csv` and `features.csv`. Build 24-hour histories in time order. |
+| D3 | `input-grid/d3/solo-features.csv` and `psp-features.csv` give the target orbit, radius, valid counts and 24 speed lags. |
+
+## Read the results
+
+`replay` and `summary` write `summary.csv`, `summary.json` and individual reports in `comparisons/`. Each `score` or `compare` output preserves the detailed task report and adds `calendar_summary`. The study uses the following methods. Single submissions replace A and use the strict method as B.
+
+| Dataset | Study A | Study B | Default fallback for either method |
+| --- | --- | --- | --- |
+| D1 | Ridge96 with training feature means for missing inputs | Same model on complete histories | `persistence` uses the latest field or the training target mean if missing |
+| D2 | Tree with native missing-value routing | Same tree on complete histories | `persistence` uses Dst at *t* − 2 h |
+| D3 | Source-trained autoregression whenever the latest speed exists | Same model under the original history rule | `fixed-400` uses 400 km/s |
+
+The fifth row tests a D1 sensitivity. The `field-ridge` fallback uses 24 magnetic field lags when complete and persistence otherwise. A stronger fallback reduces the observed D1 policy difference from −0.340 to −0.007 nT.
+
+* **Coverage.** `issued_a` counts all A forecasts. `verified_a` counts the subset with measurements. The same definitions apply to B. `common_verified` is the overlap with measured targets. An empty overlap has no paired RMSE.
+* **Policy.** Missing predictions receive the same fallback rule on both sides. Missing targets stay unknown. `policy_delta` is A minus B in RMSE on measured targets. Negative values favor A. Compare models within each row. Keep targets, directions and units separate.
+* **Sampling.** `lower95` and `upper95` are pointwise paired intervals. D1 and D2 weight issues equally and resample within year, with 2,000 draws of 27-day blocks and 4,000 draws of circular 28-day blocks respectively. D3 weights each target orbit equally in mean squared error before taking the square root and resamples whole orbits 10,000 times.
+* **Missing D3 outcomes.** `d3_full_mse_lower` and `d3_full_mse_upper` bound A minus B in **MSE** in (km/s)² on the fixed calendar. Both predictions face the same unknown speed in [125, 1000] km/s. If the range spans zero the ranking remains unresolved under this assumption. These bounds concern missing observations. The paired intervals concern sampling variability.
+
+`check_calendar.py` independently recomputes counts, point scores and D3 bounds from the replay ledgers. It compares intervals to the task study outputs, exercises all four single and paired interfaces and checks rejection of missing partial flags and incompatible fallback rules. The task-specific checks in the linked guides cover source reconstruction and additional validation cases.

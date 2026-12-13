@@ -1,12 +1,6 @@
 # SpaceWx-Bench scoring protocol
 
-The benchmark scores D1 (Solar Wind Magnetic Field Forecasting), D2 (Geomagnetic Index Forecasting), and D3 (Cross-Spacecraft Wind Forecasting). D3 scores Solar Orbiter and Parker Solar Probe separately. Use the downloader from the repository root to obtain and extract the archive with its checksum-verified scorer, frozen forecasts and manifest. [Archive registry](../ARTIFACTS.json)
-
-```sh
-python reproduce/fetch_release.py core --extract .replay/kit
-```
-
-Run the reproduction command inside `.replay/kit` after installing the listed requirements. Use a short absolute path for replay outputs on Windows.
+Start with the [unified calendar workflow](../reproduce/CALENDAR.md). The main paper uses `reproduce/run_calendar.py` with `replay`, `score`, `compare` and `summary`. Use a three-column UTC forecast file and the `-grid` task names. The two technical guides below describe task-specific reconstruction and checks.
 
 ## D1 and D3 calendar upgrade
 
@@ -16,7 +10,15 @@ Use [the calendar guide and data description](issue_grid/README.md) to rebuild t
 
 Use [the fixed calendar replay](dst_grid/README.md) and `--task dst-grid` for 8,760 scheduled issues, including 705 with incomplete inputs. It uses the [calendar submission template](origins/dst-grid.csv), a separate run directory, and `--fallback persistence` in paired comparisons. The protocol below describes the **original v1.1.0 tasks**. In particular, `--task dst` retains the original 8,055-issue subset and its registered reference.
 
-## Reproduce the paper table
+## Reproduce the original v1.1.0 table
+
+The benchmark scores D1 (Solar Wind Magnetic Field Forecasting), D2 (Geomagnetic Index Forecasting), and D3 (Cross-Spacecraft Wind Forecasting). D3 scores Solar Orbiter and Parker Solar Probe separately. Use the downloader from the repository root to obtain and extract the archive with its checksum-verified scorer, frozen forecasts and manifest. [Archive registry](../ARTIFACTS.json)
+
+```sh
+python reproduce/fetch_release.py core --extract .replay/kit
+```
+
+Run the reproduction command inside `.replay/kit` after installing the listed requirements. Use a short absolute path for replay outputs on Windows.
 
 Use a short extraction path and fresh environments. Install r2/requirements-c1.txt into Python 3.9 (PY39), r2/requirements-c2.txt into Python 3.11 (PY311), and r2/requirements-figure.txt into a separate Python 3.9 (PLOT). PY311 also satisfies c5/core/requirements.txt. Pass absolute executable paths.
 

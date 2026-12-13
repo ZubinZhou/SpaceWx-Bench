@@ -1,0 +1,211 @@
+"""One entry point for the four SpaceWx-Bench calendar evaluations."""
+import argparse
+import csv
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+
+# Dataset ID, lead, unit, registered v1.1.0 roster, registered input gate,
+# expanded method, strict method, primary fallback, A and B submission paths.
+TASKS = {
+    "wind-field-grid": ("D1", 72, "nT", 491, 500, "filled Ridge96", "strict Ridge96",
+                        "persistence", "d1/filled.csv", "d1/strict.csv"),
+    "dst-grid": ("D2", 24, "nT", 8055, 8055, "native tree", "strict tree",
+                 "persistence", "examples/native_tree.csv", "examples/strict_tree.csv"),
+    "psp-to-solo-grid": ("D3", 24, "km/s", 443, 443, "relaxed AR", "strict AR",
+                         "fixed-400", "d3/solo-relaxed_ar_kms.csv", "d3/solo-ar_kms.csv"),
+    "solo-to-psp-grid": ("D3", 24, "km/s", 268, 268, "relaxed AR", "strict AR",
+                         "fixed-400", "d3/psp-relaxed_ar_kms.csv", "d3/psp-ar_kms.csv"),
+}
+# Only the study comparison is pinned to these prediction bytes.
+FORECASTS = {
+    "d1/filled.csv": "eddfc11a12e982223e0a9ba93eb44516a968c25db83d4e0e01838e6d601c13b0",
+    "d1/strict.csv": "a9968ebc67042f32b17f3879f156023733aa5441267c6384f62b851cb18e956a",
+    "examples/native_tree.csv": "de059266e3b0a25b0ce086c87f589a470226bfe6d049af823288fd38e7b2d385",
+    "examples/strict_tree.csv": "7e55710a62384abb4b03f1140940e74a3e3d1d75787eb9cd126bbe794937ec6a",
+    "d3/solo-relaxed_ar_kms.csv": "d0b0d4c2f71f4e073acae9a7b195bfea088c102e8e01abbc4ac74fb3daf9c176",
+    "d3/solo-ar_kms.csv": "9e11da91bbc65703f56d72f3292e6bcc03085440cfef8b961203f98db71d0f5b",
+    "d3/psp-relaxed_ar_kms.csv": "2f2121e170035e4a2f665442663b4e4a4d7af55a2478f99969b65d29f85a8870",
+    "d3/psp-ar_kms.csv": "097ae482f104cecb44aaa7eca972bf56f1d69bd76e0be74f2f058bbac8f12ccf",
+}
+
+
+def execute(script, *arguments):
+    env = dict(os.environ, LOKY_MAX_CPU_COUNT="1", OMP_NUM_THREADS="1",
+               MKL_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", PYTHONUTF8="1")
+    subprocess.run([sys.executable, "-B", script, *arguments], env=env, check=True)
+
+
+def save(path, obj):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x", encoding="utf-8", newline="\n") as stream:
+        json.dump(obj, stream, indent=2, allow_nan=False)
+        stream.write("\n")
+
+
+def normalize(task, data, fallback, a_model, b_model):
+    dataset, lead, unit, old, gate = TASKS[task][:5]
+    if task == "dst-grid":
+        body = data["strata"]["calendar"]
+        n, v = body["eligible"], body["truth_known"]
+        a, b = body["a"], body["b"]
+        av, bv = a["issued_verified"], b["issued_verified"]
+        common, policy = body["paired"], body["policy"]
+        ma, mb = common["rmse_nt"] or [None, None]
+        pa, pb = policy["rmse_nt"]
+        delta = policy["delta_nt"]
+        interval = policy["interval"]["delta_ci95_nt"]
+    else:
+        n, v = data["eligible"], data["known_truth"]
+        a, b = data["submissions"]["a"], data["submissions"]["b"]
+        av, bv = a["issued_with_known_truth"], b["issued_with_known_truth"]
+        common = data["paired_forecast_scores"]
+        policy = data["paired_fallback_policy_scores_on_known_truth"]
+        ma, mb = common["a_rmse"], common["b_rmse"]
+        pa, pb = policy["a_rmse"], policy["b_rmse"]
+        delta, interval = policy["a_minus_b_rmse"], policy["a_minus_b_rmse_ci95"]
+    bounds = data.get("d3_missing_truth_sensitivity", {}).get("fallback_policies_on_full_eligible_roster", {})
+    lo, hi = bounds.get("a_minus_b_mse_bounds_km2_s2", [None, None])
+    if policy["n"] != v or common["n"] > min(av, bv):
+        raise ValueError("Inconsistent scoring support")
+    return dict(task=task, dataset=dataset, lead_hours=lead, unit=unit,
+                weighting="orbit" if dataset == "D3" else "issue", eligible=n, verified=v, unknown=n-v,
+                original_roster=old, original_gate_eligible=gate, a=a_model, b=b_model,
+                issued_a=a["issued"], issued_b=b["issued"], verified_a=av, verified_b=bv,
+                common_verified=common["n"], common_rmse_a=ma, common_rmse_b=mb,
+                fallback=fallback, fallback_verified_a=v-av, fallback_verified_b=v-bv,
+                policy_rmse_a=pa, policy_rmse_b=pb, policy_delta=delta,
+                lower95=interval[0], upper95=interval[1],
+                unverified_with_different_predictions=data.get("unverified_with_different_policy_forecasts", 0),
+                d3_full_mse_lower=lo, d3_full_mse_upper=hi, d3_ranking=bounds.get("ranking_under_qc"))
+
+
+def evaluate(root, task, folder, out, a, b=None, fallback=None, partial=False, study=False):
+    default = TASKS[task][7]
+    fallback = fallback or default
+    if fallback != default and (task, fallback) != ("wind-field-grid", "field-ridge"):
+        raise ValueError(f"Invalid fallback for {task}")
+    if out.exists():
+        raise FileExistsError(out)
+    command = "compare.py" if b else "score.py"
+    params = (["--a", a, "--b", b, "--fallback", fallback] if b else
+              ["--csv", a] + (["--partial"] if partial else []))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=out.parent) as tmp:
+        result = Path(tmp)/"native.json"
+        execute(root/"benchmark"/command, "--task", task, "--run", folder, "--out", result, *params)
+        report = json.loads(result.read_bytes())
+    left, right = TASKS[task][5:7] if study else ("submission A", "submission B" if b else TASKS[task][6])
+    summary = normalize(task, report, fallback, left, right)
+    report["calendar_summary"] = summary
+    save(out, report)
+    return summary
+
+
+def summarize(root, inputs, dst, output):
+    comparisons = output/"comparisons"
+    comparisons.mkdir(parents=True, exist_ok=False)
+    rows = []
+    for task, spec in TASKS.items():
+        directory = dst if task == "dst-grid" else inputs
+        a, b = spec[-2:]
+        for name in (a, b):
+            if sha256((directory/name).read_bytes()).hexdigest() != FORECASTS[name]:
+                raise ValueError(f"Study forecast changed: {name}")
+        for fallback in ([spec[7], "field-ridge"] if task == "wind-field-grid" else [spec[7]]):
+            dest = comparisons/(task+"-"+fallback+".json")
+            row = evaluate(root, task, directory, dest, directory/a, directory/b, fallback, study=True)
+            row["analysis"] = "primary" if fallback == spec[7] else "sensitivity"
+            row["report"] = dest.relative_to(output).as_posix()
+            rows.append(row)
+    with (output/"summary.csv").open("x", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    save(output/"summary.json", {
+        "version": "calendar-v1",
+        "contrast": "Policy RMSE A minus B on observed targets. Negative favors A.",
+        "sampling": "Pointwise paired 95% intervals within task. Never pool these rows.",
+        "bounds": "D3 only, full-calendar MSE difference in (km/s)^2 assuming 125 to 1000 km/s.",
+        "rows": rows,
+    })
+    print(output/"summary.csv")
+
+
+def replay(args):
+    root, run = args.root, args.run
+    run.mkdir(parents=True, exist_ok=False)
+    kit = json.loads((root/"ARTIFACTS.json").read_bytes())["core"]["file"]
+    execute(root/"reproduce/fetch_release.py", "core", "--directory", run/"artifacts",
+            "--extract", run/"kit", *(["--source", args.kit] if args.kit else []))
+    extra = []
+    for name in ("wind", "spacecraft", "cache"):
+        if path := getattr(args, name):
+            extra.extend(["--"+name, path])
+    execute(root/"benchmark/issue_grid/replay.py", "--kit", run/"artifacts"/kit,
+            "--run", run/"input-grid", "--python-d1", args.python_d1, *extra)
+    execute(root/"benchmark/dst_grid/replay.py", "--kit", run/"kit", "--run", run/"dst-grid",
+            *(["--omni", args.omni] if args.omni else []))
+    summarize(root, run/"input-grid", run/"dst-grid", run)
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1],
+                     help="Source checkout if this script is run separately")
+    commands = cli.add_subparsers(dest="command", required=True)
+    start = commands.add_parser("replay", help="Rebuild all three datasets and write study scores")
+    start.add_argument("--run", type=Path, required=True)
+    start.add_argument("--python-d1", type=Path, required=True, help="Python 3.9 with D1 requirements")
+    start.add_argument("--kit", type=Path, help="Existing v1.1.0 core ZIP")
+    start.add_argument("--wind", type=Path, help="Exact Wind files")
+    start.add_argument("--spacecraft", type=Path, help="COHOWeb and Horizons data with receipts")
+    start.add_argument("--omni", type=Path, help="16 exact OMNI2 annual files")
+    start.add_argument("--cache", type=Path, help="Wind and spacecraft download cache")
+    table = commands.add_parser("summary", help="Recompute the five frozen comparisons in a new folder")
+    table.add_argument("--run", type=Path)
+    table.add_argument("--input-grid", type=Path)
+    table.add_argument("--dst-grid", type=Path)
+    table.add_argument("--out", type=Path, required=True)
+    for name in ("score", "compare"):
+        action = commands.add_parser(name)
+        action.add_argument("--task", choices=TASKS, required=True)
+        action.add_argument("--run", type=Path, required=True)
+        action.add_argument("--out", type=Path, required=True)
+        if name == "score":
+            action.add_argument("--csv", type=Path, required=True)
+            action.add_argument("--partial", action="store_true")
+        else:
+            action.add_argument("--a", type=Path, required=True)
+            action.add_argument("--b", type=Path, required=True)
+            action.add_argument("--fallback", choices=("persistence", "field-ridge", "fixed-400"))
+    args = cli.parse_args()
+    try:
+        if args.command == "replay":
+            replay(args)
+        elif args.command == "summary":
+            if args.run and not (args.input_grid or args.dst_grid):
+                inputs, dst = args.run/"input-grid", args.run/"dst-grid"
+            elif not args.run and args.input_grid and args.dst_grid:
+                inputs, dst = args.input_grid, args.dst_grid
+            else:
+                cli.error("Choose either --run or both --input-grid and --dst-grid")
+            args.out.mkdir(parents=True, exist_ok=False)
+            summarize(args.root, inputs, dst, args.out)
+        else:
+            folder = args.run/("dst-grid" if args.task == "dst-grid" else "input-grid")
+            if args.command == "score":
+                evaluate(args.root, args.task, folder, args.out, args.csv, partial=args.partial)
+            else:
+                evaluate(args.root, args.task, folder, args.out, args.a, args.b, args.fallback)
+    except (OSError, ValueError, subprocess.CalledProcessError) as problem:
+        cli.error(str(problem))
+
+
+if __name__ == "__main__":
+    main()
