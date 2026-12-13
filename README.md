@@ -91,6 +91,10 @@ We compared two ways to choose between a strict tree and Dst-only Ridge each qua
 
 Negative means lower pooled error after selecting on all dates. In the first period that rule always chose Ridge, tying a fixed strategy. Its advantage did not persist in the two previously studied periods. [Fixed design, quarterly figure and controls](experiments/dst-history/decision/README.md)
 
+**Holding the forecasts fixed.** What if a service failed to deliver more of its valid predictions? We simulated this for the tree on the same historical weather. At 75% additional failures in 1998–2009, the gap changes from −0.039 to −2.286 nT. Both selectors suffer. The one accounting for the backup loses less and always chooses Ridge at this rate. [Prespecified intervention and all rates](experiments/dst-history/decision/delivery/README.md)
+
+![A controlled Dst experiment. As the tree delivers fewer of its forecasts, both selection procedures lose accuracy. The loss is smaller when accounting for fallback.](docs/assets/delivery.png)
+
 ## What transfers to another period?
 
 | Test | Finding and boundary |
@@ -126,7 +130,7 @@ After [installing the locked Python 3.11 environment](reproduce/VERIFY.md), run 
 python -B reproduce/replay_paper.py --run .replay/audit
 ```
 
-The command checks 371 input identities, rebuilds the calendars, fits the baselines, scores submissions and verifies **63 tables**. Check `.replay/audit/paper-verification.json` for `passed`. We tested the workflow on Windows and Linux. A [quick offline example](#quick-start) needs no observations. Optional image and event analyses have [separate workflows](experiments/README.md).
+The command checks 371 input identities, rebuilds the calendars, fits the baselines, scores submissions and verifies **67 tables**. Check `.replay/audit/paper-verification.json` for `passed`. We tested the workflow on Windows and Linux. [Check or report a reproduction](reproduce/VERIFY.md#report-a-reproduction). A [quick offline example](#quick-start) needs no observations. Optional image and event analyses have [separate workflows](experiments/README.md).
 
 The original v1.1.0 release remains available. Its input-filtered rosters and 26 score rows differ from the expanded calendars. [Original replay](reproduce/README.md#original-v110-release) · [Original submission example](examples/c5-solo/README.md) · [Score two original submissions](benchmark/README.md#compare-two-models) · [All archives](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/MATERIALS.md)
 

@@ -11,6 +11,7 @@ Each workflow describes its registered forecast origins, reference forecasts and
 | [Absolute loss](absolute-loss/README.md) | MAE without a cap on missing outcomes and the consequences of changing the validation loss |
 | [Dst quarterly selection](dst-history/decision/README.md) | How choosing on shared dates or all dates changes subsequent service errors |
 | [Mission and time transfer](time-transfer/README.md) | D3 issuance phase, shared missing speeds, and three-service winner sets |
+| [Dst delivery stress test](dst-history/decision/delivery/README.md) | Same model outputs with additional forecast delivery failures |
 | [D3 review priorities](time-transfer/review/README.md) | Which one-hour verification can reduce uncertainty, and when that settles first place |
 | [Coverage masks](coverage-masks/README.md) | How observed forecast gaps and matched masks change the D1 and D2 comparisons |
 | [Scalar fallback](scalar-fallback/README.md) | The full-roster score when a scalar reference fills unavailable Surya forecasts |

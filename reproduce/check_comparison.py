@@ -1,4 +1,4 @@
-"""Mutation tests for compare_results. Use 52 reference tables or all 63 with --review."""
+"""Mutation tests for compare_results. Use 52 core and decision tables or all 67 with --delivery."""
 import argparse
 import csv
 import json
@@ -8,8 +8,9 @@ from tempfile import TemporaryDirectory
 from compare_results import Comparison, identities, digest
 
 
-def test(root,review=False):
-    index = identities(True,review=review)
+def test(root,review=False,delivery=False):
+    review = review or delivery
+    index = identities(True,review=review,delivery=delivery)
     if any(digest(root / key) != value for key, value in index.items()):
         raise ValueError("Expected the registered extended references")
     rejected = []
@@ -90,6 +91,17 @@ def test(root,review=False):
         change("review/mistakes.csv", "removed", offset(1.e-10))
         change("review/minimum.csv", "allows_two", offset(1.e-10))
         change("review/by-phase.csv", "removed", offset(1.e-8), True)
+    if delivery:
+        change("delivery/choices.csv","service",lambda k: "R" if k=="T" else "T")
+        change("delivery/choices.csv","delivered",offset(1.e-10))
+        change("delivery/quarters.csv","n",offset(1.e-10))
+        change("delivery/quarters.csv","common",lambda _: "0")
+        change("delivery/quarters.csv","fixed_r_mse",lambda _: "nan")
+        change("delivery/comparisons.csv","service_change",offset(1.e-10))
+        change("delivery/comparisons.csv","gap_year_lo",offset(1.e-6))
+        change("delivery/rotations.csv","negative",offset(1.e-10))
+        change("delivery/choices.csv","service_gap_mse",offset(1.e-10),True)
+        change("delivery/comparisons.csv","service",offset(1.e-10),True)
     return dict(status="passed", rejected=len(rejected), within_tolerance=len(accepted),
                 rejected_fields=rejected, accepted_fields=accepted)
 
@@ -99,8 +111,9 @@ if __name__ == "__main__":
     parser.add_argument("--reference", type=Path, required=True)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--review",action="store_true",help="Include MAE and verification studies")
+    parser.add_argument("--delivery",action="store_true",help="Test all 67 tables")
     args = parser.parse_args()
-    result = test(args.reference,args.review)
+    result = test(args.reference,args.review,args.delivery)
     if args.out:
         with args.out.open("x", encoding="utf8", newline="\n") as f:
             f.write(json.dumps(result, indent=2)+"\n")

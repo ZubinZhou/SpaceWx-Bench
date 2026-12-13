@@ -36,22 +36,23 @@ Use `PY311` below for that environment's executable. Each new run and each outpu
 
 ## 2. Verify the records
 
-The paper workflow runs the core calendars, [quarterly Dst decisions](../experiments/dst-history/decision/README.md), nine [training folds](../examples/fit/README.md), [MAE](../experiments/absolute-loss/README.md) and [one-hour verification study](../experiments/time-transfer/review/README.md). The last stage checks that changes to dates, choices, counts and missingness are rejected. Inspect these files in `.replay/audit`.
+The paper workflow runs the core calendars, [quarterly Dst decisions](../experiments/dst-history/decision/README.md), nine [training folds](../examples/fit/README.md), [MAE](../experiments/absolute-loss/README.md), [one-hour verification study](../experiments/time-transfer/review/README.md) and [controlled Dst delivery test](../experiments/dst-history/decision/delivery/README.md). The last stage checks that changes to dates, choices, counts and missingness are rejected. Inspect these files in `.replay/audit`.
 
 * **`paper-verification.json`** must say `passed`. It links the component checks, runtime and operating system. A missing final record means the run is incomplete.
-* **`paper-comparison.json`** compares 63 tables with 254,005 CSV rows and 1,070,097 fields including JSON leaves. It distinguishes byte identity from numerical agreement.
+* **`paper-comparison.json`** compares 67 tables with 272,723 CSV rows and 1,450,655 fields including JSON leaves. It distinguishes byte identity from numerical agreement.
 * `verification.json` checks the underlying replay with 49 online or 47 offline steps and 29 evidence digests. `comparison.json` covers the first 52 tables. `absolute-comparison.json` covers the first 58.
 * `review/verification.json` must match the public digest of all deterministic choices and random supports, across 95,190 windows. `review/minimum-check.json` covers the post hoc diagnostic.
+* `delivery/checks.json` verifies 380,558 fields after recomputing 9,200 validation choices and their subsequent test losses.
 
-The checker downloads about 17.1 MB of [reference outputs](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/time-transfer/outputs), with hashes pinned in four indices for the [core](result-hashes.json), [quarterly](decision-hashes.json), [absolute error](absolute-hashes.json) and [verification review](review-hashes.json) studies. Supply `--revision` and a 40-character full-materials commit ID to pin the download location as well. The two later Dst forecast rosters come from the [pre-decision archive](https://github.com/ZubinZhou/SpaceWx-Bench/tree/7a51597120593c9b47b958a17b84ad726a972ce1/companions/time-transfer/outputs/dst-history).
+The checker downloads about 20.4 MB of [reference outputs](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/time-transfer/outputs), with hashes pinned in five indices for the [core](result-hashes.json), [quarterly](decision-hashes.json), [absolute error](absolute-hashes.json), [verification](review-hashes.json) and [delivery](delivery-hashes.json) studies. Supply `--revision` and a 40-character full-materials commit ID to pin the download location as well. The two later Dst forecast rosters come from the [pre-decision archive](https://github.com/ZubinZhou/SpaceWx-Bench/tree/7a51597120593c9b47b958a17b84ad726a972ce1/companions/time-transfer/outputs/dst-history).
 
 Headers, row order, counts, blanks, categorical choices, target keys and all nine additional calendars must match. The only numerical allowances are below 10⁻⁸ for listed forecast columns and below 10⁻⁷ for designated floating-point outputs, including expectations for random review. Each changed study digest must bind to its actual checked forecast file.
 
-To repeat the comparison and its tests without downloads, run these against completed outputs. The second command tests 35 invalid edits and six small floating-point changes in temporary copies.
+To repeat the comparison and its tests without downloads, run these against completed outputs. The second command tests 43 invalid edits and eight small floating-point changes in temporary copies.
 
 ```sh
-PY311 -B reproduce/compare_results.py --review --run .replay/audit --reference .replay/audit/inputs/expected --out .replay/rechecked.json
-PY311 -B reproduce/check_comparison.py --review --reference .replay/audit/inputs/expected
+PY311 -B reproduce/compare_results.py --delivery --run .replay/audit --reference .replay/audit/inputs/expected --out .replay/rechecked.json
+PY311 -B reproduce/check_comparison.py --delivery --reference .replay/audit/inputs/expected
 ```
 
 | Run path | What to inspect |
@@ -68,6 +69,7 @@ PY311 -B reproduce/check_comparison.py --review --reference .replay/audit/inputs
 | `transfer/winners.csv`, `joint-winners.csv`, `winner-pairs.csv` | First places among three services and the direct tests of excluded combinations |
 | `absolute/primary.csv`, `transfer.csv` and `decision.csv` | Which results change under absolute error |
 | `review/summary.csv`, `mistakes.csv` and `minimum.csv` | One-hour recovery and the separate post hoc checks |
+| `delivery/comparisons.csv`, `rotations.csv` | How a controlled delivery change affects the next quarter |
 | `original/main.csv` and `original/original-check.json` | Scoring the original 26 rows under the unchanged v1.1.0 scorer |
 
 The tasks use different units or weights. Never rank across datasets, leads or spacecraft. A missing target is never a zero. The [transfer notes](../experiments/time-transfer/README.md) explain why a complete ordering can depend on what fills an abstention.
@@ -93,10 +95,11 @@ New users can skip this section. `verify_benchmark.py` with no study flag reprod
 PY311 -B experiments/absolute-loss/run.py --run .replay/audit
 PY311 -B experiments/time-transfer/review/run.py --run .replay/audit
 PY311 -B reproduce/check_review.py --run .replay/audit
-PY311 -B reproduce/compare_results.py --review --download --run .replay/audit --reference .replay/audit/inputs/expected --out .replay/all-checked.json
+PY311 -B experiments/dst-history/decision/delivery/run.py --run .replay/audit
+PY311 -B reproduce/compare_results.py --delivery --download --run .replay/audit --reference .replay/audit/inputs/expected --out .replay/all-checked.json
 ```
 
-The first command requires the extended replay and adds the six MAE tables. Skip it if `absolute-comparison.json` already passed. The second adds the five review tables. The last command downloads only absent references. For an existing offline cache use `--cache CACHE` for both experiment scripts, `--offline` for MAE and `--reference CACHE/expected` without `--download` for comparison. These separate commands do not emit the consolidated paper receipt.
+The first command requires the extended replay and adds the six MAE tables. Skip it if `absolute-comparison.json` already passed. The second adds the five review tables. The fourth adds the four delivery tables. The last command downloads only absent references. For an existing offline cache use `--cache CACHE` for the experiment scripts, `--offline` for MAE and `--reference CACHE/expected` without `--download` for comparison. These separate commands do not emit the consolidated paper receipt.
 
 ## Numerical and scientific boundaries
 
@@ -107,4 +110,6 @@ The first command requires the extended replay and adds the six MAE tables. Skip
 
 ## Report a reproduction
 
-For a useful public report, include the source commit, OS and CPU architecture, Python version, chosen workflow, clean or cached status, first failing step or verification summary, and comparison counts. For a model submission also describe its training cutoff, admissible fields, missing-input handling, fallback, coverage and common-date score. Redact local paths and credentials. Do not upload observations, labels or environment dumps. A user report is distinct from the authors' own cross-machine tests.
+Optionally run `PY311 -B reproduce/report_replay.py --run .replay/audit`. Supply `--expected PATH` for a separate reference cache. This local command rechecks the tables and receipt digests. It prints a small JSON summary without raw values, paths, account names or host names. It sends nothing. The optional commit ID is for the current checkout, so report any local changes and verify that it matches the run. The summary cannot establish independence or prove a clean environment.
+
+If you choose to share a result, review the summary and use the [public report template](../.github/ISSUE_TEMPLATE/reproduction.md). For a useful public report, include the source commit, OS and CPU architecture, Python version, chosen workflow, clean or cached status, first failing step or verification summary, and comparison counts. For a model submission also describe its training cutoff, admissible fields, missing-input handling, fallback, coverage and common-date score. Redact local paths and credentials. Do not upload observations, labels or environment dumps. A user report is distinct from the authors' own cross-machine tests.

@@ -1,7 +1,7 @@
-"""Replay the paper's calendar studies on a CPU, then verify 63 published tables.
+"""Replay the paper's calendar studies on a CPU, then verify 67 published tables.
 
 Run inside the locked Python 3.11 environment. This includes the Dst quarterly
-decision test, MAE, D3 verification priorities and a separate post hoc check.
+decision and delivery tests, MAE, D3 verification priorities and a separate post hoc check.
 Historical image training and event analyses use the legacy artifacts.
 """
 import argparse
@@ -45,10 +45,12 @@ def main(a):
     call("experiments/absolute-loss/run.py",*common)
     call("experiments/time-transfer/review/run.py","--run",run,"--cache",cache)
     call("reproduce/check_review.py","--run",run,"--out",run/"review/cli.json")
-    call("reproduce/compare_results.py","--review","--run",run,"--reference",expected,
+    call("experiments/dst-history/decision/delivery/run.py","--run",run,"--cache",cache,
+         "--expected",expected)
+    call("reproduce/compare_results.py","--delivery","--run",run,"--reference",expected,
          "--out",run/"paper-comparison.json",
          *([] if a.offline else ["--download","--revision",a.revision]))
-    call("reproduce/check_comparison.py","--review","--reference",expected,
+    call("reproduce/check_comparison.py","--delivery","--reference",expected,
          "--out",run/"comparison-tests.json")
     def read(name):
         return json.loads((run/name).read_bytes())
@@ -59,8 +61,9 @@ def main(a):
     comparison = read("paper-comparison.json")
     proofs = ["verification.json","absolute/checks.json","absolute-comparison.json",
               "review/choice-seal.json","review/scoring.json","review/verification.json",
-              "review/minimum-check.json","review/cli.json","paper-comparison.json","comparison-tests.json"]
-    if comparison["tables"]!=63 or any(read(k).get("status","passed")!="passed" for k in proofs):
+              "review/minimum-check.json","review/cli.json","delivery/choice-seal.json","delivery/scores.json",
+              "delivery/checks.json","paper-comparison.json","comparison-tests.json"]
+    if comparison["tables"]!=67 or any(read(k).get("status","passed")!="passed" for k in proofs):
         raise ValueError("Verification not complete")
     record = dict(status="passed",started_utc=started,seconds=round(perf_counter()-begin,2),
                   os=platform.system(),architecture=platform.machine(),python=platform.python_version(),
@@ -80,7 +83,7 @@ if __name__ == "__main__":
     p.add_argument("--cache",type=Path,help="Previously populated RUN/inputs")
     p.add_argument("--kit",type=Path,help="Pinned v1.1.0 ZIP")
     p.add_argument("--references",type=Path,help="Historical Windows checks, default CACHE/references")
-    p.add_argument("--expected",type=Path,help="63 public references, default CACHE/expected")
+    p.add_argument("--expected",type=Path,help="67 public references, default CACHE/expected")
     p.add_argument("--revision",default="full-materials",help="Optional 40-character full-materials commit")
     p.add_argument("--offline",action="store_true",help="Supply --cache and --kit. No network requests.")
     main(p.parse_args())

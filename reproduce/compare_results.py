@@ -52,7 +52,8 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def identities(extended, absolute=False, review=False):
+def identities(extended, absolute=False, review=False, delivery=False):
+    review = review or delivery
     absolute = absolute or review
     extended = extended or absolute
     index = json.loads(INDEX.read_bytes())
@@ -72,10 +73,15 @@ def identities(extended, absolute=False, review=False):
         require(len(supplement) == 5 and all(k.startswith("review/") for k in supplement),
                 "Unexpected review index")
         index.update(supplement)
+    if delivery:
+        supplement = json.loads(INDEX.with_name("delivery-hashes.json").read_bytes())
+        require(len(supplement) == 4 and all(k.startswith("delivery/") for k in supplement),
+                "Unexpected delivery index")
+        index.update(supplement)
     return index
 
 
-def download(folder, revision, extended=False, keys=None, absolute=False, review=False):
+def download(folder, revision, extended=False, keys=None, absolute=False, review=False, delivery=False):
     """Fetch the compact outputs only. Keep any previously verified reference files."""
     from concurrent.futures import ThreadPoolExecutor
     from time import sleep
@@ -107,7 +113,7 @@ def download(folder, revision, extended=False, keys=None, absolute=False, review
         with name.open("xb") as f:
             f.write(data)
     with ThreadPoolExecutor(max_workers=3) as pool:
-        index = identities(extended, absolute, review)
+        index = identities(extended, absolute, review, delivery)
         list(pool.map(get, index.items() if keys is None else [(k,index[k]) for k in keys]))
 
 
@@ -169,6 +175,14 @@ class Comparison:
                     if self.key=="review/mistakes.csv":
                         expectations.add("removed")
                         fields.discard("removed")
+            if self.key.startswith("delivery/"):
+                # Common and service denote labels in two files and numerical errors in the others.
+                if self.key.endswith(("choices.csv","quarters.csv")):
+                    fields = {k for k in header if k.endswith("_mse")}
+                else:
+                    fields = set(("coverage common service unchanged fixed_t fixed_r oracle gap "
+                                  "vs_unchanged change minimum median maximum").split())
+                    fields.update(k for k in header if k.endswith(("_hi","_lo")))
             # 'low' and 'high' here are integer order statistics.
             if self.key.endswith("rotations.csv") or "winner" in self.key:
                 fields = fields - {"low","high"}
@@ -210,8 +224,8 @@ class Comparison:
                 self.number(a,b,path)
 
 
-def compare(run, references, extended=False, absolute=False, review=False):
-    index = identities(extended, absolute, review)
+def compare(run, references, extended=False, absolute=False, review=False, delivery=False):
+    index = identities(extended, absolute, review, delivery)
     require(set(BOUND.values())<=index.keys(),"Missing study predictions")
     files = {}
     for key,expected in index.items():
@@ -251,11 +265,14 @@ if __name__=="__main__":
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--extended",action="store_true",help="Also verify the six quarterly decision tables")
     p.add_argument("--absolute",action="store_true",help="Verify 58 tables including the decision and MAE results")
-    p.add_argument("--review",action="store_true",help="Verify all 63 tables including review priorities")
+    p.add_argument("--review",action="store_true",help="Verify 63 tables including review priorities")
+    p.add_argument("--delivery",action="store_true",help="Verify all 67 tables including controlled outages")
     args = p.parse_args()
     if args.download:
-        download(args.reference,args.revision,args.extended,absolute=args.absolute,review=args.review)
-    report = compare(args.run,args.reference,args.extended,absolute=args.absolute,review=args.review)
+        download(args.reference,args.revision,args.extended,absolute=args.absolute,review=args.review,
+                 delivery=args.delivery)
+    report = compare(args.run,args.reference,args.extended,absolute=args.absolute,review=args.review,
+                 delivery=args.delivery)
     with args.out.open("x",encoding="utf8",newline="\n") as f:
         json.dump(report,f,indent=2,allow_nan=False)
         f.write("\n")

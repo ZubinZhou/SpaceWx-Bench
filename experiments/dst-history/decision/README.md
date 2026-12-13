@@ -26,6 +26,10 @@ RMSE is pooled over all test issues within a period, in nT. A negative differenc
 
 As a negative control, replacing a missed T forecast with R makes the service MSE gap equal the common MSE gap times the common share. There were no changes of choice under this control across 92 quarters. The results show that how we score missing forecasts can affect later decisions. They do not establish that adaptation is necessary, that one selector always wins or that missingness alone explains differences across periods.
 
+## What if the forecasts are held fixed?
+
+A [controlled delivery study](delivery/README.md) keeps the forecast values, backup, observations and validation periods fixed. It simulates missed deliveries of the strict tree after fitting. On 1998–2009 data, the relative comparison changes as deliveries decrease, including when both selectors suffer higher absolute errors.
+
 ## Inspect and reproduce
 
 Follow the [extended CPU replay](../../../reproduce/VERIFY.md). The following files are in `.replay/audit/decision`. The [public outputs](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/time-transfer/outputs/decision) also allow checking the pooled contrast without downloading observations.
@@ -38,4 +42,4 @@ Follow the [extended CPU replay](../../../reproduce/VERIFY.md). The following fi
 | `annual.csv` and `summary.csv` | Pooled errors, excess MSE, uncertainty and decomposition |
 | `verification.json` | Independent parsing, fits, timing, choices, perturbation and score checks |
 
-Run `python -B experiments/dst-history/decision/diagnostic.py .replay/audit/decision` to reproduce the post hoc calculation. To rebuild the figure in a separate NumPy and Matplotlib environment, run `python -B experiments/dst-history/decision/plot.py --results .replay/audit/decision --out .replay/figures`. Raw measurements and persistence values stay local. Please credit [OMNI2 and WDC Kyoto](../../../SOURCES.md).
+Run `python -B experiments/dst-history/decision/diagnostic.py .replay/audit/decision` to reproduce the post hoc calculation. To rebuild the figure in a separate NumPy and Matplotlib environment, run `python -B experiments/dst-history/decision/plot.py --results .replay/audit/decision --out .replay/figures/decisions`. Raw measurements and persistence values stay local. Please credit [OMNI2 and WDC Kyoto](../../../SOURCES.md).
