@@ -10,6 +10,7 @@ This CPU workflow covers four main forecast directions, temporal tests on Wind a
 | Evaluate a new forecast on the main tasks | [Calendar guide and CSV interface](CALENDAR.md) |
 | Train a model with the released splits | [Training example](../examples/fit/README.md) |
 | Check the current studies against their public results | Run the steps below |
+| Generate the 11 manuscript figures and compare their files | [Figure replay](FIGURES.md) |
 | Compare the printed tables to an Overleaf ZIP or rebuild the event counts | [Manuscript check](TABLES.md) |
 | Reweight the original D3 orbits while allowing for missing speeds | [Orbit sensitivity](../experiments/time-transfer/orbit-mix/README.md) |
 | Verify Ap, MagNet, image scores, reveal decisions or parent instruments | [Companion study runner](STUDIES.md) |

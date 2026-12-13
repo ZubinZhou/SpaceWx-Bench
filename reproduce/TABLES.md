@@ -2,6 +2,8 @@
 
 Use the same [Python 3.11 environment](VERIFY.md) and `.replay/audit` from a completed 75-table run. Use a fresh output directory each time. Run these examples from the checkout root. Replace `python` with the Python executable in that environment.
 
+For the corresponding PDFs see [rebuild the figures](FIGURES.md). The figure scripts use their own environment.
+
 ## Six main tables and three appendix tables
 
 Save the [Overleaf ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/time-transfer/paper) under `.replay/` with its original name.
