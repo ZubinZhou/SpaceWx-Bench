@@ -18,11 +18,11 @@ A forecast can be missing, or it can exist while the verifying observation is mi
 
 | ID | Application | Broader topic | Data type | Data sources | Forecast target | Lead | Evaluation cohort |
 | --- | --- | --- | --- | --- | --- | ---: | --- |
-| **D1** | Solar Wind Magnetic Field Forecasting | Near-Earth solar wind | Image + time series | Wind MFI/SWE (NASA SPDF) · SDO AIA/HMI (optional) | Near-Earth solar-wind magnetic-field magnitude (nT) | 72 h | 491/491 · 4 year folds |
+| **D1** | Solar Wind Magnetic Field Forecasting | Near-Earth solar wind | Image + time series | Wind MFI/SWE (NASA SPDF) · SDO AIA/HMI (optional) | Near-Earth solar-wind magnetic-field magnitude (nT) | 72 h | 692/671 · 4 year folds |
 | **D2** | Geomagnetic Index Forecasting | Geomagnetic storms | Image + time series | NASA OMNI2 / WDC Kyoto · SDO AIA/HMI (optional) | Geomagnetic Dst (nT) | 24 h | 8,760/8,760 · 3 year folds |
-| **D3** | Cross-Spacecraft Wind Forecasting | Inner heliosphere | Time series | PSP and Solar Orbiter (NASA COHOWeb) · JPL Horizons | Radial proton speed at the test spacecraft (km/s) | 24 h | Parker Solar Probe → Solar Orbiter · 443/381 · 6 orbits<br>Solar Orbiter → Parker Solar Probe · 268/224 · 11 orbits |
+| **D3** | Cross-Spacecraft Wind Forecasting | Inner heliosphere | Time series | PSP and Solar Orbiter (NASA COHOWeb) · JPL Horizons | Radial proton speed at the test spacecraft (km/s) | 24 h | Parker Solar Probe → Solar Orbiter · 522/419 · 6 orbits<br>Solar Orbiter → Parker Solar Probe · 818/349 · 11 orbits |
 
-Counts are shown as eligible / observed issues. Observed issues have a verifying measurement. D2 uses the 2023–2025 [fixed calendar](benchmark/dst_grid/README.md) (`dst-grid`). The v1.1.0 replay (`dst`) retains 8,055 complete windows. Its historical 10,066-issue roster includes dates outside that public replay. D3 directions run from the training spacecraft to the test spacecraft.
+Counts show scheduled / verified issues on the new [D1 and D3 calendars](benchmark/issue_grid/README.md) and [D2 calendar](benchmark/dst_grid/README.md). D3 directions run from training to test spacecraft. The original v1.1.0 public replay retains D1 491/491, D2 8,055/8,055 and D3 443/381 and 268/224. The older D2 historical count of 10,066 includes dates outside its public replay.
 
 ### Separately scored event extensions
 
@@ -35,6 +35,14 @@ SEP requires 72 quiet hours. CME includes confirmed single-source shocks. [Datas
 
 **Registered release IDs.** In v1.1.0 paths and score files, D1 maps to `c1`, D2 to `c2`, and D3 to `c5-solo` (PSP → Solar Orbiter) or `c5-psp` (Solar Orbiter → PSP). Older documents refer to D3 as `C5`. The scorer also accepts `c3-solo` and `c3-psp`. The SEP and CME companion archives use `C3` and `C4`, respectively.
 
+## Which cases disappear when inputs are missing?
+
+D1 and D3 now register forecast times before testing the availability of model inputs. In D1, the annual training mean has **lower** error on the 180 restored cases with known outcomes. In D3 the fixed 400 km/s reference has higher error on the measured additions, but both orbit-based intervals include zero. Only 125 of 550 restored PSP dates have verifying observations.
+
+![D1 and D3 input selection, measured coverage and error differences](docs/assets/input-selection.png)
+
+A model can improve on measured dates while its full-calendar ranking remains uncertain. Relaxing the PSP input rule reduces measured RMSE by **1.50 km/s**. Unknown speeds on 51 dates with different forecasts can reverse that ranking under the registered speed range. [Rebuild and score both tasks](benchmark/issue_grid/README.md) · [Study results and independent checks](https://github.com/ZubinZhou/SpaceWx-Bench/tree/b92cb822809b89dde0157777ed9a5187b0e6ba7f/companions/input-selection)
+
 ## D2 on a fixed calendar
 
 What happens to a forecast comparison when a missing input removes the entire forecast time? On the original 8,055 complete histories, two strategies using the same fitted tree tie exactly. Keeping the 705 incomplete histories reveals a difference. Direct handling of missing inputs gives **21.94 nT** RMSE on all 8,760 issues. Abstaining and falling back to the latest eligible Dst gives **22.63 nT**. The paired difference is **−0.69 nT** (95% calendar-block interval −1.15 to −0.27).
@@ -44,6 +52,8 @@ What happens to a forecast comparison when a missing input removes the entire fo
 All eight recovered hours at Dst ≤ −200 nT came from the May 2024 storm. The overall difference persists after excluding that episode's tagged hours. The extreme-storm result remains uncertain. [Rebuild D2 or submit your own forecasts](benchmark/dst_grid/README.md) · [Scores, forecasts and checks](https://github.com/ZubinZhou/SpaceWx-Bench/tree/a94c9722524872b9f9fd9794ba30951b3b3ac1e6/companions/dst-calendar)
 
 ## Quick start
+
+For the expanded calendars, follow [D1 and D3](benchmark/issue_grid/README.md#reproduce) or [D2](benchmark/dst_grid/README.md#rebuild-and-test). The following example reproduces the original v1.1.0 release.
 
 Use Python 3.11 in a fresh virtual environment. This example downloads the pinned benchmark kit, generates Solar Orbiter forecasts from public data, and scores both a full and a partial submission.
 
@@ -83,6 +93,8 @@ PY39 -B reproduce/public_reproduce.py --kit .replay/artifacts/AlphaSolar-Bench-v
 The scores are saved to `.replay/run/replay/main.csv`. [Replay guide](reproduce/README.md) · [Submission contract](benchmark/README.md) · [Artifact registry](ARTIFACTS.json)
 
 ## What coverage changes
+
+These results refer to the original v1.1.0 rosters. The fixed-calendar studies above report their own denominators.
 
 - **D1, missing forecasts.** The frozen Surya readout appeared to lower RMSE by **13.6%** when compared with a Wind-only reference scored over all 491 issues. On the 346 shared issues, its RMSE was **0.054 nT higher**, with a paired interval spanning zero. The reference's own RMSE fell from 4.671 to 3.984 nT on those dates. [Coverage audit](experiments/c1-spatial-control/coverage/README.md)
 - **D2, original v1.1.0 tree fallback.** Using the Surya readout where it issued and the scalar tree on the remaining issues increased RMSE by **0.387 nT** compared with using the tree on all 8,055 issues. [Fallback results](experiments/scalar-fallback/README.md)

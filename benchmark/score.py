@@ -7,6 +7,7 @@ import sys
 
 
 REGISTERED_TASKS = ("c1", "c2", "c5-solo", "c5-psp")
+INPUT_GRID = ("wind-field-grid", "psp-to-solo-grid", "solo-to-psp-grid")
 TASK_ALIASES = {
     "wind-field": "c1",
     "dst": "c2",
@@ -21,7 +22,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--kit", type=Path, help="Extracted v1.1.0 kit for the original tasks")
     parser.add_argument(
-        "--task", choices=(*TASK_ALIASES, *REGISTERED_TASKS, "dst-grid"), required=True,
+        "--task", choices=(*TASK_ALIASES, *REGISTERED_TASKS, "dst-grid", *INPUT_GRID), required=True,
         help="Forecast task name or a compatible release ID",
     )
     parser.add_argument("--run", type=Path, required=True, help="Completed benchmark replay or Solar Orbiter example run")
@@ -30,6 +31,14 @@ def main():
     parser.add_argument("--partial", action="store_true")
     args = parser.parse_args()
 
+    if args.task in INPUT_GRID:
+        import csv
+        from compare import grid_score
+        try:
+            grid_score(args, single=True)
+        except (ValueError, OSError, csv.Error, ArithmeticError) as error:
+            parser.error(str(error))
+        return 0
     if args.task == "dst-grid":
         from dst_grid.commands import score_grid
         import csv

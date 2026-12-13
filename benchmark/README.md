@@ -8,6 +8,10 @@ python reproduce/fetch_release.py core --extract .replay/kit
 
 Run the reproduction command inside `.replay/kit` after installing the listed requirements. Use a short absolute path for replay outputs on Windows.
 
+## D1 and D3 calendar upgrade
+
+Use [the calendar guide and data description](issue_grid/README.md) to rebuild the Wind and cross-spacecraft inputs, run the independent checks and submit predictions. The three commands `wind-field-grid`, `psp-to-solo-grid` and `solo-to-psp-grid` use the same three-column header and a dedicated run directory. The original release commands remain available.
+
 ## D2 calendar upgrade
 
 Use [the fixed calendar replay](dst_grid/README.md) and `--task dst-grid` for 8,760 scheduled issues, including 705 with incomplete inputs. It uses the [calendar submission template](origins/dst-grid.csv), a separate run directory, and `--fallback persistence` in paired comparisons. The protocol below describes the **original v1.1.0 tasks**. In particular, `--task dst` retains the original 8,055-issue subset and its registered reference.

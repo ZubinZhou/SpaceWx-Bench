@@ -15,7 +15,7 @@ from zipfile import BadZipFile, ZipFile
 
 import numpy as np
 
-from score import REGISTERED_TASKS, TASK_ALIASES
+from score import REGISTERED_TASKS, TASK_ALIASES, INPUT_GRID
 from benchmark import FIELDS, VERSION, save, utc
 import score_submission as r2
 
@@ -245,6 +245,13 @@ def paired_interval(cohort, errors, mask):
 
 
 def compare_known(cohort, left, right, mask):
+    if cohort.task == "wind-field-grid":
+        from issue_grid.d1.measure import Blocks
+        stats = Blocks([{"issue_utc":key[0]} for key in cohort.keys])
+        v = stats.compare(left-cohort.truth, right-cohort.truth, mask, mask) or {}
+        return dict(n=int(mask.sum()), a_rmse=v.get("a_rmse"), b_rmse=v.get("b_rmse"),
+                    a_minus_b_rmse=v.get("delta_rmse"), a_minus_b_rmse_ci95=v.get("ci95"),
+                    groups=v.get("groups_a",0), group="27_day_calendar", valid_draws=v.get("valid_draws",0))
     lead_info = ({"represented_lead_hours": np.unique(cohort.leads[mask]).tolist()}
                  if cohort.leads is not None else {})
     if not mask.any():
@@ -395,18 +402,87 @@ def compare(cohort, a, b):
     return result
 
 
+def grid_score(args, single=False):
+    """Use the fixed calendar and the applicable common fallback on each side."""
+    from issue_grid.d1.measure import read as read_wind
+    from issue_grid.d3.measure import LEDGER
+    wind = args.task == "wind-field-grid"
+    mission = None if wind else ("solo" if args.task == "psp-to-solo-grid" else "psp")
+    default = "persistence" if wind else "fixed-400"
+    fallback = default if single else args.fallback
+    if fallback != default and not (wind and fallback == "field-ridge"):
+        raise ValueError("Expected --fallback " + default + (" or field-ridge" if wind else ""))
+    if getattr(args, "d3_horizons", None):
+        raise ValueError("Multi-lead tables belong to the original D3 roster")
+    ledger = args.run / ("d1" if wind else "d3") / "ledger.csv"
+    if wind:
+        rows = read_wind(ledger)
+    else:
+        with csv_text(require_digest(ledger, LEDGER)) as f:
+            rows = [r for r in csv.DictReader(f) if r["mission"] == mission and r["in_domain"] == "1"]
+    array = lambda key: np.array([float(r[key]) if r[key] else np.nan for r in rows])
+    truth = array("truth_nt" if wind else "truth_kms")
+    strict = array("strict_nt" if wind else "ar_kms")
+    substitute = (array("strong_nt" if fallback == "field-ridge" else "persistence_nt")
+                  if wind else np.full(len(rows), 400.))
+    keys = tuple((r["issue_utc"], r["target_utc"]) for r in rows)
+    orbits = None if wind else np.asarray([r["orbit"] for r in rows])
+    cohort = Cohort(args.task, 72 if wind else 24, "nT" if wind else "km/s", fallback, keys,
+                    truth, substitute, orbits)
+    left, ha = load_submission(args.csv if single else args.a, cohort)
+    if single:
+        if not args.partial and not np.isfinite(left).all():
+            raise ValueError("Use --partial to report missing forecasts")
+        right, hb = strict, None
+    else:
+        right, hb = load_submission(args.b, cohort)
+    with np.errstate(over="raise", invalid="raise"):
+        for prediction in (left, right):
+            np.square(prediction[np.isfinite(prediction)]).sum()
+    result = compare(cohort, left, right)
+    result["version"] = "calendar-v1"
+    result["ledger_sha256"] = sha256(ledger.read_bytes()).hexdigest()
+    result["fallback_policy"]["name"] = fallback
+    result["fallback_policy"]["rule"] = {
+        "persistence": "Last field at t-2, else the annual training target mean",
+        "field-ridge": "Field Ridge for intact field histories, else last field, else training target mean",
+        "fixed-400": "Fixed 400 km/s",
+    }[fallback]
+    labels = np.array([r["reason"] for r in rows])
+    for tag, pred, digest in (("a",left,ha), ("b",right,hb)):
+        record = result["submissions"][tag]
+        record.update(sha256=digest, source=("Ridge96" if wind else "source AR") if digest is None else "submission",
+                      fallback_on_verified=int((~np.isfinite(pred) & np.isfinite(truth)).sum()))
+    known = np.isfinite(truth)
+    issued = np.isfinite(left) & np.isfinite(right)
+    a, b = (np.where(np.isfinite(pred), pred, substitute) for pred in (left, right))
+    result["by_input_status"] = {}
+    for name, mask in [("all_gaps",labels!="ready")] + [(k,labels==k) for k in sorted(set(labels))]:
+        matched, observed = mask & known & issued, mask & known
+        result["by_input_status"][name] = dict(eligible=int(mask.sum()), verified=int(observed.sum()),
+            a_issued=int((mask & np.isfinite(left)).sum()), b_issued=int((mask & np.isfinite(right)).sum()),
+            matched=compare_known(cohort,left,right,matched), policy=compare_known(cohort,a,b,observed))
+    result["unverified_with_different_policy_forecasts"] = int((~known & (a!=b)).sum())
+    if wind:
+        result["unverified_scope"] = "Observed scores only. No assumed upper bound on unobserved magnetic field."
+    save(args.out, result)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--kit", type=Path, help="Extracted v1.1.0 benchmark kit for the original tasks")
     parser.add_argument("--run", type=Path, required=True, help="Completed benchmark replay or D3 example run")
     parser.add_argument("--d3-horizons", type=Path, help="24/48/72 h registry from build_d3_horizons.py")
-    parser.add_argument("--task", choices=(*TASK_ALIASES, *REGISTERED_TASKS, "dst-grid"), required=True)
+    parser.add_argument("--task", choices=(*TASK_ALIASES, *REGISTERED_TASKS, "dst-grid", *INPUT_GRID), required=True)
     parser.add_argument("--a", type=Path, required=True, help="First forecast CSV")
     parser.add_argument("--b", type=Path, required=True, help="Second forecast CSV")
-    parser.add_argument("--fallback", choices=("registered-reference","persistence"), required=True)
+    parser.add_argument("--fallback", choices=("registered-reference","persistence","field-ridge","fixed-400"), required=True)
     parser.add_argument("--out", type=Path, required=True, help="New comparison JSON")
     args = parser.parse_args()
     try:
+        if args.task in INPUT_GRID:
+            grid_score(args)
+            return
         if args.task == "dst-grid":
             if args.fallback != "persistence" or args.d3_horizons is not None:
                 parser.error("dst-grid requires --fallback persistence and no D3 horizon file")
