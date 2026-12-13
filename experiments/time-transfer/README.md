@@ -58,3 +58,5 @@ Use `python -B reproduce/check_winners_cli.py` for 48 analytic comparisons witho
 ```sh
 python -B experiments/time-transfer/plot.py --study .replay/audit/transfer --cache .replay/audit/inputs/transfer --out .replay/figures/crossing
 ```
+
+A [parent archive check](parent-archive/README.md) found no eligible measurement among the 52 missing dates potentially affecting the original midnight R versus S comparison. The simulated gains from revealing a measurement require an available observation.
