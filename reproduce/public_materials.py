@@ -72,13 +72,21 @@ def retrieve(url, target):
 
 
 def unpack(archive, staged, revision, subset=None):
+    selection = {k: v for k, v in required_files().items()
+                 if subset is None or v[0] in subset}
+    if not selection or (subset is not None and len(selection) != len(subset)):
+        raise ValueError("Unknown or empty materials subset")
+    unpack_selected(archive, staged, revision, selection)
+
+
+def unpack_selected(archive, staged, revision, selection):
+    """Extract a local allowlist of archive members and verify every content digest."""
+    if not selection or len({record[0] for record in selection.values()}) != len(selection):
+        raise ValueError("Empty or ambiguous selection")
     if archive.stat().st_size > MAX_ZIP:
         raise ValueError("Materials ZIP exceeds size limit")
     root = "SpaceWx-Bench-" + revision + "/"
-    wanted = {root+k: v for k, v in required_files().items()
-              if subset is None or v[0] in subset}
-    if not wanted or (subset is not None and len(wanted) != len(subset)):
-        raise ValueError("Unknown or empty materials subset")
+    wanted = {root+k: v for k, v in selection.items()}
     found = set()
     with ZipFile(archive) as z:
         for item in z.infolist():

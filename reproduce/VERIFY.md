@@ -1,6 +1,6 @@
 # Rebuild and check the calendar and historical experiments
 
-This CPU workflow covers four main forecast directions, temporal tests on Wind and Dst, four solar-wind transfer panels, a user submission example and a score replay of the original 26 rows. It makes no live forecast. Image training, MagNet, Ap, additional horizons and the event archives have [separate workflows](../experiments/README.md).
+This CPU workflow covers four main forecast directions, temporal tests on Wind and Dst, four solar-wind transfer panels, a user submission example and a score replay of the original 26 rows. It makes no live forecast. The [complementary checks](STUDIES.md) use the same environment to refit MagNet, recompute Ap and image comparisons, test one-reveal decisions and audit raw instrument records. Image training, additional horizons and the event archives have [separate workflows](README.md).
 
 | Goal | Start here |
 | --- | --- |
@@ -10,6 +10,7 @@ This CPU workflow covers four main forecast directions, temporal tests on Wind a
 | Evaluate a new forecast on the main tasks | [Calendar guide and CSV interface](CALENDAR.md) |
 | Train a model with the released splits | [Training example](../examples/fit/README.md) |
 | Check the current studies against their public results | Run the steps below |
+| Verify Ap, MagNet, image scores, reveal decisions or parent instruments | [Companion study runner](STUDIES.md) |
 | Refit the original release in its original environment | [v1.1.0 replay](README.md#original-v110-release) |
 
 ## 1. Install one CPU environment and run
@@ -88,6 +89,8 @@ PY311 -B reproduce/check_comparison.py --near-first --reference .replay/audit/in
 
 The tasks use different units or weights. Never rank across datasets, leads or spacecraft. A missing target is never a zero. The [transfer notes](../experiments/time-transfer/README.md) explain why a complete ordering can depend on what fills an abstention.
 
+
+For the additional experiments, continue with [replay_studies.py](STUDIES.md). Keep the completed `.replay/audit` directory. The supplementary runner rechecks the base tables before use.
 
 ## 3. Repeat offline
 
