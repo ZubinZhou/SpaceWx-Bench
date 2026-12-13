@@ -2,6 +2,8 @@
 
 The [analysis plan](https://github.com/ZubinZhou/SpaceWx-Bench/blob/fe7bf9c8aa34fd7c92cd6eef3ae680ca771249a6/experiments/dst-history/decision/protocol.md) and [archive identities](lock.json) preceded fitting the additional 1975–84 forecasts. We had already studied the two later forecast rosters. We report those periods as descriptive comparisons. The three periods have separate training and test histories. The targets are public historical Dst values. Availability here means availability in the replay.
 
+**Dependence on the backup.** These results use persistence. A [follow-up on the same issues](backup/README.md) lets the fitted tree handle incomplete histories. The 1976–84 Service advantage then falls from 2.182 to 0.005 nT. The fixed native tree has the lowest point error.
+
 ## Decision
 
 Every three hours a strict tree (T) uses a complete 24-hour history of Dst and four solar-wind variables, or abstains. Ridge (R) uses Dst only. Both train on the same complete rows, with a new model each year. The lead is 24 hours. A missing T forecast falls back to the last eligible Dst value.

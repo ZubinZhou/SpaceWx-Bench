@@ -40,15 +40,17 @@ We expanded the earlier training sets and repeated the same four tests with unch
 
 ## Does the score change later decisions?
 
-We compared two ways to choose between a strict tree and Dst-only Ridge each quarter. One uses past dates with both forecasts. The other includes missed forecasts filled with persistence. Both are evaluated on **all issues of the following quarter**, with the same fallback.
+Select a strict tree or Dst-only Ridge using either past dates where both issued (Common) or all past dates, with gaps filled (Service). Deploy each selection on every issue in the next quarter, using the same backup for both. We changed only what the tree provides when the strict version cannot forecast. **Last** repeats the most recent Dst. **Native** uses the same fitted tree's handling of missing values.
 
-| Test | Tree missed | Choices differed | Next-quarter RMSE change, nT |
-| --- | ---: | ---: | ---: |
-| 1976–84 | 75.3% | 27/36 | −2.182 |
-| 1998–2009 | 8.5% | 17/48 | −0.039 |
-| 2024–25 | 8.1% | 2/8 | +0.296 |
+| Test | Tree missed | Choices differ, Last | Change, nT | Choices differ, Native | Change, nT |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1976–84 | 75.3% | 27/36 | −2.182 | 6/36 | −0.005 |
+| 1998–2009 | 8.5% | 17/48 | −0.039 | 0/48 | 0.000 |
+| 2024–25 | 8.1% | 2/8 | +0.296 | 0/8 | 0.000 |
 
-Negative means lower pooled error after selecting on all dates. In the first period that rule always chose Ridge, tying a fixed strategy. Its advantage did not persist in the two previously studied periods. [Fixed design, quarterly figure and controls](../experiments/dst-history/decision/README.md)
+Negative means lower pooled test RMSE after selecting on all dates. With Last, Service always chose Ridge in 1976–84, tying a fixed strategy. With Native, the early gap spans zero [−0.102, +0.108] and a fixed tree has the lowest point error. Changing the backup shifts the early contrast by +2.176 nT [+1.350, +3.008]. In the two later periods, the validation rules make identical selections with Native. [Original design and controls](../experiments/dst-history/decision/README.md) · [Four backup rules and estimates](../experiments/dst-history/decision/backup/README.md)
+
+![Changing the backup nearly eliminates the early gap between validation rules. Bars and point estimates show pooled RMSE and paired uncertainty.](assets/backup.png)
 
 **Holding the forecasts fixed.** What if a service failed to deliver more of its valid predictions? We simulated this for the tree on the same historical weather. At 75% additional failures in 1998–2009, the gap changes from −0.039 to −2.286 nT. Both selectors suffer. The one accounting for the backup loses less and always chooses Ridge at this rate. [Prespecified intervention and all rates](../experiments/dst-history/decision/delivery/README.md)
 
