@@ -19,10 +19,10 @@ A forecast can be missing, or it can exist while the verifying observation is mi
 | ID | Application | Broader topic | Data type | Data sources | Forecast target | Lead | Evaluation cohort |
 | --- | --- | --- | --- | --- | --- | ---: | --- |
 | **D1** | Solar Wind Magnetic Field Forecasting | Near-Earth solar wind | Image + time series | Wind MFI/SWE (NASA SPDF) · SDO AIA/HMI (optional) | Near-Earth solar-wind magnetic-field magnitude (nT) | 72 h | 491/491 · 4 year folds |
-| **D2** | Geomagnetic Index Forecasting | Geomagnetic storms | Image + time series | NASA OMNI2 / WDC Kyoto · SDO AIA/HMI (optional) | Geomagnetic Dst (nT) | 24 h | 8,055/8,055 · 3 year folds |
+| **D2** | Geomagnetic Index Forecasting | Geomagnetic storms | Image + time series | NASA OMNI2 / WDC Kyoto · SDO AIA/HMI (optional) | Geomagnetic Dst (nT) | 24 h | 8,760/8,760 · 3 year folds |
 | **D3** | Cross-Spacecraft Wind Forecasting | Inner heliosphere | Time series | PSP and Solar Orbiter (NASA COHOWeb) · JPL Horizons | Radial proton speed at the test spacecraft (km/s) | 24 h | Parker Solar Probe → Solar Orbiter · 443/381 · 6 orbits<br>Solar Orbiter → Parker Solar Probe · 268/224 · 11 orbits |
 
-Counts are shown as eligible / observed issues. Observed issues have a verifying measurement. The table shows the public D2 roster. Its full historical roster has 10,066 eligible issues. D3 directions run from the training spacecraft to the test spacecraft.
+Counts are shown as eligible / observed issues. Observed issues have a verifying measurement. D2 uses the 2023–2025 [fixed calendar](benchmark/dst_grid/README.md) (`dst-grid`). The v1.1.0 replay (`dst`) retains 8,055 complete windows. Its historical 10,066-issue roster includes dates outside that public replay. D3 directions run from the training spacecraft to the test spacecraft.
 
 ### Separately scored event extensions
 
@@ -34,6 +34,14 @@ Counts are shown as eligible / observed issues. Observed issues have a verifying
 SEP requires 72 quiet hours. CME includes confirmed single-source shocks. [Dataset sources and credits](SOURCES.md)
 
 **Registered release IDs.** In v1.1.0 paths and score files, D1 maps to `c1`, D2 to `c2`, and D3 to `c5-solo` (PSP → Solar Orbiter) or `c5-psp` (Solar Orbiter → PSP). Older documents refer to D3 as `C5`. The scorer also accepts `c3-solo` and `c3-psp`. The SEP and CME companion archives use `C3` and `C4`, respectively.
+
+## D2 on a fixed calendar
+
+What happens to a forecast comparison when a missing input removes the entire forecast time? On the original 8,055 complete histories, two strategies using the same fitted tree tie exactly. Keeping the 705 incomplete histories reveals a difference. Direct handling of missing inputs gives **21.94 nT** RMSE on all 8,760 issues. Abstaining and falling back to the latest eligible Dst gives **22.63 nT**. The paired difference is **−0.69 nT** (95% calendar-block interval −1.15 to −0.27).
+
+![The original roster kept 8 of 16 extreme targets. The RMSE gap between two ways of handling missing inputs is zero on the original subset and −0.69 nT on the full calendar.](docs/assets/dst-calendar.png)
+
+All eight recovered hours at Dst ≤ −200 nT came from the May 2024 storm. The overall difference persists after excluding that episode's tagged hours. The extreme-storm result remains uncertain. [Rebuild D2 or submit your own forecasts](benchmark/dst_grid/README.md) · [Scores, forecasts and checks](https://github.com/ZubinZhou/SpaceWx-Bench/tree/a94c9722524872b9f9fd9794ba30951b3b3ac1e6/companions/dst-calendar)
 
 ## Quick start
 
@@ -47,7 +55,7 @@ python -B examples/c5-solo/onboard.py --kit .replay/artifacts/AlphaSolar-Bench-v
 
 The run writes `score.json` and `score-complete-history.json` to `.replay/solar-orbiter-run/`. It pairs 381 issues when using all registered inputs and 304 when requiring complete input windows. [Solar Orbiter forecast example](examples/c5-solo/README.md)
 
-To score your own forecast, use the registered times in [`benchmark/origins/`](benchmark/origins/) and a CSV with `issue_utc,target_utc,prediction`. After running the example, score a new D3 submission for Solar Orbiter as follows. Add `--partial` if you issue on a subset of eligible cases.
+For the original tasks, use the registered times in [`benchmark/origins/`](benchmark/origins/) and a CSV with `issue_utc,target_utc,prediction`. After running the example, score a new D3 submission for Solar Orbiter as follows. Add `--partial` if you issue on a subset of eligible cases.
 
 ```sh
 python -B benchmark/score.py --kit .replay/solar-orbiter-run/kit --task psp-to-solo --run .replay/solar-orbiter-run --csv my-forecasts.csv --out .replay/my-score.json
@@ -77,7 +85,7 @@ The scores are saved to `.replay/run/replay/main.csv`. [Replay guide](reproduce/
 ## What coverage changes
 
 - **D1, missing forecasts.** The frozen Surya readout appeared to lower RMSE by **13.6%** when compared with a Wind-only reference scored over all 491 issues. On the 346 shared issues, its RMSE was **0.054 nT higher**, with a paired interval spanning zero. The reference's own RMSE fell from 4.671 to 3.984 nT on those dates. [Coverage audit](experiments/c1-spatial-control/coverage/README.md)
-- **D2, a fixed fallback.** Using the Surya readout where it issued and the scalar tree on the remaining issues increased RMSE by **0.387 nT** compared with using the tree on all 8,055 issues. [Fallback results](experiments/scalar-fallback/README.md)
+- **D2, original v1.1.0 tree fallback.** Using the Surya readout where it issued and the scalar tree on the remaining issues increased RMSE by **0.387 nT** compared with using the tree on all 8,055 issues. [Fallback results](experiments/scalar-fallback/README.md)
 - **D3, missing verifying observations.** At the registered 24-hour lead, both methods have forecasts for all 711 eligible issues. Only 605 have verifying speeds. A source-trained autoregression beat Chronos-2 on those measured cases in both transfer directions. The ranking extends to all issues if the missing speeds lie within the source-training ranges. Under the wider registered bounds of 125 to 1,000 km/s, either method could rank first. [Missing-observation analysis](experiments/c5-missing-truth/README.md)
 
 ### Research follow-up

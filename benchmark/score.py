@@ -19,9 +19,9 @@ TASK_ALIASES = {
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--kit", type=Path, required=True, help="Extracted v1.1.0 benchmark kit")
+    parser.add_argument("--kit", type=Path, help="Extracted v1.1.0 kit for the original tasks")
     parser.add_argument(
-        "--task", choices=(*TASK_ALIASES, *REGISTERED_TASKS), required=True,
+        "--task", choices=(*TASK_ALIASES, *REGISTERED_TASKS, "dst-grid"), required=True,
         help="Forecast task name or a compatible release ID",
     )
     parser.add_argument("--run", type=Path, required=True, help="Completed benchmark replay or Solar Orbiter example run")
@@ -30,6 +30,16 @@ def main():
     parser.add_argument("--partial", action="store_true")
     args = parser.parse_args()
 
+    if args.task == "dst-grid":
+        from dst_grid.commands import score_grid
+        import csv
+        try:
+            score_grid(args, single=True)
+        except (ValueError, OSError, csv.Error, ArithmeticError) as error:
+            parser.error(str(error))
+        return 0
+    if not args.kit:
+        parser.error("The original task requires --kit")
     scorer = args.kit / "benchmark.py"
     if not scorer.is_file():
         parser.error(f"No scorer found in the extracted kit: {scorer}")

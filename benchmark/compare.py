@@ -397,16 +397,24 @@ def compare(cohort, a, b):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--kit", type=Path, required=True, help="Extracted v1.1.0 benchmark kit")
+    parser.add_argument("--kit", type=Path, help="Extracted v1.1.0 benchmark kit for the original tasks")
     parser.add_argument("--run", type=Path, required=True, help="Completed benchmark replay or D3 example run")
     parser.add_argument("--d3-horizons", type=Path, help="24/48/72 h registry from build_d3_horizons.py")
-    parser.add_argument("--task", choices=(*TASK_ALIASES, *REGISTERED_TASKS), required=True)
+    parser.add_argument("--task", choices=(*TASK_ALIASES, *REGISTERED_TASKS, "dst-grid"), required=True)
     parser.add_argument("--a", type=Path, required=True, help="First forecast CSV")
     parser.add_argument("--b", type=Path, required=True, help="Second forecast CSV")
-    parser.add_argument("--fallback", choices=("registered-reference",), required=True)
+    parser.add_argument("--fallback", choices=("registered-reference","persistence"), required=True)
     parser.add_argument("--out", type=Path, required=True, help="New comparison JSON")
     args = parser.parse_args()
     try:
+        if args.task == "dst-grid":
+            if args.fallback != "persistence" or args.d3_horizons is not None:
+                parser.error("dst-grid requires --fallback persistence and no D3 horizon file")
+            from dst_grid.commands import score_grid
+            score_grid(args, single=False)
+            return
+        if not args.kit or args.fallback != "registered-reference":
+            parser.error("The original tasks require --kit and --fallback registered-reference")
         task = TASK_ALIASES.get(args.task, args.task)
         cohort = load_cohort(args.kit, args.run, task, args.d3_horizons)
         a, a_sha256 = load_submission(args.a, cohort)
