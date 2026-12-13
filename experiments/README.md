@@ -9,6 +9,7 @@ Each workflow describes its registered forecast origins, reference forecasts and
 | [Training support](training-coverage/README.md) | How adding earlier incomplete histories changes service and fallback comparisons |
 | [Wind temporal test](wind-history/README.md) | D1 with earlier windows and a matched recent fit |
 | [Dst temporal test](dst-history/README.md) | D2 across 13 earlier test years and the recent bridge, with event diagnostics |
+| [Strong Dst hours](storm-grid/README.md) | The 69 grid targets, 210 hourly targets and 18 storm minima in the two image folds |
 | [Absolute loss](absolute-loss/README.md) | MAE without a cap on missing outcomes and the consequences of changing the validation loss |
 | [Dst quarterly selection](dst-history/decision/README.md) | How choosing on shared dates or all dates changes subsequent service errors |
 | [Mission and time transfer](time-transfer/README.md) | D3 issuance phase, shared missing speeds, and three-service winner sets |
