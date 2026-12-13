@@ -36,6 +36,7 @@ In the first example B can win under either backup in isolation, but the same mi
 | Inspect variables, sample counts, splits and time conventions | [Data guide](docs/DATA.md) · [JSON catalog](benchmark/datasets.json) |
 | Fit your own predictor on one dataset | [One-dataset replay](reproduce/CALENDAR.md#run-one-dataset) · [Example with nine splits](examples/fit/README.md) |
 | Evaluate forecasts without using our training code | [New submission from inputs](examples/calendar-external/README.md) · [Scoring guide](reproduce/CALENDAR.md#submit-a-forecast) |
+| Check comparisons without shared issues | [Disjoint submissions on all four directions](reproduce/CALENDAR.md#when-submissions-never-overlap) |
 | Compare backup policies or possible rankings | [Compare entries](reproduce/CALENDAR.md#compare-two-fallbacks-or-several-entries) · [Which verification to recover](reproduce/CALENDAR.md#prioritize-missing-verifications) |
 
 Submit `issue_utc,target_utc,prediction` as a CSV. Omit a row to abstain. The evaluator keeps the full schedule. Do not feed test labels or future availability to a predictor.

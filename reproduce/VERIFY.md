@@ -105,7 +105,18 @@ PY311 -B reproduce/replay_paper.py --run .replay/second --offline --cache .repla
 
 The main calendars use 219 Wind files, 16 OMNI2 files, 14 spacecraft files and two Horizons tables. Historical and transfer tests add 65 Wind files, 47 OMNI2 files, six spacecraft files, one provider checksum listing and one Horizons table. The `extended-inventory.json` file lists all 371 identities (367 observational files, one listing and three vector tables, 263,530,372 bytes). The earlier `input-inventory.json` omits the 22 additional OMNI2 files. Allow additional disk space for the environment, kit, training folds, references and intermediate results.
 
-If a provider revises a file, keep the failure and identify its filename and expected version. Fetching with a different cutoff changes the study. The exact previously retrieved cache can be supplied where provider terms permit. If an online run stopped after the archive was verified, reuse `--cache .replay/audit/inputs --kit .replay/audit/inputs/release.zip` with a new run directory and omit `--offline` to fetch missing inputs. No test or training dates are dropped to make downloads pass.
+### Resume an interrupted online download
+
+If the initial public archive was verified but an observation download stopped, keep the input directory. Choose a fresh result directory and omit `--offline` so the downloader can fetch missing observations. For the default paths in step 1 use
+
+```sh
+PY311 -B reproduce/replay_paper.py --run .replay/resumed --cache .replay/audit/inputs --kit .replay/audit/inputs/release.zip
+PY311 -B reproduce/report_replay.py --run .replay/resumed --expected .replay/audit/inputs/expected
+```
+
+Continue with the new `--run` path. The figure, table and companion commands take `--inputs .replay/audit/inputs` for the original cache. The table and companion commands also accept `--expected .replay/audit/inputs/expected`. In companion commands `--cache` refers to the separate study downloads.
+
+If a provider revises a file, preserve the failure and identify the filename and expected version. Use the exact archived bytes where provider terms permit. A new cutoff changes the study. Keep every training and test date.
 
 ### If an annual file grows
 

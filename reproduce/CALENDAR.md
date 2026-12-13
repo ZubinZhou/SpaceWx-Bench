@@ -116,6 +116,18 @@ The fifth row tests a D1 sensitivity. The `field-ridge` fallback uses 24 magneti
 
 `check_calendar.py` independently recomputes counts, point scores and D3 bounds from the replay ledgers. It compares intervals to the task study outputs, exercises all four single and paired interfaces and checks rejection of missing partial flags and incompatible fallback rules. The task-specific checks in the linked guides cover source reconstruction and additional validation cases.
 
+## When submissions never overlap
+
+Suppose two models cover alternate issues. Each has measured errors of its own, but there is no paired estimate. The scorer should return `common_verified = 0` and `null` for both common RMSEs. Two complete services can still be compared if you name the backup. Missing measurements remain unknown.
+
+After a full primary calendar replay, run this check locally. Use `.replay/audit/calendar` in place of `.replay/calendar` after the paper replay.
+
+```sh
+PY311 -B reproduce/check_disjoint.py --run .replay/calendar --out .replay/disjoint.json
+```
+
+The [test](check_disjoint.py) uses only the order of the empty templates to generate artificial predictions. It checks four directions with 32 calls to `compare`, `policies`, `absolute` and `winners`. It swaps the entries, tries identical entries and checks the scores of services filled explicitly against the scorer's own fallback calculation. D3 also checks the bounds after swapping the entries. The forecasts and the D1 cap of 100 nT are test inputs. No skill claim is attached to them.
+
 ## Compare fallback rules and model coverage
 
 Use the [robustness guide](../experiments/coverage-robustness/README.md) after replay to reproduce the full policy and model tables. The extended scorer accepts an additional complete fallback CSV and decomposes the measured loss across four issuance groups. Try the [input-only example](../examples/calendar-external/README.md) for four new submissions, cutoff checks and public scoring.
@@ -135,6 +147,12 @@ PY311 -B reproduce/run_calendar.py winners --run .replay/audit/calendar --task s
 * For the PSP example all three entries can finish first under either rule. Strict AR (S) cannot finish first under **both** on the same completion. For S/S the smallest required RMSE tolerance lies between 0.228 and 0.234 km/s. See [the method and small runnable examples](../examples/shared-verification/README.md).
 
 The scorer can validate clock keys, coverage and arithmetic. To compare a new model, also publish its cutoff, input fields, fitting protocol and how it reacts to absent inputs. Keep these decisions independent of the score. See the [feature-only example](../examples/calendar-external/README.md) for a reproducible baseline.
+
+### Read the numerical margins
+
+A proposed winner must beat every rival. The reported margin is the largest attainable value of the smallest rival-minus-candidate MSE difference. For a joint nomination, both backup policies use the same unknown outcomes. The units are squared forecast units.
+
+`primal` evaluates a feasible completion. `dual` evaluates the bound from its mixture of comparisons. Roundoff can reverse their last digits. `lower` and `upper` give the same two values in ascending order. They report numerical agreement, with no statistical confidence level. The solver rejects discrepancies above `1e-6`. A strict win is feasible only when both values exceed `1e-9`, infeasible when both are at or below it, and ambiguous otherwise. Earlier receipts stored the raw primal and dual values directly under `lower` and `upper`. The decision rule is unchanged.
 
 ## Prioritize missing verifications
 

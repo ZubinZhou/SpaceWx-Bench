@@ -175,7 +175,11 @@ def analyze(names, forecasts, truth, weights, limits, target_ids=None, *, near_f
             exact,_ = _margin(o,m)
             require(state=="ambiguous" or (state=="yes")==bool(exact>TOL),
                     "Numerical ambiguity in two-gap comparison")
-        row = dict(feasible=state,lower=lo,upper=hi,mixture=mix.tolist(),loss_check=err)
+        # The primal and dual evaluations can cross by roundoff. Keep
+        # their roles explicit and report ordered numerical endpoints.
+        # Classification and direct-loss checks still use both raw values.
+        row = dict(feasible=state,lower=min(lo,hi),upper=max(lo,hi),
+                   primal=lo,dual=hi,mixture=mix.tolist(),loss_check=err)
         if near_first and nominees is not None:
             row["near_first"] = near_first_cost(p, y, w, (low, high), which, v, nominees,
                                                 completed, lo, hi, witness)

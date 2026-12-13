@@ -156,6 +156,16 @@ class Problem:
         )
 
 
+def check_margin(record, best):
+    """Compare with the exact maximum and check the reported endpoint order."""
+    close(record["primal"], best)
+    close(record["dual"], best)
+    check(
+        [record["lower"], record["upper"]] == sorted([record["primal"], record["dual"]]),
+        "Numerical margin endpoints",
+    )
+
+
 def check_rankings(problem, counts):
     p = problem
     witnesses = {}
@@ -175,8 +185,7 @@ def check_rankings(problem, counts):
                 min(a + b * x + c * y for x, y in CORNERS for a, b, c in constraints), p.total
             )
             r = result["policies"][rule]["entries"][name]
-            close(r["upper"], best)
-            close(r["lower"], best)
+            check_margin(r, best)
             check(r["feasible"] == ("yes" if best > TOL else "no"), "Single policy", rule, j)
             check(r["guaranteed"] == p.guaranteed(rule, j), "Guarantee")
             check(r["top_tie"] == ("yes" if worst <= TOL and best >= -TOL else "no"), "Top tie")
@@ -192,8 +201,7 @@ def check_rankings(problem, counts):
     for pair, r in pairs.items():
         constraints = p.planes(0, pair[0]) + p.planes(1, pair[1])
         best = exact_margin(constraints, p.total)
-        close(r["lower"], best)
-        close(r["upper"], best)
+        check_margin(r, best)
         check(r["feasible"] == ("yes" if best > TOL else "no"), "Joint feasibility", pair)
         if best <= TOL:
             counts["joint_exclusions"] += 1
