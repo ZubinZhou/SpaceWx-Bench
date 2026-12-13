@@ -183,7 +183,7 @@ def main():
     board.add_argument("--alternate",type=Path,help="Complete CSV as the second fallback")
     board.add_argument("--wind-cap",type=float,help="D1 sensitivity cap in nT for missing targets")
     board.add_argument("--out",type=Path,required=True)
-    for name in ("score", "compare", "policies"):
+    for name in ("score", "compare", "policies", "absolute"):
         action = commands.add_parser(name)
         action.add_argument("--task", choices=TASKS, required=True)
         action.add_argument("--run", type=Path, required=True)
@@ -194,7 +194,7 @@ def main():
         else:
             action.add_argument("--a", type=Path, required=True)
             action.add_argument("--b", type=Path, required=True)
-            if name == "policies":
+            if name in ("policies", "absolute"):
                 action.add_argument("--alternate", type=Path, help="Optional complete fallback CSV")
             else:
                 action.add_argument("--fallback", choices=("persistence", "field-ridge", "fixed-400"))
@@ -208,8 +208,10 @@ def main():
                     *(v for pair in args.entry for v in ("--entry",*pair)),
                     *(["--alternate",args.alternate] if args.alternate else []),
                     *(["--wind-cap",str(args.wind_cap)] if args.wind_cap is not None else []))
-        elif args.command == "policies":
-            execute(args.root/"experiments/coverage-robustness/evaluate.py",
+        elif args.command in ("policies", "absolute"):
+            script = ("experiments/coverage-robustness/evaluate.py" if args.command == "policies"
+                      else "experiments/absolute-loss/paired.py")
+            execute(args.root/script,
                     "--task",args.task,"--run",args.run,"--out",args.out,"--a",args.a,"--b",args.b,
                     *(["--alternate",args.alternate] if args.alternate else []))
         elif args.command == "summary":

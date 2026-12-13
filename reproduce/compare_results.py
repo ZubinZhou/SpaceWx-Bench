@@ -52,7 +52,8 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def identities(extended):
+def identities(extended, absolute=False):
+    extended = extended or absolute
     index = json.loads(INDEX.read_bytes())
     require(len(index) == 46, "Unexpected core index")
     if extended:
@@ -60,10 +61,15 @@ def identities(extended):
         require(len(supplement) == 6 and all(k.startswith("decision/") for k in supplement),
                 "Unexpected quarterly index")
         index.update(supplement)
+    if absolute:
+        more = json.loads(INDEX.with_name("absolute-hashes.json").read_bytes())
+        require(len(more) == 6 and all(k.startswith("absolute/") for k in more),
+                "Unexpected MAE index")
+        index.update(more)
     return index
 
 
-def download(folder, revision, extended=False, keys=None):
+def download(folder, revision, extended=False, keys=None, absolute=False):
     """Fetch the compact outputs only. Keep any previously verified reference files."""
     from concurrent.futures import ThreadPoolExecutor
     from time import sleep
@@ -95,7 +101,7 @@ def download(folder, revision, extended=False, keys=None):
         with name.open("xb") as f:
             f.write(data)
     with ThreadPoolExecutor(max_workers=3) as pool:
-        index = identities(extended)
+        index = identities(extended, absolute)
         list(pool.map(get, index.items() if keys is None else [(k,index[k]) for k in keys]))
 
 
@@ -135,6 +141,17 @@ class Comparison:
                                     "two_year_upper omit_low omit_high complete_mass incomplete_mass common_regret "
                                     "service_regret own_regret always_t_regret always_r_regret"),
                 }.get(Path(self.key).name,"").split()
+            if self.key.startswith("absolute/"):
+                # In validation.csv e.g. service_mae is a categorical choice.
+                name = Path(self.key).name
+                if name == "validation.csv":
+                    fields = {f"{rule}_{model}_{loss}" for rule in ("common","service")
+                              for model in ("r","t") for loss in ("mae","mse")}
+                elif name in ("primary.csv", "transfer.csv"):
+                    fields = set("rmse_gap common_gap service_a service_b gap lower upper restricted_lower restricted_upper".split())
+                else:
+                    fields = set(("common_mae service_mae fixed_t_mae fixed_r_mae gap lower upper "
+                                  "two_year_lower two_year_upper omit_low omit_high").split())
             # 'low' and 'high' here are integer order statistics.
             if self.key.endswith("rotations.csv") or "winner" in self.key:
                 fields = fields - {"low","high"}
@@ -173,8 +190,8 @@ class Comparison:
                 self.number(a,b,path)
 
 
-def compare(run, references, extended=False):
-    index = identities(extended)
+def compare(run, references, extended=False, absolute=False):
+    index = identities(extended, absolute)
     require(set(BOUND.values())<=index.keys(),"Missing study predictions")
     files = {}
     for key,expected in index.items():
@@ -213,10 +230,11 @@ if __name__=="__main__":
     p.add_argument("--revision",default="full-materials",help="Optional full-materials commit with --download")
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--extended",action="store_true",help="Also verify the six quarterly decision tables")
+    p.add_argument("--absolute",action="store_true",help="Verify 58 tables including the decision and MAE results")
     args = p.parse_args()
     if args.download:
-        download(args.reference,args.revision,args.extended)
-    report = compare(args.run,args.reference,args.extended)
+        download(args.reference,args.revision,args.extended,absolute=args.absolute)
+    report = compare(args.run,args.reference,args.extended,absolute=args.absolute)
     with args.out.open("x",encoding="utf8",newline="\n") as f:
         json.dump(report,f,indent=2,allow_nan=False)
         f.write("\n")

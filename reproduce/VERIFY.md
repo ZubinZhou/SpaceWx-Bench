@@ -81,6 +81,17 @@ The main calendars use 219 Wind files, 16 OMNI2 files, 14 spacecraft files and t
 
 If a provider revises a file, keep the failure and identify its filename and expected version. Fetching with a different cutoff changes the study. The exact previously retrieved cache can be supplied where provider terms permit. For an interrupted network run, reuse verified inputs with `--cache` and select a new run directory. No test or training dates are dropped to make downloads pass.
 
+## 4. Check the absolute-error results
+
+Use the same environment after the online extended run. This secondary analysis adds six tables without refitting or collecting further observations.
+
+```sh
+PY311 -B experiments/absolute-loss/run.py --run .replay/audit
+PY311 -B experiments/absolute-loss/check_cli.py --run .replay/audit
+```
+
+Confirm `absolute/checks.json` and `absolute-comparison.json` inside the audit. The latter checks 58 tables with 250,745 CSV rows and 999,153 fields in total. Reference digests are in [the additional index](absolute-hashes.json). To recheck existing results without downloads, run `PY311 -B reproduce/compare_results.py --absolute --run .replay/audit --reference .replay/audit/inputs/expected --out .replay/all-checked.json`. For the offline workflow above, run `PY311 -B experiments/absolute-loss/run.py --run .replay/second --offline --cache .replay/audit/inputs` once the cache has all 58 references. [Details and limitations](../experiments/absolute-loss/README.md)
+
 ## Numerical and scientific boundaries
 
 * The primary checks match the Windows reference hashes first. If the BLAS implementation changes the final bits of specified Ridge values, the code verifies a second [projection](../benchmark/issue_grid/numerical-lock.json) to eight decimal places with keys, masks and non-model fields preserved. It compares the actual Ridge files with the public predictions as well. Set `SPACEWX_STRICT_BYTES=1` to require byte identity for these primary references. The PVO trigonometric projection has its own [documented check](../experiments/time-transfer/leaderboard-design.md).

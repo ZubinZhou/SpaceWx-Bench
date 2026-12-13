@@ -104,3 +104,13 @@ PY311 -B reproduce/run_calendar.py winners --run .replay/audit/calendar --task s
 * For the PSP example all three entries can finish first under either rule. Strict AR (S) cannot finish first under **both** on the same completion. See [the method and small runnable examples](../examples/shared-verification/README.md).
 
 The scorer can validate clock keys, coverage and arithmetic. To compare a new model, also publish its cutoff, input fields, fitting protocol and how it reacts to absent inputs. Keep these decisions independent of the score. See the [feature-only example](../examples/calendar-external/README.md) for a reproducible baseline.
+
+## Compare absolute errors
+
+For the same prediction pair, use `absolute` to get direct and service MAE plus full-schedule marginal ranges. This example uses the published Wind control.
+
+```sh
+PY311 -B reproduce/run_calendar.py absolute --run .replay/calendar --task wind-field-grid --a .replay/calendar/input-grid/d1/filled.csv --b .replay/calendar/input-grid/d1/strict.csv --out .replay/wind-absolute.json
+```
+
+Each policy has `measured`, `unrestricted` and `restricted` entries. The unrestricted MAE range needs no cap on missing observations. The optional sensitivity uses nonnegative field magnitudes on D1 and 125 to 1,000 km/s on D3. D2 has complete verification. A winner `?` means that no strict sign is guaranteed, including a possible tie. Use `--alternate` to include a complete fallback. The MAE ranges are for each comparison separately. The joint ranking command uses squared loss. [Method and reanalysis](../experiments/absolute-loss/README.md)

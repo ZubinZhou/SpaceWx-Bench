@@ -26,7 +26,7 @@ python -B benchmark/possible_winners.py examples/shared-verification/three-servi
 
 In the first toy case, either service can win under each rule. The same missing speed cannot make B win twice. Look for `"excluded": ["BB"]`. The second case shows why a model able to beat each rival separately might never finish first. [Inputs and interpretation](examples/shared-verification/README.md)
 
-**Use real observations.** [Set up a calendar](reproduce/CALENDAR.md#rebuild-and-check), then submit `issue_utc,target_utc,prediction` for the issues your method serves. The `score`, `compare`, `policies` and `winners` commands use the same files. A [feature-only example](examples/calendar-external/README.md) builds a new method for all four forecast directions. Or use the [nine training folds](examples/fit/README.md) to fit a model and predict one issue at a time.
+**Use real observations.** [Set up a calendar](reproduce/CALENDAR.md#rebuild-and-check), then submit `issue_utc,target_utc,prediction` for the issues your method serves. The `score`, `compare`, `policies`, `absolute` and `winners` commands use the same files. A [feature-only example](examples/calendar-external/README.md) builds a new method for all four forecast directions. Or use the [nine training folds](examples/fit/README.md) to fit a model and predict one issue at a time.
 
 ## Datasets
 
@@ -77,6 +77,8 @@ Holding the model fit fixed isolates the contribution of newly served dates. The
 
 The four rows use persistence for D1 and D2 and 400 km/s for D3. An alternative field-only fallback reduces the Wind difference to −0.007 nT. Dst-only Ridge reduces the D2 difference to −0.160 nT. The intervals measure sampling variability on observed targets. The unknown observations on a fixed schedule require a separate calculation. [Loss decomposition](experiments/calendar-selection/README.md) · [Model and policy comparisons](experiments/coverage-robustness/README.md)
 
+With mean absolute error (MAE) we can bound the paired gap without imposing a maximum value on a missing observation. The Solar Orbiter midnight reversal survives this check. On the 2026 arc the all-hour ordering changes with the loss. [MAE results and interpretation](experiments/absolute-loss/README.md)
+
 ## Does the score change later decisions?
 
 We compared two ways to choose between a strict tree and Dst-only Ridge each quarter. One uses past dates with both forecasts. The other includes missed forecasts filled with persistence. Both are evaluated on **all issues of the following quarter**, with the same fallback.
@@ -110,13 +112,14 @@ With a third entry, a trailing median, there are 586 possible pairs of first pla
 
 ## Reproduce the results
 
-The [one-environment CPU workflow](reproduce/VERIFY.md) downloads the inputs, rebuilds the calendars, refits baselines, scores the submissions and checks 52 tables. After installing the Python 3.11 lock for your platform, run this from the repository root.
+The [one-environment CPU workflow](reproduce/VERIFY.md) downloads the inputs, rebuilds the calendars, refits baselines, scores the submissions and checks 52 tables. A second command adds six MAE tables. After installing the Python 3.11 lock for your platform, run this from the repository root.
 
 ```sh
 python -B reproduce/verify_benchmark.py --extended --run .replay/audit
+python -B experiments/absolute-loss/run.py --run .replay/audit
 ```
 
-Windows and Linux passed the same 47 offline steps. All choices, dates and counts matched. The checks were performed by the project authors. Optional image and event analyses have [separate workflows](experiments/README.md).
+Windows and Linux passed the 58-table comparison. A fresh public checkout on Linux verified the first 52 tables from an empty cache in about 11 minutes. All choices, dates and counts matched. The checks were performed by the project authors. Optional image and event analyses have [separate workflows](experiments/README.md).
 
 The original v1.1.0 release remains available. Its input-filtered rosters and 26 score rows differ from the expanded calendars. [Original replay](reproduce/README.md#original-v110-release) · [Original submission example](examples/c5-solo/README.md) · [Score two original submissions](benchmark/README.md#compare-two-models) · [All archives](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/MATERIALS.md)
 
