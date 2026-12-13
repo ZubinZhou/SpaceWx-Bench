@@ -16,6 +16,8 @@ For the two nominated winners require all their advantages to exceed 10⁻⁹ in
 
 ## Results
 
+[Controls with the same information](controls/README.md) test whether a simpler rule suffices. At D3 midnight, using the visible median to select an hour settles all 262 attainable cases, matching the visible distribution and exceeding length by five. Separate and joint lengths settle the same 257.
+
 Hide the measurements in each 7- or 27-day window, retaining the original forecasts, histories and weights. A new decision means both policies have guaranteed winners after restoring one real value and at least one policy lacked a guarantee before restoration. Count every start separately.
 
 | Panel | Windows | Unresolved | Impossible with one | Best after seeing values | Width | Length | Visible distribution |
@@ -25,7 +27,7 @@ Hide the measurements in each 7- or 27-day window, retaining the original foreca
 | D1 Wind | 1,342 | 1,189 | 581 | 298 | 149 | 164 | 297 |
 | D2 Dst | 17,520 | 8,590 | 7,476 | 317 | 288 | 307 | 311 |
 
-![At midnight, 307 of 443 unresolved outages could be settled in principle and only 262 using the actual values. Selecting by visible readings recovers all 262. The share resolved differs across tasks.](../../docs/assets/review-intervals.png)
+![At midnight, 307 of 443 unresolved outages could be settled in principle and only 262 using the actual values. Selecting with the visible median or distribution settles all 262. The share resolved differs across tasks.](../../docs/assets/review-intervals.png)
 
 The right panel divides by all initially unresolved windows, including those where no single reading could help. In the 443 unresolved midnight windows, single-target decisions are possible for some reading in 307 and for some **actual** reading in only 262. Length succeeds in 78 windows missed by width and loses none. Against the stronger 400-only width baseline (196), the corresponding counts are 61 and zero. At other D3 hours the length rule gains 2,851 and loses 12 against that baseline. Its gains need not transfer to another sample.
 

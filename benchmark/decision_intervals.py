@@ -110,6 +110,49 @@ def decision(adverse, slopes, limits, visible, spread):
     return left, right, length, hits, choices
 
 
+def separate_lengths(adverse, slopes, limits):
+    """Integrate guarantees for each policy independently on [0,1]."""
+    span = slopes * (limits[1] - limits[0])
+    cut = np.divide(EPS - adverse, span, where=span != 0, out=np.zeros_like(span))
+    lower = np.max(np.where(span > 0, cut, 0.0), axis=-1)
+    upper = np.min(np.where(span < 0, 1 + cut, 1.0), axis=-1)
+    excluded = (span == 0) & (adverse <= EPS) & ~np.eye(slopes.shape[-1], dtype=bool)
+    measure = np.where(excluded.any(axis=-1), 0.0, np.maximum(upper - lower, 0.0))
+    total = measure.sum(axis=-1)
+    require(np.all(total <= 1 + 1.0e-12), "Overlapping strict wins")
+    return np.minimum(total, 1.0).sum(axis=1)
+
+
+def controls(adverse, b, spread, limits, visible):
+    """No concealed reading is an input to the selector."""
+    unresolved = certified(adverse) < 0
+    count = int(unresolved.sum())
+    require(count > 0 and np.isfinite(visible).all(), "Invalid control inputs")
+    width = spread.sum(axis=1)
+    missing = spread[:, unresolved].sum(axis=1)
+
+    def resolve(tied):
+        return int(peak(width, tied, relative=True).argmax())
+
+    median_pick = None
+    if len(visible):
+        typical = np.median(visible)
+        lo, hi = limits
+        with np.errstate(over="raise", invalid="raise"):
+            after = adverse + b * np.where(b >= 0, typical - lo, typical - hi)
+        idx = np.arange(b.shape[-1])
+        after[:, :, idx, idx] = np.inf
+        margin = after.min(axis=3).max(axis=2).min(axis=1)
+        median_pick = resolve(margin.max() - margin <= EPS)
+    lengths = separate_lengths(adverse, b, limits)
+    return (
+        count,
+        resolve(peak(missing, relative=True)),
+        median_pick,
+        resolve(peak(lengths)),
+    ), lengths
+
+
 def intervals_for(left, right, limits, names):
     lo, hi = limits
     return [
@@ -180,6 +223,7 @@ def review(names, forecasts, truth, weights, limits, targets=None):
         guaranteed=[None if i < 0 else names[i] for i in before],
         status="already_certified" if both else "no_unknowns",
         suggested={},
+        could_settle={},
         candidates=[],
     )
     if both or not ids:
@@ -192,12 +236,17 @@ def review(names, forecasts, truth, weights, limits, targets=None):
         report["status"] = "impossible_with_one"
         return report
     report["status"] = "possible_with_one"
-    report["suggested"] = {
-        name: ids[i]
-        for name, i in zip(
-            ("length", "empirical", "width", "first_policy_width", "second_policy_width"), chosen
-        )
-    }
+    rules = ("length", "empirical", "width", "first_policy_width", "second_policy_width")
+    (_, reduced, median, separate), _ = controls(adverse, b[missing], spread, (lo, hi), known)
+    picks = dict(zip(rules, chosen))
+    picks.update(unresolved_width=reduced, separate_length=separate)
+    if median is not None:
+        picks["median_margin"] = median
+    else:
+        # With no visible values there is no empirical reference measure.
+        picks.pop("empirical")
+    report["suggested"] = {name: ids[i] for name, i in picks.items()}
+    report["could_settle"] = {name: bool(length[i] > 0) for name, i in picks.items()}
     for h, t in enumerate(ids):
         if length[h] <= 0:
             continue

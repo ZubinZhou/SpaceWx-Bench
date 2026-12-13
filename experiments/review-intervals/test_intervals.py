@@ -15,6 +15,54 @@ def example(predictions, outcomes, weights=None):
 
 
 class TestDecision(unittest.TestCase):
+    def test_controls_no_observations(self):
+        r = example([[0.0, 10.0]], [np.nan])
+        self.assertNotIn("median_margin", r["suggested"])
+        self.assertNotIn("empirical", r["suggested"])
+        self.assertTrue(all(r["could_settle"].values()))
+        self.assertEqual(r["suggested"]["separate_length"], 0)
+
+    def test_suggested_but_uninformative(self):
+        f = [[[400, 400], [400, 800]], [[350, 450], [350, 450]], [[400, 400], [400, 1000]]]
+        r = review(["A", "B"], f, [np.nan, np.nan, 200], [1] * 3, [125, 1000])
+        for key in ("length", "empirical", "median_margin", "separate_length", "unresolved_width"):
+            self.assertEqual(r["suggested"][key], 1)
+            self.assertTrue(r["could_settle"][key])
+        self.assertFalse(r["could_settle"]["width"])
+
+    def test_median_choice_against_direct_losses(self):
+        rng = np.random.default_rng(731)
+        checked = 0
+        for k in (2, 3, 4, 5):
+            for _ in range(80):
+                forecasts = rng.uniform(0, 10, (6, 2, k))
+                visible = rng.uniform(0, 10, 4)
+                r = review(list("ABCDE"[:k]), forecasts, [np.nan, np.nan, *visible], [1] * 6, (0, 10))
+                if r["status"] != "possible_with_one":
+                    continue
+                margins = []
+                for h in (0, 1):
+                    worst = []
+                    for other in (0.0, 10.0):
+                        target = np.r_[np.median(visible), other, visible]
+                        if h:
+                            target = target[[1, 0, 2, 3, 4, 5]]
+                        mse = ((forecasts - target[:, None, None]) ** 2).mean(axis=0)
+                        g = mse[:, None, :] - mse[:, :, None]
+                        g[:, np.arange(k), np.arange(k)] = np.inf
+                        worst.append(g)
+                    margin = np.min(worst, axis=0).min(axis=2).max(axis=1).min()
+                    margins.append(margin)
+                if abs(margins[0] - margins[1]) <= EPS:
+                    continue
+                self.assertEqual(int(np.argmax(margins)), r["suggested"]["median_margin"])
+                for key, pick in r["suggested"].items():
+                    self.assertEqual(
+                        pick in {q["target"] for q in r["candidates"]}, r["could_settle"][key]
+                    )
+                checked += 1
+        self.assertGreater(checked, 50)
+
     def test_disconnected(self):
         out = example([[0.0, 10.0]], [np.nan])
         self.assertEqual(out["status"], "possible_with_one")

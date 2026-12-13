@@ -150,6 +150,8 @@ For this example 469 targets have no accepted verification. Only 103 can change 
 
 Add `--review-decision` to the same command to ask whether **one** reading could make both policy winners certain under squared loss. The `one_verification` object reports the status and existing guarantees. For each potentially decisive target it gives the strict winner intervals in physical units, including endpoint flags. Their lengths and counts of visible readings are reference measures. They do not imply an archive can supply the reading. The PSP example has 469 unknowns and returns `impossible_with_one`. See the [offline example](../examples/shared-verification/README.md#which-one-could-settle-both-rankings) and [all three tasks](../experiments/review-intervals/README.md). Use one row per physical target, two policies, and an interval that contains the observed values.
 
+`suggested` gives rule-specific target times. `could_settle` marks whether any in-range value at the selected target would suffice. A width or control rule can choose a target with no deciding value even if a different target has one. Length and empirical mass optimize the joint decision. The [comparison controls](../experiments/review-intervals/controls/README.md) report `unresolved_width`, `median_margin` and `separate_length`. Without visible readings, empirical and median suggestions are omitted. An estimated median is never substituted for a missing outcome.
+
 ## Compare absolute errors
 
 For the same prediction pair, use `absolute` to get direct and service MAE plus full-schedule marginal ranges. This example uses the published Wind control.

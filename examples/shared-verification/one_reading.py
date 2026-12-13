@@ -19,11 +19,15 @@ def example():
     assert answer["guaranteed"] == [None, "A"]
     assert answer["suggested"]["width"] == "x"
     assert answer["suggested"]["length"] == answer["suggested"]["empirical"] == "y"
+    assert not answer["could_settle"]["width"]
+    assert answer["suggested"]["median_margin"] == answer["suggested"]["separate_length"] == "y"
     assert len(answer["candidates"]) == 1
     low, high = answer["candidates"][0]["intervals"]
     assert low["upper"] < 400 < high["lower"]
     assert low["winners"] == ["A", "A"] and high["winners"] == ["B", "A"]
-    print("Width chooses x. Only y can settle both rankings.")
+    print(
+        "Width chooses x. Median and length choose y, the only target that could settle both rankings."
+    )
     for v in (low, high):
         print("  ", v)
     # Dropping the one observed advantage changes the structural question.

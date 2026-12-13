@@ -1,102 +1,119 @@
-"""Draw the conditional decision and transfer results from summary.csv."""
+"""Draw the decision ceiling and rates for all four task panels."""
 
 import argparse
-from pathlib import Path
 import csv
+from pathlib import Path
+
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from matplotlib.patches import Patch
+from matplotlib import pyplot as plt
+from matplotlib import colors
+from matplotlib.patches import Rectangle
 
-INK = "#163148"
-GRAY = "#DCE6EC"
-DARK = "#51687D"
-BLUE = "#44658D"
-TEAL = "#007469"
-GOLD = "#AF461F"
+INK = "#153448"
+SLATE = "#4F6577"
+TEAL = "#006F65"
+PALE = "#E9F0F2"
+ORANGE = "#A94518"
+GRID = "#C3D4D9"
 
 
-def draw(source, out):
-    with source.open(encoding="utf8") as f:
-        rows = {
+def table(path, controls=False):
+    with path.open(encoding="utf8", newline="") as f:
+        return {
             (r["panel"], r["phase"]): {k: int(v) for k, v in r.items() if v.isdigit()}
             for r in csv.DictReader(f)
-            if r["days"] == "0" and r["spec"] == "base" and r["sample"] == "all"
+            if r["days"] == "0"
+            and r["spec"] == "base"
+            and r["sample"] == "all"
+            and (not controls or r["initially_unresolved_policies"] == "0")
         }
-    p = rows["D3", "00"]
-    total = p["unresolved"]
-    if total != 443 or p["windows"] != 3308:
-        raise ValueError("Check the panel summary")
+
+
+def draw(source, other, out):
+    rows = table(source)
+    controls = table(other, True)
+    keys = [("D3", "00"), ("D3", "others"), ("wind", "grid"), ("dst", "grid")]
+    for k in keys:
+        for col in ("length", "empirical", "width", "unresolved"):
+            if rows[k][col] != controls[k][col]:
+                raise ValueError("Mismatched recovery tables")
+    first = rows[keys[0]]
+    n = first["unresolved"]
+    feasible = n - first["impossible"]
+    actual = first["hindsight"]
+    if n != 443 or first["windows"] != 3308:
+        raise ValueError("Check the D3 summary")
     plt.rcParams.update(
-        {
-            "font.family": "DejaVu Sans",
-            "text.color": INK,
-            "axes.labelcolor": DARK,
-            "xtick.color": DARK,
-            "ytick.color": DARK,
-            "font.size": 11,
-            "pdf.fonttype": 42,
-        }
+        {"font.family": "DejaVu Sans", "text.color": INK, "font.size": 12, "pdf.fonttype": 42}
     )
-    fig, (a, b) = plt.subplots(1, 2, figsize=(11.8, 3.68), gridspec_kw={"width_ratios": (1, 1.23)})
-    fig.subplots_adjust(left=0.171, right=0.971, bottom=0.19, top=0.785, wspace=0.52)
-    for axis in (a, b):
-        axis.spines[:].set_visible(False)
-        axis.tick_params(axis="both", length=0, pad=5)
-        axis.set_axisbelow(True)
-        axis.grid(axis="x", color=GRAY, linewidth=0.7)
-    a.set_title("(a)  D3 at 00 UTC", loc="left", fontsize=13, weight="bold", pad=23)
-    labels = [
-        "Unresolved",
-        "Possible for some value",
-        "Best in hindsight",
-        "Visible distribution",
-        "Interval length",
-        "Width reduction",
-    ]
-    values = [total, total - p["impossible"], p["hindsight"], p["empirical"], p["length"], p["width"]]
-    colors = [GRAY, "#B0C1CE", DARK, TEAL, BLUE, GOLD]
-    for i, (q, col) in enumerate(zip(values, colors)):
-        a.barh(5 - i, q, height=0.64, color=col)
-        a.text(q + 8, 5 - i, str(q), va="center", fontsize=11, weight="bold")
-    a.set_yticks(range(6), labels[::-1])
-    a.set_xticks([0, 100, 200, 300, 400])
-    a.set_xlim(0, 520)
-    a.set_ylim(-0.6, 5.6)
-    a.set_xlabel("Verification outages (windows)", labelpad=8)
-    b.set_title("(b)  Share of unresolved windows", loc="left", fontsize=13, weight="bold", pad=23)
-    groups = [("D3", "00"), ("D3", "others"), ("wind", "grid"), ("dst", "grid")]
-    names = ["D3  00 UTC", "D3  other hours", "D1  Wind", "D2  Dst"]
-    colors = [GOLD, BLUE, TEAL]
-    for i, key in enumerate(groups):
+    fig = plt.figure(figsize=(11.8, 3.78))
+    a = fig.add_axes([0.006, 0.035, 0.309, 0.946])
+    b = fig.add_axes([0.345, 0.035, 0.65, 0.946])
+    for ax in (a, b):
+        ax.set(xlim=(0, 1), ylim=(0, 1))
+        ax.axis("off")
+    a.text(0.005, 0.94, "(a)  D3 at 00 UTC", weight="bold", fontsize=14)
+    a.text(0.005, 0.824, "One reading per unresolved window", fontsize=12, color=SLATE)
+    y = 0.692
+    for i, (label, q, col) in enumerate(
+        [
+            ("Unresolved", n, SLATE),
+            ("Possible for some value", feasible, "#37719B"),
+            ("Possible with actual data", actual, TEAL),
+        ]
+    ):
+        a.text(0.005, y, label, va="center")
+        a.text(0.985, y, f"{q:,}", weight="bold", ha="right", va="center", color=col)
+        a.add_patch(Rectangle((0.005, y - 0.1), 0.98, 0.052, facecolor=PALE))
+        a.add_patch(Rectangle((0.005, y - 0.1), 0.98 * q / n, 0.052, facecolor=col))
+        y -= 0.258
+    b.text(
+        0.0, 0.94, "(b)  Unresolved windows settled by one reading (%)", weight="bold", fontsize=14
+    )
+    labels = ["D3  00 UTC", "D3  other hours", "D1  Wind", "D2  Dst"]
+    names = ["Width", "Length", "Median", "Empirical", "Best"]
+    fields = ["width", "length", "median_margin", "empirical", "hindsight"]
+    step = 0.137
+    x = 0.377
+    b.text(0.0, 0.806, "Schedule", color=SLATE, weight="bold")
+    b.text(0.295, 0.806, "Count", ha="right", color=SLATE, weight="bold")
+    for j, label in enumerate(names):
+        b.text(x + step * j, 0.806, label, va="baseline", ha="center", color=SLATE, weight="bold")
+    b.plot([0, 0.994], [0.758, 0.758], lw=1, c=GRID)
+    cmap = colors.LinearSegmentedColormap.from_list("rate", ["#F2F6F8", "#C3E2DE", TEAL])
+    for i, key in enumerate(keys):
+        h = 0.667 - i * 0.154
         r = rows[key]
-        for j, k in enumerate(["width", "length", "empirical"]):
-            val = 100 * r[k] / r["unresolved"]
-            h = 3 - i + (1 - j) * 0.225
-            b.barh(h, val, color=colors[j], height=0.18)
-            b.text(val + 0.8, h, f"{val:.1f}", va="center", fontsize=9.3)
-    b.set_xlim(0, 69)
-    b.set_xticks([0, 15, 30, 45, 60])
-    b.set_ylim(-0.5, 3.5)
-    b.set_yticks(
-        range(4), [f"{name}\n({rows[k]['unresolved']:,})" for k, name in zip(groups, names)][::-1]
-    )
-    b.set_xlabel("Windows settled by one measurement (%)", labelpad=8)
-    b.legend(
-        handles=[
-            Patch(color=c, label=name)
-            for c, name in zip(colors, ("Width", "Length", "Visible distribution"))
-        ],
-        frameon=False,
-        ncol=3,
-        loc="upper left",
-        borderaxespad=0,
-        bbox_to_anchor=(-0.01, 1.105),
-        fontsize=9.4,
-        handletextpad=0.4,
-        columnspacing=1,
-        handlelength=1.1,
+        b.text(0.0, h, labels[i], va="center")
+        b.text(0.295, h, f"{r['unresolved']:,}", ha="right", va="center")
+        for j, field in enumerate(fields):
+            q = r[field] if field == "hindsight" else controls[key][field]
+            val = 100 * q / r["unresolved"]
+            pos = x + j * step
+            if val > 60:
+                raise ValueError("Update color scale")
+            b.add_patch(
+                Rectangle(
+                    (pos - step * 0.48, h - 0.072), step * 0.96, 0.144, facecolor=cmap(val / 60)
+                )
+            )
+            b.text(
+                pos,
+                h,
+                f"{val:.1f}",
+                color=("white" if val > 47 else INK),
+                weight="bold",
+                ha="center",
+                va="center",
+            )
+    b.text(
+        0.0,
+        0.043,
+        "Best uses the hidden values. Other rules select before seeing them.",
+        color=SLATE,
+        fontsize=11.7,
     )
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out.with_suffix(".pdf"), metadata={"CreationDate": None, "ModDate": None})
@@ -107,6 +124,7 @@ def draw(source, out):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--summary", type=Path, required=True)
+    p.add_argument("--controls", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args()
-    draw(a.summary, a.out)
+    draw(a.summary, a.controls, a.out)

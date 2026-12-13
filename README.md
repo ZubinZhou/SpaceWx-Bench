@@ -130,11 +130,13 @@ With a third entry, a trailing median, there are 586 possible pairs of first pla
 
 ## Which missing verification should you check first?
 
-Add `--review-hours K` to `winners` to see which unverified targets would most reduce uncertainty in the pairwise error gaps. The rule works without the hidden values. It cannot tell whether an observation exists.
+The [verification audit](experiments/review-intervals/README.md) asks if any one reading could guarantee both winners. In 443 unresolved D3 midnight outages, 136 were impossible to settle with one observation, even for the most favorable value in range. Only 262 could be settled using an actual hidden value. Selecting by disagreement settled **179**. A simple rule based on the median of the visible readings settled **262**, matching the empirical distribution. [Controls with the same information](experiments/review-intervals/controls/README.md)
 
-In 3,308 overlapping D3 outages on otherwise measured data, 443 windows initially lacked a guaranteed winner under at least one fallback. Recovering one hour could settle at most 262 of them. Maximizing the reduction in summed interval widths settled **179**, versus **77.25 expected** for a random hour with forecast disagreement. Using only the 400 km/s rule settled **196**. Narrower ranges do not necessarily yield more decisions. [All methods, assumptions and limitations](experiments/time-transfer/review/README.md)
+![D3 midnight has 443 unresolved windows, 307 possible in principle and 262 attainable using the true values. The share settled by one observation is far lower in D2.](docs/assets/review-intervals.png)
 
-![Width removed and additional winner pairs certified by one restored observation. The simpler 400-only priority gains more certificates on PSP and PVO.](docs/assets/review.png)
+These are overlapping simulations. On 100 schedules with actual gaps, 23 already had guaranteed winners, 61 could never gain both guarantees in one step, and 16 could in principle. Only one of the 40 candidate times had any timestamp in the selected instrument archive. No missing label was restored. [Limits of the archive check](experiments/review-intervals/support/README.md)
+
+Use `--review-hours K` for width reduction and `--review-decision` for the one-reading decision in [your own submissions](reproduce/CALENDAR.md#prioritize-missing-verifications).
 
 ## Reproduce the results
 
