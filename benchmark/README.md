@@ -85,3 +85,7 @@ For D3 the conditional ranking calculation uses the QC range [125, 1,000] km/s f
 ## Provenance
 
 Use the main branch wrappers with the extracted v1.1.0 kit. Its SHA256SUMS manifest covers the frozen kit, including data assets available through the release downloader. The SEP and CME extensions have separate event protocols. Preserve the original credits and terms. [Archived R2 sources](r2/DATA_SOURCES.md) · [Archived R2 citation](r2/CITATION.md) · [Archived cross-spacecraft core](c5/core/README.md) · [Archived forecast definition](c5/core/forecast_protocol.md) · [Archived cross-spacecraft models](c5/protocol.md)
+
+## Compare fallback rules and model coverage
+
+Use the [robustness guide](../experiments/coverage-robustness/README.md) after replay to reproduce the full policy and model tables. The extended scorer accepts an additional complete fallback CSV and decomposes the measured loss across four issuance groups. Try the [input-only example](../examples/calendar-external/README.md) for four new submissions, cutoff checks and public scoring.

@@ -2,13 +2,13 @@
 
 **SpaceWx-Bench: Evaluating Space Weather Forecasts under Unequal Coverage**
 
-[Rebuild all three datasets](reproduce/CALENDAR.md) · [Submit forecasts](reproduce/CALENDAR.md#submit-a-forecast) · [Research draft and Overleaf ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/tree/6c7dca3d7740bd6742389d802dc3e82e63227a9d/companions/unified-calendar/paper) · [Scores and checks](https://github.com/ZubinZhou/SpaceWx-Bench/tree/6c7dca3d7740bd6742389d802dc3e82e63227a9d/companions/unified-calendar)
+[Rebuild all three datasets](reproduce/CALENDAR.md) · [Submit forecasts](reproduce/CALENDAR.md#submit-a-forecast) · [Research draft and Overleaf ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/coverage-robustness/paper) · [Scores and checks](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/coverage-robustness)
 
 A complete-input test set can discard a forecast time before a model has a chance to predict it. A model can also skip a time, or issue a forecast that cannot be verified. SpaceWx-Bench registers the schedule first and records each of those outcomes separately.
 
 The three core datasets cover near-Earth solar-wind magnetic-field magnitude (D1), the geomagnetic disturbance storm time index (D2), and transfer of local radial solar-wind speed forecasts between Parker Solar Probe (PSP) and Solar Orbiter (D3). Two separately scored event extensions cover next-day solar energetic particle (SEP) onsets and near-Earth shock arrival associated with coronal mass ejections (CME).
 
-[Datasets](#datasets) · [Findings](#what-changes-on-the-full-schedule) · [Related benchmarks](#related-benchmarks) · [Quick start](#quick-start) · [Original evaluation](#reproduce-the-registered-evaluation) · [Release archives](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/MATERIALS.md)
+[Datasets](#datasets) · [Model comparisons](#when-does-a-ranking-survive-a-change-of-fallback) · [Issuance rules](#what-changes-on-the-full-schedule) · [Related benchmarks](#related-benchmarks) · [Quick start](#quick-start) · [Original evaluation](#reproduce-the-registered-evaluation) · [Release archives](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/MATERIALS.md)
 
 ![Three observed data streams showing an SDO/AIA 193 Å solar image, the May 2024 Kyoto Dst storm profile, and September 2025 radial solar-wind speeds from Solar Orbiter and Parker Solar Probe.](docs/assets/benchmark-observations.png)
 
@@ -36,6 +36,25 @@ Counts show scheduled / verified issues on the new [D1 and D3 calendars](benchma
 SEP requires 72 quiet hours. CME includes confirmed single-source shocks. [Dataset sources and credits](SOURCES.md)
 
 **Registered release IDs.** In v1.1.0 paths and score files, D1 maps to `c1`, D2 to `c2`, and D3 to `c5-solo` (PSP → Solar Orbiter) or `c5-psp` (Solar Orbiter → PSP). Older documents refer to D3 as `C5`. The scorer also accepts `c3-solo` and `c3-psp`. The SEP and CME companion archives use `C3` and `C4`, respectively.
+
+## When does a ranking survive a change of fallback?
+
+A fallback is the forecast used when a model cannot issue one. Compare both models on common measured dates, then apply the same fallback to both on **all measured dates**. Changes in the gap below reflect a change of evaluation set and service, with both forecast files held fixed.
+
+| Model A vs B | Shared measured | Shared RMSE gap | With default fallback | With an alternative |
+| --- | ---: | ---: | ---: | ---: |
+| D1 strict multichannel vs field-only Ridge | 491 | −0.012 nT | +0.324 nT | −0.018 nT |
+| D2 strict tree vs Dst-only Ridge | 8,055 | −1.196 nT | −0.485 nT | — |
+| D3 strict AR vs trailing median, Solar Orbiter | 375 | −13.19 km/s | −9.90 km/s | −10.93 km/s |
+| D3 strict AR vs trailing median, PSP | 223 | −12.95 km/s | −8.85 km/s | −9.14 km/s |
+
+A negative difference favors A. D1 uses persistence with training mean backup, then the training mean alone. D2 uses persistence. Its 95% interval widens across zero on the measured calendar [−0.971, +0.047] nT. D3 uses 400 km/s, then the last available scheduled speed if present and 400 otherwise. Both D3 **model** rankings remain unresolved when unmeasured speeds may take any value in 125–1,000 km/s.
+
+A separate **issuance** comparison holds the fitted model fixed. On Solar Orbiter, allowing shorter histories wins for every allowed completion under 400 km/s and loses for every completion under the last-speed rule. Only 15 extra measured cases drive the measured difference. On five previously unused Helios 1 target orbits, changing the rule resolves an uncertain ranking without reversing the measured winner. On D2, a trained Dst-only fallback reduces the native tree's advantage over strict issuance from 0.694 to 0.160 nT.
+
+![How changing the weight of the last speed changes bounds on the full-calendar MSE gap between relaxed and strict autoregression.](docs/assets/fallback.png)
+
+The Solar Orbiter sweep is exploratory. The shaded ranges cover possible missing values on these fixed dates. They are separate from uncertainty due to sampling other orbits. [Run the comparisons and submit your own fallback](experiments/coverage-robustness/README.md) · [Build a new forecast from eligible inputs](examples/calendar-external/README.md) · [Helios design](experiments/coverage-robustness/external/README.md)
 
 ## What changes on the full schedule?
 

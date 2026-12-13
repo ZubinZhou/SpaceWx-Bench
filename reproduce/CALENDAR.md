@@ -85,3 +85,7 @@ The fifth row tests a D1 sensitivity. The `field-ridge` fallback uses 24 magneti
 * **Missing D3 outcomes.** `d3_full_mse_lower` and `d3_full_mse_upper` bound A minus B in **MSE** in (km/s)² on the fixed calendar. Both predictions face the same unknown speed in [125, 1000] km/s. If the range spans zero the ranking remains unresolved under this assumption. These bounds concern missing observations. The paired intervals concern sampling variability.
 
 `check_calendar.py` independently recomputes counts, point scores and D3 bounds from the replay ledgers. It compares intervals to the task study outputs, exercises all four single and paired interfaces and checks rejection of missing partial flags and incompatible fallback rules. The task-specific checks in the linked guides cover source reconstruction and additional validation cases.
+
+## Compare fallback rules and model coverage
+
+Use the [robustness guide](../experiments/coverage-robustness/README.md) after replay to reproduce the full policy and model tables. The extended scorer accepts an additional complete fallback CSV and decomposes the measured loss across four issuance groups. Try the [input-only example](../examples/calendar-external/README.md) for four new submissions, cutoff checks and public scoring.

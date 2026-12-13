@@ -13,3 +13,7 @@ The project distributes its evaluation, preprocessing, fitting and acquisition c
 | MagNet historical Dst replay | Download the original registered MagNet V1 packages for the independent task. Credit the MagNet authors, NOAA operational RTSW, ACE and WDC for Geomagnetism, Kyoto. | [MagNet article](https://doi.org/10.1029/2023SW003514) · [MagNet V1 data record](https://zenodo.org/records/8197443) · [Historical version checks](experiments/magnet/RTSW-provenance.md) |
 
 Dependency requirements are shipped as version lists. Install Python libraries from their distributors and retain their license and copyright notices if redistributing a software environment. Check the applicable publisher card when downloading a model or data revision. The core benchmark covers D1, D2 and D3. The SEP and CME extensions have separate packages with NASA CLEAR, NOAA RSGA and NASA DONKI source records. See the [registered release IDs](README.md#datasets) for the historical task names.
+
+## Helios transfer check
+
+Credit NASA SPDF, the Helios missions and R. Schwenn and the plasma instrument team for the archived mission measurements. The [Helios source lock](experiments/coverage-robustness/external/archive-lock.json) lists provider URLs and hashes. See the [design and credits](experiments/coverage-robustness/external/README.md) for the speed reconstruction, geometry and the historical scope. Original inputs remain with their providers.
