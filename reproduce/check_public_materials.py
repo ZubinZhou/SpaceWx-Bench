@@ -41,8 +41,8 @@ class Checks(TestCase):
 
     def test_frozen_inventory(self):
         paths = public.required_files()
-        self.assertEqual(84, len(paths))
-        self.assertEqual(73, sum(k.startswith("expected/") for k,h in paths.values()))
+        self.assertEqual(86, len(paths))
+        self.assertEqual(75, sum(k.startswith("expected/") for k,h in paths.values()))
         self.assertEqual(7, sum(k.startswith("references/") for k,h in paths.values()))
         self.assertEqual({"release.zip"}, {k for k,h in paths.values() if "/" not in k})
         self.assertEqual(3, sum(k.startswith("companions/horizons-vectors/") for k in paths))

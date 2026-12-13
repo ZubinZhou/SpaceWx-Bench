@@ -1,7 +1,7 @@
-"""Replay the paper's calendar studies on a CPU, then verify 73 published tables.
+"""Replay the paper's calendar studies on a CPU, then verify 75 published tables.
 
 Run inside the locked Python 3.11 environment. This includes the Dst quarterly
-decision and delivery tests, MAE, D3 verification priorities and training-support checks.
+decision and delivery tests, MAE, D3 verification priorities, training support and joint first-place tolerances.
 Historical image training and event analyses use the legacy artifacts.
 """
 import argparse
@@ -51,10 +51,14 @@ def main(a):
     call("experiments/dst-history/decision/delivery/run.py","--run",run,"--cache",cache,
          "--expected",expected)
     call("experiments/training-coverage/run.py","--run",run,"--cache",cache)
-    call("reproduce/compare_results.py","--training","--run",run,"--reference",expected,
+    call("experiments/time-transfer/near_first.py","--run",run,"--cache",cache)
+    kit_name = json.loads((ROOT/"ARTIFACTS.json").read_bytes())["core"]["file"]
+    call("reproduce/check_archive_growth.py","--cache",cache,
+         "--kit",run/"calendar/artifacts"/kit_name,"--out",run/"growth-check.json")
+    call("reproduce/compare_results.py","--near-first","--run",run,"--reference",expected,
          "--out",run/"paper-comparison.json",
          *([] if a.offline else ["--download","--revision",a.revision]))
-    call("reproduce/check_comparison.py","--training","--reference",expected,
+    call("reproduce/check_comparison.py","--near-first","--reference",expected,
          "--out",run/"comparison-tests.json")
     def read(name):
         return json.loads((run/name).read_bytes())
@@ -67,8 +71,9 @@ def main(a):
               "review/choice-seal.json","review/scoring.json","review/verification.json",
               "review/minimum-check.json","review/cli.json","delivery/choice-seal.json","delivery/scores.json",
               "delivery/checks.json","training/forecast-seal.json","training/score-seal.json",
-              "training/checks.json","training/scheduled-check.json","paper-comparison.json","comparison-tests.json"]
-    if comparison["tables"]!=73 or any(read(k).get("status","passed")!="passed" for k in proofs):
+              "training/checks.json","training/scheduled-check.json","near-first/cost-seal.json",
+              "near-first/checks.json","growth-check.json","paper-comparison.json","comparison-tests.json"]
+    if comparison["tables"]!=75 or any(read(k).get("status","passed")!="passed" for k in proofs):
         raise ValueError("Verification not complete")
     record = dict(status="passed",started_utc=started,seconds=round(perf_counter()-begin,2),
                   os=platform.system(),architecture=platform.machine(),python=platform.python_version(),
@@ -88,7 +93,7 @@ if __name__ == "__main__":
     p.add_argument("--cache",type=Path,help="Previously populated RUN/inputs")
     p.add_argument("--kit",type=Path,help="Pinned v1.1.0 ZIP")
     p.add_argument("--references",type=Path,help="Historical Windows checks, default CACHE/references")
-    p.add_argument("--expected",type=Path,help="73 public references, default CACHE/expected")
+    p.add_argument("--expected",type=Path,help="75 public references, default CACHE/expected")
     from public_materials import REVISION
     p.add_argument("--revision",default=REVISION,help="Materials commit (default: pinned SHA) or full-materials")
     p.add_argument("--individual", action="store_true",help="Fetch each GitHub input separately")

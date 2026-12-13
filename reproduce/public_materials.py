@@ -21,7 +21,7 @@ from check_references import inputs
 from compare_results import identities
 from fetch_release import REGISTRY
 
-REVISION = "369576b021e11b742f1a09ce4c932872f59e3bac"
+REVISION = "0a1e337420a216eac8a866370d43d25fda178049"
 REPOSITORY = "ZubinZhou/SpaceWx-Bench"
 MAX_ZIP = 64_000_000
 MAX_FILE = 8_000_000
@@ -39,11 +39,11 @@ def required_files():
     paths = {"releases/"+core["file"]: ("release.zip", core["sha256"])}
     for path, checksum in inputs().values():
         paths["companions/"+path] = ("references/"+path, checksum)
-    for path, checksum in identities(True, training=True).items():
+    for path, checksum in identities(True, near_first=True).items():
         paths["companions/time-transfer/outputs/"+path] = ("expected/"+path, checksum)
     for path, checksum in VECTORS.items():
         paths["companions/horizons-vectors/"+Path(path).name] = (path, checksum)
-    if len(paths) != 84 or len({x[0] for x in paths.values()}) != 84:
+    if len(paths) != 86 or len({x[0] for x in paths.values()}) != 86:
         raise ValueError("Incomplete or ambiguous file list")
     return paths
 
@@ -118,7 +118,7 @@ def prepare(out, revision=REVISION, archive=None, subset=None):
             raise FileExistsError(out)
         staged.rename(out)
     if subset is None:
-        print("Verified 1 kit, 3 vector tables, 7 historical checks and 73 result files from", revision, flush=True)
+        print("Verified 1 kit, 3 vector tables, 7 historical checks and 75 result files from", revision, flush=True)
     else:
         print("Verified", len(subset), "public file(s) from", revision, flush=True)
 

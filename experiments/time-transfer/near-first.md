@@ -37,7 +37,7 @@ For an upper bound we evaluate an assignment that attains the MSE optimum. Where
 
 ## Check the calculations
 
-Run from a completed 73-table replay with the [CPU environment](../../reproduce/VERIFY.md). Supply `--cache CACHE` if your input cache is separate. Use a fresh directory. The output includes both result tables and an independent numerical check.
+The full replay now includes this check. To repeat it separately, start from a completed 73- or 75-table replay with the [CPU environment](../../reproduce/VERIFY.md). Supply `--cache CACHE` if your input cache is separate. Use a fresh directory. The output includes both result tables and an independent numerical check.
 
 ```sh
 python -B experiments/time-transfer/near_first.py --run .replay/audit --out .replay/extra-costs

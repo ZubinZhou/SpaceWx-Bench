@@ -124,7 +124,9 @@ The original complete-input Dst roster omits eight of 16 targets at or below −
 
 A is relaxed autoregression and B is strict issuance of the same model. For each missing speed in [125,1000] km/s the **same value** must be used for all forecasts of that physical target. The joint range can rule out an ordering that appears possible from the two separate intervals. The range is a sensitivity assumption. Widening it to [0,1500] restores the possibility of B winning twice on Pioneer Venus Orbiter.
 
-With a third entry, a trailing median, there are 586 possible pairs of first places if we read each policy independently across 100 correlated schedules. Requiring a common set of outcomes removes 81 combinations. Eleven pass every two-inequality check. Under just one policy, joint testing removes **zero** further contenders. These counts measure logical restrictions on the tested schedules. No independent user adoption, future forecast performance or blind leaderboard is implied. [Definitions, negative results and audit](experiments/time-transfer/README.md)
+With a third entry, a trailing median, there are 586 possible pairs of first places if we read each policy independently across 100 correlated schedules. Requiring a common set of outcomes removes 81 combinations. Eleven pass every two-inequality check. Under just one policy, joint testing removes **zero** further contenders. These counts measure logical restrictions on the tested schedules. All measured winner pairs remain feasible. [Definitions, negative results and audit](experiments/time-transfer/README.md)
+
+**How close can both services get to first place?** In a post hoc analysis, **77 of those 81 pairs** can get within 1 km/s under both rules for some shared values of the missing speeds. The four exceptions come from a single partial Solar Orbiter orbit. Large common errors can make RMSE gaps small. Use [`--near-first`](experiments/time-transfer/near-first.md) for bounds on this tolerance.
 
 ## Which missing verification should you check first?
 
@@ -142,7 +144,7 @@ After [installing the locked Python 3.11 environment](reproduce/VERIFY.md), run 
 python -B reproduce/replay_paper.py --run .replay/audit
 ```
 
-The command checks 371 input identities, rebuilds the calendars, fits the baselines, scores submissions and verifies **73 tables**. Check `.replay/audit/paper-verification.json` for `passed`. The authors tested this workflow on Windows and Linux. The [replay guide](reproduce/VERIFY.md) distinguishes exact matches from numerical tolerance. [Check or report a reproduction](reproduce/VERIFY.md#report-a-reproduction). A [quick offline example](#quick-start) needs no observations. Optional image and event analyses have [separate workflows](experiments/README.md).
+The command checks 371 input identities, rebuilds the calendars, fits the baselines, scores submissions and verifies **75 tables**. Check `.replay/audit/paper-verification.json` for `passed`. The authors tested this workflow on Windows and Linux. The [replay guide](reproduce/VERIFY.md) distinguishes exact matches from numerical tolerance. [Check or report a reproduction](reproduce/VERIFY.md#report-a-reproduction). A [quick offline example](#quick-start) needs no observations. Optional image and event analyses have [separate workflows](experiments/README.md).
 
 The original v1.1.0 release remains available. Its input-filtered rosters and 26 score rows differ from the expanded calendars. [Original replay](reproduce/README.md#original-v110-release) · [Original submission example](examples/c5-solo/README.md) · [Score two original submissions](benchmark/README.md#compare-two-models) · [All archives](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/MATERIALS.md)
 
