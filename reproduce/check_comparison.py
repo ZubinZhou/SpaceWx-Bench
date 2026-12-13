@@ -1,4 +1,4 @@
-"""Mutation tests for compare_results. Use 52 core and decision tables or all 67 with --delivery."""
+"""Mutation tests for compare_results. Use 52 core and decision tables or all 73 with --training."""
 import argparse
 import csv
 import json
@@ -8,9 +8,10 @@ from tempfile import TemporaryDirectory
 from compare_results import Comparison, identities, digest
 
 
-def test(root,review=False,delivery=False):
+def test(root,review=False,delivery=False,training=False):
+    delivery = delivery or training
     review = review or delivery
-    index = identities(True,review=review,delivery=delivery)
+    index = identities(True,review=review,delivery=delivery,training=training)
     if any(digest(root / key) != value for key, value in index.items()):
         raise ValueError("Expected the registered extended references")
     rejected = []
@@ -102,6 +103,21 @@ def test(root,review=False,delivery=False):
         change("delivery/rotations.csv","negative",offset(1.e-10))
         change("delivery/choices.csv","service_gap_mse",offset(1.e-10),True)
         change("delivery/comparisons.csv","service",offset(1.e-10),True)
+    if training:
+        change("training/membership.csv","registered",offset(1.e-10))
+        change("training/membership.csv","later",offset(1.e-10))
+        change("training/membership.csv","added_sha256",lambda h: h[::-1])
+        change("training/forecasts.csv","serve",offset(1.e-10))
+        change("training/forecasts.csv","expanded",lambda _: "")
+        change("training/forecasts.csv","bracketed",offset(2.e-8))
+        change("training/comparisons.csv","strict",offset(1.e-10))
+        change("training/comparisons.csv","new_gap",offset(1.e-6))
+        change("training/cells.csv","verified",offset(1.e-10))
+        change("training/leaveout.csv","excluded",lambda _: "all")
+        change("training/scheduled.csv","full_mse_lower",lambda _: "0")
+        change("training/scheduled.csv","active_unknown",offset(1.e-10))
+        change("training/forecasts.csv","registered",offset(1.e-10),True)
+        change("training/comparisons.csv","change",offset(1.e-9),True)
     return dict(status="passed", rejected=len(rejected), within_tolerance=len(accepted),
                 rejected_fields=rejected, accepted_fields=accepted)
 
@@ -112,8 +128,9 @@ if __name__ == "__main__":
     parser.add_argument("--out", type=Path)
     parser.add_argument("--review",action="store_true",help="Include MAE and verification studies")
     parser.add_argument("--delivery",action="store_true",help="Test all 67 tables")
+    parser.add_argument("--training",action="store_true",help="Test all 73 tables")
     args = parser.parse_args()
-    result = test(args.reference,args.review,args.delivery)
+    result = test(args.reference,args.review,args.delivery,args.training)
     if args.out:
         with args.out.open("x", encoding="utf8", newline="\n") as f:
             f.write(json.dumps(result, indent=2)+"\n")

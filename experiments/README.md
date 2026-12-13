@@ -6,6 +6,7 @@ Each workflow describes its registered forecast origins, reference forecasts and
 |---|---|
 | [Calendar selection](calendar-selection/README.md) | Which incomplete issues have verification and how much each group matters |
 | [Model and fallback study](coverage-robustness/README.md) | Effects of switching the model, issuance rule or shared fallback |
+| [Training support](training-coverage/README.md) | How adding earlier incomplete histories changes service and fallback comparisons |
 | [Wind temporal test](wind-history/README.md) | D1 with earlier windows and a matched recent fit |
 | [Dst temporal test](dst-history/README.md) | D2 across 13 earlier test years and the recent bridge, with event diagnostics |
 | [Absolute loss](absolute-loss/README.md) | MAE without a cap on missing outcomes and the consequences of changing the validation loss |

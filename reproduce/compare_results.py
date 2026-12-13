@@ -52,7 +52,8 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def identities(extended, absolute=False, review=False, delivery=False):
+def identities(extended, absolute=False, review=False, delivery=False, training=False):
+    delivery = delivery or training
     review = review or delivery
     absolute = absolute or review
     extended = extended or absolute
@@ -78,10 +79,16 @@ def identities(extended, absolute=False, review=False, delivery=False):
         require(len(supplement) == 4 and all(k.startswith("delivery/") for k in supplement),
                 "Unexpected delivery index")
         index.update(supplement)
+    if training:
+        supplement = json.loads(INDEX.with_name("training-hashes.json").read_bytes())
+        required = {"training/"+k+".csv" for k in ("membership","forecasts","comparisons","cells",
+                                                       "leaveout","scheduled")}
+        require(set(supplement)==required,"Unexpected training index")
+        index.update(supplement)
     return index
 
 
-def download(folder, revision, extended=False, keys=None, absolute=False, review=False, delivery=False):
+def download(folder, revision, extended=False, keys=None, absolute=False, review=False, delivery=False, training=False):
     """Fetch the compact outputs only. Keep any previously verified reference files."""
     from concurrent.futures import ThreadPoolExecutor
     from time import sleep
@@ -113,7 +120,7 @@ def download(folder, revision, extended=False, keys=None, absolute=False, review
         with name.open("xb") as f:
             f.write(data)
     with ThreadPoolExecutor(max_workers=3) as pool:
-        index = identities(extended, absolute, review, delivery)
+        index = identities(extended, absolute, review, delivery, training)
         list(pool.map(get, index.items() if keys is None else [(k,index[k]) for k in keys]))
 
 
@@ -124,7 +131,7 @@ class Comparison:
         self.bindings = {}
         self.n = self.changed = 0
         self.maximum = 0.
-        self.model = key.endswith("-models.csv") or key in BOUND.values()
+        self.model = key=='training/forecasts.csv' or key.endswith("-models.csv") or key in BOUND.values()
         self.tolerance = 1.e-8 if self.model else 1.e-7
 
     def number(self, a, b, location):
@@ -183,6 +190,19 @@ class Comparison:
                     fields = set(("coverage common service unchanged fixed_t fixed_r oracle gap "
                                   "vs_unchanged change minimum median maximum").split())
                     fields.update(k for k in header if k.endswith(("_hi","_lo")))
+            if self.key.startswith("training/"):
+                # "registered" denotes counts in the membership ledger, a prediction in the other file.
+                fields = set({
+                    "membership.csv": "",
+                    "forecasts.csv": "registered expanded bracketed",
+                    "comparisons.csv": ("old_a new_a train_delta train_low train_high old_b new_b old_gap old_low "
+                                        "old_high new_gap new_low new_high change change_low change_high "
+                                        "old_full_mse_low old_full_mse_high new_full_mse_low new_full_mse_high"),
+                    "cells.csv": "weight old_a new_a mse_contribution",
+                    "leaveout.csv": "train_delta old_gap new_gap change",
+                    "scheduled.csv": ("measured_mse full_mse_lower full_mse_upper measured_mae "
+                                      "full_mae_lower full_mae_upper"),
+                }[Path(self.key).name].split())
             # 'low' and 'high' here are integer order statistics.
             if self.key.endswith("rotations.csv") or "winner" in self.key:
                 fields = fields - {"low","high"}
@@ -224,8 +244,8 @@ class Comparison:
                 self.number(a,b,path)
 
 
-def compare(run, references, extended=False, absolute=False, review=False, delivery=False):
-    index = identities(extended, absolute, review, delivery)
+def compare(run, references, extended=False, absolute=False, review=False, delivery=False, training=False):
+    index = identities(extended, absolute, review, delivery, training)
     require(set(BOUND.values())<=index.keys(),"Missing study predictions")
     files = {}
     for key,expected in index.items():
@@ -267,12 +287,13 @@ if __name__=="__main__":
     p.add_argument("--absolute",action="store_true",help="Verify 58 tables including the decision and MAE results")
     p.add_argument("--review",action="store_true",help="Verify 63 tables including review priorities")
     p.add_argument("--delivery",action="store_true",help="Verify all 67 tables including controlled outages")
+    p.add_argument("--training",action="store_true",help="Verify 73 tables including training support")
     args = p.parse_args()
     if args.download:
         download(args.reference,args.revision,args.extended,absolute=args.absolute,review=args.review,
-                 delivery=args.delivery)
+                 delivery=args.delivery,training=args.training)
     report = compare(args.run,args.reference,args.extended,absolute=args.absolute,review=args.review,
-                 delivery=args.delivery)
+                 delivery=args.delivery,training=args.training)
     with args.out.open("x",encoding="utf8",newline="\n") as f:
         json.dump(report,f,indent=2,allow_nan=False)
         f.write("\n")
