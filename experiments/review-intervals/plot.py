@@ -65,24 +65,24 @@ def draw(source, out):
     a.set_xlim(0, 520)
     a.set_ylim(-0.6, 5.6)
     a.set_xlabel("Verification outages (windows)", labelpad=8)
-    b.set_title("(b)  Share of attainable decisions", loc="left", fontsize=13, weight="bold", pad=23)
+    b.set_title("(b)  Share of unresolved windows", loc="left", fontsize=13, weight="bold", pad=23)
     groups = [("D3", "00"), ("D3", "others"), ("wind", "grid"), ("dst", "grid")]
     names = ["D3  00 UTC", "D3  other hours", "D1  Wind", "D2  Dst"]
     colors = [GOLD, BLUE, TEAL]
     for i, key in enumerate(groups):
         r = rows[key]
         for j, k in enumerate(["width", "length", "empirical"]):
-            val = 100 * r[k] / r["hindsight"]
+            val = 100 * r[k] / r["unresolved"]
             h = 3 - i + (1 - j) * 0.225
             b.barh(h, val, color=colors[j], height=0.18)
-            b.text(val + 1.2, h, f"{val:.1f}", va="center", fontsize=9.3)
-    b.set_xlim(0, 115)
-    b.set_xticks([0, 25, 50, 75, 100])
+            b.text(val + 0.8, h, f"{val:.1f}", va="center", fontsize=9.3)
+    b.set_xlim(0, 69)
+    b.set_xticks([0, 15, 30, 45, 60])
     b.set_ylim(-0.5, 3.5)
     b.set_yticks(
-        range(4), [f"{name}\n({rows[k]['hindsight']:,})" for k, name in zip(groups, names)][::-1]
+        range(4), [f"{name}\n({rows[k]['unresolved']:,})" for k, name in zip(groups, names)][::-1]
     )
-    b.set_xlabel("Gains / best possible count in hindsight (%)", labelpad=8)
+    b.set_xlabel("Windows settled by one measurement (%)", labelpad=8)
     b.legend(
         handles=[
             Patch(color=c, label=name)
