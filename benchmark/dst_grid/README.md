@@ -41,7 +41,7 @@ Each annual fold uses the same fitted histogram gradient boosting model for both
 | Recovered incomplete windows | 705 | 35.47 | 40.53 | −5.06 [−8.81, −3.60] |
 | **All scheduled issues** | **8,760** | **21.94** | **22.63** | **−0.69 [−1.15, −0.27]** |
 | Excluding targets tagged to the May 2024 episode | 8,734 | 20.01 | 20.52 | −0.52 [−0.93, −0.22] |
-| Hourly sensitivity, including the original grid | 26,280 | 22.11 | 22.80 | −0.69 [−1.15, −0.26] |
+| Hourly sensitivity, including the original grid | 26,280 | 22.11 | 22.80 | −0.69 [−1.16, −0.26] |
 
 All 705 recovered cases have known targets. They account for the entire MSE difference, weighted by 705/8,760. The identity applies to squared error before taking the square root. The full-calendar RMSE difference is negative in all three issue years. Intervals use 4,000 paired 28-day circular block draws within issue year. Hourly results overlap the primary grid.
 
