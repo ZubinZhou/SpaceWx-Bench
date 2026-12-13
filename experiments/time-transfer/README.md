@@ -21,7 +21,7 @@ The last column allows every unmeasured speed to range from 125 to 1,000 km/s, s
 
 ![Left, measured gaps on 24 overlapping issue schedules. Right, the feasible set of PVO gaps for the same missing speeds.](../../docs/assets/crossing.png)
 
-The 2026 arc is a portion of **one** orbit. The same directional reversal occurs at 11 of 24 issue hours. Five show the opposite reversal and eight favor R twice. Pooling the hourly schedule favors R twice on measured dates. No hour was selected for best performance. On the original Solar Orbiter panel, dropping 5 November 2023 or its orbit makes the full-schedule result under 400 unresolved. See `influence.csv`.
+The 2026 arc is a portion of **one** orbit. The same directional reversal occurs at 11 of 24 issue hours. Five show the opposite reversal and eight favor R twice. Pooling the hourly schedule favors R twice on measured dates. No hour was selected for best performance. On the original Solar Orbiter panel, dropping 5 November 2023 or its orbit makes the full-schedule result under 400 unresolved. See `influence.csv`. The [orbit-weight sensitivity check](orbit-mix/README.md) shows how the same reversal can lose its guarantee without dropping any orbit.
 
 The PVO data cover 1987–91, with a frozen Helios 2 fit from cycle 21 and targets from cycle 22. They use hourly speed and RTN angles to reconstruct a radial proxy. Coverage depends on when the spacecraft sampled the solar wind near Venus. Mission, instrument, time and solar activity vary together. Neither this panel nor the [Helios-only check](../coverage-robustness/external/README.md) isolates a solar-cycle effect.
 

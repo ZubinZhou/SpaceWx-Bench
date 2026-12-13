@@ -30,6 +30,8 @@ Holding the model fit fixed isolates the contribution of newly served dates. The
 
 The four rows use persistence for D1 and D2 and 400 km/s for D3. An alternative field-only fallback reduces the Wind difference to −0.007 nT. Dst-only Ridge reduces the D2 difference to −0.160 nT. The intervals measure sampling variability on observed targets. The unknown observations on a fixed schedule require a separate calculation. [Loss decomposition](../experiments/calendar-selection/README.md) · [Model and policy comparisons](../experiments/coverage-robustness/README.md)
 
+On Solar Orbiter the relaxed rule wins at midnight with 400 km/s and loses with the last scheduled speed. This reversal survives in 88.7% of six-orbit resamples on measured dates. Requiring the same reversal for every allowed missing speed reduces that fraction to 65.2%. Moving 6.52 percentage points of weight between two orbits can break the guarantee. [Orbit weights and unknown speeds](../experiments/time-transfer/orbit-mix/README.md)
+
 With mean absolute error (MAE) we can bound the paired gap without imposing a maximum value on a missing observation. The Solar Orbiter midnight reversal survives this check. On the 2026 arc the all-hour ordering changes with the loss. [MAE results and interpretation](../experiments/absolute-loss/README.md)
 
 ### Does admitting incomplete training histories help?
