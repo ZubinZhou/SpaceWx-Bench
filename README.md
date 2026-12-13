@@ -29,6 +29,8 @@ python -B examples/shared-verification/one_reading.py
 
 In the first example B can win under either backup in isolation, but the same missing speed cannot make B win twice. In the second, the largest forecast disagreement occurs at a time when no possible observation can decide the contest. [Examples and interpretation](examples/shared-verification/README.md)
 
+[Check the ranking calculations offline](reproduce/CALENDAR.md#verify-joint-rankings-offline) with `python -B reproduce/check_geometry.py`. The test compares the numerical solver with exact arithmetic in 384 synthetic cases.
+
 | To do this | Start here |
 |---|---|
 | Inspect variables, sample counts, splits and time conventions | [Data guide](docs/DATA.md) · [JSON catalog](benchmark/datasets.json) |

@@ -161,3 +161,17 @@ PY311 -B reproduce/run_calendar.py absolute --run .replay/calendar --task wind-f
 ```
 
 Each policy has `measured`, `unrestricted` and `restricted` entries. The unrestricted MAE range needs no cap on missing observations. The optional sensitivity uses nonnegative field magnitudes on D1 and 125 to 1,000 km/s on D3. D2 has complete verification. A winner `?` means that no strict sign is guaranteed, including a possible tie. Use `--alternate` to include a complete fallback. The MAE ranges are for each comparison separately. The joint ranking command uses squared loss. [Method and reanalysis](../experiments/absolute-loss/README.md)
+
+## Verify joint rankings offline
+
+The [two-outcome test](check_geometry.py) needs only Python 3.11 with NumPy and SciPy. From the repository root run
+
+```sh
+python -B reproduce/check_geometry.py --out geometry.json
+```
+
+Use a fresh output path or omit `--out`. The test does not download data. It generates 384 small cases from a fixed seed, with three or four entries and two missing physical observations. Half of the cases use the same observation in two rows. Examples include ties, zero-weight rows and identical backup policies.
+
+For any candidate pair of winners, compute the squared losses at the four corners of the outcome box. Each rival-minus-candidate loss difference defines a plane. The smallest difference is piecewise linear, so its maximum occurs at a corner, a crossover on an edge or an intersection of three planes. The check enumerates these points with exact fractions and compares the margin with both bounds from the numerical solver. A zero margin permits no strict joint win.
+
+The same cases test two-model rankings, the MAE endpoints and the upper RMSE bound obtained from the solver’s example completions. For schedules with distinct keys, the test also checks the open and closed endpoints of the intervals for a single reading. It substitutes each integer reading into the losses and varies the remaining missing observation over its endpoints. These are synthetic correctness checks. Their counts do not measure how frequently rankings change in the archives.
