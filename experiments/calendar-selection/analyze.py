@@ -9,6 +9,10 @@ from pathlib import Path
 
 import numpy as np
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "benchmark" / "issue_grid"))
+from numeric_identity import match
+
 PROTOCOL = "1574c85b67553535f018deddd12098cb6f844462ef13b5bfe7e2560e613313a6"
 IDENTITY = {
     "d1/ledger.csv": "015cacc82ebb398ae7e06119b1cebf308ceae421269c21af89688b37a13a2ff6",
@@ -31,7 +35,7 @@ def same(a, b):
 def read(args, name):
     parent, filename = name.split("/", 1)
     data = (getattr(args, parent) / filename).read_bytes()
-    require(sha256(data).hexdigest() == IDENTITY[name], f"Rebuild original {name}")
+    require(match(data, IDENTITY[name]), f"Rebuild original {name}")
     return list(csv.DictReader(io.StringIO(data.decode("utf-8")), strict=True))
 
 
@@ -208,7 +212,9 @@ def main():
     args = p.parse_args()
     require(sha256(Path(__file__).with_name("protocol.md").read_bytes()).hexdigest()==PROTOCOL,
             "Protocol changed")
-    report = dict(protocol_sha256=PROTOCOL, input_sha256=IDENTITY, selection=[], policy=[])
+    raw_hashes = {k:sha256((getattr(args,k.split("/",1)[0])/k.split("/",1)[1]).read_bytes()).hexdigest()
+                  for k in IDENTITY}
+    report = dict(protocol_sha256=PROTOCOL, input_sha256=raw_hashes, selection=[], policy=[])
     for task, target, rows in inputs(args):
         a,b = summarize(task,target,rows)
         report["selection"].extend(a)

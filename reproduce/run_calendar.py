@@ -9,6 +9,9 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "benchmark" / "issue_grid"))
+from numeric_identity import match
+
 
 # Dataset ID, lead, unit, registered v1.1.0 roster, registered input gate,
 # expanded method, strict method, primary fallback, A and B submission paths.
@@ -115,7 +118,7 @@ def summarize(root, inputs, dst, output):
         directory = dst if task == "dst-grid" else inputs
         a, b = spec[-2:]
         for name in (a, b):
-            if sha256((directory/name).read_bytes()).hexdigest() != FORECASTS[name]:
+            if not match((directory/name).read_bytes(), FORECASTS[name]):
                 raise ValueError(f"Study forecast changed: {name}")
         for fallback in ([spec[7], "field-ridge"] if task == "wind-field-grid" else [spec[7]]):
             dest = comparisons/(task+"-"+fallback+".json")
@@ -172,7 +175,14 @@ def main():
     table.add_argument("--input-grid", type=Path)
     table.add_argument("--dst-grid", type=Path)
     table.add_argument("--out", type=Path, required=True)
-    for name in ("score", "compare"):
+    board = commands.add_parser("winners",help="Which entries can finish first on the full calendar?")
+    board.add_argument("--task",choices=TASKS,required=True)
+    board.add_argument("--run",type=Path,required=True)
+    board.add_argument("--entry",nargs=2,metavar=("NAME","CSV"),action="append",required=True)
+    board.add_argument("--alternate",type=Path,help="Complete CSV as the second fallback")
+    board.add_argument("--wind-cap",type=float,help="D1 sensitivity cap in nT for missing targets")
+    board.add_argument("--out",type=Path,required=True)
+    for name in ("score", "compare", "policies"):
         action = commands.add_parser(name)
         action.add_argument("--task", choices=TASKS, required=True)
         action.add_argument("--run", type=Path, required=True)
@@ -183,11 +193,24 @@ def main():
         else:
             action.add_argument("--a", type=Path, required=True)
             action.add_argument("--b", type=Path, required=True)
-            action.add_argument("--fallback", choices=("persistence", "field-ridge", "fixed-400"))
+            if name == "policies":
+                action.add_argument("--alternate", type=Path, help="Optional complete fallback CSV")
+            else:
+                action.add_argument("--fallback", choices=("persistence", "field-ridge", "fixed-400"))
     args = cli.parse_args()
     try:
         if args.command == "replay":
             replay(args)
+        elif args.command == "winners":
+            execute(args.root/"experiments/coverage-robustness/winners.py",
+                    "--task",args.task,"--run",args.run,"--out",args.out,
+                    *(v for pair in args.entry for v in ("--entry",*pair)),
+                    *(["--alternate",args.alternate] if args.alternate else []),
+                    *(["--wind-cap",str(args.wind_cap)] if args.wind_cap is not None else []))
+        elif args.command == "policies":
+            execute(args.root/"experiments/coverage-robustness/evaluate.py",
+                    "--task",args.task,"--run",args.run,"--out",args.out,"--a",args.a,"--b",args.b,
+                    *(["--alternate",args.alternate] if args.alternate else []))
         elif args.command == "summary":
             if args.run and not (args.input_grid or args.dst_grid):
                 inputs, dst = args.run/"input-grid", args.run/"dst-grid"

@@ -1,6 +1,6 @@
 # SpaceWx-Bench scoring protocol
 
-Start with the [unified calendar workflow](../reproduce/CALENDAR.md). The main paper uses `reproduce/run_calendar.py` with `replay`, `score`, `compare` and `summary`. Use a three-column UTC forecast file and the `-grid` task names. The two technical guides below describe task-specific reconstruction and checks.
+Start with the [unified calendar workflow](../reproduce/CALENDAR.md). The main paper uses `reproduce/run_calendar.py` with `replay`, `score`, `compare`, `summary`, `policies` and `winners`. Use a three-column UTC forecast file and the `-grid` task names. The two technical guides below describe task-specific reconstruction and checks.
 
 ## D1 and D3 calendar upgrade
 
@@ -89,3 +89,5 @@ Use the main branch wrappers with the extracted v1.1.0 kit. Its SHA256SUMS manif
 ## Compare fallback rules and model coverage
 
 Use the [robustness guide](../experiments/coverage-robustness/README.md) after replay to reproduce the full policy and model tables. The extended scorer accepts an additional complete fallback CSV and decomposes the measured loss across four issuance groups. Try the [input-only example](../examples/calendar-external/README.md) for four new submissions, cutoff checks and public scoring.
+
+The [three-entry example](../examples/shared-verification/README.md) demonstrates possible first places with shared verification. The [extended workflow](../reproduce/VERIFY.md) checks rolling historical fits, complete schedules, joint margins and the original release. The historical manifest in this source tree describes the original extracted kit. Use the wrappers documented here for the expanded benchmark.

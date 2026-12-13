@@ -1,0 +1,44 @@
+{
+  "a9968ebc67042f32b17f3879f156023733aa5441267c6384f62b851cb18e956a": {
+    "reference": "D1/strict.csv",
+    "forecast_columns": [
+      "prediction"
+    ],
+    "projection_sha256": "df750e493cd3147577719643b78c19115447ab41a83d917930abbe4e9a519402"
+  },
+  "b31c52746e96665bd30feebba73dce6a5f6789ab785a34a133534a3c7cbcbbbe": {
+    "reference": "D1/field.csv",
+    "forecast_columns": [
+      "prediction"
+    ],
+    "projection_sha256": "a9802921346b55355da7633a494ca08315e7c5f61452e3bed5bbced726e34111"
+  },
+  "eddfc11a12e982223e0a9ba93eb44516a968c25db83d4e0e01838e6d601c13b0": {
+    "reference": "D1/filled.csv",
+    "forecast_columns": [
+      "prediction"
+    ],
+    "projection_sha256": "2bae6076fba1ad4e75bfbb1d2156c5da0c66eaf79e2406a4bb6df15245aef978"
+  },
+  "015cacc82ebb398ae7e06119b1cebf308ceae421269c21af89688b37a13a2ff6": {
+    "reference": "D1/ledger.csv",
+    "forecast_columns": [
+      "field_nt",
+      "strong_nt",
+      "strict_nt",
+      "filled_nt"
+    ],
+    "projection_sha256": "75c3f18f9e6d1efcc42e24430007a3c4c954cfad59cc8c6b934d11cad2ab40cb"
+  },
+  "59310dd76d7e715301b9de606160f33fb5aabac7d2da41c40cf74a19911d403e": {
+    "reference": "D2/ridge.csv",
+    "forecast_columns": [
+      "prediction"
+    ],
+    "projection_sha256": "40f3d3ae8a05d1dc69d0ac49a6c2920bb643e2e23433e09641f4540380a55d17"
+  },
+  "21c75467aeca5c168708460390eb0e66cdd0e9076aa3526669d1df5b099e7f7e": {
+    "reference": "D1/original-batch",
+    "projection_sha256": "a9df8ff5f7c441942fbc2660398b1ad38a75f9a64f29660bce06cfdd7ea243ef"
+  }
+}

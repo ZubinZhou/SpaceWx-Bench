@@ -13,9 +13,11 @@ One run covers three datasets and four targets. D3 names give the training space
 
 The D1 release also required a measured target. Nine of its 500 complete histories lack one. The D3 rosters include unmeasured targets, with 381 and 224 measured under the old rule. The original [release](../ARTIFACTS.json) stays separate.
 
+For the complete cross-platform study, including the historical folds, see the [CPU replay](VERIFY.md). The commands below cover only the primary calendars.
+
 ## Rebuild and check
 
-Run from the repository root. Replace `PY39` and `PY311` with the Python executables in two isolated environments. The tested CPU setup used Windows x64, Python 3.9.2 for D1 reconstruction and 3.11.14 for everything else. Use fresh output paths.
+Run from the repository root. Replace `PY39` and `PY311` with the Python executables in two isolated environments. The original tested CPU setup used Windows x64, Python 3.9.2 for D1 reconstruction and 3.11.14 for everything else. Use fresh output paths.
 
 ```sh
 PY39 -m pip install -r benchmark/r2/requirements-c1.txt
@@ -89,3 +91,18 @@ The fifth row tests a D1 sensitivity. The `field-ridge` fallback uses 24 magneti
 ## Compare fallback rules and model coverage
 
 Use the [robustness guide](../experiments/coverage-robustness/README.md) after replay to reproduce the full policy and model tables. The extended scorer accepts an additional complete fallback CSV and decomposes the measured loss across four issuance groups. Try the [input-only example](../examples/calendar-external/README.md) for four new submissions, cutoff checks and public scoring.
+
+## Compare two fallbacks or several entries
+
+Run the [complete CPU workflow](VERIFY.md) first for the file names below. Replace `PY311` with your interpreter path. A user submission has header `issue_utc,target_utc,prediction`. Use a finite prediction for every submitted row and **omit** issue rows on which the method abstains. Keep the header even if every prediction is missing. The roster is maintained by the evaluator. The issue and target pair must exactly match an eligible UTC pair.
+
+```sh
+PY311 -B reproduce/run_calendar.py policies --run .replay/audit/calendar --task dst-grid --a .replay/audit/calendar/dst-grid/examples/native_tree.csv --b .replay/audit/calendar/dst-grid/examples/strict_tree.csv --alternate .replay/audit/dst-ridge/ridge.csv --out .replay/dst-policies.json
+PY311 -B reproduce/run_calendar.py winners --run .replay/audit/calendar --task solo-to-psp-grid --entry R .replay/audit/calendar/input-grid/d3/psp-relaxed_ar_kms.csv --entry S .replay/audit/calendar/input-grid/d3/psp-ar_kms.csv --entry M .replay/audit/study/psp-median12.csv --out .replay/psp-winners.json
+```
+
+* `policies` compares two files. It reports measured common scores, each fallback policy, a paired change interval and loss by issuance group. A supplied `--alternate` must be a complete, issue-aligned forecast file generated without future information. For D1 read the nonnegative-outcome sensitivity. For D3 inspect the shared observations and winner sets across pairs of fallback rules.
+* `winners` accepts two or more `--entry NAME FILE` arguments with unique names. It reports the common measured sample across all entries, measured service scores, possible and guaranteed first places and worst-case regret. D3 uses [125,1000] km/s, 400 and last-then-400. D2 has complete verification and reports persistence by default. D1 requires an explicit `--wind-cap U` in nT for unknown field magnitudes in [0,U] and uses persistence and training target mean. For any dataset `--alternate` gives the second rule. Choose before scoring. These are sensitivity bounds, with no sampling intervals implied.
+* For the PSP example all three entries can finish first under either rule. Strict AR (S) cannot finish first under **both** on the same completion. See [the method and small runnable examples](../examples/shared-verification/README.md).
+
+The scorer can validate clock keys, coverage and arithmetic. To compare a new model, also publish its cutoff, input fields, fitting protocol and how it reacts to absent inputs. Keep these decisions independent of the score. See the [feature-only example](../examples/calendar-external/README.md) for a reproducible baseline.

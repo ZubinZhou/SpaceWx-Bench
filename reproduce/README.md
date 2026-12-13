@@ -1,6 +1,6 @@
 # Reproduce SpaceWx-Bench
 
-For the current paper, follow the [fixed-calendar guide](CALENDAR.md). The combined replay builds D1, D2 and both D3 transfer directions. Use [selection analysis](../experiments/calendar-selection/README.md) to reproduce the loss accounting and [archived submissions](../experiments/archive-transfer/README.md) to compare denominators.
+For the current paper follow the [complete CPU verification](VERIFY.md). To evaluate a new submission use the [fixed-calendar guide](CALENDAR.md). The combined replay builds D1, D2 and both D3 transfer directions. Use [selection analysis](../experiments/calendar-selection/README.md) to reproduce the loss accounting and [archived submissions](../experiments/archive-transfer/README.md) to compare denominators.
 
 ## Original v1.1.0 release
 

@@ -15,6 +15,9 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import Ridge
 from threadpoolctl import threadpool_limits
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from numeric_identity import check_vector, match
+
 KIT = "4d4a0ff1c7d8a08c4a4bbb20f7fdbdffdd2ae160ea62df0e364162d94470b9ba"
 LOCK = "70b2c7369c2559ae2ddeb10439e54ee64a73c49a902786ec6c2b94b13de34179"
 HERE = Path(__file__).resolve().parent
@@ -124,6 +127,8 @@ def rebuild(kit,raw,out):
     write(out/"features.csv",["issue_utc"]+[f"{c}_t_minus_{lag}" for c in CHANNELS for lag in range(2,26)],
           [(key[0],*v) for key,v in zip(keys,x)])
     predictions,training,fits=issue(times,x,folds,history,labels,rep,expected)
+    train_bytes=json.dumps(training,sort_keys=True,separators=(",",":")).encode()
+    check(hashlib.sha256(train_bytes).hexdigest()=="54f4a281229bcc21817b630c7341efb9634050b5c5f49ed59c72baf8bfff1f7b","Changed Wind training features, labels or folds")
     for label,arr in zip(["train_mean","persistence","field","strong_fallback","strict","filled"],predictions):
         write(out/(label+".csv"),["issue_utc","target_utc","prediction"],
               [(*key,val) for key,val in zip(keys,arr) if np.isfinite(val)])
@@ -153,7 +158,12 @@ def rebuild(kit,raw,out):
     hashes={}
     for k,v,typ in [("issue",times,"<i8"),("target",y,"<f8"),("prediction",legacy,"<f8")]:
         hashes[k]=rep.array_hash(v[old],typ)
-        check(hashes[k]==expected[k+"_sha256"],k+" differs from original replay")
+        original=expected[k+"_sha256"]
+        if k=="prediction":
+            identity=check_vector(v[old],hashes[k],original)
+            check(identity,"Prediction differs from original replay")
+        else:
+            check(hashes[k]==original,k+" differs from original replay")
     check((len(y),complete.sum(),old.sum(),known.sum())==(692,500,491,671),"Counts")
     def group(i):
         if complete[i]: return "ready"
@@ -161,7 +171,12 @@ def rebuild(kit,raw,out):
         return "magnetic_gaps"
     write(out/"ledger.csv","issue_utc,target_utc,legacy_member,complete,reason,missing_cells,latest_nt,mean_nt,persistence_nt,field_nt,strong_nt,strict_nt,filled_nt,truth_nt".split(","),
           [(*key,int(old[i]),int(complete[i]),group(i),int(missing[i]),x[i,0],*[v[i] for v in predictions],y[i]) for i,key in enumerate(keys)])
-    receipt=dict(status="passed",release_sha256=KIT,protocol_sha256=LOCK,script_sha256=sha(Path(__file__)),
+    forecast_checks={"original_batch":identity}
+    for n,h in {'strict.csv': 'a9968ebc67042f32b17f3879f156023733aa5441267c6384f62b851cb18e956a', 'field.csv': 'b31c52746e96665bd30feebba73dce6a5f6789ab785a34a133534a3c7cbcbbbe', 'filled.csv': 'eddfc11a12e982223e0a9ba93eb44516a968c25db83d4e0e01838e6d601c13b0', 'ledger.csv': '015cacc82ebb398ae7e06119b1cebf308ceae421269c21af89688b37a13a2ff6'}.items():
+        forecast_checks[n]=match((out/n).read_bytes(),h)
+        check(forecast_checks[n],"Wrong numerical reference: "+n)
+    print("D1 reference checks",forecast_checks)
+    receipt=dict(status="passed",forecast_checks=forecast_checks,release_sha256=KIT,protocol_sha256=LOCK,script_sha256=sha(Path(__file__)),
         source_files=219,old_array_identity=hashes,training=training,old_verified=int(old.sum()),batch_roundoff=batch,
         scheduled=len(rows),complete=int(complete.sum()),verified=int(known.sum()),
         runtime=[sys.version.split()[0],np.__version__,pd.__version__,sklearn.__version__],

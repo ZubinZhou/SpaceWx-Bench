@@ -4,6 +4,11 @@ Each workflow describes its registered forecast origins, reference forecasts and
 
 | Experiment | What it checks |
 |---|---|
+| [Calendar selection](calendar-selection/README.md) | Which incomplete issues have verification and how much each group matters |
+| [Model and fallback study](coverage-robustness/README.md) | Effects of switching the model, issuance rule or shared fallback |
+| [Wind temporal test](wind-history/README.md) | D1 with earlier windows and a matched recent fit |
+| [Dst temporal test](dst-history/README.md) | D2 across 13 earlier test years and the recent bridge, with event diagnostics |
+| [Mission and time transfer](time-transfer/README.md) | D3 issuance phase, shared missing speeds, and three-service winner sets |
 | [Coverage masks](coverage-masks/README.md) | How observed forecast gaps and matched masks change the D1 and D2 comparisons |
 | [Scalar fallback](scalar-fallback/README.md) | The full-roster score when a scalar reference fills unavailable Surya forecasts |
 | [Independent MagNet replay](magnet/README.md) | Matched scores, coverage bias and fallback in an external Dst +1 h task |

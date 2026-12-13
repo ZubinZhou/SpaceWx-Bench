@@ -7,13 +7,17 @@ import json
 from pathlib import Path
 import numpy as np
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from numeric_identity import match
+
 LEDGER = "015cacc82ebb398ae7e06119b1cebf308ceae421269c21af89688b37a13a2ff6"
 DRAWS = 2000
 SEED = 314159
 
 
 def read(path):
-    if hashlib.sha256(path.read_bytes()).hexdigest() != LEDGER:
+    if not match(path.read_bytes(), LEDGER):
         raise ValueError("Rebuild the frozen Wind ledger")
     with path.open(encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
@@ -120,7 +124,7 @@ def run(path):
         if abs(check)>1e-10:
             raise ValueError("Unreconciled calendar MSE")
         checks[k]=float(check)
-    return dict(ledger_sha256=LEDGER,units="nT",draws=DRAWS,seed=SEED,
+    return dict(ledger_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),units="nT",draws=DRAWS,seed=SEED,
                 longest_gap=dict(first=rows[longest[0]]["issue_utc"],last=rows[longest[-1]]["issue_utc"],
                                  scheduled=len(longest),observed=int(known[longest].sum())),
                 strata=detail,common_year_weights=standardized,mse_residual_nt2=checks)

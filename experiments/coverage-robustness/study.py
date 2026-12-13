@@ -6,7 +6,7 @@ from pathlib import Path
 from statistics import median
 import numpy as np
 from numpy.polynomial import Polynomial as P
-from evaluate import HEADER, read, save, write, digest, compare, ledger, clocks, check
+from evaluate import match, HEADER, read, save, write, digest, compare, ledger, clocks, check
 
 PROTOCOL="9dc668d676cd435a2ae6a36ed3b59a4394243d69364621df8dfd58a0497f9850"
 SOURCES = {"d1/features.csv":"dcfef9a446f271c226b4d2bf1e737d7bd86ae7f7be040a6548c5146791f4d450",
@@ -17,7 +17,7 @@ SOURCES = {"d1/features.csv":"dcfef9a446f271c226b4d2bf1e737d7bd86ae7f7be040a6548
 
 def issue(source,out):
     for name,h in SOURCES.items():
-        check(digest(source/name)==h,name)
+        check(match((source/name).read_bytes(),h),name)
     field=read(source/"d1/field.csv")
     wind=read(source/"d1/features.csv")
     check(len(field)==len(wind)==692,"D1 roster")
@@ -93,11 +93,11 @@ def run_study(run,out,d2=None):
     for name,h in lock["generated"].items():
         if name.startswith("dst-grid/") and not d2:
             continue
-        check(digest(run/name)==h,"Frozen forecast changed: "+name)
+        check(match((run/name).read_bytes(),h),"Frozen forecast changed: "+name)
     if d2:
         receipt=json.loads(d2.with_name("receipt.json").read_bytes())
         check(receipt["status"]=="passed" and receipt["protocol_sha256"]==lock["d2_protocol"]
-              and digest(d2)==lock["ridge"]==receipt["outputs"]["ridge.csv"],
+              and digest(d2)==receipt["outputs"]["ridge.csv"] and match(d2.read_bytes(),lock["ridge"]),
               "Use the verified Dst-only fit. For custom submissions use evaluate.py.")
     out.mkdir(parents=True,exist_ok=False)
     issue(src,out)

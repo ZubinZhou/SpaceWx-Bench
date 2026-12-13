@@ -3,9 +3,16 @@ import argparse
 import csv
 import hashlib
 import json
+from itertools import combinations
 from datetime import datetime
 from pathlib import Path
 import numpy as np
+
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "benchmark" / "issue_grid"))
+from numeric_identity import match
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "benchmark"))
+from joint_bounds import joint_mse, nonnegative_outcomes
 
 TASKS = {"wind-field-grid": "wind", "dst-grid": "dst",
          "psp-to-solo-grid": "solo", "solo-to-psp-grid": "psp"}
@@ -67,7 +74,7 @@ def ledger(run, target):
     kind=target if target in ("wind","dst") else "d3"
     table=run/{"wind":"input-grid/d1/ledger.csv","dst":"dst-grid/inputs/grid.csv",
                "d3":"input-grid/d3/ledger.csv"}[kind]
-    check(digest(table)==HASH[kind],"Use the original calendar-v1 replay ledgers")
+    check(match(table.read_bytes(),HASH[kind]),"Use the original calendar-v1 replay ledgers")
     rows=read(table)
     if kind=="d3":
         rows=[r for r in rows if r["mission"]==target and r["in_domain"]=="1"]
@@ -185,9 +192,11 @@ def compare(run,target,a_path,b_path,alternate=None,only=None):
     common,_=cal.stats(a,b,y,measured&ma&mb)
     w=cal.weights(measured)
     policies={}
+    completed={}
     for key,v in fallbacks.items():
         check(np.isfinite(v).all(),"Incomplete fallback")
         u,z=np.where(ma,a,v),np.where(mb,b,v)
+        completed[key]=(u,z)
         score,draws=cal.stats(u,z,y,measured)
         if not policies:
             primary=score["delta"]
@@ -208,9 +217,24 @@ def compare(run,target,a_path,b_path,alternate=None,only=None):
                            relevant_groups=int(len(np.unique(cal.codes[measured&different]))),
                            unobserved_different=int((different&~measured).sum()),
                            scheduled_mse_bounds=cal.bounds(u,z,y))
+        if target=="wind":
+            policies[key]["nonnegative_outcomes"]=nonnegative_outcomes(
+                u,z,y,cal.weights(np.ones(y.size,bool)),target_ids=[r["target_utc"] for r in rows])
+    joint=[]
+    if cal.space:
+        target_ids=[r["target_utc"] for r in rows]
+        full=cal.weights(np.ones(y.size,bool))
+        for pair in combinations(completed,2):
+            x,z=[np.column_stack([completed[k][i] for k in pair]) for i in range(2)]
+            result=joint_mse(x,z,y,full,(125.,1000.),target_ids)
+            for i,name in enumerate(pair):
+                check(np.allclose(result["bounds"][i],policies[name]["scheduled_mse_bounds"],
+                                  rtol=1e-11,atol=1e-7),"Marginal and joint bounds differ")
+            joint.append(dict(first=pair[0],second=pair[1],limits=[125.,1000.],**result,
+                              wider_limits=dict(limits=[0.,1500.],**joint_mse(x,z,y,full,(0.,1500.),target_ids))))
     return dict(target=target,unit="km/s" if cal.space else "nT",sign="A minus B",scheduled=len(rows),
                 issued_a=int(ma.sum()),issued_b=int(mb.sum()),measured=int(measured.sum()),
-                common=common,policies=policies,
+                common=common,policies=policies,shared_verification=joint,
                 files={n:digest(f) for n,f in zip(("a","b","alternate"),(a_path,b_path,alternate)) if f})
 
 

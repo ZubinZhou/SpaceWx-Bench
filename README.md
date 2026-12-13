@@ -2,17 +2,31 @@
 
 **SpaceWx-Bench: Evaluating Space Weather Forecasts under Unequal Coverage**
 
-[Rebuild all three datasets](reproduce/CALENDAR.md) · [Submit forecasts](reproduce/CALENDAR.md#submit-a-forecast) · [Research draft and Overleaf ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/coverage-robustness/paper) · [Scores and checks](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/coverage-robustness)
+[Try a small example](#quick-start) · [Evaluate your model](reproduce/CALENDAR.md) · [Reproduce the results](reproduce/VERIFY.md) · [Public tables](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/time-transfer/outputs) · [Research draft and Overleaf](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/coverage-robustness/paper)
 
-A complete-input test set can discard a forecast time before a model has a chance to predict it. A model can also skip a time, or issue a forecast that cannot be verified. SpaceWx-Bench registers the schedule first and records each of those outcomes separately.
+Which forecast should you trust if models predict on different days and some observations never arrive? SpaceWx-Bench fixes when a forecast is due, then records input availability, forecast issuance and verification separately. It evaluates three continuous forecast tasks and two separate event extensions.
 
-The three core datasets cover near-Earth solar-wind magnetic-field magnitude (D1), the geomagnetic disturbance storm time index (D2), and transfer of local radial solar-wind speed forecasts between Parker Solar Probe (PSP) and Solar Orbiter (D3). Two separately scored event extensions cover next-day solar energetic particle (SEP) onsets and near-Earth shock arrival associated with coronal mass ejections (CME).
+On the original Wind test, a solar-image readout appeared to reduce error by **13.6%**. On the 346 dates it shared with the reference, its RMSE was 4.038 versus 3.984 nT. On Solar Orbiter even a comparison that accounts for every missing speed in a declared range can reverse when you change what fills a missed forecast.
 
-[Datasets](#datasets) · [Model comparisons](#when-does-a-ranking-survive-a-change-of-fallback) · [Issuance rules](#what-changes-on-the-full-schedule) · [Related benchmarks](#related-benchmarks) · [Quick start](#quick-start) · [Original evaluation](#reproduce-the-registered-evaluation) · [Release archives](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/MATERIALS.md)
+[Datasets](#datasets) · [Model comparisons](#when-does-a-ranking-survive-a-change-of-fallback) · [Historical tests](#what-transfers-to-another-period) · [Winner sets](#can-all-these-rankings-hold-at-once) · [Other studies](#research-follow-up) · [Sources and terms](SOURCES.md)
 
 ![Three observed data streams showing an SDO/AIA 193 Å solar image, the May 2024 Kyoto Dst storm profile, and September 2025 radial solar-wind speeds from Solar Orbiter and Parker Solar Probe.](docs/assets/benchmark-observations.png)
 
 *Examples of real observations. The panels use separate historical periods. Gaps in the spacecraft traces are missing or filtered measurements.* [Figure sources and credits](docs/assets/benchmark-observations.md)
+
+## Quick start
+
+Python 3.11 with NumPy and SciPy is enough for these offline examples. Run from the repository root.
+
+```sh
+python -m pip install numpy==2.2.6 scipy==1.15.3
+python -B benchmark/joint_bounds.py examples/shared-verification/example.csv --limits 125 1000
+python -B benchmark/possible_winners.py examples/shared-verification/three-services.csv --limits 0 1
+```
+
+In the first toy case, either service can win under each rule. The same missing speed cannot make B win twice. Look for `"excluded": ["BB"]`. The second case shows why a model able to beat each rival separately might never finish first. [Inputs and interpretation](examples/shared-verification/README.md)
+
+**Use real observations.** [Set up a calendar](reproduce/CALENDAR.md#rebuild-and-check), then submit `issue_utc,target_utc,prediction` for the issues your method serves. The `score`, `compare`, `policies` and `winners` commands use the same files. A [feature-only example](examples/calendar-external/README.md) builds a new method for all four forecast directions. The [extended workflow](reproduce/VERIFY.md) checks temporal experiments and published results on Linux and Windows.
 
 ## Datasets
 
@@ -39,7 +53,7 @@ SEP requires 72 quiet hours. CME includes confirmed single-source shocks. [Datas
 
 ## When does a ranking survive a change of fallback?
 
-A fallback is the forecast used when a model cannot issue one. Compare both models on common measured dates, then apply the same fallback to both on **all measured dates**. Changes in the gap below reflect a change of evaluation set and service, with both forecast files held fixed.
+A fallback supplies a forecast when the method abstains. Keep each submission fixed. Compare A and B on shared measured dates and then on all measured dates with the same fallback for both. The table shows RMSE of A minus B. Negative favors A.
 
 | Model A vs B | Shared measured | Shared RMSE gap | With default fallback | With an alternative |
 | --- | ---: | ---: | ---: | ---: |
@@ -50,15 +64,9 @@ A fallback is the forecast used when a model cannot issue one. Compare both mode
 
 A negative difference favors A. D1 uses persistence with training mean backup, then the training mean alone. D2 uses persistence. Its 95% interval widens across zero on the measured calendar [−0.971, +0.047] nT. D3 uses 400 km/s, then the last available scheduled speed if present and 400 otherwise. Both D3 **model** rankings remain unresolved when unmeasured speeds may take any value in 125–1,000 km/s.
 
-A separate **issuance** comparison holds the fitted model fixed. On Solar Orbiter, allowing shorter histories wins for every allowed completion under 400 km/s and loses for every completion under the last-speed rule. Only 15 extra measured cases drive the measured difference. On five previously unused Helios 1 target orbits, changing the rule resolves an uncertain ranking without reversing the measured winner. On D2, a trained Dst-only fallback reduces the native tree's advantage over strict issuance from 0.694 to 0.160 nT.
+### What changes on the full schedule?
 
-![How changing the weight of the last speed changes bounds on the full-calendar MSE gap between relaxed and strict autoregression.](docs/assets/fallback.png)
-
-The Solar Orbiter sweep is exploratory. The shaded ranges cover possible missing values on these fixed dates. They are separate from uncertainty due to sampling other orbits. [Run the comparisons and submit your own fallback](experiments/coverage-robustness/README.md) · [Build a new forecast from eligible inputs](examples/calendar-external/README.md) · [Helios design](experiments/coverage-robustness/external/README.md)
-
-## What changes on the full schedule?
-
-In each row, both strategies use the same fitted model and make **identical forecasts on every shared issue**. The strict strategy skips incomplete histories. The expanded strategy uses partial histories when possible. Both use the same fallback whenever they abstain. The last three columns use all **measured** targets and a paired 95% interval. Negative differences favor expanded issuance.
+Holding the model fit fixed isolates the contribution of newly served dates. The strict and expanded rules issue identical forecasts whenever both predict. On the measured schedule, the comparison depends on what the strict service would have used on its skipped dates.
 
 | Target | Common measured | Newly served and measured | Expanded RMSE | Strict RMSE | Difference [95% interval] |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -67,88 +75,38 @@ In each row, both strategies use the same fitted model and make **identical fore
 | D3 Solar Orbiter | 381 | 15 | 98.93 | 100.07 | −1.14 [−3.15, +0.29] km/s |
 | D3 PSP | 224 | 37 | 85.00 | 86.50 | −1.50 [−2.87, −0.18] km/s |
 
-![Input selection and missing targets across all four schedules. For Solar Orbiter only the measured interval spans zero. For PSP only the full-calendar bounds span zero.](docs/assets/calendar.png)
+The four rows use persistence for D1 and D2 and 400 km/s for D3. An alternative field-only fallback reduces the Wind difference to −0.007 nT. Dst-only Ridge reduces the D2 difference to −0.160 nT. The intervals measure sampling variability on observed targets. The unknown observations on a fixed schedule require a separate calculation. [Loss decomposition](experiments/calendar-selection/README.md) · [Model and policy comparisons](experiments/coverage-robustness/README.md)
 
-- **D1 depends on the fallback.** Filling missing test inputs with training means helps against persistence. A field-only Ridge fallback reduces the difference to −0.007 nT [−0.083, +0.047]. Even the annual training target mean alone scores 4.303 nT. [D1 and D3 protocol](benchmark/issue_grid/README.md)
-- **D2 separates selection from performance.** Persistence error is 14.11 nT higher on 705 excluded cases than on retained cases. Removing the May 2024 storm changes that gap to −1.97 nT. Both intervals span zero. The tree's native missing-value routing still beats abstention with persistence by 0.52 nT after removing that episode. All eight recovered targets at Dst ≤ −200 nT belong to that one storm. [D2 protocol](benchmark/dst_grid/README.md)
-- **D3 separates sampling from missing observations.** Both autoregressions fall back to 400 km/s. Only one missing target on Solar Orbiter and 51 on PSP have different forecasts. Under a shared speed of 125–1,000 km/s per missing hour the full-calendar ordering favors relaxed issuance on Solar Orbiter and remains unresolved on PSP. Measured RMSE intervals resample whole orbits. The bounds describe possible MSE differences on the fixed calendar.
+## What transfers to another period?
 
-The new measured forecasts account for 26.83%, 8.05%, 3.78% and 10.08% of total score weight respectively. They explain the full measured squared-error difference in each pair. D3 weights orbits equally. We keep targets, units and directions separate. [Reproduce the accounting](experiments/calendar-selection/README.md) · [Figure source](experiments/calendar-selection/figure/README.md) · [Results](https://github.com/ZubinZhou/SpaceWx-Bench/tree/6c7dca3d7740bd6742389d802dc3e82e63227a9d/companions/unified-calendar/selection)
+| Test | Finding and boundary |
+| --- | --- |
+| [Wind, 2007–09](experiments/wind-history/README.md) | With matched short training histories the earlier measured gap is +0.045 nT using persistence and +0.144 nT using target mean. The recent sign reversal does not recur. |
+| [Dst, 1997–2009](experiments/dst-history/README.md) | Of 37,976 issues, 3,123 have incomplete inputs. A strict tree leads Dst-only Ridge by 0.741 nT on shared dates and by 0.170 nT after persistence fallback. The paired shift is +0.570 nT [0.341,0.829]. |
+| [Solar Orbiter, 2026](experiments/time-transfer/README.md) | A separate partial orbit repeats the 00 UTC reversal. Only four additional measured forecasts matter. Of 24 overlapping issue phases, 11 give this reversal, five the reverse and eight the same winner under both rules. |
+| [Helios 2 to Pioneer Venus Orbiter](experiments/time-transfer/README.md) | Training and evaluation span different solar cycles. The measured winner stays the same. Neither full-calendar ranking is individually resolved. Mission and instrument changes coincide with time. |
 
-## Quick start
+The original complete-input Dst roster omits eight of 16 targets at or below −200 nT, all in May 2024. The earlier calendar would lose 13 of 42 such targets across three episodes. Neither period supports a general claim that missing inputs select harder cases.
 
-Use separate Python 3.9 and 3.11 environments. Replace `PY39` and `PY311` with their executable paths. The [calendar guide](reproduce/CALENDAR.md) includes pinned inputs, offline options and examples for third-party models.
+## Can all these rankings hold at once?
 
-```sh
-PY39 -m pip install -r benchmark/r2/requirements-c1.txt
-PY311 -m pip install -r benchmark/r2/requirements-c2.txt -r benchmark/c5/core/requirements.txt
-PY311 -B reproduce/run_calendar.py replay --python-d1 PY39 --run .replay/calendar
-PY311 -B reproduce/check_calendar.py --run .replay/calendar --out .replay/calendar-check.json
-```
+![Two real examples. A reversal on Solar Orbiter depends on issuance hour. The two Pioneer Venus Orbiter rankings share missing observations and cannot both favor strict issuance.](docs/assets/crossing.png)
 
-Inspect `.replay/calendar/summary.csv` for the four primary comparisons and the D1 fallback check. For a new forecast, use a [calendar template](benchmark/origins/) ending in `-grid.csv` and the fields `issue_utc,target_utc,prediction`. The following example scores the reconstructed strict tree as a partial submission, then compares the two D2 forecast files.
+A is relaxed autoregression and B is strict issuance of the same model. For each missing speed in [125,1000] km/s the **same value** must be used for all forecasts of that physical target. The joint range can rule out an ordering that appears possible from the two separate intervals. The range is a sensitivity assumption. Widening it to [0,1500] restores the possibility of B winning twice on Pioneer Venus Orbiter.
 
-```sh
-PY311 -B reproduce/run_calendar.py score --run .replay/calendar --task dst-grid --csv .replay/calendar/dst-grid/examples/strict_tree.csv --partial --out .replay/strict.json
-PY311 -B reproduce/run_calendar.py compare --run .replay/calendar --task dst-grid --a .replay/calendar/dst-grid/examples/native_tree.csv --b .replay/calendar/dst-grid/examples/strict_tree.csv --out .replay/paired.json
-```
-
-This historical evaluation uses archived versions frozen at 2026-12-12 15:28:13 UTC. The availability clocks are replay assumptions. Public observations and labels do not establish real-time receipt or a blind test.
-
-### Original v1.1.0 example
-
-Use Python 3.11 in a fresh virtual environment. This example downloads the pinned benchmark kit, generates Solar Orbiter forecasts from public data, and scores both a full and a partial submission.
-
-```sh
-python reproduce/fetch_release.py core
-python -m pip install -r examples/c5-solo/requirements.txt
-python -B examples/c5-solo/onboard.py --kit .replay/artifacts/AlphaSolar-Bench-v1.1.0.zip --run .replay/solar-orbiter-run
-```
-
-The run writes `score.json` and `score-complete-history.json` to `.replay/solar-orbiter-run/`. It pairs 381 issues when using all registered inputs and 304 when requiring complete input windows. [Solar Orbiter forecast example](examples/c5-solo/README.md)
-
-For the original tasks, use the registered times in [`benchmark/origins/`](benchmark/origins/) and a CSV with `issue_utc,target_utc,prediction`. After running the example, score a new D3 submission for Solar Orbiter as follows. Add `--partial` if you issue on a subset of eligible cases.
-
-```sh
-python -B benchmark/score.py --kit .replay/solar-orbiter-run/kit --task psp-to-solo --run .replay/solar-orbiter-run --csv my-forecasts.csv --out .replay/my-score.json
-```
-
-### Compare two submissions
-
-Use two CSVs to report issuance, known targets, shared scores and a fixed reference fallback. D3 also reports how unknown observations affect the ranking at 24 h or jointly at 24, 48 and 72 h. After the original v1.1.0 example, run the following example with two partial submissions.
-
-```sh
-python -B benchmark/compare.py --kit .replay/solar-orbiter-run/kit --run .replay/solar-orbiter-run --task psp-to-solo --a examples/compare-d3/a.csv --b examples/compare-d3/b.csv --fallback registered-reference --out .replay/d3-comparison.json
-```
-
-Both methods issue on four cases, two of which have verifying observations. The fallback comparison covers all 381 observed cases. [Submission contract](benchmark/README.md#compare-two-models) · [Single- and multi-lead examples](examples/compare-d3/README.md)
+With a third entry, a trailing median, there are 586 possible pairs of first places if we read each policy independently across 100 correlated schedules. Requiring a common set of outcomes removes 81 combinations. Eleven pass every two-inequality check. Under just one policy, joint testing removes **zero** further contenders. These counts measure logical restrictions on the tested schedules. No independent user adoption, future forecast performance or blind leaderboard is implied. [Definitions, negative results and audit](experiments/time-transfer/README.md)
 
 ## Reproduce the registered evaluation
 
-The public Windows x64 workflow rebuilds the registered scalar references and the 26 original score rows. Replace `PY39` and `PY311` with the paths of your Python 3.9 and 3.11 executables. The runner creates isolated environments and needs network access to retrieve the pinned dependencies and observations.
+The original v1.1.0 release remains available. Its input-filtered rosters and 26 score rows differ from the expanded calendars. [Original replay](reproduce/README.md#original-v110-release) · [Original submission example](examples/c5-solo/README.md) · [Score two original submissions](benchmark/README.md#compare-two-models) · [All archives](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/MATERIALS.md)
 
-```sh
-PY311 -B reproduce/fetch_release.py core
-PY39 -B reproduce/public_reproduce.py --kit .replay/artifacts/AlphaSolar-Bench-v1.1.0.zip --python39 PY39 --python311 PY311 --work .replay/run
-```
-
-The scores are saved to `.replay/run/replay/main.csv`. [Replay guide](reproduce/README.md) · [Submission contract](benchmark/README.md) · [Artifact registry](ARTIFACTS.json)
-
-## What coverage changes
-
-These results refer to the original v1.1.0 rosters. For a direct link to the expanded calendars, [replay four archived submissions](experiments/archive-transfer/README.md). Holding the fallback fixed, the Chronos-2 minus AR difference on measured PSP dates decreases from +11.45 to +7.08 km/s. Neither side was attempted on the additional dates. The change reflects weights and denominators. [All four comparisons](https://github.com/ZubinZhou/SpaceWx-Bench/tree/6c7dca3d7740bd6742389d802dc3e82e63227a9d/companions/unified-calendar/archive-transfer)
-
-- **D1, missing forecasts.** The frozen Surya readout appeared to lower RMSE by **13.6%** when compared with a Wind-only reference scored over all 491 issues. On the 346 shared issues, its RMSE was **0.054 nT higher**, with a paired interval spanning zero. The reference's own RMSE fell from 4.671 to 3.984 nT on those dates. [Coverage audit](experiments/c1-spatial-control/coverage/README.md)
-- **D2, original v1.1.0 tree fallback.** Using the Surya readout where it issued and the scalar tree on the remaining issues increased RMSE by **0.387 nT** compared with using the tree on all 8,055 issues. [Fallback results](experiments/scalar-fallback/README.md)
-- **D3, missing verifying observations.** At the registered 24-hour lead, both methods have forecasts for all 711 eligible issues. Only 605 have verifying speeds. A source-trained autoregression beat Chronos-2 on those measured cases in both transfer directions. The ranking extends to all issues if the missing speeds lie within the source-training ranges. Under the wider registered bounds of 125 to 1,000 km/s, either method could rank first. [Missing-observation analysis](experiments/c5-missing-truth/README.md)
-
-### Research follow-up
+## Research follow-up
 
 - **Ap product sensitivity.** With a 23:45 UTC cutoff, pairing reduces Australia's apparent RMSE advantage from **0.687 to 0.203 Ap** in the original replay. On 2,397 matched dates the midnight fallback difference (ASWFC minus NOAA) changes from **−0.402** with RSGA to **−0.111 Ap** with daypre. Only the second interval includes zero. [Product audit and replay](https://github.com/ZubinZhou/SpaceWx-Bench/tree/cdc32c43a5fa4e074556f2bb9b5dee3d3b72aaaf/companions/verification-followup/ap)
-- **D3 missing observations.** With 10% of measured hours hidden on the original PSP sample, using one verifying speed per spacecraft hour across three leads raises the share of masks with a definite ranking from **83.3–91.1% to 97.2–99.6%**. On six independent Helios 2 orbits, the primary mask gives **20.62%** narrower bounds and the close comparison remains unresolved in all 6,000 trials. [Masking and recovery](https://github.com/ZubinZhou/SpaceWx-Bench/tree/cdc32c43a5fa4e074556f2bb9b5dee3d3b72aaaf/companions/verification-followup/d3) · [Original bounds](https://github.com/ZubinZhou/SpaceWx-Bench/tree/ab5c51613697aa0900ef33b42e2c4ef739dcb74a/companions/coverage-followup/d3)
+- **D3 missing observations.** With 10% of measured hours hidden on the original PSP sample, using one verifying speed per spacecraft hour across three leads raises the share of masks with a definite ranking from **83.3–91.1% to 97.2–99.6%**. On six reserved Helios 2 orbits, the primary mask gives **20.62%** narrower bounds and the close comparison remains unresolved in all 6,000 trials. [Masking and recovery](https://github.com/ZubinZhou/SpaceWx-Bench/tree/cdc32c43a5fa4e074556f2bb9b5dee3d3b72aaaf/companions/verification-followup/d3) · [Original bounds](https://github.com/ZubinZhou/SpaceWx-Bench/tree/ab5c51613697aa0900ef33b42e2c4ef739dcb74a/companions/coverage-followup/d3)
 - **Surya image age.** On matched 2023–2024 issues, the same frozen Surya pipeline compared images observed within 72 hours before issue with registered 21–35-day images. The old-minus-recent RMSE difference was **−0.065 nT** on D1 (39/308 issues) and **−1.022 nT** on D2 (585/5,335 issues). Both paired 95% intervals span zero. [Historical replay and version-clock audit](https://github.com/ZubinZhou/SpaceWx-Bench/tree/00d97c598dfee7479df773b9bdcbd0ba9ad22725/companions/surya-image-age) The D2 image-age panel covers 0 of 58 issues with verifying Dst ≤ −100 nT. A separate outcome-selected analysis covers all 58 issues in 16 episodes. Old minus recent RMSE was +0.87 nT [−7.00, +6.62]. [Storm forecasts and rescoring](https://github.com/ZubinZhou/SpaceWx-Bench/tree/6c7dca3d7740bd6742389d802dc3e82e63227a9d/companions/unified-calendar/storm) · [Earlier six-case analysis](https://github.com/ZubinZhou/SpaceWx-Bench/tree/cdc32c43a5fa4e074556f2bb9b5dee3d3b72aaaf/companions/verification-followup/storm)
 
-[Earlier draft and reproduction guides](https://github.com/ZubinZhou/SpaceWx-Bench/tree/cdc32c43a5fa4e074556f2bb9b5dee3d3b72aaaf/companions/verification-followup)
+The [earlier image coverage analysis](experiments/c1-spatial-control/coverage/README.md), [original fallback scores](experiments/scalar-fallback/README.md), [original D3 analysis](experiments/c5-missing-truth/README.md) and [transfer of frozen submissions](experiments/archive-transfer/README.md) use their own registered populations.
 
 ## Related benchmarks
 
