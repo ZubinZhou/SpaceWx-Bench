@@ -61,3 +61,17 @@ python -B benchmark/possible_winners.py examples/shared-verification/near-first.
 In [this one-row example](near-first.csv), B predicts 1. A abstains, so its predictions become 0 and 3. To win twice, A needs the same missing verification to be below 0.5 and above 2. The smallest possible larger MSE deficit for A/A is 2. At verification 1.5 the RMSE deficit is 1 for each rule.
 
 Inspect `near_first` within each entry in `joint`. The `minimum_mse_excess` interval brackets the exact optimum to numerical precision. The `minimum_rmse_excess_bounds` interval gives a lower and an attainable upper bound on the required RMSE tolerance. Here the latter interval is approximately [0.4495,1]. This is the closest the candidates could get under favorable assignments. [How to interpret the bounds on real data](../../experiments/time-transfer/near-first.md).
+
+## Which one could settle both rankings?
+
+Run `python -B examples/shared-verification/one_reading.py` with NumPy. These three equally weighted **synthetic** speeds are bounded by 125 and 1,000 km/s.
+
+| Target | A | B | Fallback 1 | Fallback 2 | Observed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| x | 400 | abstain | 400 | 800 | ? |
+| y | 350 | 450 | unused | unused | ? |
+| z | 400 | abstain | 400 | 1,000 | 200 |
+
+With fallback 2, A already wins. On z the squared error of B exceeds A's by 600,000. Even in the worst case for A the two unknowns together can offset at most 440,000. With fallback 1 only y separates the two. Below 400 A wins and above 400 B wins, subject to the numerical tie tolerance.
+
+Checking x removes more total uncertainty about the two numerical gaps, yet it cannot establish the winner with fallback 1. Only checking y can do that. Omit the observed row z and neither single reveal can decide both comparisons. The [derivation and tests](../../experiments/review-intervals/README.md) cover three real services per panel.

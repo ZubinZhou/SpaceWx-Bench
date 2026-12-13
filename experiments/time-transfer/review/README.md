@@ -4,6 +4,8 @@ Suppose a curator can recover one exact speed from an archive. The forecasts are
 
 [Design recorded before selecting hours](https://github.com/ZubinZhou/SpaceWx-Bench/blob/fea272bd79e85484f5927d880825e72578c16002/experiments/time-transfer/review-design.md) · [Aggregate results](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/time-transfer/outputs/review) · [Use your forecasts](../../../reproduce/CALENDAR.md#prioritize-missing-verifications)
 
+A [follow-up study](../../review-intervals/README.md) uses observed errors outside each window to target winner decisions directly. It tests the same D3 outages, transfers the method to D1 and D2 and checks structural impossibility on genuine gaps.
+
 ## An exact rule for one objective
 
 With two completed predictions `a` and `b` for a single target of weight `w`, the MSE difference depends linearly on the verification. On an assumed interval [L,U] the attainable gap has width `2 (U−L) w |a−b|`. Revealing the actual value removes this entire width, whatever the value. For unrestricted absolute error the width is `2 w |a−b|`. Apply this to **all pairs of services within each fallback rule**, with each pair and each rule equally important. The objective sums the widths of these separate ranges. It does not measure the volume of their joint feasible set.

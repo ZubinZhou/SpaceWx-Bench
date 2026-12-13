@@ -15,6 +15,7 @@ Each workflow describes its registered forecast origins, reference forecasts and
 | [Mission and time transfer](time-transfer/README.md) | D3 issuance phase, shared missing speeds, and three-service winner sets |
 | [Dst delivery stress test](dst-history/decision/delivery/README.md) | Same model outputs with additional forecast delivery failures |
 | [D3 instrument archive](time-transfer/parent-archive/README.md) | Whether the parent observations can fill the 52 missing targets that affect this AR comparison |
+| [One-verification decision test](review-intervals/README.md) | Whether any single measurement could settle first place and how to choose a time across D1, D2 and D3 |
 | [D3 review priorities](time-transfer/review/README.md) | Which one-hour verification can reduce uncertainty, and when that settles first place |
 | [Coverage masks](coverage-masks/README.md) | How observed forecast gaps and matched masks change the D1 and D2 comparisons |
 | [Scalar fallback](scalar-fallback/README.md) | The full-roster score when a scalar reference fills unavailable Surya forecasts |

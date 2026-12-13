@@ -148,6 +148,8 @@ PY311 -B reproduce/run_calendar.py winners --run .replay/audit/calendar --task s
 
 For this example 469 targets have no accepted verification. Only 103 can change a gap. The first five account for 21.34% of summed widths. If a requested budget exceeds the number of informative targets, additional zero-width entries have no value. A complete calendar such as D2 returns an empty list. A zero initial width returns a null fraction. The [study](../experiments/time-transfer/review/README.md) tests this rule with known values hidden from the selection step.
 
+Add `--review-decision` to the same command to ask whether **one** reading could make both policy winners certain under squared loss. The `one_verification` object reports the status and existing guarantees. For each potentially decisive target it gives the strict winner intervals in physical units, including endpoint flags. Their lengths and counts of visible readings are reference measures. They do not imply an archive can supply the reading. The PSP example has 469 unknowns and returns `impossible_with_one`. See the [offline example](../examples/shared-verification/README.md#which-one-could-settle-both-rankings) and [all three tasks](../experiments/review-intervals/README.md). Use one row per physical target, two policies, and an interval that contains the observed values.
+
 ## Compare absolute errors
 
 For the same prediction pair, use `absolute` to get direct and service MAE plus full-schedule marginal ranges. This example uses the published Wind control.

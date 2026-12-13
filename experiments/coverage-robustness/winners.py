@@ -9,7 +9,7 @@ from possible_winners import analyze
 from review_priority import priorities
 
 
-def score(run, task, entries, alternate=None, wind_cap=None, review_hours=None, near_first=False):
+def score(run, task, entries, alternate=None, wind_cap=None, review_hours=None, near_first=False, review_decision=False):
     target = TASKS[task]
     rows,y,choices = ledger(run,target)
     names = [k for k,_ in entries]
@@ -73,6 +73,10 @@ def score(run, task, entries, alternate=None, wind_cap=None, review_hours=None, 
         report["review"] = {
             loss: priorities(x,scheduled,~observed,ids,loss=loss,limits=box,budget=review_hours)
             for loss,box in (("mse",limits),("mae",None))}
+    if review_decision:
+        from decision_intervals import review
+        report["one_verification"] = review(
+            names,completed,y,scheduled,limits,[r["target_utc"] for r in rows])
     return report
 
 
@@ -83,10 +87,12 @@ if __name__=="__main__":
     p.add_argument("--alternate",type=Path)
     p.add_argument("--wind-cap",type=float)
     p.add_argument("--near-first", action="store_true", help="Compute excess MSE and RMSE bounds for joint winner pairs")
+    p.add_argument("--review-decision",action="store_true",
+                   help="Which single reading could certify both first places under bounded MSE?")
     p.add_argument("--review-hours",type=int,help="Prioritize up to K missing verifications")
     p.add_argument("--run",type=Path,required=True)
     p.add_argument("--out",type=Path,required=True)
     a = p.parse_args()
-    report = score(a.run,a.task,a.entry,a.alternate,a.wind_cap,a.review_hours,a.near_first)
+    report = score(a.run,a.task,a.entry,a.alternate,a.wind_cap,a.review_hours,a.near_first,a.review_decision)
     a.out.parent.mkdir(parents=True,exist_ok=True)
     save(a.out,report)
