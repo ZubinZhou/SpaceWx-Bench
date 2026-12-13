@@ -1,4 +1,4 @@
-"""Mutation tests for compare_results. Use 52 core and decision tables or all 73 with --training."""
+"""Mutation tests for compare_results. Use 52 core and decision tables or all 75 with --near-first."""
 import argparse
 import csv
 import json
@@ -8,10 +8,11 @@ from tempfile import TemporaryDirectory
 from compare_results import Comparison, identities, digest
 
 
-def test(root,review=False,delivery=False,training=False):
+def test(root,review=False,delivery=False,training=False,near_first=False):
+    training = training or near_first
     delivery = delivery or training
     review = review or delivery
-    index = identities(True,review=review,delivery=delivery,training=training)
+    index = identities(True,review=review,delivery=delivery,training=training,near_first=near_first)
     if any(digest(root / key) != value for key, value in index.items()):
         raise ValueError("Expected the registered extended references")
     rejected = []
@@ -118,6 +119,18 @@ def test(root,review=False,delivery=False,training=False):
         change("training/scheduled.csv","active_unknown",offset(1.e-10))
         change("training/forecasts.csv","registered",offset(1.e-10),True)
         change("training/comparisons.csv","change",offset(1.e-9),True)
+    if near_first:
+        change("near-first/pairs.csv","phase",lambda _: "23")
+        change("near-first/pairs.csv","nominees",lambda _: "XX")
+        change("near-first/pairs.csv","low",offset(1.e-10))
+        change("near-first/pairs.csv","mse_cost",offset(1.e-6))
+        change("near-first/pairs.csv","rmse_upper",lambda _: "nan")
+        change("near-first/summary.csv","excluded",offset(1.e-10))
+        change("near-first/summary.csv","above_1",offset(1.e-10))
+        change("near-first/summary.csv","within_0p1",offset(1.e-10))
+        change("near-first/summary.csv","rmse_lower_median",offset(1.e-5))
+        change("near-first/pairs.csv","first_rmse",offset(1.e-9),True)
+        change("near-first/summary.csv","mse_cost_min",offset(1.e-9),True)
     return dict(status="passed", rejected=len(rejected), within_tolerance=len(accepted),
                 rejected_fields=rejected, accepted_fields=accepted)
 
@@ -129,8 +142,9 @@ if __name__ == "__main__":
     parser.add_argument("--review",action="store_true",help="Include MAE and verification studies")
     parser.add_argument("--delivery",action="store_true",help="Test all 67 tables")
     parser.add_argument("--training",action="store_true",help="Test all 73 tables")
+    parser.add_argument("--near-first",action="store_true",help="Test all 75 tables")
     args = parser.parse_args()
-    result = test(args.reference,args.review,args.delivery,args.training)
+    result = test(args.reference,args.review,args.delivery,args.training,args.near_first)
     if args.out:
         with args.out.open("x", encoding="utf8", newline="\n") as f:
             f.write(json.dumps(result, indent=2)+"\n")

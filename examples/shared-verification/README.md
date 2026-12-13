@@ -51,3 +51,13 @@ To use your own data, start with [the example header](three-services.csv). Keep 
 * `worst_regret` is the largest excess MSE over the best service on the same completion. `min_regret` lists minimizers. These decisions concern a fixed calendar, assumptions and comparison roster. Missing verification need not be random.
 
 The [calendar interface](../../reproduce/CALENDAR.md#compare-two-fallbacks-or-several-entries) reads normal three-column submissions directly. The [real-data study](../../experiments/time-transfer/README.md) includes cases where even checking every two inequalities misses an incompatible combination. For k entries the generic routine checks 2k individual candidates and at most k² pairs. Use it for a declared shortlist.
+
+## How close can a pair get?
+
+```sh
+python -B benchmark/possible_winners.py examples/shared-verification/near-first.csv --limits 0 3 --near-first
+```
+
+In [this one-row example](near-first.csv), B predicts 1. A abstains, so its predictions become 0 and 3. To win twice, A needs the same missing verification to be below 0.5 and above 2. The smallest possible larger MSE deficit for A/A is 2. At verification 1.5 the RMSE deficit is 1 for each rule.
+
+Inspect `near_first` within each entry in `joint`. The `minimum_mse_excess` interval brackets the exact optimum to numerical precision. The `minimum_rmse_excess_bounds` interval gives a lower and an attainable upper bound on the required RMSE tolerance. Here the latter interval is approximately [0.4495,1]. This is the closest the candidates could get under favorable assignments. [How to interpret the bounds on real data](../../experiments/time-transfer/near-first.md).

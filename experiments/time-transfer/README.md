@@ -43,6 +43,8 @@ In `recovery.csv` use `subset=all` to count each of 6,616 overlapping 7- and 27-
 
 `winner-pairs.csv` gives all six tests per excluded pair. Inequalities are ordered by policy, then by rival in R, S, M order skipping the proposed winner. `winner-margins.csv` reports the primal result and a separately checked upper bound. `winner-certificates.json` records normalized dual weights. The direct-loss check uses independent inputs and an interior-point LP. A positive strict margin must exceed 10⁻⁹ in squared units. A single feasible strict winner does not rule out a tie.
 
+[How far from first place?](near-first.md) In a post hoc check, 77 of the 81 excluded pairs can come within 1 km/s of the best service under both rules. The other four come from one partial Solar Orbiter arc. Large common errors can make RMSE gaps small.
+
 Worst-case regret is the largest possible excess MSE against the best entry on the same completion. Its minimizer differs from the measured winner in 81 of 200 policy schedules. This count and the 81 excluded winner combinations have different denominators. They describe distinct questions. The regret criterion is a stated conservative choice, without a claim to know the actual missing outcomes.
 
 ## Reviewing missing verifications

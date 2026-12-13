@@ -28,6 +28,16 @@ def call(python, script, *args):
     subprocess.run([python, "-B", script, *args], env=env, check=True)
 
 
+def read_wind(stream, item):
+    # The 2026 COHO file was still growing. Request exactly the archived bytes
+    # there. Keep the trailing-byte check for all closed products.
+    open_year = item["path"] == "wind_merged_hr2026.txt"
+    data = stream.read(item["bytes"] if open_year else item["bytes"] + 1)
+    if len(data) != item["bytes"] or sha256(data).hexdigest() != item["sha256"]:
+        raise ValueError("Unexpected Wind product " + item["path"])
+    return data
+
+
 def wind_files(kit, cache):
     cache.mkdir(parents=True,exist_ok=True)
     with ZipFile(kit) as k, ZipFile(io.BytesIO(k.read("r2/public_manifest.zip"))) as z:
@@ -47,11 +57,10 @@ def wind_files(kit, cache):
             try:
                 request=Request(item["url"].replace(host,server,1),headers={"Accept-Encoding":"identity"})
                 with urlopen(request,timeout=22) as f:
-                    blob=f.read(item["bytes"]+1)
-                if sha256(blob).hexdigest()==item["sha256"]:
-                    with dest.open("xb") as f:
-                        f.write(blob)
-                    return True
+                    blob=read_wind(f,item)
+                with dest.open("xb") as f:
+                    f.write(blob)
+                return True
             except (OSError,ValueError):
                 continue
         return False

@@ -67,6 +67,16 @@ def validate(b, item):
         require(hashlib.sha1(b).hexdigest() == item["sha1"], "PVO archive SHA-1")
 
 
+def read_transfer(stream, item):
+    if item["file"] == "solo_merged_hr2026.txt":
+        # The 5,088 COHO hours through 31 July were frozen before year end.
+        # The SHA-256 from the original design still has to match exactly.
+        data = stream.read(686880)
+        validate(data, item)
+        return data
+    return stream.read()
+
+
 def download(item):
     url = item["url"]
     require(url.startswith(("https://spdf.gsfc.nasa.gov/pub/data/",
@@ -76,7 +86,7 @@ def download(item):
             with urlopen(Request(url, headers={"User-Agent": "SpaceWx-Bench/transfer-v1"}),
                          timeout=70) as reply:
                 require(reply.status == 200 and reply.url == url, "Unexpected source or status")
-                return reply.read()
+                return read_transfer(reply, item)
         except (URLError, TimeoutError, ConnectionError):
             if attempt == 2:
                 raise

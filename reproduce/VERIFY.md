@@ -98,6 +98,16 @@ The main calendars use 219 Wind files, 16 OMNI2 files, 14 spacecraft files and t
 
 If a provider revises a file, keep the failure and identify its filename and expected version. Fetching with a different cutoff changes the study. The exact previously retrieved cache can be supplied where provider terms permit. If an online run stopped after the archive was verified, reuse `--cache .replay/audit/inputs --kit .replay/audit/inputs/release.zip` with a new run directory and omit `--offline` to fetch missing inputs. No test or training dates are dropped to make downloads pass.
 
+### If an annual file grows
+
+Two annual NASA COHO products were incomplete at the cutoff. For `wind_merged_hr2026.txt` the online reader reads the first 962,856 bytes (7,464 hours through 7 November 2026 UTC). For `solo_merged_hr2026.txt` it reads 686,880 bytes (5,088 hours through 31 July). Both readers require the original SHA-256 on those exact bytes. A later suffix cannot enter the cache. A truncated download, a changed line or a different encoding within the locked bytes fails verification. This only helps when the provider has preserved the entire historical prefix.
+
+The other data files retain their original checks. Explicit local caches must already contain the exact snapshots. The reader does not trim or edit a user's files. Exercise both rules offline after a default replay with the following command. It uses artificial suffixes and byte changes in memory on the two files and two completed 2025 controls.
+
+```sh
+PY311 -B reproduce/check_archive_growth.py --cache .replay/audit/inputs --out .replay/growth-check.json
+```
+
 ## 4. Reuse earlier runs
 
 New users can skip this section. `verify_benchmark.py` with no study flag reproduces the earlier core workflow. `--extended` adds the quarterly and fitting studies and checks 52 tables. If those checks have already passed, append only the missing stages to the existing run. Use a fresh output for each and never overwrite previous checks.

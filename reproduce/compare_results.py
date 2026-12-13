@@ -52,7 +52,8 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def identities(extended, absolute=False, review=False, delivery=False, training=False):
+def identities(extended, absolute=False, review=False, delivery=False, training=False, near_first=False):
+    training = training or near_first
     delivery = delivery or training
     review = review or delivery
     absolute = absolute or review
@@ -85,10 +86,15 @@ def identities(extended, absolute=False, review=False, delivery=False, training=
                                                        "leaveout","scheduled")}
         require(set(supplement)==required,"Unexpected training index")
         index.update(supplement)
+    if near_first:
+        supplement = json.loads(INDEX.with_name("near-first-hashes.json").read_bytes())
+        require(set(supplement) == {"near-first/pairs.csv", "near-first/summary.csv"},
+                "Unexpected joint tolerance index")
+        index.update(supplement)
     return index
 
 
-def download(folder, revision, extended=False, keys=None, absolute=False, review=False, delivery=False, training=False):
+def download(folder, revision, extended=False, keys=None, absolute=False, review=False, delivery=False, training=False, near_first=False):
     """Fetch the compact outputs only. Keep any previously verified reference files."""
     from concurrent.futures import ThreadPoolExecutor
     from time import sleep
@@ -120,7 +126,7 @@ def download(folder, revision, extended=False, keys=None, absolute=False, review
         with name.open("xb") as f:
             f.write(data)
     with ThreadPoolExecutor(max_workers=3) as pool:
-        index = identities(extended, absolute, review, delivery, training)
+        index = identities(extended, absolute, review, delivery, training, near_first)
         list(pool.map(get, index.items() if keys is None else [(k,index[k]) for k in keys]))
 
 
@@ -203,6 +209,13 @@ class Comparison:
                     "scheduled.csv": ("measured_mse full_mse_lower full_mse_upper measured_mae "
                                       "full_mae_lower full_mae_upper"),
                 }[Path(self.key).name].split())
+            if self.key.startswith("near-first/"):
+                if self.key.endswith("pairs.csv"):
+                    fields = {"mse_cost", "mse_cost_upper", "best_upper", "rmse_lower",
+                              "rmse_upper", "first_rmse", "alternative_rmse"}
+                else:
+                    fields = {k+"_"+v for k in ("mse_cost","rmse_lower","rmse_upper")
+                              for v in ("min","median","max")}
             # 'low' and 'high' here are integer order statistics.
             if self.key.endswith("rotations.csv") or "winner" in self.key:
                 fields = fields - {"low","high"}
@@ -244,8 +257,8 @@ class Comparison:
                 self.number(a,b,path)
 
 
-def compare(run, references, extended=False, absolute=False, review=False, delivery=False, training=False):
-    index = identities(extended, absolute, review, delivery, training)
+def compare(run, references, extended=False, absolute=False, review=False, delivery=False, training=False, near_first=False):
+    index = identities(extended, absolute, review, delivery, training, near_first)
     require(set(BOUND.values())<=index.keys(),"Missing study predictions")
     files = {}
     for key,expected in index.items():
@@ -288,12 +301,13 @@ if __name__=="__main__":
     p.add_argument("--review",action="store_true",help="Verify 63 tables including review priorities")
     p.add_argument("--delivery",action="store_true",help="Verify all 67 tables including controlled outages")
     p.add_argument("--training",action="store_true",help="Verify 73 tables including training support")
+    p.add_argument("--near-first",action="store_true",help="Verify all 75 tables including joint error tolerances")
     args = p.parse_args()
     if args.download:
         download(args.reference,args.revision,args.extended,absolute=args.absolute,review=args.review,
-                 delivery=args.delivery,training=args.training)
+                 delivery=args.delivery,training=args.training,near_first=args.near_first)
     report = compare(args.run,args.reference,args.extended,absolute=args.absolute,review=args.review,
-                 delivery=args.delivery,training=args.training)
+                 delivery=args.delivery,training=args.training,near_first=args.near_first)
     with args.out.open("x",encoding="utf8",newline="\n") as f:
         json.dump(report,f,indent=2,allow_nan=False)
         f.write("\n")

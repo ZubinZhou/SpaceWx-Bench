@@ -114,6 +114,16 @@ def examples(run):
             items = list(zip("RSM",[inp/"d3"/(m+"-relaxed_ar_kms.csv"),inp/"d3"/(m+"-ar_kms.csv"),
                                     run/"study"/(m+"-median12.csv")]))
             result = call(task,items)
+            extended = call(task,items,["--near-first"])
+            costs = {}
+            for pair in extended["ranking"]["joint"]:
+                costs["".join(pair["winners"])] = pair.pop("near_first")
+                lo,hi = costs["".join(pair["winners"])]["minimum_rmse_excess_bounds"]
+                check(0 <= lo <= hi and (pair["feasible"] != "yes" or hi < 1.e-7), "Pair tolerance")
+            check(extended == result, "Optional cost changed the underlying comparison")
+            if m == "psp":
+                low,high = costs["SS"]["minimum_rmse_excess_bounds"]
+                check(.228 < low <= high < .234, "PSP joint first place tolerance")
             for key,policy in zip(result["fallbacks"],result["ranking"]["policies"]):
                 sub = "constant" if key=="fixed-400" else "last"
                 row, = [x for x in rows if x["panel"]==m and x["policy"]==sub and x["low"]=="125"
@@ -124,6 +134,8 @@ def examples(run):
         d1 = [("filled",wind/"filled.csv"),("strict",wind/"strict.csv"),("field",run/"study/wind-field24.csv")]
         result = call("wind-field-grid",d1,["--wind-cap","25"])
         check(result["common"]==491 and result["ranking"]["unknown_targets"]==21,"Wind masks")
+        extra = call("wind-field-grid",d1,["--wind-cap","25","--near-first"])
+        check(all("near_first" in v for v in extra["ranking"]["joint"]), "Missing Wind costs")
         call("wind-field-grid",d1,bad=True)
         call("wind-field-grid",d1[:1],["--wind-cap","25"],True)
         call("wind-field-grid",d1+[d1[0]],["--wind-cap","25"],True)
@@ -133,6 +145,10 @@ def examples(run):
               single["ranking"]["policies"][0]["guaranteed"]==["native"],"Complete Dst task")
         both = call("dst-grid",d2,["--alternate",ridge])
         check(len(both["ranking"]["joint"])==1 and both["ranking"]["limits"] is None,"Alternative rule")
+        call("dst-grid",d2,["--near-first"],True)
+        cost = call("dst-grid",d2,["--alternate",ridge,"--near-first"])
+        check(cost["ranking"]["joint"][0]["near_first"]["minimum_rmse_excess_bounds"] == [0.,0.],
+              "Complete Dst data")
         call("dst-grid",d2,["--alternate",dst/"strict_tree.csv"],True)
         call("dst-grid",d2,["--wind-cap","5"],True)
         return i

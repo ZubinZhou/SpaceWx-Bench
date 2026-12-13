@@ -222,6 +222,8 @@ def main():
     board.add_argument("--entry",nargs=2,metavar=("NAME","CSV"),action="append",required=True)
     board.add_argument("--alternate",type=Path,help="Complete CSV as the second fallback")
     board.add_argument("--wind-cap",type=float,help="D1 sensitivity cap in nT for missing targets")
+    board.add_argument("--near-first",action="store_true",
+                       help="Bound the smallest common error tolerance for both first places")
     board.add_argument("--review-hours",type=int,metavar="K",
                        help="Suggest K missing targets to reduce marginal MSE and MAE gap widths")
     board.add_argument("--out",type=Path,required=True)
@@ -250,6 +252,7 @@ def main():
                     *(v for pair in args.entry for v in ("--entry",*pair)),
                     *(["--alternate",args.alternate] if args.alternate else []),
                     *(["--wind-cap",str(args.wind_cap)] if args.wind_cap is not None else []),
+                    *(["--near-first"] if args.near_first else []),
                     *(["--review-hours",str(args.review_hours)] if args.review_hours is not None else []))
         elif args.command in ("policies", "absolute"):
             script = ("experiments/coverage-robustness/evaluate.py" if args.command == "policies"
