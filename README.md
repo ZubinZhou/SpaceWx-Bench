@@ -2,7 +2,7 @@
 
 **SpaceWx-Bench: Evaluating Space Weather Forecasts under Unequal Coverage**
 
-[Try a small example](#quick-start) · [Train a model](examples/fit/README.md) · [Evaluate your forecasts](reproduce/CALENDAR.md) · [Reproduce the results](reproduce/VERIFY.md) · [Public tables](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/time-transfer/outputs) · [Previous draft and Overleaf](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/coverage-robustness/paper)
+[Try a small example](#quick-start) · [Train a model](examples/fit/README.md) · [Evaluate your forecasts](reproduce/CALENDAR.md) · [Reproduce the results](reproduce/VERIFY.md) · [Public tables](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/time-transfer/outputs) · [Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/time-transfer/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/time-transfer/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip)
 
 Can a model look more accurate simply by skipping difficult dates? **SpaceWx-Bench** records when a forecast is due, which inputs are available, whether a forecast was issued and whether the target was measured. It evaluates three continuous forecast datasets and two event extensions.
 
