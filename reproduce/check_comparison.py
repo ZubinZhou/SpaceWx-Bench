@@ -1,0 +1,92 @@
+"""Mutation tests for compare_results. Use a complete set of 52 reference tables."""
+import argparse
+import csv
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from compare_results import Comparison, identities, digest
+
+
+def test(root):
+    index = identities(True)
+    if any(digest(root / key) != value for key, value in index.items()):
+        raise ValueError("Expected the registered extended references")
+    rejected = []
+    accepted = []
+
+    def offset(delta):
+        return lambda x: str(float(x) + delta)
+
+    def change(key, field, edit, accept=False):
+        ref = root/key
+        case = Comparison(key, root, root)
+        if ref.suffix == ".json":
+            orig = json.loads(ref.read_bytes())
+            altered = json.loads(ref.read_bytes())
+            edit(altered)
+        else:
+            with ref.open(encoding="utf8", newline="") as f:
+                rows = list(csv.reader(f))
+            col = rows[0].index(field)
+            rows[1][col] = edit(rows[1][col])
+        with TemporaryDirectory() as tmp:
+            try:
+                if ref.suffix == ".json":
+                    case.tree(altered, orig)
+                else:
+                    other = Path(tmp)/"changed.csv"
+                    with other.open("x", encoding="utf8", newline="") as f:
+                        csv.writer(f, lineterminator="\n").writerows(rows)
+                    case.table(other, ref)
+            except ValueError:
+                if accept:
+                    raise
+                rejected.append([key, field])
+            else:
+                if not accept or case.changed != 1:
+                    raise AssertionError(f"Unexpected acceptance {key} {field}")
+                accepted.append([key, field])
+
+    change("wind-history/summary.csv", "issued_a", offset(1.e-10))
+    change("wind-history/summary.csv", "gap", lambda _: "nan")
+    change("wind-history/summary.csv", "gap", offset(1.e-6))
+    change("wind-history/historical-models.csv", "filled", offset(2.e-8))
+    change("wind-history/historical-models.csv", "filled", lambda _: "")
+    change("wind-history/historical-models.csv", "issue_utc", lambda x: x+"0")
+    change("transfer/scores.csv", "phase", lambda _: "0")
+    change("transfer/winners.csv", "possible", lambda _: "M")
+    change("transfer/joint-winners.csv", "low", offset(1.e-8))
+    change("transfer/joint.json", "feasible", lambda v: v[0].update(feasible=["BB"]))
+    change("transfer/joint.json", "tolerance", lambda v: v[0].update(tolerance=1.e-15))
+    change("study/comparisons.json", "binding", lambda v: v["wind_control"]["files"].update(a="0"*64))
+    change("decision/early-calendar.csv", "target_utc", lambda x: x+"0")
+    change("decision/early-models.csv", "strict", lambda _: "1.0")
+    change("decision/early-models.csv", "ridge", offset(2.e-8))
+    change("decision/choices.csv", "valid_last", lambda x: x+"0")
+    change("decision/choices.csv", "service", lambda _: "T")
+    change("decision/choices.csv", "common_tie", offset(1.e-10))
+    change("decision/quarterly.csv", "always_t", lambda _: "R")
+    change("decision/quarterly.csv", "delta_mse", lambda _: "inf")
+    change("decision/annual.csv", "n", offset(1.e-10))
+    change("decision/summary.csv", "service_wins", offset(1.e-10))
+    change("decision/summary.csv", "upper", offset(1.e-6))
+    change("wind-history/historical-models.csv", "filled", offset(1.e-12), True)
+    change("wind-history/summary.csv", "gap", offset(1.e-12), True)
+    change("decision/early-models.csv", "ridge", offset(1.e-11), True)
+    change("decision/summary.csv", "gap", offset(1.e-11), True)
+    return dict(status="passed", rejected=len(rejected), within_tolerance=len(accepted),
+                rejected_fields=rejected, accepted_fields=accepted)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--reference", type=Path, required=True)
+    parser.add_argument("--out", type=Path)
+    args = parser.parse_args()
+    result = test(args.reference)
+    if args.out:
+        with args.out.open("x", encoding="utf8", newline="\n") as f:
+            f.write(json.dumps(result, indent=2)+"\n")
+    print(result["rejected"], "invalid changes rejected and", result["within_tolerance"],
+          "small numerical changes accepted")

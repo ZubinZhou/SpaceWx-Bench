@@ -2,6 +2,8 @@
 
 [Fixed design](protocol.md) · [Source versions and fit settings](lock.json) · [Storm timing diagnostic](timing-design.md) · [Rebuild](../../reproduce/VERIFY.md) · [Public tables](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/time-transfer/outputs/dst-history)
 
+For the separate test of how validation choices affect **future quarters**, including 1976–84, see [the decision study](decision/README.md).
+
 This test examines the size of an observed advantage when the service can use a learned fallback instead of simply carrying forward the latest Dst. The earlier evaluation uses 1985–2009 OMNI2 files. Its inputs and fits share no dates with the later study. The more recent comparison uses the original 8,760 test issues and a new, matched rolling training rule. Keep it separate from the original benchmark fit.
 
 | Test years | Scheduled / incomplete | Native − strict with persistence | With Dst-only Ridge | Paired change [95% interval] |

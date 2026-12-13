@@ -17,12 +17,10 @@ For the complete cross-platform study, including the historical folds, see the [
 
 ## Rebuild and check
 
-Run from the repository root. Replace `PY39` and `PY311` with the Python executables in two isolated environments. The original tested CPU setup used Windows x64, Python 3.9.2 for D1 reconstruction and 3.11.14 for everything else. Use fresh output paths.
+Run from the repository root. Set up [one Python 3.11 environment](VERIFY.md#1-install-one-cpu-environment-and-run) using the installation lines for your platform. Replace `PY311` with the environment's executable. Use fresh output paths. To learn a model after this step, see the [training example](../examples/fit/README.md).
 
 ```sh
-PY39 -m pip install -r benchmark/r2/requirements-c1.txt
-PY311 -m pip install -r benchmark/r2/requirements-c2.txt -r benchmark/c5/core/requirements.txt
-PY311 -B reproduce/run_calendar.py replay --python-d1 PY39 --run .replay/calendar
+PY311 -B reproduce/run_calendar.py replay --run .replay/calendar
 PY311 -B reproduce/check_calendar.py --run .replay/calendar --out .replay/calendar-check.json
 ```
 
@@ -31,7 +29,7 @@ The replay verifies the v1.1.0 core ZIP, reconstructs the calendars, checks the 
 For an offline replay, point the following placeholders to your exact cached files. The spacecraft folder must include its receipt files. Omit any source option to use that source's downloader.
 
 ```sh
-PY311 -B reproduce/run_calendar.py replay --python-d1 PY39 --run .replay/offline --kit CORE_ZIP --wind WIND_DIR --spacecraft SPACECRAFT_DIR --omni OMNI_DIR
+PY311 -B reproduce/run_calendar.py replay --run .replay/offline --kit CORE_ZIP --wind WIND_DIR --spacecraft SPACECRAFT_DIR --omni OMNI_DIR
 ```
 
 `--cache DIR` changes the Wind and spacecraft download location from `.replay/observations`, with subdirectories `wind` and `spacecraft`. The core ZIP goes under `RUN/artifacts`, the extracted kit under `RUN/kit` and OMNI2 under `RUN/dst-grid/source/omni`.

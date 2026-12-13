@@ -6,48 +6,51 @@ This CPU workflow covers four main forecast directions, temporal tests on Wind a
 | --- | --- |
 | Try the missing-outcome analysis without data | [One missing value, two rankings](../examples/shared-verification/README.md) |
 | Evaluate a new forecast on the main tasks | [Calendar guide and CSV interface](CALENDAR.md) |
+| Train a model with the released splits | [Training example](../examples/fit/README.md) |
 | Check the current studies against their public results | Run the steps below |
 | Refit the original release in its original environment | [v1.1.0 replay](README.md#original-v110-release) |
 
-## 1. Install two CPU environments
+## 1. Install one CPU environment and run
 
-Use a short, fresh checkout of [SpaceWx-Bench](https://github.com/ZubinZhou/SpaceWx-Bench). Run commands in the root. Use Python 3.9 for the legacy Wind estimator and Python 3.11 for the main workflow. The locks pin the numerical libraries and compiled wheels. Keep the older interpreter isolated. No notebook, GPU, account or credentials are needed.
+From a short, fresh checkout of [SpaceWx-Bench](https://github.com/ZubinZhou/SpaceWx-Bench), use Python 3.11. The tested CPython build was 3.11.14. The lock names preserve the original experiment ID. Each includes the packages for all three tasks. The workflow sets single-threaded numerical libraries, downloads public sources and stops on an unverified input. No GPU, credentials or private project files are needed. The historical v1.1.0 workflow retains its own environment requirements.
 
-On Linux x86-64 the tested builds are CPython 3.9.25 and 3.11.14 with glibc 2.31. Use two virtual environments with a current pip that supports their Python versions. Alternatively use uv 0.9.26 with installed interpreters.
+**Linux x86-64** (tested with glibc 2.31, uv 0.9.26 and Python installed). Run from the repository root.
 
 ```sh
-uv venv --python 3.9.25 .replay/py39
 uv venv --python 3.11.14 .replay/py311
-uv --no-cache pip install --python .replay/py39/bin/python --require-hashes --only-binary :all: -r reproduce/wheels/requirements-c1-linux64.lock
 uv --no-cache pip install --python .replay/py311/bin/python --require-hashes --only-binary :all: -r reproduce/wheels/requirements-c2-linux64.lock
-PY39="$PWD/.replay/py39/bin/python"
 PY311="$PWD/.replay/py311/bin/python"
-"$PY311" -B reproduce/verify_benchmark.py --python-d1 "$PY39" --run .replay/audit
+"$PY311" -B reproduce/verify_benchmark.py --extended --run .replay/audit
 ```
 
-On 64-bit Windows use a short checkout path, such as a directory just below the drive root. In PowerShell with both Python versions on the launcher, run the following. Tested interpreter versions were 3.9.2 and 3.11.14.
+**Windows x64** (PowerShell, with Python 3.11 on the launcher). A checkout near the drive root avoids long paths under the old replay kit.
 
 ```powershell
-py -3.9 -m venv .replay/py39
 py -3.11 -m venv .replay/py311
-$py39 = (Resolve-Path .replay/py39/Scripts/python.exe).Path
 $py311 = (Resolve-Path .replay/py311/Scripts/python.exe).Path
-& $py39 -m pip install --require-hashes --only-binary :all: -r reproduce/wheels/requirements-c1-win64.lock
 & $py311 -m pip install --require-hashes --only-binary :all: -r reproduce/wheels/requirements-c2-win64.lock
-& $py311 -B reproduce/verify_benchmark.py --python-d1 $py39 --run .replay/audit
+& $py311 -B reproduce/verify_benchmark.py --extended --run .replay/audit
 ```
+
+Use `PY311` below for that environment's executable. Each new run and each output file must have a fresh path.
 
 ## 2. Verify the records
 
-Use `PY311` below as a placeholder for that environment's executable. Each output must be new.
+The extended run includes the original 46-table workflow, a [quarterly choice between Dst services](../experiments/dst-history/decision/README.md), nine [training folds](../examples/fit/README.md) and comparison with 52 public tables. Check for these files in `.replay/audit`.
+
+* `verification.json` must report `passed` with 49 steps for a fresh online run or 47 offline. It includes per-step times and 29 evidence digests.
+* `comparison.json` must report `passed` with 52 tables, 249,950 CSV rows and 984,216 checked fields including JSON leaves. It distinguishes byte identity from numerical agreement. A missing final record is an incomplete run.
+
+The checker downloads about 16.5 MB of [reference outputs](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/time-transfer/outputs) with hashes pinned in [the main index](result-hashes.json) and [the six decision entries](decision-hashes.json). Supply `--revision` and a full materials commit ID to pin the requested revision as well. The two later Dst forecast rosters come from the [pre-decision archive](https://github.com/ZubinZhou/SpaceWx-Bench/tree/7a51597120593c9b47b958a17b84ad726a972ce1/companions/time-transfer/outputs/dst-history). Headers, row order, counts, blank fields, categorical choices, target keys and all nine additional calendars must match. The only numerical allowances are below 10⁻⁸ for listed forecast columns and below 10⁻⁷ for specific floating-point outputs. Each changed study reference digest must bind to its actual checked forecast file.
+
+To retest the comparator alone, run the following against an existing extended replay. The second command tests 23 invalid edits and four small floating-point changes in temporary copies.
 
 ```sh
-PY311 -B reproduce/compare_results.py --run .replay/audit --reference .replay/expected --download --out .replay/comparison.json
+PY311 -B reproduce/compare_results.py --extended --run .replay/audit --reference .replay/audit/inputs/expected --out .replay/rechecked.json
+PY311 -B reproduce/check_comparison.py --reference .replay/audit/inputs/expected
 ```
 
-The optional download retrieves about 13 MB of [reference outputs](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/time-transfer/outputs) with [pinned hashes](result-hashes.json). Pass `--revision` and a full commit ID to request an earlier full-materials snapshot. Omit `--download` for an already extracted outputs directory. The comparison checks all 46 named tables including 191,308 CSV rows. Headers, row order, integer counts, blank fields, categorical decisions, target keys and all eight extra calendars must match. The only numerical allowances are below 10⁻⁸ for listed forecast columns and below 10⁻⁷ for specific floating-point outputs. Each changed study reference digest must bind to its actual checked forecast file. No score is recomputed from rounded values.
-
-Inspect `verification.json` inside the run and `comparison.json` next to it. The first records the steps, timing and checks. The second distinguishes byte identity from numerical agreement. A missing final record is an incomplete run.
+If you omit `--extended` the shorter workflow skips the quarterly study, training example and final comparison. Compare its 46 tables with `PY311 -B reproduce/compare_results.py --run .replay/audit --reference .replay/expected --download --out .replay/comparison.json`.
 
 | Run path | What to inspect |
 | --- | --- |
@@ -55,24 +58,26 @@ Inspect `verification.json` inside the run and `comparison.json` next to it. The
 | `calendar/summary.csv` | Default issuance and fallback comparisons, including the D1 field-only alternative |
 | `study/summary.csv` and `study/comparisons.json` | Fixed-model and different-model gaps, loss by availability group, sensitivity bounds |
 | `median-scores/summary.csv`, `isolation.json` | A feature-only prediction exercise and tests for future reads |
+| `folds/folds.json` and `fitted/checks.json` | Training and test splits, forecast agreement, tests of missing inputs and timing |
+| `decision/choices.csv` and `decision/summary.csv` | Validation history, subsequent service choices and pooled errors |
 | `wind-history/summary.csv`, `limits.csv`, `clock.csv` | Earlier +72 h folds, limits for nonnegative field magnitude and timing checks |
 | `dst-history/summary.csv`, `denominator.csv`, `rotations.csv` | Separate +24 h folds, direct-to-service changes, and a post hoc storm diagnostic |
 | `transfer/scores.csv`, `joint.json`, `recovery.csv` | Issuance phase, joint rankings and verification outages |
 | `transfer/winners.csv`, `joint-winners.csv`, `winner-pairs.csv` | First places among three services and the direct tests of excluded combinations |
 | `original/main.csv` and `original/original-check.json` | Scoring the original 26 rows under the unchanged v1.1.0 scorer |
 
-Three schedules use different units or weights. Never rank across datasets, leads or spacecraft. A missing target is never a zero. The [transfer notes](../experiments/time-transfer/README.md) explain why a complete ordering can depend on what fills an abstention.
+The tasks use different units or weights. Never rank across datasets, leads or spacecraft. A missing target is never a zero. The [transfer notes](../experiments/time-transfer/README.md) explain why a complete ordering can depend on what fills an abstention.
+
 
 ## 3. Repeat offline
 
-After a successful default run, retain `inputs` and `calendar/artifacts`. A replay can then use the same bytes without any requests.
+Keep `inputs` and `calendar/artifacts` after the extended run. Then use the same bytes without further requests.
 
 ```sh
-PY311 -B reproduce/verify_benchmark.py --python-d1 PY39 --run .replay/second --offline --cache .replay/audit/inputs --kit .replay/audit/calendar/artifacts/AlphaSolar-Bench-v1.1.0.zip
-PY311 -B reproduce/compare_results.py --run .replay/second --reference .replay/expected --out .replay/comparison-2.json
+PY311 -B reproduce/verify_benchmark.py --extended --run .replay/second --offline --cache .replay/audit/inputs --kit .replay/audit/calendar/artifacts/AlphaSolar-Bench-v1.1.0.zip
 ```
 
-The primary calendars use 219 Wind, 16 OMNI2 and 14 spacecraft files plus two Horizons tables. The historical tests add 65 Wind files, 25 OMNI2 files, six spacecraft files, one provider checksum listing and one Horizons table. Altogether there are 345 observational files, one listing and three vector tables. The identities cover 200,270,980 bytes. Allow additional disk space for the two environments, intermediate time series and per-run checks. The kit, software, output references and acquisition logs are separate from the 349 identities.
+The main calendars use 219 Wind files, 16 OMNI2 files, 14 spacecraft files and two Horizons tables. Historical and transfer tests add 65 Wind files, 47 OMNI2 files, six spacecraft files, one provider checksum listing and one Horizons table. The `extended-inventory.json` file lists all 371 identities (367 observational files, one listing and three vector tables, 263,530,372 bytes). The earlier `input-inventory.json` omits the 22 additional OMNI2 files. Allow additional disk space for the environment, kit, training folds, references and intermediate results.
 
 If a provider revises a file, keep the failure and identify its filename and expected version. Fetching with a different cutoff changes the study. The exact previously retrieved cache can be supplied where provider terms permit. For an interrupted network run, reuse verified inputs with `--cache` and select a new run directory. No test or training dates are dropped to make downloads pass.
 
@@ -85,4 +90,4 @@ If a provider revises a file, keep the failure and identify its filename and exp
 
 ## Report a reproduction
 
-For a useful public report, include the source commit, OS and CPU architecture, Python versions, chosen workflow, clean or cached status, first failing step or verification summary, and comparison counts. For a model submission also describe its training cutoff, admissible fields, missing-input handling, fallback, coverage and common-date score. Redact local paths and credentials. Do not upload observations, labels or environment dumps. A user report is distinct from the authors' own cross-machine tests.
+For a useful public report, include the source commit, OS and CPU architecture, Python version, chosen workflow, clean or cached status, first failing step or verification summary, and comparison counts. For a model submission also describe its training cutoff, admissible fields, missing-input handling, fallback, coverage and common-date score. Redact local paths and credentials. Do not upload observations, labels or environment dumps. A user report is distinct from the authors' own cross-machine tests.

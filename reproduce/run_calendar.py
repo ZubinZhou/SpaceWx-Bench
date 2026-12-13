@@ -164,7 +164,8 @@ def main():
     commands = cli.add_subparsers(dest="command", required=True)
     start = commands.add_parser("replay", help="Rebuild all three datasets and write study scores")
     start.add_argument("--run", type=Path, required=True)
-    start.add_argument("--python-d1", type=Path, required=True, help="Python 3.9 with D1 requirements")
+    start.add_argument("--python-d1", type=Path, default=Path(sys.executable),
+                       help="Optional separate Wind interpreter. Defaults to the current Python 3.11.")
     start.add_argument("--kit", type=Path, help="Existing v1.1.0 core ZIP")
     start.add_argument("--wind", type=Path, help="Exact Wind files")
     start.add_argument("--spacecraft", type=Path, help="COHOWeb and Horizons data with receipts")

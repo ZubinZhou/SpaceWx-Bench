@@ -21,7 +21,7 @@ def load(name):
     return json.loads((ROOT/name).read_bytes())
 
 
-def inventory(cache):
+def inventory(cache, extended=False):
     rows = {}
     def add(source,path,expected,kind="data"):
         name = path.name
@@ -62,6 +62,14 @@ def inventory(cache):
     sources = Counter(x["source"] for x in rows.values())
     require(kinds==dict(data=345,inventory=1,vectors=3) and sources=={
         "JPL":3,"PVO":6,"Wind":284,"OMNI2":41,"PSP and Solar Orbiter":15},"Input counts")
+    if extended:
+        for y, info in load("experiments/dst-history/decision/lock.json")["years"].items():
+            name = "omni2_"+y+".dat"
+            add("OMNI2",cache/"decision"/name,info["sha256"])
+        kinds = Counter(x["kind"] for x in rows.values())
+        sources = Counter(x["source"] for x in rows.values())
+        require(kinds == dict(data=367, inventory=1, vectors=3)
+                and sources["OMNI2"] == 63 and len(rows) == 371, "Extended archive counts")
     return dict(status="passed",identities=len(rows),sources=dict(sources),kinds=dict(kinds),
                 identity_bytes=sum(x["identity_bytes"] for x in rows.values()),
                 rows=[rows[k] for k in sorted(rows)])
@@ -71,8 +79,9 @@ if __name__=="__main__":
     p = ArgumentParser(description=__doc__)
     p.add_argument("--cache",type=Path,required=True)
     p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--extended", action="store_true", help="Include 1963-84 OMNI2")
     args = p.parse_args()
-    record = inventory(args.cache)
+    record = inventory(args.cache, args.extended)
     with args.out.open("x",encoding="utf8",newline="\n") as f:
         json.dump(record,f,sort_keys=True,indent=2)
         f.write("\n")

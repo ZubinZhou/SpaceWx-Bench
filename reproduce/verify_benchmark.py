@@ -38,8 +38,8 @@ def verify(args):
         raise ValueError("Run this command under the specified Python 3.11 environment")
     version = subprocess.check_output([args.python_d1,"-B","-c",
               "import platform; print(platform.python_version())"],env=env,text=True).strip()
-    if not version.startswith("3.9."):
-        raise ValueError("--python-d1 must name the Python 3.9 executable")
+    if not version.startswith(("3.9.","3.11.")):
+        raise ValueError("--python-d1 must name a Python 3.9 or Python 3.11 executable")
     run = args.run.absolute()
     cache = args.cache.absolute() if args.cache else run/"inputs"
     references = args.references.absolute() if args.references else cache/"references"
@@ -136,10 +136,38 @@ def verify(args):
               "wind-history/scoring.json","wind-history/audit.json","wind-history/clock.csv",
               "portability-tests.json","policy-tests.json","original/original-check.json",
               "transfer/winner-check.json","winner-cli.json","input-inventory.json"]
+    if args.extended:
+        # Acquire only the two already published candidate rosters before the
+        # new comparison. The new-period scores are checked after scoring.
+        expected = args.expected.absolute() if args.expected else cache/"expected"
+        if not args.offline:
+            from compare_results import download
+            download(expected, "7a51597120593c9b47b958a17b84ad726a972ce1",
+                     keys=["dst-history/historical-models.csv", "dst-history/recent-models.csv"])
+        extra = ["--run", run, "--out", run/"decision", "--reference", expected/"dst-history",
+                 "--history", early, "--cache", cache/"decision", *off]
+        for job in ("prepare", "choose", "score", "verify"):
+            call(HIST+"decision/"+job+".py", *extra)
+        call("reproduce/input_inventory.py", "--cache", cache, "--out", run/"extended-inventory.json",
+             "--extended")
+        learning, fitted = run/"folds", run/"fitted"
+        call("reproduce/prepare_folds.py", "--calendar", cal, "--cache", cache, "--out", learning)
+        call("examples/fit/train.py", "--folds", learning, "--out", fitted)
+        call("examples/fit/check.py", "--folds", learning, "--calendar", cal, "--ridge", ridge,
+             "--predictions", fitted, "--out", fitted/"checks.json")
+        for task in ("wind-field-grid", "dst-grid", "psp-to-solo-grid", "solo-to-psp-grid"):
+            call("reproduce/run_calendar.py", "score", "--task", task, "--run", cal,
+                 "--csv", fitted/(task+".csv"), "--out", fitted/"scores"/(task+".json"),
+                 *(["--partial"] if "-to-" in task else []))
+        call("reproduce/compare_results.py", "--run", run, "--reference", expected,
+             "--out", run/"comparison.json", "--extended",
+             *(["--revision", args.revision, "--download"] if not args.offline else []))
+        proofs.extend(["extended-inventory.json","fitted/checks.json", "decision/verification.json", "comparison.json",
+                       "decision/forecast-seal.json", "decision/choice-seal.json"])
     record = dict(status="passed",started_utc=stamp,seconds=round(perf_counter()-start,2),
                   os=platform.system(),architecture=platform.machine(),python=platform.python_version(),
                   python_d1=version,offline=args.offline,cache_given=bool(args.cache),kit_given=bool(args.kit),
-                  script_sha256=sha(Path(__file__)),steps=times,proofs={n:sha(run/n) for n in proofs})
+                  extended=args.extended,script_sha256=sha(Path(__file__)),steps=times,proofs={n:sha(run/n) for n in proofs})
     with (run/"verification.json").open("x",encoding="utf8",newline="\n") as f:
         json.dump(record,f,indent=2)
         f.write("\n")
@@ -148,10 +176,15 @@ def verify(args):
 
 if __name__=="__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--python-d1",required=True,type=Path)
+    p.add_argument("--python-d1",type=Path,default=Path(sys.executable),
+                   help="Use a separate Wind interpreter for a historical replay. The default uses Python 3.11 for all tasks.")
     p.add_argument("--run",required=True,type=Path)
     p.add_argument("--cache",type=Path,help="Data and public reference cache. Defaults to RUN/inputs")
     p.add_argument("--kit",type=Path,help="Pinned core ZIP")
     p.add_argument("--references",type=Path,help="Directory of published reference tables")
     p.add_argument("--offline",action="store_true",help="Use the populated cache and kit only")
+    p.add_argument("--extended",action="store_true",
+                   help="Include quarterly decisions, the fitted example and comparison with all 52 tables")
+    p.add_argument("--expected",type=Path,help="Directory for the 52 reference files (default CACHE/expected)")
+    p.add_argument("--revision",default="full-materials",help="Full-materials commit for downloading results")
     verify(p.parse_args())

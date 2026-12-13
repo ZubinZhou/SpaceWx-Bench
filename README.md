@@ -2,13 +2,13 @@
 
 **SpaceWx-Bench: Evaluating Space Weather Forecasts under Unequal Coverage**
 
-[Try a small example](#quick-start) · [Evaluate your model](reproduce/CALENDAR.md) · [Reproduce the results](reproduce/VERIFY.md) · [Public tables](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/time-transfer/outputs) · [Research draft and Overleaf](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/coverage-robustness/paper)
+[Try a small example](#quick-start) · [Train a model](examples/fit/README.md) · [Evaluate your forecasts](reproduce/CALENDAR.md) · [Reproduce the results](reproduce/VERIFY.md) · [Public tables](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/time-transfer/outputs) · [Research draft and Overleaf](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/coverage-robustness/paper)
 
 Which forecast should you trust if models predict on different days and some observations never arrive? SpaceWx-Bench fixes when a forecast is due, then records input availability, forecast issuance and verification separately. It evaluates three continuous forecast tasks and two separate event extensions.
 
-On the original Wind test, a solar-image readout appeared to reduce error by **13.6%**. On the 346 dates it shared with the reference, its RMSE was 4.038 versus 3.984 nT. On Solar Orbiter even a comparison that accounts for every missing speed in a declared range can reverse when you change what fills a missed forecast.
+A solar-image model appeared to lower Wind RMSE by **13.6%**. On the 346 issues it shared with the reference, it scored 4.038 versus 3.984 nT. On historical Dst forecasts, changing the validation sample changed which service would run in **27 of 36** later quarters. In other periods, the benefit vanished or changed sign.
 
-[Datasets](#datasets) · [Model comparisons](#when-does-a-ranking-survive-a-change-of-fallback) · [Historical tests](#what-transfers-to-another-period) · [Winner sets](#can-all-these-rankings-hold-at-once) · [Other studies](#research-follow-up) · [Sources and terms](SOURCES.md)
+[Datasets](#datasets) · [Model comparisons](#when-does-a-ranking-survive-a-change-of-fallback) · [Choosing a service](#does-the-score-change-later-decisions) · [Historical tests](#what-transfers-to-another-period) · [Winner sets](#can-all-these-rankings-hold-at-once) · [Other studies](#research-follow-up) · [Sources and terms](SOURCES.md)
 
 ![Three observed data streams showing an SDO/AIA 193 Å solar image, the May 2024 Kyoto Dst storm profile, and September 2025 radial solar-wind speeds from Solar Orbiter and Parker Solar Probe.](docs/assets/benchmark-observations.png)
 
@@ -26,7 +26,7 @@ python -B benchmark/possible_winners.py examples/shared-verification/three-servi
 
 In the first toy case, either service can win under each rule. The same missing speed cannot make B win twice. Look for `"excluded": ["BB"]`. The second case shows why a model able to beat each rival separately might never finish first. [Inputs and interpretation](examples/shared-verification/README.md)
 
-**Use real observations.** [Set up a calendar](reproduce/CALENDAR.md#rebuild-and-check), then submit `issue_utc,target_utc,prediction` for the issues your method serves. The `score`, `compare`, `policies` and `winners` commands use the same files. A [feature-only example](examples/calendar-external/README.md) builds a new method for all four forecast directions. The [extended workflow](reproduce/VERIFY.md) checks temporal experiments and published results on Linux and Windows.
+**Use real observations.** [Set up a calendar](reproduce/CALENDAR.md#rebuild-and-check), then submit `issue_utc,target_utc,prediction` for the issues your method serves. The `score`, `compare`, `policies` and `winners` commands use the same files. A [feature-only example](examples/calendar-external/README.md) builds a new method for all four forecast directions. Or use the [nine training folds](examples/fit/README.md) to fit a model and predict one issue at a time.
 
 ## Datasets
 
@@ -77,6 +77,18 @@ Holding the model fit fixed isolates the contribution of newly served dates. The
 
 The four rows use persistence for D1 and D2 and 400 km/s for D3. An alternative field-only fallback reduces the Wind difference to −0.007 nT. Dst-only Ridge reduces the D2 difference to −0.160 nT. The intervals measure sampling variability on observed targets. The unknown observations on a fixed schedule require a separate calculation. [Loss decomposition](experiments/calendar-selection/README.md) · [Model and policy comparisons](experiments/coverage-robustness/README.md)
 
+## Does the score change later decisions?
+
+We compared two ways to choose between a strict tree and Dst-only Ridge each quarter. One uses past dates with both forecasts. The other includes missed forecasts filled with persistence. Both are evaluated on **all issues of the following quarter**, with the same fallback.
+
+| Test | Tree missed | Choices differed | Next-quarter RMSE change, nT |
+| --- | ---: | ---: | ---: |
+| 1976–84 | 75.3% | 27/36 | −2.182 |
+| 1998–2009 | 8.5% | 17/48 | −0.039 |
+| 2024–25 | 8.1% | 2/8 | +0.296 |
+
+Negative means lower pooled error after selecting on all dates. In the first period that rule always chose Ridge, tying a fixed strategy. Its advantage did not persist in the two previously studied periods. [Fixed design, quarterly figure and controls](experiments/dst-history/decision/README.md)
+
 ## What transfers to another period?
 
 | Test | Finding and boundary |
@@ -96,7 +108,15 @@ A is relaxed autoregression and B is strict issuance of the same model. For each
 
 With a third entry, a trailing median, there are 586 possible pairs of first places if we read each policy independently across 100 correlated schedules. Requiring a common set of outcomes removes 81 combinations. Eleven pass every two-inequality check. Under just one policy, joint testing removes **zero** further contenders. These counts measure logical restrictions on the tested schedules. No independent user adoption, future forecast performance or blind leaderboard is implied. [Definitions, negative results and audit](experiments/time-transfer/README.md)
 
-## Reproduce the registered evaluation
+## Reproduce the results
+
+The [one-environment CPU workflow](reproduce/VERIFY.md) downloads the inputs, rebuilds the calendars, refits baselines, scores the submissions and checks 52 tables. After installing the Python 3.11 lock for your platform, run this from the repository root.
+
+```sh
+python -B reproduce/verify_benchmark.py --extended --run .replay/audit
+```
+
+Windows and Linux passed the same 47 offline steps. All choices, dates and counts matched. The checks were performed by the project authors. Optional image and event analyses have [separate workflows](experiments/README.md).
 
 The original v1.1.0 release remains available. Its input-filtered rosters and 26 score rows differ from the expanded calendars. [Original replay](reproduce/README.md#original-v110-release) · [Original submission example](examples/c5-solo/README.md) · [Score two original submissions](benchmark/README.md#compare-two-models) · [All archives](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/MATERIALS.md)
 
@@ -122,7 +142,7 @@ Solar flare comparisons already use common samples and explicit treatments for m
 | --- | --- |
 | [`benchmark/`](benchmark/) | Scoring code, task setup, registered issues and submission contract |
 | [`reproduce/`](reproduce/) | Checksum-verified downloads and public replay |
-| [`examples/`](examples/) | A complete forecast submission from public observations |
+| [`examples/`](examples/) | Model fitting and end-to-end forecast submissions |
 | [`experiments/`](experiments/) | Coverage masks, fallback, spatial controls, missing verification and the MagNet replay |
 
 The [full-materials branch](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/MATERIALS.md) holds registered archives and their supporting material. The [v1.1.0 release](https://github.com/ZubinZhou/SpaceWx-Bench/tree/v1.1.0) remains available for exact replay. Released packages are pinned by commit and SHA-256 in [`ARTIFACTS.json`](ARTIFACTS.json).

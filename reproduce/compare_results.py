@@ -52,7 +52,18 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def download(folder, revision):
+def identities(extended):
+    index = json.loads(INDEX.read_bytes())
+    require(len(index) == 46, "Unexpected core index")
+    if extended:
+        supplement = json.loads(INDEX.with_name("decision-hashes.json").read_bytes())
+        require(len(supplement) == 6 and all(k.startswith("decision/") for k in supplement),
+                "Unexpected quarterly index")
+        index.update(supplement)
+    return index
+
+
+def download(folder, revision, extended=False, keys=None):
     """Fetch the compact outputs only. Keep any previously verified reference files."""
     from concurrent.futures import ThreadPoolExecutor
     from time import sleep
@@ -84,7 +95,8 @@ def download(folder, revision):
         with name.open("xb") as f:
             f.write(data)
     with ThreadPoolExecutor(max_workers=3) as pool:
-        list(pool.map(get,json.loads(INDEX.read_bytes()).items()))
+        index = identities(extended)
+        list(pool.map(get, index.items() if keys is None else [(k,index[k]) for k in keys]))
 
 
 class Comparison:
@@ -112,6 +124,17 @@ class Comparison:
             fields = MODEL_FIELDS if self.model else FIELDS
             if self.key.startswith("dst-ridge/"):
                 fields = fields | {"a","b"}
+            if self.key.startswith("decision/") and not self.model:
+                # A selector label must match exactly even where a different
+                # table uses the same column name for an RMSE.
+                fields = {
+                    "choices.csv": "common_t_mse common_r_mse service_t_mse service_r_mse own_t_mse own_r_mse control_delta",
+                    "quarterly.csv": "delta_mse common_rmse service_rmse own_rmse always_t_rmse always_r_rmse oracle_rmse",
+                    "annual.csv": "common service own always_t always_r oracle gap",
+                    "summary.csv": ("common service own always_t always_r oracle gap lower upper two_year_lower "
+                                    "two_year_upper omit_low omit_high complete_mass incomplete_mass common_regret "
+                                    "service_regret own_regret always_t_regret always_r_regret"),
+                }.get(Path(self.key).name,"").split()
             # 'low' and 'high' here are integer order statistics.
             if self.key.endswith("rotations.csv") or "winner" in self.key:
                 fields = fields - {"low","high"}
@@ -150,8 +173,8 @@ class Comparison:
                 self.number(a,b,path)
 
 
-def compare(run, references):
-    index = json.loads(INDEX.read_bytes())
+def compare(run, references, extended=False):
+    index = identities(extended)
     require(set(BOUND.values())<=index.keys(),"Missing study predictions")
     files = {}
     for key,expected in index.items():
@@ -189,10 +212,11 @@ if __name__=="__main__":
     p.add_argument("--download",action="store_true",help="Fetch missing Windows reference tables")
     p.add_argument("--revision",default="full-materials",help="Optional full-materials commit with --download")
     p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--extended",action="store_true",help="Also verify the six quarterly decision tables")
     args = p.parse_args()
     if args.download:
-        download(args.reference,args.revision)
-    report = compare(args.run,args.reference)
+        download(args.reference,args.revision,args.extended)
+    report = compare(args.run,args.reference,args.extended)
     with args.out.open("x",encoding="utf8",newline="\n") as f:
         json.dump(report,f,indent=2,allow_nan=False)
         f.write("\n")
