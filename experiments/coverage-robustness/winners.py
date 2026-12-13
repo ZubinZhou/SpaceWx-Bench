@@ -6,9 +6,10 @@ import numpy as np
 
 from evaluate import Calendar, TASKS, check, digest, ledger, save, submission
 from possible_winners import analyze
+from review_priority import priorities
 
 
-def score(run, task, entries, alternate=None, wind_cap=None):
+def score(run, task, entries, alternate=None, wind_cap=None, review_hours=None):
     target = TASKS[task]
     rows,y,choices = ledger(run,target)
     names = [k for k,_ in entries]
@@ -60,10 +61,17 @@ def score(run, task, entries, alternate=None, wind_cap=None):
             model["measured_service_rmse"].pop()
     if observed.all():
         result["limits"] = None
-    return dict(task=task,scheduled=len(y),measured=int(observed.sum()),common=int(common.sum()),
+    report = dict(task=task,scheduled=len(y),measured=int(observed.sum()),common=int(common.sum()),
                 unit="km/s" if cal.space else "nT",fallbacks=keys,
                 alternate_sha256=digest(alternate) if alternate else None,
                 methods=methods,ranking=result)
+    if review_hours is not None:
+        ids = [r["target_utc"] for r in rows]
+        x = completed[:,:len(keys)]
+        report["review"] = {
+            loss: priorities(x,scheduled,~observed,ids,loss=loss,limits=box,budget=review_hours)
+            for loss,box in (("mse",limits),("mae",None))}
+    return report
 
 
 if __name__=="__main__":
@@ -72,9 +80,10 @@ if __name__=="__main__":
     p.add_argument("--entry",nargs=2,metavar=("NAME","CSV"),action="append",required=True)
     p.add_argument("--alternate",type=Path)
     p.add_argument("--wind-cap",type=float)
+    p.add_argument("--review-hours",type=int,help="Prioritize up to K missing verifications")
     p.add_argument("--run",type=Path,required=True)
     p.add_argument("--out",type=Path,required=True)
     a = p.parse_args()
-    report = score(a.run,a.task,a.entry,a.alternate,a.wind_cap)
+    report = score(a.run,a.task,a.entry,a.alternate,a.wind_cap,a.review_hours)
     a.out.parent.mkdir(parents=True,exist_ok=True)
     save(a.out,report)

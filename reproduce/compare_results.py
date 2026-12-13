@@ -52,7 +52,8 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def identities(extended, absolute=False):
+def identities(extended, absolute=False, review=False):
+    absolute = absolute or review
     extended = extended or absolute
     index = json.loads(INDEX.read_bytes())
     require(len(index) == 46, "Unexpected core index")
@@ -66,10 +67,15 @@ def identities(extended, absolute=False):
         require(len(more) == 6 and all(k.startswith("absolute/") for k in more),
                 "Unexpected MAE index")
         index.update(more)
+    if review:
+        supplement = json.loads(INDEX.with_name("review-hashes.json").read_bytes())
+        require(len(supplement) == 5 and all(k.startswith("review/") for k in supplement),
+                "Unexpected review index")
+        index.update(supplement)
     return index
 
 
-def download(folder, revision, extended=False, keys=None, absolute=False):
+def download(folder, revision, extended=False, keys=None, absolute=False, review=False):
     """Fetch the compact outputs only. Keep any previously verified reference files."""
     from concurrent.futures import ThreadPoolExecutor
     from time import sleep
@@ -101,7 +107,7 @@ def download(folder, revision, extended=False, keys=None, absolute=False):
         with name.open("xb") as f:
             f.write(data)
     with ThreadPoolExecutor(max_workers=3) as pool:
-        index = identities(extended, absolute)
+        index = identities(extended, absolute, review)
         list(pool.map(get, index.items() if keys is None else [(k,index[k]) for k in keys]))
 
 
@@ -152,16 +158,30 @@ class Comparison:
                 else:
                     fields = set(("common_mae service_mae fixed_t_mae fixed_r_mae gap lower upper "
                                   "two_year_lower two_year_upper omit_low omit_high").split())
+            expectations = set()
+            if self.key.startswith("review/"):
+                fields = set(("width_before removed mse_width mae_width one_fraction five_fraction "
+                              "removed_fraction pp_gained").split())
+                # Only randomized controls have nonintegral expected counts.
+                if "method" in header and Path(self.key).name!="minimum.csv":
+                    expectations = set(("gained constant_after last_after naive_wrong_after "
+                                        "naive_unscored_after joint_only").split())
+                    if self.key=="review/mistakes.csv":
+                        expectations.add("removed")
+                        fields.discard("removed")
             # 'low' and 'high' here are integer order statistics.
             if self.key.endswith("rotations.csv") or "winner" in self.key:
                 fields = fields - {"low","high"}
             for i, expected in enumerate(b,2):
                 row = next(a,None)
                 require(row and len(row)==len(expected)==len(header),f"Dimension: {self.key} {i}")
+                allowed = fields
+                if expectations and expected[header.index("method")] in ("informative","uniform"):
+                    allowed = fields | expectations
                 for name,u,v in zip(header,row,expected):
                     self.n += 1
                     if u!=v:
-                        require(name in fields and u and v,
+                        require(name in allowed and u and v,
                                 f"Key, missingness or count changed in {self.key} {i} {name}")
                         self.number(u,v,f"{i} {name}")
             require(next(a,None) is None,"Extra rows: "+self.key)
@@ -190,8 +210,8 @@ class Comparison:
                 self.number(a,b,path)
 
 
-def compare(run, references, extended=False, absolute=False):
-    index = identities(extended, absolute)
+def compare(run, references, extended=False, absolute=False, review=False):
+    index = identities(extended, absolute, review)
     require(set(BOUND.values())<=index.keys(),"Missing study predictions")
     files = {}
     for key,expected in index.items():
@@ -231,10 +251,11 @@ if __name__=="__main__":
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--extended",action="store_true",help="Also verify the six quarterly decision tables")
     p.add_argument("--absolute",action="store_true",help="Verify 58 tables including the decision and MAE results")
+    p.add_argument("--review",action="store_true",help="Verify all 63 tables including review priorities")
     args = p.parse_args()
     if args.download:
-        download(args.reference,args.revision,args.extended,absolute=args.absolute)
-    report = compare(args.run,args.reference,args.extended,absolute=args.absolute)
+        download(args.reference,args.revision,args.extended,absolute=args.absolute,review=args.review)
+    report = compare(args.run,args.reference,args.extended,absolute=args.absolute,review=args.review)
     with args.out.open("x",encoding="utf8",newline="\n") as f:
         json.dump(report,f,indent=2,allow_nan=False)
         f.write("\n")

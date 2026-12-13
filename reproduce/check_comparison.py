@@ -1,4 +1,4 @@
-"""Mutation tests for compare_results. Use a complete set of 52 reference tables."""
+"""Mutation tests for compare_results. Use 52 reference tables or all 63 with --review."""
 import argparse
 import csv
 import json
@@ -8,8 +8,8 @@ from tempfile import TemporaryDirectory
 from compare_results import Comparison, identities, digest
 
 
-def test(root):
-    index = identities(True)
+def test(root,review=False):
+    index = identities(True,review=review)
     if any(digest(root / key) != value for key, value in index.items()):
         raise ValueError("Expected the registered extended references")
     rejected = []
@@ -75,6 +75,21 @@ def test(root):
     change("wind-history/summary.csv", "gap", offset(1.e-12), True)
     change("decision/early-models.csv", "ridge", offset(1.e-11), True)
     change("decision/summary.csv", "gap", offset(1.e-11), True)
+    if review:
+        change("absolute/validation.csv", "service_mae", lambda _: "0")
+        change("absolute/primary.csv", "winner", lambda x: x+"a")
+        change("absolute/primary.csv", "scheduled", offset(1.e-10))
+        change("absolute/decision.csv", "lower", offset(2.e-6))
+        change("absolute/quarterly.csv", "service_mae", offset(1.e-12), True)
+        change("review/by-phase.csv", "phase", lambda x: x+"0")
+        change("review/by-phase.csv", "gained", offset(1.e-10))
+        change("review/by-phase.csv", "windows", offset(1.e-10))
+        change("review/summary.csv", "method", lambda x: x+"z")
+        change("review/summary.csv", "width_before", lambda _: "inf")
+        change("review/natural.csv", "unknown", offset(1.e-10))
+        change("review/mistakes.csv", "removed", offset(1.e-10))
+        change("review/minimum.csv", "allows_two", offset(1.e-10))
+        change("review/by-phase.csv", "removed", offset(1.e-8), True)
     return dict(status="passed", rejected=len(rejected), within_tolerance=len(accepted),
                 rejected_fields=rejected, accepted_fields=accepted)
 
@@ -83,8 +98,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reference", type=Path, required=True)
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--review",action="store_true",help="Include MAE and verification studies")
     args = parser.parse_args()
-    result = test(args.reference)
+    result = test(args.reference,args.review)
     if args.out:
         with args.out.open("x", encoding="utf8", newline="\n") as f:
             f.write(json.dumps(result, indent=2)+"\n")

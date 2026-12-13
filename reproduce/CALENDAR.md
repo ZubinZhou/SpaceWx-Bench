@@ -105,6 +105,18 @@ PY311 -B reproduce/run_calendar.py winners --run .replay/audit/calendar --task s
 
 The scorer can validate clock keys, coverage and arithmetic. To compare a new model, also publish its cutoff, input fields, fitting protocol and how it reacts to absent inputs. Keep these decisions independent of the score. See the [feature-only example](../examples/calendar-external/README.md) for a reproducible baseline.
 
+## Prioritize missing verifications
+
+To plan a verification audit, add `--review-hours K` to `winners`. For example, the following command asks which five hidden PSP outcomes would most reduce the sum of the six gap widths. These files are available after the [CPU replay](VERIFY.md).
+
+```sh
+PY311 -B reproduce/run_calendar.py winners --run .replay/audit/calendar --task solo-to-psp-grid --entry R .replay/audit/calendar/input-grid/d3/psp-relaxed_ar_kms.csv --entry S .replay/audit/calendar/input-grid/d3/psp-ar_kms.csv --entry M .replay/audit/study/psp-median12.csv --review-hours 5 --out .replay/psp-review.json
+```
+
+`review.mse` and `review.mae` list the target UTC times, the width each would remove and the fraction removed together. All pairs of entries within each fallback contribute. MSE uses the stated outcome interval and MAE allows any real value. Weighting is fixed on the full schedule. The selected targets need not change the winner.
+
+For this example 469 targets have no accepted verification. Only 103 can change a gap. The first five account for 21.34% of summed widths. If a requested budget exceeds the number of informative targets, additional zero-width entries have no value. A complete calendar such as D2 returns an empty list. A zero initial width returns a null fraction. The [study](../experiments/time-transfer/review/README.md) tests this rule with known values hidden from the selection step.
+
 ## Compare absolute errors
 
 For the same prediction pair, use `absolute` to get direct and service MAE plus full-schedule marginal ranges. This example uses the published Wind control.

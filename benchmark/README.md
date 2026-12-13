@@ -1,6 +1,6 @@
 # SpaceWx-Bench scoring protocol
 
-Start with the [unified calendar workflow](../reproduce/CALENDAR.md). The main paper uses `reproduce/run_calendar.py` with `replay`, `score`, `compare`, `summary`, `policies` and `winners`. Use a three-column UTC forecast file and the `-grid` task names. The two technical guides below describe task-specific reconstruction and checks.
+Start with the [unified calendar workflow](../reproduce/CALENDAR.md). The main paper uses `reproduce/run_calendar.py` with `replay`, `score`, `compare`, `summary`, `policies`, `absolute` and `winners`. Use a three-column UTC forecast file and the `-grid` task names. For missing outcomes use [shared rankings](../examples/shared-verification/README.md) or [prioritize verification](../reproduce/CALENDAR.md#prioritize-missing-verifications) with `winners --review-hours K`. The two technical guides below describe task-specific reconstruction and checks.
 
 ## D1 and D3 calendar upgrade
 

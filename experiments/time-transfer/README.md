@@ -45,6 +45,10 @@ In `recovery.csv` use `subset=all` to count each of 6,616 overlapping 7- and 27-
 
 Worst-case regret is the largest possible excess MSE against the best entry on the same completion. Its minimizer differs from the measured winner in 81 of 200 policy schedules. This count and the 81 excluded winner combinations have different denominators. They describe distinct questions. The regret criterion is a stated conservative choice, without a claim to know the actual missing outcomes.
 
+## Reviewing missing verifications
+
+The [one-hour study](review/README.md) uses the same panels and forecasts. The original 6,616 two-service comparisons cover 3,308 distinct mask starts and lengths counted by panel. A single review can make both winners certain in 179 more windows using the width rule, or 196 using only the constant fallback. Neither a joint check nor any single review rules out the 30 incorrect observed-only two-service orderings. All 30 come from one Solar Orbiter arc. The [post hoc diagnostic](review/diagnostic.md) checks how many measurements would suffice in hindsight.
+
 ## Inspect or rerun
 
 Use `python -B reproduce/check_winners_cli.py` for 48 analytic comparisons without downloading any observations. See [the three-entry interface](../../examples/shared-verification/README.md) to submit other methods. In a completed run the [phase and geometry figure](plot.py) can be regenerated in a separate environment with NumPy and Matplotlib.

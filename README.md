@@ -8,7 +8,7 @@ Which forecast should you trust if models predict on different days and some obs
 
 A solar-image model appeared to lower Wind RMSE by **13.6%**. On the 346 issues it shared with the reference, it scored 4.038 versus 3.984 nT. On historical Dst forecasts, changing the validation sample changed which service would run in **27 of 36** later quarters. In other periods, the benefit vanished or changed sign.
 
-[Datasets](#datasets) · [Model comparisons](#when-does-a-ranking-survive-a-change-of-fallback) · [Choosing a service](#does-the-score-change-later-decisions) · [Historical tests](#what-transfers-to-another-period) · [Winner sets](#can-all-these-rankings-hold-at-once) · [Other studies](#research-follow-up) · [Sources and terms](SOURCES.md)
+[Datasets](#datasets) · [Model comparisons](#when-does-a-ranking-survive-a-change-of-fallback) · [Choosing a service](#does-the-score-change-later-decisions) · [Historical tests](#what-transfers-to-another-period) · [Winner sets](#can-all-these-rankings-hold-at-once) · [Review priorities](#which-missing-verification-should-you-check-first) · [Other studies](#research-follow-up) · [Sources and terms](SOURCES.md)
 
 ![Three observed data streams showing an SDO/AIA 193 Å solar image, the May 2024 Kyoto Dst storm profile, and September 2025 radial solar-wind speeds from Solar Orbiter and Parker Solar Probe.](docs/assets/benchmark-observations.png)
 
@@ -110,16 +110,23 @@ A is relaxed autoregression and B is strict issuance of the same model. For each
 
 With a third entry, a trailing median, there are 586 possible pairs of first places if we read each policy independently across 100 correlated schedules. Requiring a common set of outcomes removes 81 combinations. Eleven pass every two-inequality check. Under just one policy, joint testing removes **zero** further contenders. These counts measure logical restrictions on the tested schedules. No independent user adoption, future forecast performance or blind leaderboard is implied. [Definitions, negative results and audit](experiments/time-transfer/README.md)
 
+## Which missing verification should you check first?
+
+Add `--review-hours K` to `winners` to see which unverified targets would most reduce uncertainty in the pairwise error gaps. The rule works without the hidden values. It cannot tell whether an observation exists.
+
+In 3,308 overlapping D3 outages on otherwise measured data, 443 windows initially lacked a guaranteed winner under at least one fallback. Recovering one hour could settle at most 262 of them. Maximizing the reduction in summed interval widths settled **179**, versus **77.25 expected** for a random hour with forecast disagreement. Using only the 400 km/s rule settled **196**. Narrower ranges do not necessarily yield more decisions. [All methods, assumptions and limitations](experiments/time-transfer/review/README.md)
+
+![Width removed and additional winner pairs certified by one restored observation. The simpler 400-only priority gains more certificates on PSP and PVO.](docs/assets/review.png)
+
 ## Reproduce the results
 
-The [one-environment CPU workflow](reproduce/VERIFY.md) downloads the inputs, rebuilds the calendars, refits baselines, scores the submissions and checks 52 tables. A second command adds six MAE tables. After installing the Python 3.11 lock for your platform, run this from the repository root.
+After [installing the locked Python 3.11 environment](reproduce/VERIFY.md), run one command from a fresh checkout.
 
 ```sh
-python -B reproduce/verify_benchmark.py --extended --run .replay/audit
-python -B experiments/absolute-loss/run.py --run .replay/audit
+python -B reproduce/replay_paper.py --run .replay/audit
 ```
 
-Windows and Linux passed the 58-table comparison. A fresh public checkout on Linux verified the first 52 tables from an empty cache in about 11 minutes. All choices, dates and counts matched. The checks were performed by the project authors. Optional image and event analyses have [separate workflows](experiments/README.md).
+The command checks 371 input identities, rebuilds the calendars, fits the baselines, scores submissions and verifies **63 tables**. Check `.replay/audit/paper-verification.json` for `passed`. We tested the workflow on Windows and Linux. A [quick offline example](#quick-start) needs no observations. Optional image and event analyses have [separate workflows](experiments/README.md).
 
 The original v1.1.0 release remains available. Its input-filtered rosters and 26 score rows differ from the expanded calendars. [Original replay](reproduce/README.md#original-v110-release) · [Original submission example](examples/c5-solo/README.md) · [Score two original submissions](benchmark/README.md#compare-two-models) · [All archives](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/MATERIALS.md)
 
