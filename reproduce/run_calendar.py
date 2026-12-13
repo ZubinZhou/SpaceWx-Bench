@@ -110,11 +110,13 @@ def evaluate(root, task, folder, out, a, b=None, fallback=None, partial=False, s
     return summary
 
 
-def summarize(root, inputs, dst, output):
+def summarize(root, inputs, dst, output, dataset=None):
     comparisons = output/"comparisons"
     comparisons.mkdir(parents=True, exist_ok=False)
     rows = []
     for task, spec in TASKS.items():
+        if dataset and spec[0] != dataset:
+            continue
         directory = dst if task == "dst-grid" else inputs
         a, b = spec[-2:]
         for name in (a, b):
@@ -132,6 +134,7 @@ def summarize(root, inputs, dst, output):
         writer.writerows(rows)
     save(output/"summary.json", {
         "version": "calendar-v1",
+        **({"dataset": dataset} if dataset else {}),
         "contrast": "Policy RMSE A minus B on observed targets. Negative favors A.",
         "sampling": "Pointwise paired 95% intervals within task. Never pool these rows.",
         "bounds": "D3 only, full-calendar MSE difference in (km/s)^2 assuming 125 to 1000 km/s.",
@@ -141,20 +144,55 @@ def summarize(root, inputs, dst, output):
 
 
 def replay(args):
-    root, run = args.root, args.run
+    root, run, dataset = args.root, args.run, args.dataset
+    for name, valid in (("wind", {"D1"}), ("spacecraft", {"D3"}), ("omni", {"D2"}),
+                        ("kit", {"D1","D2"}), ("cache", {"D1","D3"})):
+        if dataset and dataset not in valid and getattr(args, name):
+            raise ValueError(f"--{name} is unrelated to {dataset}")
     run.mkdir(parents=True, exist_ok=False)
+    cache = args.cache or (run/"observations" if dataset else Path(".replay/observations"))
     kit = json.loads((root/"ARTIFACTS.json").read_bytes())["core"]["file"]
-    execute(root/"reproduce/fetch_release.py", "core", "--directory", run/"artifacts",
-            "--extract", run/"kit", *(["--source", args.kit] if args.kit else []))
-    extra = []
-    for name in ("wind", "spacecraft", "cache"):
+    if dataset != "D3":
+        with TemporaryDirectory(dir=run) as tmp:
+            source = args.kit
+            if dataset and not source:
+                from public_materials import prepare
+                pins = Path(tmp)/"pins"
+                prepare(pins, subset={"release.zip"})
+                source = pins/"release.zip"
+            execute(root/"reproduce/fetch_release.py", "core", "--directory", run/"artifacts",
+                    *(["--extract", run/"kit"] if dataset != "D1" else []),
+                    *(["--source", source] if source else []))
+    selected = ["--dataset", dataset] if dataset else []
+    extra = ["--cache", cache]
+    for name in ("wind", "spacecraft"):
         if path := getattr(args, name):
             extra.extend(["--"+name, path])
-    execute(root/"benchmark/issue_grid/replay.py", "--kit", run/"artifacts"/kit,
-            "--run", run/"input-grid", "--python-d1", args.python_d1, *extra)
-    execute(root/"benchmark/dst_grid/replay.py", "--kit", run/"kit", "--run", run/"dst-grid",
-            *(["--omni", args.omni] if args.omni else []))
-    summarize(root, run/"input-grid", run/"dst-grid", run)
+    if dataset == "D3" and not args.spacecraft:
+        from public_materials import primary_vectors
+        primary_vectors(cache)
+    if dataset != "D2":
+        execute(root/"benchmark/issue_grid/replay.py",
+                *(["--kit", run/"artifacts"/kit] if dataset != "D3" else []),
+                "--run", run/"input-grid", "--python-d1", args.python_d1, *selected, *extra)
+    if dataset in (None, "D2"):
+        execute(root/"benchmark/dst_grid/replay.py", "--kit", run/"kit", "--run", run/"dst-grid",
+                *(["--omni", args.omni] if args.omni else []))
+    summarize(root, run/"input-grid", run/"dst-grid", run, dataset)
+    if args.example:
+        execute(root/"reproduce/prepare_folds.py", "--calendar", run, "--out", run/"folds",
+                *selected, *extra)
+        scores = {}
+        for task, spec in TASKS.items():
+            if dataset and spec[0] != dataset:
+                continue
+            execute(root/"examples/fit/train.py", "--folds", run/"folds", "--task", task,
+                    "--out", run/"fitted")
+            folder = run / ("dst-grid" if task == "dst-grid" else "input-grid")
+            scores[task] = evaluate(root, task, folder, run/"fitted/scores"/(task+".json"),
+                                    run/"fitted"/(task+".csv"), partial=spec[0]=="D3")
+        save(run/"example.json", scores)
+        print("Example scores against the strict baselines:", run/"example.json")
 
 
 def main():
@@ -162,8 +200,10 @@ def main():
     cli.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1],
                      help="Source checkout if this script is run separately")
     commands = cli.add_subparsers(dest="command", required=True)
-    start = commands.add_parser("replay", help="Rebuild all three datasets and write study scores")
+    start = commands.add_parser("replay", help="Rebuild one or all datasets and write study scores")
     start.add_argument("--run", type=Path, required=True)
+    start.add_argument("--dataset", choices=("D1","D2","D3"), help="Reconstruct just one dataset")
+    start.add_argument("--example", action="store_true", help="Also build training folds, fit and score a model")
     start.add_argument("--python-d1", type=Path, default=Path(sys.executable),
                        help="Optional separate Wind interpreter. Defaults to the current Python 3.11.")
     start.add_argument("--kit", type=Path, help="Existing v1.1.0 core ZIP")

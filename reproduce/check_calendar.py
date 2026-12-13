@@ -95,12 +95,21 @@ def points(run, target, fallback):
     return stats
 
 
-def verify(run, root, tmp):
+def verify(run, root, tmp, dataset=None):
+    from dataset_catalog import inspect
+    inspect(dataset,calendar=run,root=root)
     summary = read(run/"summary.json")
     data = table(run/"summary.csv")
-    check(len(data) == len(summary["rows"]) == 5, "Expected four primary rows and one sensitivity")
+    check(summary.get("dataset") == dataset, "Expected the same --dataset used for replay")
+    tasks = {"D1": ("wind-field-grid",), "D2": ("dst-grid",),
+             "D3": ("psp-to-solo-grid", "solo-to-psp-grid")}
+    panels = {k: PANELS[k] for k in tasks.get(dataset, PANELS)}
+    check(len(data) == len(summary["rows"]) == len(panels)+int("wind-field-grid" in panels),
+          "Incomplete comparison set")
     expected = {(task, "fixed-400" if p[0] in ("psp", "solo") else "persistence")
-                for task, p in PANELS.items()} | {("wind-field-grid", "field-ridge")}
+                for task, p in panels.items()}
+    if "wind-field-grid" in panels:
+        expected.add(("wind-field-grid","field-ridge"))
     checks = 0
     for row, cells in zip(summary["rows"], data):
         task, fallback = row["task"], row["fallback"]
@@ -130,7 +139,7 @@ def verify(run, root, tmp):
         check(result.returncode == 0, result.stderr)
         return read(out)["calendar_summary"]
 
-    for task, spec in PANELS.items():
+    for task, spec in panels.items():
         target = spec[0]
         path = run/"dst-grid/examples" if target == "d2" else run/"input-grid"/(target if target == "d1" else "d3")
         a, b = path/spec[-2], path/spec[-1]
@@ -140,9 +149,10 @@ def verify(run, root, tmp):
         for k, val in paired.items():
             if k not in ("a", "b"):
                 check(solo[k] == val == ref[k], f"Single/double command drift for {task} {k}")
-    execute("score", "--task", task, "--csv", a, failure="--partial")
-    execute("compare", "--task", task, "--a", a, "--b", b, "--fallback", "field-ridge", failure="Invalid fallback")
-    return dict(status="passed", rows=len(data), numeric_checks=checks, single_and_double_tasks=4,
+    execute("score", "--task", task, "--csv", b, failure="--partial")
+    invalid = "fixed-400" if dataset == "D1" else "field-ridge"
+    execute("compare", "--task", task, "--a", a, "--b", b, "--fallback", invalid, failure="Invalid fallback")
+    return dict(status="passed", rows=len(data), numeric_checks=checks, single_and_double_tasks=len(panels),
                 negative_tests=["missing partial flag", "incompatible fallback"],
                 scope="Independent ledger point scores and D3 bounds. Intervals checked against task outputs.",
                 sha256={n:sha256((run/n).read_bytes()).hexdigest() for n in ("summary.csv","summary.json")})
@@ -153,10 +163,11 @@ if __name__=="__main__":
     p.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     p.add_argument("--run", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--dataset", choices=("D1","D2","D3"), help="Scope used for replay")
     args = p.parse_args()
     args.out.parent.mkdir(exist_ok=True,parents=True)
     with TemporaryDirectory(dir=args.out.parent) as folder:
-        result = verify(args.run, args.root, Path(folder))
+        result = verify(args.run, args.root, Path(folder), args.dataset)
     with args.out.open("x", encoding="utf-8", newline="\n") as f:
         json.dump(result, f, indent=2, allow_nan=False)
         f.write("\n")

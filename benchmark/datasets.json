@@ -1,0 +1,270 @@
+{
+  "version": "calendar-v1",
+  "clock": "UTC",
+  "timestamp": "interval_start",
+  "target_width_hours": 1,
+  "input_width_hours": 1,
+  "history_offsets_hours": [
+    -25,
+    -24,
+    -23,
+    -22,
+    -21,
+    -20,
+    -19,
+    -18,
+    -17,
+    -16,
+    -15,
+    -14,
+    -13,
+    -12,
+    -11,
+    -10,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2
+  ],
+  "time_order": "oldest_first",
+  "csv_columns": [
+    "issue_utc",
+    "target_utc",
+    "prediction"
+  ],
+  "provider_terms": "../SOURCES.md",
+  "guide": "../docs/DATA.md",
+  "datasets": {
+    "D1": {
+      "name": "Solar Wind Magnetic Field Forecasting",
+      "topic": "Near-Earth solar wind",
+      "variable": "Mean magnetic-field magnitude",
+      "sources": [
+        "Wind MFI",
+        "Wind SWE"
+      ],
+      "input_type": "hourly time series",
+      "lead_hours": 72,
+      "unit": "nT",
+      "candidate_spacing_hours": 48,
+      "weights": "issue",
+      "default_fallback": "persistence",
+      "tasks": {
+        "wind-field-grid": {
+          "train_source": "Wind",
+          "test_source": "Wind",
+          "channels": [
+            "field_nt",
+            "speed_kms",
+            "density_cm3",
+            "bz_gsm_nt"
+          ],
+          "template": "origins/wind-field-grid.csv",
+          "template_sha256": "00e41d7d29b068023eb52f27cc72764785da8691427e8140cc10e0619888f312",
+          "first_issue": "2023-01-01T00:00:00Z",
+          "last_issue": "2026-10-14T00:00:00Z",
+          "scheduled": 692,
+          "verified": 671,
+          "input_pass": {
+            "verified": 491,
+            "unverified": 9
+          },
+          "input_fail": {
+            "verified": 180,
+            "unverified": 12
+          },
+          "folds": [
+            {
+              "fold": "2023",
+              "cutoff": "2022-12-05T00:00:00Z",
+              "first_training_issue": "2012-02-28T00:00:00Z",
+              "last_training_target": "2022-12-03T00:00:00Z",
+              "training": 1428,
+              "scheduled": 183
+            },
+            {
+              "fold": "2024",
+              "cutoff": "2023-12-05T00:00:00Z",
+              "first_training_issue": "2012-02-28T00:00:00Z",
+              "last_training_target": "2023-12-04T00:00:00Z",
+              "training": 1579,
+              "scheduled": 183
+            },
+            {
+              "fold": "2025",
+              "cutoff": "2024-12-05T00:00:00Z",
+              "first_training_issue": "2012-02-28T00:00:00Z",
+              "last_training_target": "2024-12-04T00:00:00Z",
+              "training": 1734,
+              "scheduled": 182
+            },
+            {
+              "fold": "2026",
+              "cutoff": "2025-12-05T00:00:00Z",
+              "first_training_issue": "2012-02-28T00:00:00Z",
+              "last_training_target": "2025-06-26T00:00:00Z",
+              "training": 1824,
+              "scheduled": 144
+            }
+          ]
+        }
+      }
+    },
+    "D2": {
+      "name": "Geomagnetic Index Forecasting",
+      "topic": "Geomagnetic storms",
+      "variable": "Dst",
+      "sources": [
+        "OMNI2",
+        "WDC for Geomagnetism, Kyoto"
+      ],
+      "input_type": "hourly time series",
+      "lead_hours": 24,
+      "unit": "nT",
+      "candidate_spacing_hours": 3,
+      "weights": "issue",
+      "default_fallback": "persistence",
+      "tasks": {
+        "dst-grid": {
+          "train_source": "OMNI2",
+          "test_source": "OMNI2",
+          "channels": [
+            "dst_nt",
+            "speed_kms",
+            "density_cm3",
+            "bz_gsm_nt",
+            "field_nt"
+          ],
+          "template": "origins/dst-grid.csv",
+          "template_sha256": "3bfeb6860d9babe610aa2719d2a132f6eb42938bbf9047b1fa56e02a911d21ae",
+          "first_issue": "2023-01-01T00:00:00Z",
+          "last_issue": "2025-12-30T21:00:00Z",
+          "scheduled": 8760,
+          "verified": 8760,
+          "input_pass": {
+            "verified": 8055,
+            "unverified": 0
+          },
+          "input_fail": {
+            "verified": 705,
+            "unverified": 0
+          },
+          "folds": [
+            {
+              "fold": "2023",
+              "cutoff": "2022-12-05T00:00:00Z",
+              "first_training_issue": "2012-02-26T07:00:00Z",
+              "last_training_target": "2022-12-02T15:00:00Z",
+              "training": 73606,
+              "scheduled": 2920
+            },
+            {
+              "fold": "2024",
+              "cutoff": "2023-12-05T00:00:00Z",
+              "first_training_issue": "2012-02-26T07:00:00Z",
+              "last_training_target": "2023-12-02T20:00:00Z",
+              "training": 81653,
+              "scheduled": 2928
+            },
+            {
+              "fold": "2025",
+              "cutoff": "2024-12-05T00:00:00Z",
+              "first_training_issue": "2012-02-26T07:00:00Z",
+              "last_training_target": "2024-12-02T20:00:00Z",
+              "training": 89553,
+              "scheduled": 2912
+            }
+          ]
+        }
+      }
+    },
+    "D3": {
+      "name": "Cross-Spacecraft Wind Forecasting",
+      "topic": "Inner heliosphere",
+      "variable": "Local radial proton speed",
+      "sources": [
+        "COHOWeb PSP",
+        "COHOWeb Solar Orbiter",
+        "JPL Horizons"
+      ],
+      "input_type": "hourly time series",
+      "lead_hours": 24,
+      "unit": "km/s",
+      "candidate_spacing_hours": 24,
+      "weights": "orbit",
+      "default_fallback": "fixed-400",
+      "tasks": {
+        "psp-to-solo-grid": {
+          "train_source": "psp",
+          "test_source": "solo",
+          "channels": [
+            "radial_speed_kms"
+          ],
+          "template": "origins/psp-to-solo-grid.csv",
+          "template_sha256": "7674eb82f8b238ec1c22c57615987fe17e39c92e2e180dd52b93e4c8f5a4997b",
+          "first_issue": "2023-02-22T00:00:00Z",
+          "last_issue": "2025-11-06T00:00:00Z",
+          "scheduled": 522,
+          "verified": 419,
+          "input_pass": {
+            "verified": 381,
+            "unverified": 62
+          },
+          "input_fail": {
+            "verified": 38,
+            "unverified": 41
+          },
+          "folds": [
+            {
+              "fold": "transfer",
+              "cutoff": "2023-01-01T00:00:00Z",
+              "first_training_issue": "2019-03-11T00:00:00Z",
+              "last_training_target": "2022-10-22T00:00:00Z",
+              "training": 119,
+              "scheduled": 522,
+              "training_orbits": 10,
+              "test_orbits": 6
+            }
+          ]
+        },
+        "solo-to-psp-grid": {
+          "train_source": "solo",
+          "test_source": "psp",
+          "channels": [
+            "radial_speed_kms"
+          ],
+          "template": "origins/solo-to-psp-grid.csv",
+          "template_sha256": "4b95502a3737541dc95126e128b285606cea08e8062b49db11f23e6b7f0d8120",
+          "first_issue": "2023-01-30T00:00:00Z",
+          "last_issue": "2025-10-28T00:00:00Z",
+          "scheduled": 818,
+          "verified": 349,
+          "input_pass": {
+            "verified": 224,
+            "unverified": 44
+          },
+          "input_fail": {
+            "verified": 125,
+            "unverified": 425
+          },
+          "folds": [
+            {
+              "fold": "transfer",
+              "cutoff": "2023-01-01T00:00:00Z",
+              "first_training_issue": "2021-07-28T00:00:00Z",
+              "last_training_target": "2022-05-13T00:00:00Z",
+              "training": 84,
+              "scheduled": 818,
+              "training_orbits": 2,
+              "test_orbits": 11
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -81,39 +81,49 @@ def check_wind(run):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    for k in ("run","kit","python-d1"):
-        p.add_argument("--"+k,type=Path,required=True)
+    p.add_argument("--run", type=Path, required=True)
+    p.add_argument("--dataset", choices=("D1","D3"), help="Only the selected dataset")
+    p.add_argument("--kit", type=Path, help="Required for Wind")
+    p.add_argument("--python-d1", type=Path, default=Path(sys.executable))
     p.add_argument("--wind",type=Path,help="Existing directory of 219 exact files")
     p.add_argument("--spacecraft",type=Path,help="Existing data folder with COHOWeb, JPL and receipts")
     p.add_argument("--cache",type=Path,default=Path(".replay/observations"))
     args=p.parse_args()
-    kit,run=args.kit.resolve(),args.run.resolve()
-    if digest(kit)!=KIT:
-        raise ValueError("Use the original v1.1.0 core ZIP")
+    with_wind, with_transfer = args.dataset != "D3", args.dataset != "D1"
+    run=args.run.resolve()
+    if with_wind:
+        if not args.kit or digest(args.kit)!=KIT:
+            raise ValueError("Use the original v1.1.0 core ZIP")
+        kit=args.kit.resolve()
     if run.exists():
         raise FileExistsError("Use a new output directory")
     core=HERE.parent/"c5/core"
     spacecraft=args.spacecraft or args.cache/"spacecraft"
     wind=args.wind or args.cache/"wind"
     py=sys.executable
-    if not args.spacecraft:
+    if with_transfer and not args.spacecraft:
         call(py,core/"retrieve.py","--data",spacecraft)
-    if not args.wind:
-        wind_files(kit,wind)
-    if (wind/"wind").is_dir():
-        wind=wind/"wind"
     d1,d3=run/"d1",run/"d3"
-    call(args.python_d1,HERE/"d1/rebuild.py","--kit",kit,"--wind",wind,"--out",d1)
-    call(py,HERE/"d1/audit_roster.py","--manifest",d1/"source/r2/public_manifest.zip",
-         "--raw",wind,"--out",d1/"independent")
-    check_wind(d1)
-    call(args.python_d1,HERE/"d1/measure.py","--ledger",d1/"ledger.csv","--out",d1/"scores.json")
-    call(py,HERE/"d3/rebuild.py","--core",core,"--data",spacecraft,"--out",d3)
-    call(py,HERE/"d3/measure.py","--ledger",d3/"ledger.csv","--out",d3/"scores.json")
-    call(py,HERE/"d3/verify.py","--core",core,"--data",spacecraft,"--run",d3,"--out",d3/"audit.json")
-    names=["d1/ledger.csv","d3/ledger.csv","d1/scores.json","d3/scores.json"]
-    receipt=dict(status="passed",kit_sha256=KIT,wind_files=219,wind_cells_checked=692*96,
-                 spacecraft_files=16,outputs={n:digest(run/n) for n in names})
+    names=[]
+    if with_wind:
+        if not args.wind:
+            wind_files(kit,wind)
+        if (wind/"wind").is_dir():
+            wind=wind/"wind"
+        call(args.python_d1,HERE/"d1/rebuild.py","--kit",kit,"--wind",wind,"--out",d1)
+        call(py,HERE/"d1/audit_roster.py","--manifest",d1/"source/r2/public_manifest.zip",
+             "--raw",wind,"--out",d1/"independent")
+        check_wind(d1)
+        call(args.python_d1,HERE/"d1/measure.py","--ledger",d1/"ledger.csv","--out",d1/"scores.json")
+        names.extend(["d1/ledger.csv","d1/scores.json"])
+    if with_transfer:
+        call(py,HERE/"d3/rebuild.py","--core",core,"--data",spacecraft,"--out",d3)
+        call(py,HERE/"d3/measure.py","--ledger",d3/"ledger.csv","--out",d3/"scores.json")
+        call(py,HERE/"d3/verify.py","--core",core,"--data",spacecraft,"--run",d3,"--out",d3/"audit.json")
+        names.extend(["d3/ledger.csv","d3/scores.json"])
+    receipt=dict(status="passed",kit_sha256=KIT if with_wind else None,
+                 wind_files=219 if with_wind else 0,wind_cells_checked=692*96 if with_wind else 0,
+                 spacecraft_files=16 if with_transfer else 0,outputs={n:digest(run/n) for n in names})
     (run/"replay.json").write_bytes((json.dumps(receipt,indent=2)+"\n").encode())
     print(json.dumps(receipt))
 

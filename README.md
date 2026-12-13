@@ -16,7 +16,15 @@ A solar-image model appeared to lower Wind RMSE by **13.6%**. On the 346 issues 
 
 ## Quick start
 
-Python 3.11 with NumPy and SciPy is enough for these offline examples. Run from the repository root.
+**Inspect the data without downloading it.** From the repository root with Python 3.11, check the four templates and print the schedules, verification counts and number of splits. This first command only uses the standard library.
+
+```sh
+python -B reproduce/dataset_catalog.py
+```
+
+[Data guide](docs/DATA.md) · [Machine-readable catalog](benchmark/datasets.json) · [Run only D1, D2 or D3 with a fitted example](reproduce/CALENDAR.md#run-one-dataset)
+
+**Try the ranking problem offline.** These two examples also require NumPy and SciPy.
 
 ```sh
 python -m pip install numpy==2.2.6 scipy==1.15.3
@@ -26,7 +34,7 @@ python -B benchmark/possible_winners.py examples/shared-verification/three-servi
 
 In the first toy case, either service can win under each rule. The same missing speed cannot make B win twice. Look for `"excluded": ["BB"]`. The second case shows why a model able to beat each rival separately might never finish first. [Inputs and interpretation](examples/shared-verification/README.md)
 
-**Use real observations.** [Set up a calendar](reproduce/CALENDAR.md#rebuild-and-check), then submit `issue_utc,target_utc,prediction` for the issues your method serves. The `score`, `compare`, `policies`, `absolute` and `winners` commands use the same files. A [feature-only example](examples/calendar-external/README.md) builds a new method for all four forecast directions. Or use the [nine training folds](examples/fit/README.md) to fit a model and predict one issue at a time.
+**Use real observations.** [Build calendars](reproduce/CALENDAR.md#rebuild-and-check), then submit `issue_utc,target_utc,prediction` for the issues your method serves. The `score`, `compare`, `policies`, `absolute` and `winners` commands use the same files. A [feature-only example](examples/calendar-external/README.md) builds a new method for all four forecast directions. Or use the [nine training folds](examples/fit/README.md) to fit a model and predict one issue at a time.
 
 ## Datasets
 
@@ -79,6 +87,10 @@ The four rows use persistence for D1 and D2 and 400 km/s for D3. An alternative 
 
 With mean absolute error (MAE) we can bound the paired gap without imposing a maximum value on a missing observation. The Solar Orbiter midnight reversal survives this check. On the 2026 arc the all-hour ordering changes with the loss. [MAE results and interpretation](experiments/absolute-loss/README.md)
 
+### Does admitting incomplete training histories help?
+
+We expanded the earlier training sets and repeated the same four tests with unchanged model settings, issue rules and fallback predictions. The broader service's measured RMSE rose by **0.075 nT** on Dst and **0.643 km/s** on PSP. Both paired 95% intervals exclude zero. Wind and Solar Orbiter intervals include zero. The effect on all PSP dates remains uncertain because 469 speeds are unverified. [Design, all four estimates and checks](experiments/training-coverage/README.md)
+
 ## Does the score change later decisions?
 
 We compared two ways to choose between a strict tree and Dst-only Ridge each quarter. One uses past dates with both forecasts. The other includes missed forecasts filled with persistence. Both are evaluated on **all issues of the following quarter**, with the same fallback.
@@ -130,7 +142,7 @@ After [installing the locked Python 3.11 environment](reproduce/VERIFY.md), run 
 python -B reproduce/replay_paper.py --run .replay/audit
 ```
 
-The command checks 371 input identities, rebuilds the calendars, fits the baselines, scores submissions and verifies **67 tables**. Check `.replay/audit/paper-verification.json` for `passed`. We tested the workflow on Windows and Linux. [Check or report a reproduction](reproduce/VERIFY.md#report-a-reproduction). A [quick offline example](#quick-start) needs no observations. Optional image and event analyses have [separate workflows](experiments/README.md).
+The command checks 371 input identities, rebuilds the calendars, fits the baselines, scores submissions and verifies **73 tables**. Check `.replay/audit/paper-verification.json` for `passed`. The authors tested this workflow on Windows and Linux. The [replay guide](reproduce/VERIFY.md) distinguishes exact matches from numerical tolerance. [Check or report a reproduction](reproduce/VERIFY.md#report-a-reproduction). A [quick offline example](#quick-start) needs no observations. Optional image and event analyses have [separate workflows](experiments/README.md).
 
 The original v1.1.0 release remains available. Its input-filtered rosters and 26 score rows differ from the expanded calendars. [Original replay](reproduce/README.md#original-v110-release) · [Original submission example](examples/c5-solo/README.md) · [Score two original submissions](benchmark/README.md#compare-two-models) · [All archives](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/MATERIALS.md)
 

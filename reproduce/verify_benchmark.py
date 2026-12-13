@@ -47,6 +47,9 @@ def verify(args):
         raise ValueError("Supply the pinned --kit in offline mode")
     if args.offline and not args.cache:
         raise ValueError("Supply the populated --cache in offline mode")
+    if args.bundle and (not args.extended or args.cache or args.kit or args.offline
+                        or args.expected or args.references):
+        raise ValueError("--bundle requires --extended, online mode and no external input paths")
     run.mkdir(exist_ok=False,parents=True)
     start = perf_counter()
     stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -71,7 +74,12 @@ def verify(args):
     new = cache/"transfer"
     early = cache/"early"
     wind_early = cache/"wind-early"
-    kit = ["--kit",args.kit] if args.kit else []
+    kit_path = args.kit
+    if args.bundle:
+        from public_materials import prepare
+        prepare(cache, args.revision)
+        kit_path = cache/"release.zip"
+    kit = ["--kit",kit_path] if kit_path else []
     off = ["--offline"] if args.offline else []
     if args.offline:
         options = ["--wind",wind,"--spacecraft",craft,"--omni",src/"omni"]
@@ -167,7 +175,7 @@ def verify(args):
     record = dict(status="passed",started_utc=stamp,seconds=round(perf_counter()-start,2),
                   os=platform.system(),architecture=platform.machine(),python=platform.python_version(),
                   python_d1=version,offline=args.offline,cache_given=bool(args.cache),kit_given=bool(args.kit),
-                  extended=args.extended,script_sha256=sha(Path(__file__)),steps=times,proofs={n:sha(run/n) for n in proofs})
+                  extended=args.extended,bundled=args.bundle,script_sha256=sha(Path(__file__)),steps=times,proofs={n:sha(run/n) for n in proofs})
     with (run/"verification.json").open("x",encoding="utf8",newline="\n") as f:
         json.dump(record,f,indent=2)
         f.write("\n")
@@ -187,4 +195,5 @@ if __name__=="__main__":
                    help="Include quarterly decisions, the fitted example and comparison with all 52 tables")
     p.add_argument("--expected",type=Path,help="Directory for the 52 reference files (default CACHE/expected)")
     p.add_argument("--revision",default="full-materials",help="Full-materials commit for downloading results")
+    p.add_argument("--bundle", action="store_true", help="Get core and checks from one fixed public ZIP")
     verify(p.parse_args())

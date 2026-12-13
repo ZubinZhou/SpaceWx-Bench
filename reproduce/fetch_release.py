@@ -7,7 +7,9 @@ from pathlib import Path, PurePosixPath
 from shutil import copyfileobj
 import stat
 from tempfile import TemporaryDirectory
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
+from http.client import IncompleteRead
 from zipfile import ZipFile
 
 
@@ -34,9 +36,22 @@ def fetch(artifact, directory, source=None):
     url = f"{PUBLIC_PREFIX}/{artifact['commit']}/releases/{artifact['file']}"
     with TemporaryDirectory(dir=directory) as staging:
         download = Path(staging) / artifact["file"]
-        stream = source.open("rb") if source else urlopen(url, timeout=60)
-        with stream, download.open("xb") as out:
-            copyfileobj(stream, out)
+        if source:
+            with source.open("rb") as stream, download.open("xb") as out:
+                copyfileobj(stream, out)
+        else:
+            try:
+                with urlopen(url, timeout=60) as stream, download.open("xb") as out:
+                    copyfileobj(stream, out)
+            except (URLError, IncompleteRead, TimeoutError, ConnectionError) as exc:
+                if isinstance(exc, HTTPError) and exc.code not in {408, 429, 500, 502, 503, 504}:
+                    raise
+                # Never resume a partial file. Pin the identical path and commit also on the API.
+                alternate = ("https://api.github.com/repos/ZubinZhou/SpaceWx-Bench/contents/releases/"
+                             f"{artifact['file']}?ref={artifact['commit']}")
+                request = Request(alternate, headers={"Accept": "application/vnd.github.raw+json"})
+                with urlopen(request, timeout=60) as stream, download.open("wb") as out:
+                    copyfileobj(stream, out)
         if digest(download) != artifact["sha256"]:
             raise ValueError(f"Unexpected SHA-256 for {artifact['file']}")
         # The target lives next to the checked temporary file on the same volume.

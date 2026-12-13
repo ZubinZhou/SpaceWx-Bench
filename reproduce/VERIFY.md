@@ -4,6 +4,8 @@ This CPU workflow covers four main forecast directions, temporal tests on Wind a
 
 | Goal | Start here |
 | --- | --- |
+| Check the templates and split counts with no downloads | [Data guide](../docs/DATA.md) |
+| Train and score on just D1, D2 or D3 | [One-dataset example](CALENDAR.md#run-one-dataset) |
 | Try the missing-outcome analysis without data | [One missing value, two rankings](../examples/shared-verification/README.md) |
 | Evaluate a new forecast on the main tasks | [Calendar guide and CSV interface](CALENDAR.md) |
 | Train a model with the released splits | [Training example](../examples/fit/README.md) |
@@ -36,23 +38,31 @@ Use `PY311` below for that environment's executable. Each new run and each outpu
 
 ## 2. Verify the records
 
-The paper workflow runs the core calendars, [quarterly Dst decisions](../experiments/dst-history/decision/README.md), nine [training folds](../examples/fit/README.md), [MAE](../experiments/absolute-loss/README.md), [one-hour verification study](../experiments/time-transfer/review/README.md) and [controlled Dst delivery test](../experiments/dst-history/decision/delivery/README.md). The last stage checks that changes to dates, choices, counts and missingness are rejected. Inspect these files in `.replay/audit`.
+The paper workflow runs the core calendars, [quarterly Dst decisions](../experiments/dst-history/decision/README.md), nine [training folds](../examples/fit/README.md), [MAE](../experiments/absolute-loss/README.md), [one-hour verification study](../experiments/time-transfer/review/README.md), [controlled Dst delivery test](../experiments/dst-history/decision/delivery/README.md) and [training-support study](../experiments/training-coverage/README.md). The last stage checks that changes to dates, choices, counts and missingness are rejected. Inspect these files in `.replay/audit`.
 
 * **`paper-verification.json`** must say `passed`. It links the component checks, runtime and operating system. A missing final record means the run is incomplete.
-* **`paper-comparison.json`** compares 67 tables with 272,723 CSV rows and 1,450,655 fields including JSON leaves. It distinguishes byte identity from numerical agreement.
+* **`paper-comparison.json`** compares 73 tables with 283,650 CSV rows and 1,549,316 fields including JSON leaves. It distinguishes byte identity from numerical agreement.
 * `verification.json` checks the underlying replay with 49 online or 47 offline steps and 29 evidence digests. `comparison.json` covers the first 52 tables. `absolute-comparison.json` covers the first 58.
 * `review/verification.json` must match the public digest of all deterministic choices and random supports, across 95,190 windows. `review/minimum-check.json` covers the post hoc diagnostic.
 * `delivery/checks.json` verifies 380,558 fields after recomputing 9,200 validation choices and their subsequent test losses.
+* `training/checks.json` verifies the training masks, refits, prediction seals and scores. `training/scheduled-check.json` covers the separate post hoc analysis of the full schedule.
 
-The checker downloads about 20.4 MB of [reference outputs](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/time-transfer/outputs), with hashes pinned in five indices for the [core](result-hashes.json), [quarterly](decision-hashes.json), [absolute error](absolute-hashes.json), [verification](review-hashes.json) and [delivery](delivery-hashes.json) studies. Supply `--revision` and a 40-character full-materials commit ID to pin the download location as well. The two later Dst forecast rosters come from the [pre-decision archive](https://github.com/ZubinZhou/SpaceWx-Bench/tree/7a51597120593c9b47b958a17b84ad726a972ce1/companions/time-transfer/outputs/dst-history).
+The default uses a [fixed public ZIP](https://codeload.github.com/ZubinZhou/SpaceWx-Bench/zip/369576b021e11b742f1a09ce4c932872f59e3bac) from the [materials revision](https://github.com/ZubinZhou/SpaceWx-Bench/tree/369576b021e11b742f1a09ce4c932872f59e3bac/companions/time-transfer). It verifies 84 entries by SHA-256 before use. These include the core kit, seven historical checks, three Horizons tables and 73 [reference outputs](https://github.com/ZubinZhou/SpaceWx-Bench/tree/369576b021e11b742f1a09ce4c932872f59e3bac/companions/time-transfer/outputs). The six result indices cover the [core](result-hashes.json), [quarterly decisions](decision-hashes.json), [absolute error](absolute-hashes.json), [verification](review-hashes.json), [delivery](delivery-hashes.json) and [training](training-hashes.json) studies. The two later Dst forecast rosters are also available in the [pre-decision archive](https://github.com/ZubinZhou/SpaceWx-Bench/tree/7a51597120593c9b47b958a17b84ad726a972ce1/companions/time-transfer/outputs/dst-history).
+
+The one-archive path reduces the number of GitHub requests after timeouts on individual files. `--individual` requests the files separately. Explicit input paths also disable automatic bundling. To prefetch the GitHub inputs separately from measurements, use the following commands. If you already have the fixed ZIP, add `--archive materials.zip` to the first command. The second command still needs network access for the provider observations.
+
+```sh
+PY311 -B reproduce/public_materials.py --out .replay/inputs
+PY311 -B reproduce/replay_paper.py --run .replay/other --cache .replay/inputs --kit .replay/inputs/release.zip
+```
 
 Headers, row order, counts, blanks, categorical choices, target keys and all nine additional calendars must match. The only numerical allowances are below 10⁻⁸ for listed forecast columns and below 10⁻⁷ for designated floating-point outputs, including expectations for random review. Each changed study digest must bind to its actual checked forecast file.
 
-To repeat the comparison and its tests without downloads, run these against completed outputs. The second command tests 43 invalid edits and eight small floating-point changes in temporary copies.
+To repeat the comparison and its tests without downloads, run these against completed outputs. The second command tests 55 invalid edits and ten small floating-point changes in temporary copies.
 
 ```sh
-PY311 -B reproduce/compare_results.py --delivery --run .replay/audit --reference .replay/audit/inputs/expected --out .replay/rechecked.json
-PY311 -B reproduce/check_comparison.py --delivery --reference .replay/audit/inputs/expected
+PY311 -B reproduce/compare_results.py --training --run .replay/audit --reference .replay/audit/inputs/expected --out .replay/rechecked.json
+PY311 -B reproduce/check_comparison.py --training --reference .replay/audit/inputs/expected
 ```
 
 | Run path | What to inspect |
@@ -70,6 +80,7 @@ PY311 -B reproduce/check_comparison.py --delivery --reference .replay/audit/inpu
 | `absolute/primary.csv`, `transfer.csv` and `decision.csv` | Which results change under absolute error |
 | `review/summary.csv`, `mistakes.csv` and `minimum.csv` | One-hour recovery and the separate post hoc checks |
 | `delivery/comparisons.csv`, `rotations.csv` | How a controlled delivery change affects the next quarter |
+| `training/membership.csv`, `comparisons.csv`, `scheduled.csv` | What changes on measured and scheduled dates after expanding training support |
 | `original/main.csv` and `original/original-check.json` | Scoring the original 26 rows under the unchanged v1.1.0 scorer |
 
 The tasks use different units or weights. Never rank across datasets, leads or spacecraft. A missing target is never a zero. The [transfer notes](../experiments/time-transfer/README.md) explain why a complete ordering can depend on what fills an abstention.
@@ -77,15 +88,15 @@ The tasks use different units or weights. Never rank across datasets, leads or s
 
 ## 3. Repeat offline
 
-Keep `inputs` and `calendar/artifacts` after the full run. Then use the same bytes without further requests.
+Keep `inputs` after the default full run. The verified kit is also copied to `calendar/artifacts`. Use the cached inputs and the same kit without further requests.
 
 ```sh
-PY311 -B reproduce/replay_paper.py --run .replay/second --offline --cache .replay/audit/inputs --kit .replay/audit/calendar/artifacts/AlphaSolar-Bench-v1.1.0.zip
+PY311 -B reproduce/replay_paper.py --run .replay/second --offline --cache .replay/audit/inputs --kit .replay/audit/inputs/release.zip
 ```
 
 The main calendars use 219 Wind files, 16 OMNI2 files, 14 spacecraft files and two Horizons tables. Historical and transfer tests add 65 Wind files, 47 OMNI2 files, six spacecraft files, one provider checksum listing and one Horizons table. The `extended-inventory.json` file lists all 371 identities (367 observational files, one listing and three vector tables, 263,530,372 bytes). The earlier `input-inventory.json` omits the 22 additional OMNI2 files. Allow additional disk space for the environment, kit, training folds, references and intermediate results.
 
-If a provider revises a file, keep the failure and identify its filename and expected version. Fetching with a different cutoff changes the study. The exact previously retrieved cache can be supplied where provider terms permit. For an interrupted network run, reuse verified inputs with `--cache` and select a new run directory. No test or training dates are dropped to make downloads pass.
+If a provider revises a file, keep the failure and identify its filename and expected version. Fetching with a different cutoff changes the study. The exact previously retrieved cache can be supplied where provider terms permit. If an online run stopped after the archive was verified, reuse `--cache .replay/audit/inputs --kit .replay/audit/inputs/release.zip` with a new run directory and omit `--offline` to fetch missing inputs. No test or training dates are dropped to make downloads pass.
 
 ## 4. Reuse earlier runs
 
@@ -96,10 +107,11 @@ PY311 -B experiments/absolute-loss/run.py --run .replay/audit
 PY311 -B experiments/time-transfer/review/run.py --run .replay/audit
 PY311 -B reproduce/check_review.py --run .replay/audit
 PY311 -B experiments/dst-history/decision/delivery/run.py --run .replay/audit
-PY311 -B reproduce/compare_results.py --delivery --download --run .replay/audit --reference .replay/audit/inputs/expected --out .replay/all-checked.json
+PY311 -B experiments/training-coverage/run.py --run .replay/audit
+PY311 -B reproduce/compare_results.py --training --download --run .replay/audit --reference .replay/audit/inputs/expected --out .replay/all-checked.json
 ```
 
-The first command requires the extended replay and adds the six MAE tables. Skip it if `absolute-comparison.json` already passed. The second adds the five review tables. The fourth adds the four delivery tables. The last command downloads only absent references. For an existing offline cache use `--cache CACHE` for the experiment scripts, `--offline` for MAE and `--reference CACHE/expected` without `--download` for comparison. These separate commands do not emit the consolidated paper receipt.
+The first command requires the extended replay and adds the six MAE tables. Skip it if `absolute-comparison.json` already passed. The second adds the five review tables. The fourth adds four delivery tables. The fifth adds six training tables. For the earlier 67-table comparison, stop after delivery and use `--delivery` in place of `--training`. The last command downloads only absent references. For an existing offline cache use `--cache CACHE` for the experiment scripts, `--offline` for MAE and `--reference CACHE/expected` without `--download` for comparison. These separate commands do not emit the consolidated paper receipt.
 
 ## Numerical and scientific boundaries
 

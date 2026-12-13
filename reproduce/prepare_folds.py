@@ -137,6 +137,8 @@ def transfer(args, entries):
 
     for source,target in (("psp","solo"), ("solo","psp")):
         task = source+"-to-"+target+"-grid"
+        if task not in entries:
+            continue
         rows, speed = frames[source]
         train = rows[(rows.split=="train") & rows.legacy_member].copy()
         train["label"] = speed.reindex(train.target).to_numpy()
@@ -155,22 +157,32 @@ def transfer(args, entries):
 
 
 def prepare(args):
-    kit = args.calendar/"artifacts/AlphaSolar-Bench-v1.1.0.zip"
-    require(digest(kit) == KIT_SHA, "Frozen core archive required")
-    with ZipFile(kit) as z:
-        manifest = z.read("r2/public_manifest.zip")
-    require(sha256(manifest).hexdigest() == MANIFEST, "Frozen membership required")
-    args.out.mkdir(exist_ok=False,parents=True)
-    entries = {t:[] for t in TASKS}
-    with ZipFile(BytesIO(manifest)) as bundle:
-        for task in ("wind-field-grid","dst-grid"):
-            near_earth(args,bundle,task,entries)
-    transfer(args,entries)
-    index = dict(version=VERSION, kit_sha256=KIT_SHA, manifest_sha256=MANIFEST,
+    # A transfer fit depends on the spacecraft reconstruction only.
+    include_near, include_transfer = args.dataset != "D3", args.dataset in (None,"D3")
+    selected = {"D1": ("wind-field-grid",), "D2": ("dst-grid",),
+                "D3": ("psp-to-solo-grid","solo-to-psp-grid")}
+    entries = {t: [] for t in selected.get(args.dataset, TASKS)}
+    args.out.mkdir(exist_ok=False, parents=True)
+    if include_near:
+        kit = args.calendar/"artifacts/AlphaSolar-Bench-v1.1.0.zip"
+        require(digest(kit) == KIT_SHA, "Frozen core archive required")
+        with ZipFile(kit) as z:
+            manifest = z.read("r2/public_manifest.zip")
+        require(sha256(manifest).hexdigest() == MANIFEST, "Frozen membership required")
+        with ZipFile(BytesIO(manifest)) as bundle:
+            for task in ("wind-field-grid","dst-grid"):
+                if task in entries:
+                    near_earth(args,bundle,task,entries)
+    if include_transfer:
+        transfer(args,entries)
+    index = dict(version=VERSION, kit_sha256=KIT_SHA if include_near else None,
+                 manifest_sha256=MANIFEST if include_near else None,
                  hours_before_issue=list(range(25,1,-1)), tasks=entries)
     with (args.out/"folds.json").open("x", encoding="utf8",newline="\n") as f:
         json.dump(index,f,indent=2,allow_nan=False)
         f.write("\n")
+    from dataset_catalog import inspect
+    inspect(args.dataset,folds=args.out)
     print("Wrote",sum(map(len,entries.values())),"folds. Keep all fold files local.")
 
 
@@ -181,4 +193,5 @@ if __name__ == "__main__":
     p.add_argument("--cache", type=Path, default=Path(".replay/observations"))
     p.add_argument("--wind", type=Path)
     p.add_argument("--spacecraft", type=Path)
+    p.add_argument("--dataset", choices=("D1","D2","D3"), help="Export only this dataset")
     prepare(p.parse_args())

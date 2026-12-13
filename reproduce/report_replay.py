@@ -13,7 +13,8 @@ from compare_results import compare, identities, digest, require
 ROOT = Path(__file__).resolve().parents[1]
 STAGES = ["reproduce/verify_benchmark.py","experiments/absolute-loss/run.py",
           "experiments/time-transfer/review/run.py","reproduce/check_review.py",
-          "experiments/dst-history/decision/delivery/run.py","reproduce/compare_results.py",
+          "experiments/dst-history/decision/delivery/run.py","experiments/training-coverage/run.py",
+          "reproduce/compare_results.py",
           "reproduce/check_comparison.py"]
 
 
@@ -36,10 +37,10 @@ def report(run,expected):
     ext = data("verification.json")
     require(paper["status"]==ext["status"]=="passed" and ext["extended"] is True,"Incomplete replay")
     require([r["script"] for r in paper["stages"]]==STAGES,"Different workflow")
-    require(tuple(map(len,(paper["proofs"],ext["proofs"])))==(13,29),"Incomplete evidence")
+    require(tuple(map(len,(paper["proofs"],ext["proofs"])))==(17,29),"Incomplete evidence")
     # Recheck the reference index and every CSV or JSON field using local files only.
-    reference = identities(True,delivery=True)
-    result = compare(run,expected,delivery=True)
+    reference = identities(True,training=True)
+    result = compare(run,expected,training=True)
     require(result==data("paper-comparison.json"),"Comparison changed")
     for rec in (paper,ext):
         for name,h in rec["proofs"].items():

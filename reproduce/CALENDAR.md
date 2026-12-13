@@ -41,6 +41,36 @@ PY311 -B reproduce/run_calendar.py summary --run .replay/calendar --out .replay/
 PY311 -B reproduce/run_calendar.py summary --input-grid .replay/calendar/input-grid --dst-grid .replay/calendar/dst-grid --out .replay/tables-again
 ```
 
+## Run one dataset
+
+To focus on one dataset, use the same [locked Python environment](VERIFY.md#1-install-one-cpu-environment-and-run). You can skip the full replay. This example trains and evaluates both D3 directions. Replace `D3` and the output folder throughout to try D1 or D2.
+
+```sh
+PY311 -B reproduce/run_calendar.py replay --dataset D3 --example --run .replay/d3
+PY311 -B reproduce/check_calendar.py --dataset D3 --run .replay/d3 --out .replay/d3-check.json
+PY311 -B reproduce/dataset_catalog.py --dataset D3 --calendar .replay/d3 --folds .replay/d3/folds
+```
+
+| Selection | Required archive data | Local files for an offline run |
+| --- | --- | --- |
+| D1 | Wind and the core kit | `--wind WIND_DIR --kit CORE_ZIP` |
+| D2 | OMNI2 and the core kit | `--omni OMNI_DIR --kit CORE_ZIP` |
+| D3 | COHOWeb and two Horizons tables | `--spacecraft SPACECRAFT_DIR` with the matching receipts |
+
+The single-dataset default downloads the fixed [GitHub archive](VERIFY.md#2-verify-the-records), extracts only the kit or the two vector tables, and requests only the selected observations from providers. D3 does not require the kit. Local Wind and spacecraft caches default to `RUN/observations` for a single dataset. D2 stores downloaded files in `RUN/dst-grid/source/omni`. All data and predictions stay local.
+
+`RUN/summary.csv` gives the reference comparisons. With `--example`, inspect `RUN/folds`, `RUN/fitted/TASK.csv`, `RUN/fitted/scores/TASK.json` and `RUN/example.json` for fits and scores against the strict baselines. For example, rescore the Solar Orbiter submission from the first command with
+
+```sh
+PY311 -B reproduce/run_calendar.py score --run .replay/d3 --task psp-to-solo-grid --csv .replay/d3/fitted/psp-to-solo-grid.csv --partial --out .replay/solar-orbiter.json
+```
+
+The [data guide](../docs/DATA.md) explains inputs, missingness and timing. The [training example](../examples/fit/README.md) shows where to substitute your own model. If you also ran the full paper replay in the **same environment**, use the following optional test. It checks the fold archives, example predictions and scores, and rebuilds the six-hour median independently.
+
+```sh
+PY311 -B reproduce/check_dataset.py --run .replay/d3 --full .replay/audit --out .replay/d3-comparison.json
+```
+
 ## Submit a forecast
 
 Use the task template above with the exact UTF-8 CSV header `issue_utc,target_utc,prediction`. Preserve both UTC timestamps. Give a finite prediction in the target unit for each issued row. Omit the entire row to abstain. A partial single submission needs `--partial`. A two-model comparison accepts partial submissions directly.
