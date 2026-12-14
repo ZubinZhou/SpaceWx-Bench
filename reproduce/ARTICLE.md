@@ -8,6 +8,8 @@ Download the [Evidence ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/
 
 To build this archive from both matching checkouts, start in the source root with unchanged line endings and run `python -IBS reproduce/assemble_article.py ../full-materials/companions evidence.zip`. It validates file hashes before writing. ZIP compression can vary with the zlib build. Compare the uncompressed members and manifest when necessary.
 
+[Check the focal scores from a closed archive](READ-SCORES.md) with one standalone script. It recomputes the geomagnetic comparisons from annual strata, rebuilds the radio inputs and checks the published coefficients on the eligible training rows.
+
 ## Choose a check
 
 | Goal | What to run | What is held fixed |

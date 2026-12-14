@@ -22,6 +22,8 @@ SpaceWx-Bench records **the scheduled decision, eligible inputs, alternatives an
 
 Download the [Evidence ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/paper/SpaceWx-Bench-Evidence.zip) and check SHA-256 `18b3c7515f4e5cbcb42d3d60c0be7ca1effa12babcf5873765e763588afb6bc1`. Extract the outer archive into a short writable directory. With CPython 3.11, run `python -IBS check.py audit` there. The standard library is enough to build 19 table files and trace selected claims. See `audit/complete.json` and [the offline guide](reproduce/EVIDENCE.md) for score replay and model entry.
 
+For an independent arithmetic check without extraction or package installation, save [read_scores.py](reproduce/read_scores.py) alongside the Evidence ZIP and run `python -IBS read_scores.py SpaceWx-Bench-Evidence.zip`. The [guide](reproduce/READ-SCORES.md) explains how it reconstructs the scores and checks the training equations.
+
 ### Run only the two focal studies
 
 Verify the [Review ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/increment/revisions) against SHA-256 `1ff71f23affddd20c2c33da60fba3f5dbba5919f18bf471ae2f0f90679bff24f`. Extract the outer archive to a short path. With CPython 3.11 on Windows x64 or Linux x86-64, in a fresh virtual environment inside the extracted folder run
