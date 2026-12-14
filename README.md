@@ -4,6 +4,8 @@
 
 [Quick start](#quick-start) · [Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/value/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/value/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Earlier deadline examples](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/updates/SpaceWx-Bench-Deadlines.zip) · [Deadline results](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/updates) · [Evaluation guide](docs/UPDATES.md) · [Reproduction](reproduce/VALUE.md)
 
+[Compare four input sets](reproduce/paired/README.md) · [Complete D2 and D6 study ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/paired/SpaceWx-Bench-Paired.zip) · [Refit the focal tree models](reproduce/COVERAGE.md)
+
 [Reproduce the paired comparisons and delay tests](reproduce/conditional/README.md) · [One offline package](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/conditional/SpaceWx-Bench-Conditional.zip)
 
 [Measure the update given what is already known](experiments/increment/README.md) · [Offline ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/SpaceWx-Bench-Increments.zip) · [Tables and checks](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/increment)
