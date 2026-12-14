@@ -14,6 +14,11 @@ SpaceWx-Bench keeps every scheduled decision, the inputs and forecast versions e
 
 *Examples of real observations. The panels use separate historical periods. Gaps in the spacecraft traces are missing or filtered measurements.* [Figure sources and credits](docs/assets/benchmark-observations.md)
 
+## Additional tasks
+
+- **[D6 solar radio flux](experiments/radio/README.md)**. Forecast the reported 10.7 cm solar flux from dated observations and issued forecasts. Use the [offline package](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/radio/SpaceWx-Bench-Radio.zip) to enter predictions sequentially or [inspect the scores](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/radio). The choice of which observation is available can reverse a comparison at the same deadline.
+- **[Inspect a forecast archive](experiments/inspection/README.md)**. When timestamps or observations are incomplete, choose which records to recover to establish two rankings. [Offline package](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/inspection/SpaceWx-Bench-Inspection.zip) · [Results and bounds](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/inspection)
+
 ## Quick start
 
 Run from the source root with Python 3.11. The first example needs only the standard library and the files in this checkout.
@@ -45,6 +50,7 @@ Inspect `.replay/flare/decisions.csv`. With a five-minute allowance, the last sc
 | D4 and D5 | Three-hour Kp and daily R3+ probability, verified with X1+ peaks | Four twice-daily slots across two dates | 49,284 scheduled decisions in 2023–September 2026 |
 | D4 daily maximum | Largest of eight Kp values in one UTC day | 72, 48, 24 h **before day start** | 4,107 decisions with weekly and short forecasts |
 | D5 daily extension | Probability of an X1+ peak | 72, 48, 24 h **before day end** | 15,063 decisions from 2013 through September 2026 |
+| D6 | [Observed 10.7 cm solar radio flux](experiments/radio/README.md) | 24, 48, 72 h to measurement midpoint, with a separate start-of-window study | 5,021 days, 8,490 held-out learning keys and 24 forward folds |
 
 The [multi-horizon calendars](docs/UPDATES.md#multi-horizon-calendars) specify which records overlap. A daily maximum forecast cannot locate a three-hour peak. In the [Kp exercise](experiments/outlook/README.md) the weekly forecast makes three full days possible. An [evening forecast](experiments/seven/protocol.md) gives both a trajectory and a daily aggregate. On 2,568 matched paths, masking the trajectory and keeping a compatible aggregate determined 96 strict rankings. [Changing the version](experiments/evening/revisions.md) can invalidate such inferences.
 

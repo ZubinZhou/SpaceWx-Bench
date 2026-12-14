@@ -2,6 +2,17 @@
 
 For forecast updates follow the [replay instructions](UPDATES.md) or [portable examples](PORTABLE.md). For the earlier paper follow the [complete CPU verification](VERIFY.md). To evaluate a new submission use the [fixed-calendar guide](CALENDAR.md). The combined replay builds D1, D2 and both D3 transfer directions. Use [selection analysis](../experiments/calendar-selection/README.md) to reproduce the loss accounting and [archived submissions](../experiments/archive-transfer/README.md) to compare denominators.
 
+## Additional tasks
+
+Use the [D6 instructions](../experiments/radio/README.md) to submit forecasts and to repeat the 24 annual radio flux folds with each of two timing conventions. See the separate [inspection exercise](../experiments/inspection/README.md) to test a record ordering. Run the following commands from the repository root, using Python 3.11 and NumPy 2.2.6 for the radio flux study. Each archive can be rebuilt from this checkout.
+
+~~~sh
+python -B experiments/radio/replay.py --out radio-run
+python -IBS experiments/inspection/replay.py --out inspection-run
+python -IBS reproduce/package_radio.py --out SpaceWx-Bench-Radio.zip
+python -IBS reproduce/package_inspection.py --out SpaceWx-Bench-Inspection.zip
+~~~
+
 ## Original v1.1.0 release
 
 The registered historical release covers Wind magnetic-field magnitude at +72 hours (D1), Kyoto Dst at +24 hours (D2), and local radial proton speed on two held-out spacecraft at +24 hours (D3). Run `python reproduce/fetch_release.py core` from the repository root to obtain the original ZIP. The [archive registry](../ARTIFACTS.json) lists the other downloadable studies and their checksums. This workflow also uses separately installed Python 3.9 and 3.11 interpreters and Internet access to PyPI and the public NASA data services.
