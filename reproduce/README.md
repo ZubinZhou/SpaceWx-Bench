@@ -1,5 +1,7 @@
 # Reproduce SpaceWx-Bench
 
+[Evaluate one decision at a time](radio_stream/README.md) to avoid passing a year of unlabelled test inputs to a new predictor.
+
 For the two conditional studies start with the [offline review and entry guide](radio_entry/README.md). To verify the original versions or refit the two D2 tree arms follow the [observation guide](COVERAGE.md).
 
 For forecast updates follow the [replay instructions](UPDATES.md) or [portable examples](PORTABLE.md). For the earlier paper follow the [complete CPU verification](VERIFY.md). To evaluate a new submission use the [fixed-calendar guide](CALENDAR.md). The combined replay builds D1, D2 and both D3 transfer directions. Use [selection analysis](../experiments/calendar-selection/README.md) to reproduce the loss accounting and [archived submissions](../experiments/archive-transfer/README.md) to compare denominators.

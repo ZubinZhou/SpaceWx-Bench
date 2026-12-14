@@ -4,7 +4,7 @@
 
 [Quick start](#quick-start) · [Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/value/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/value/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Earlier deadline examples](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/updates/SpaceWx-Bench-Deadlines.zip) · [Deadline results](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/updates) · [Evaluation guide](docs/UPDATES.md) · [Reproduction](reproduce/VALUE.md)
 
-[Run the D2 and D6 studies or enter a model](reproduce/radio_entry/README.md) · [Review ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/revisions/SpaceWx-Bench-Review.zip) · [Refit D2 from the complete years](reproduce/COVERAGE.md)
+[Send one D6 key at a time](reproduce/radio_stream/README.md) · [Run the D2 and D6 studies or enter a model](reproduce/radio_entry/README.md) · [Review ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/revisions/SpaceWx-Bench-Review.zip) · [Refit D2 from the complete years](reproduce/COVERAGE.md)
 
 On 147,800 D2 targets, the apparent advantage of updating Dst for disturbance occupancy is concentrated in historical gaps. With complete inputs, either Dst or wind still helps after the other is present. In D6, a current radio prediction can help a fitted rule yet lose to the latest reading on its own. [Separate a revised number from refitting](reproduce/radio_entry/revisions.md) on 1,004 days. These comparisons are exploratory.
 
