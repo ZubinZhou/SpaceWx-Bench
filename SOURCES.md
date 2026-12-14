@@ -16,6 +16,10 @@ The project distributes its evaluation, preprocessing, fitting and acquisition c
 
 Dependency requirements are shipped as version lists. Install Python libraries from their distributors and retain their license and copyright notices if redistributing a software environment. Check the applicable publisher card when downloading a model or data revision. The core benchmark covers D1, D2 and D3. The SEP and CME extensions have separate packages with NASA CLEAR, NOAA RSGA and NASA DONKI source records. See the [registered release IDs](README.md#datasets) for the historical task names.
 
+## Observation choices and delivery delays
+
+See [D2 provider credits and simulation limits](experiments/refresh/sources.md). The delivery study reuses only [D4 and D5 numerical records](docs/UPDATE-SOURCES.md) and [D6 dated values and verification](experiments/radio/sources.md).
+
 ## Radio flux and inspection tasks
 
 See [D6 sources and terms](experiments/radio/sources.md) for the derived NOAA NWS SWPC, NCEI and USAF records, Canadian solar radio flux program, Iowa State University IEM broadcasts, GOES peak records and the earlier Camporeale archive. See the [inspection task](experiments/inspection/README.md) and [source notices](docs/UPDATE-SOURCES.md) for the NOAA, IEM and GFZ numerical inputs to the ranking exercise. These releases retain the data credits. The software license covers project code.

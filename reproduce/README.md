@@ -2,6 +2,23 @@
 
 For forecast updates follow the [replay instructions](UPDATES.md) or [portable examples](PORTABLE.md). For the earlier paper follow the [complete CPU verification](VERIFY.md). To evaluate a new submission use the [fixed-calendar guide](CALENDAR.md). The combined replay builds D1, D2 and both D3 transfer directions. Use [selection analysis](../experiments/calendar-selection/README.md) to reproduce the loss accounting and [archived submissions](../experiments/archive-transfer/README.md) to compare denominators.
 
+## Test an independent D2 implementation
+
+Use Python 3.11 with the [pinned environment](../experiments/refresh/requirements.txt). From the repository root, check the companion kit and run a second policy with one vote per task. No observations are needed for these two commands.
+
+~~~sh
+python -B reproduce/check_refresh.py SpaceWx-Bench-Refresh.zip cold ce58431057b99568e23f3cfc3680083178e959df9b1c5dbf38477e534a98fce6
+python -IBS experiments/refresh/play.py votes --player reproduce/vote_refresh.py
+~~~
+
+To test [a separate forecast implementation](enter_refresh.py), first obtain the [original pinned files](../experiments/refresh/raw.md) for 2012 through the September 2026 prefix. Place these in a single cache directory. Then run
+
+~~~sh
+python -IB reproduce/enter_refresh.py cache tested
+~~~
+
+The entrant is a parameter-free integration test with no trained parameters or score optimization. We had seen the benchmark. It moves Dst halfway to the prior daily mean, uses a speed proxy for Kp with a default when speed is absent, predicts no entry, and carries forward daily occupancy. Both the forecast and policy examples use the public interface. The forecast test grades all 13 views in 2024, 2025 and January–September 2026, including 2,730 uses of the speed fallback. It independently reconstructs the forecasts, event labels, denominators and scores. These checks establish that a separate implementation can run. They measure neither third-party adoption nor the quality of this example as a scientific baseline.
+
 ## Additional tasks
 
 Use the [D6 instructions](../experiments/radio/README.md) to submit forecasts and to repeat the 24 annual radio flux folds with each of two timing conventions. See the separate [inspection exercise](../experiments/inspection/README.md) to test a record ordering. Run the following commands from the repository root, using Python 3.11 and NumPy 2.2.6 for the radio flux study. Each archive can be rebuilt from this checkout.

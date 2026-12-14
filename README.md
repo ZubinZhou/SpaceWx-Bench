@@ -14,6 +14,11 @@ SpaceWx-Bench keeps every scheduled decision, the inputs and forecast versions e
 
 *Examples of real observations. The panels use separate historical periods. Gaps in the spacecraft traces are missing or filtered measurements.* [Figure sources and credits](docs/assets/benchmark-observations.md)
 
+## What is a forecast update worth?
+
+- **[Choose a new day of data](experiments/refresh/README.md)** for D2. Use the [offline ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/refresh/SpaceWx-Bench-Refresh.zip) to submit a policy, [enter a new model](experiments/refresh/entry.md), or inspect [the paired results](experiments/refresh/evidence.md). These experiments simulate delays on processed archives. They cannot establish operational skill.
+- **[Allow individual files to arrive late](experiments/arrival/README.md)** for D4–D6. Reconstruct each date from archived messages. Compare a forecast to the observation printed in that file. See the [estimates and controls](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/arrival).
+
 ## Additional tasks
 
 - **[D6 solar radio flux](experiments/radio/README.md)**. Forecast the reported 10.7 cm solar flux from dated observations and issued forecasts. Use the [offline package](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/radio/SpaceWx-Bench-Radio.zip) to enter predictions sequentially or [inspect the scores](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/radio). The choice of which observation is available can reverse a comparison at the same deadline.
