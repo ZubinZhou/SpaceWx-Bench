@@ -2,6 +2,8 @@
 
 For forecast updates follow the [replay instructions](UPDATES.md) or [portable examples](PORTABLE.md). For the earlier paper follow the [complete CPU verification](VERIFY.md). To evaluate a new submission use the [fixed-calendar guide](CALENDAR.md). The combined replay builds D1, D2 and both D3 transfer directions. Use [selection analysis](../experiments/calendar-selection/README.md) to reproduce the loss accounting and [archived submissions](../experiments/archive-transfer/README.md) to compare denominators.
 
+Start with the [offline study kit](VALUE.md) to reproduce the comparisons across D2 and dated products, then choose a specific model or policy entry point.
+
 ## Test an independent D2 implementation
 
 Use Python 3.11 with the [pinned environment](../experiments/refresh/requirements.txt). From the repository root, check the companion kit and run a second policy with one vote per task. No observations are needed for these two commands.

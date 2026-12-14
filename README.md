@@ -14,6 +14,20 @@ SpaceWx-Bench keeps every scheduled decision, the inputs and forecast versions e
 
 *Examples of real observations. The panels use separate historical periods. Gaps in the spacecraft traces are missing or filtered measurements.* [Figure sources and credits](docs/assets/benchmark-observations.md)
 
+## Reproduce the main comparisons
+
+[**Download the offline study kit**](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/value/SpaceWx-Bench-Value.zip) · [Integrity and scope](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/value) · [Full instructions](reproduce/VALUE.md)
+
+For D2 from provider files, read the [observation replay correction](reproduce/VALUE.md#reissue-d2-from-observations) before using the weight runner. The original offline package is unaffected.
+
+Use Python 3.11 with NumPy 2.2.6 and threadpoolctl 3.6.0. From the extracted directory, run the following offline with a new destination.
+
+~~~sh
+python -B reproduce/check_value.py run
+~~~
+
+The kit runs forecasts from dated records, evaluates policies, checks delay sensitivity, and recreates five main tables. It includes the four original packages. Reissuing models from provider observations and refitting are separate workflows with additional dependencies.
+
 ## What is a forecast update worth?
 
 - **[Choose a new day of data](experiments/refresh/README.md)** for D2. Use the [offline ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/refresh/SpaceWx-Bench-Refresh.zip) to submit a policy, [enter a new model](experiments/refresh/entry.md), or inspect [the paired results](experiments/refresh/evidence.md). These experiments simulate delays on processed archives. They cannot establish operational skill.
