@@ -4,6 +4,8 @@
 
 [Quick start](#quick-start) · [Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/value/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/value/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Earlier deadline examples](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/updates/SpaceWx-Bench-Deadlines.zip) · [Deadline results](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/updates) · [Evaluation guide](docs/UPDATES.md) · [Reproduction](reproduce/VALUE.md)
 
+[Reproduce the paired comparisons and delay tests](reproduce/conditional/README.md) · [One offline package](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/conditional/SpaceWx-Bench-Conditional.zip)
+
 [Measure the update given what is already known](experiments/increment/README.md) · [Offline ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/SpaceWx-Bench-Increments.zip) · [Tables and checks](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/increment)
 
 On 147,800 D2 targets a tree favors new solar wind for entry and Dst for any disturbance in the pooled scores. With complete inputs the latter difference is close to zero. On 1,004 D6 days a 21 h radio prediction helps a history regression but the improved model still loses to the current observation. Run both exploratory comparisons and try your own model with the [paired task](experiments/increment/README.md#supply-your-own-model). The ZIP digest is `e596cb1de71e3d4c1177fbc6e8976f9030fbcdae5619ab406727dcc2662283e7`.
