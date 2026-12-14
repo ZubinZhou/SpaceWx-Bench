@@ -1,5 +1,7 @@
 # Reproduce SpaceWx-Bench
 
+[Check the current article](ARTICLE.md) or [use the single offline download](EVIDENCE.md) to trace the tables and test a model.
+
 [Evaluate one decision at a time](radio_stream/README.md) to avoid passing a year of unlabelled test inputs to a new predictor.
 
 For the two conditional studies start with the [offline review and entry guide](radio_entry/README.md). To verify the original versions or refit the two D2 tree arms follow the [observation guide](COVERAGE.md).

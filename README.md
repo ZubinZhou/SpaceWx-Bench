@@ -1,28 +1,44 @@
 # SpaceWx-Bench
 
-**SpaceWx-Bench: Measuring the Value of Forecast Updates**
+**What Does a Forecast Update Add?**
 
-[Quick start](#quick-start) · [Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/value/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/value/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Earlier deadline examples](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/updates/SpaceWx-Bench-Deadlines.zip) · [Deadline results](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/updates) · [Evaluation guide](docs/UPDATES.md) · [Reproduction](reproduce/VALUE.md)
+[Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/increment/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf source](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Paper and evidence ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/paper/SpaceWx-Bench-Evidence.zip) · [Check the paper](reproduce/ARTICLE.md) · [Enter a model](reproduce/radio_stream/README.md) · [Quick start](#quick-start)
 
-[Send one D6 key at a time](reproduce/radio_stream/README.md) · [Run the D2 and D6 studies or enter a model](reproduce/radio_entry/README.md) · [Review ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/revisions/SpaceWx-Bench-Review.zip) · [Refit D2 from the complete years](reproduce/COVERAGE.md)
+At 23 UTC a solar report gives today's radio flux and a forecast for tomorrow. Should you use the forecast directly? Should a model use that forecast as an extra feature? On the same 1,004 days the answers can differ.
 
-On 147,800 D2 targets, the apparent advantage of updating Dst for disturbance occupancy is concentrated in historical gaps. With complete inputs, either Dst or wind still helps after the other is present. In D6, a current radio prediction can help a fitted rule yet lose to the latest reading on its own. [Separate a revised number from refitting](reproduce/radio_entry/revisions.md) on 1,004 days. These comparisons are exploratory.
+SpaceWx-Bench records **the scheduled decision, eligible inputs, alternatives and fallback**. An input may come from a processed historical series or a dated report. The benchmark keeps the two clocks separate. It covers six space weather tasks, including geomagnetic disturbances and solar radio flux. The studies are retrospective. A file timestamp does not tell us when a user received it.
 
-See the [input definitions](experiments/increment/README.md), [four information sets](reproduce/paired/README.md) and [delay tests](reproduce/conditional/README.md). The review ZIP covers all three. Its SHA-256 is `1ff71f23affddd20c2c33da60fba3f5dbba5919f18bf471ae2f0f90679bff24f`.
-
-What does the new forecast add if the observation in the same report is already available? At a fixed deadline, a 21-hour solar radio prediction service beats the old daily reading by 3.334 sfu in mean absolute error in 2023–25. It loses by 0.825 sfu to a fresher reading. Both comparisons use the same verification days. Neither the wider simultaneous band nor the January–September 2026 check establishes a stable winner. [Read the study and check the evidence](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/value/paper).
-
-At 03 UTC on 10 May 2024, a model is due to predict tomorrow’s geomagnetic disturbance at the same hour. Two solar wind inputs are missing. Should a forecaster keep yesterday’s prediction, repeat the latest observation or use partial inputs?
-
-On 8,744 aligned Dst targets in 2023–25, an older forecast could replace a missed update 633 times. Reuse lowered service RMSE by 0.496 nT compared with repeating the latest value. It raised RMSE by 0.124 nT compared with letting the current model handle missing inputs. [Calendars and comparisons](docs/UPDATES.md)
-
-SpaceWx-Bench keeps every scheduled decision, the inputs and forecast versions eligible by that deadline, and the status of the target observation. It supports prediction, fallback and alert policies, with separate scores for direct forecasts and complete services. The experiments use historical records. Simulated input delays and bulletin timestamps do not prove real-time delivery.
+| Question | What we found | Inspect |
+| --- | --- | --- |
+| Is it better to update Dst or solar wind? | Of a tree model's net advantage for Dst in disturbance occupancy, 96.7% comes from 1975–96. With complete inputs the two choices nearly tie, but each still helps after the other is present. | [Coverage and eras](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/increment/results/storm) · [Four information sets](reproduce/paired/README.md) |
+| Is the new radio forecast useful? | At 21 h the prediction loses to carrying the observation forward on average. Adding it to an observation-history model reduces error. The improved model still trails persistence. | [Paired learning task](experiments/increment/README.md) · [Changing the number in a fitted rule](reproduce/radio_entry/revisions.md) |
+| Could late delivery change which service wins? | A single report can affect forecasts at multiple leads. The results give attainable bounds for a fixed delay limit and share one arrival time per file. | [Delivery experiments](reproduce/conditional/README.md) |
 
 ![Three observed data streams showing an SDO/AIA 193 Å solar image, the May 2024 Kyoto Dst storm profile, and September 2025 radial solar-wind speeds from Solar Orbiter and Parker Solar Probe.](docs/assets/benchmark-observations.png)
 
 *Examples of real observations. The panels use separate historical periods. Gaps in the spacecraft traces are missing or filtered measurements.* [Figure sources and credits](docs/assets/benchmark-observations.md)
 
 ## Reproduce the main comparisons
+
+Download the [Evidence ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/paper/SpaceWx-Bench-Evidence.zip) and check SHA-256 `18b3c7515f4e5cbcb42d3d60c0be7ca1effa12babcf5873765e763588afb6bc1`. Extract the outer archive into a short writable directory. With CPython 3.11, run `python -IBS check.py audit` there. The standard library is enough to build 19 table files and trace selected claims. See `audit/complete.json` and [the offline guide](reproduce/EVIDENCE.md) for score replay and model entry.
+
+### Run only the two focal studies
+
+Verify the [Review ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/increment/revisions) against SHA-256 `1ff71f23affddd20c2c33da60fba3f5dbba5919f18bf471ae2f0f90679bff24f`. Extract the outer archive to a short path. With CPython 3.11 on Windows x64 or Linux x86-64, in a fresh virtual environment inside the extracted folder run
+
+```sh
+python -m pip install --only-binary :all: --no-deps --require-hashes -r requirements.txt
+python -B review.py work
+```
+
+Check `work/complete.json`. The replay runs offline once wheels are installed. It checks 33 CSVs and generates ten tables for the two focal studies. The data needed for this route are in the ZIP.
+
+- [Step-by-step instructions, figures and D6 refitting](reproduce/radio_entry/README.md)
+- [Chronological D6 entry](reproduce/radio_stream/README.md) sends a test row only after the preceding prediction. The file API also remains available.
+- [D2 from versioned original observations](reproduce/COVERAGE.md) includes a 51-year route without the 2026 input.
+- [Source, reference rows and the printed claims](reproduce/ARTICLE.md) covers the complete manuscript. Do not mix packages from different analyses.
+
+### Earlier policy and forecast controls
 
 [**Download the offline study kit**](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/value/SpaceWx-Bench-Value.zip) · [Integrity and scope](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/value) · [Full instructions](reproduce/VALUE.md)
 
