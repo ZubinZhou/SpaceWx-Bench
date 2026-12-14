@@ -18,9 +18,12 @@ Run at the root of the main source checkout. Here `../full/companions` is the co
 
 ```sh
 python -IBS reproduce/check_refit.py ../full/companions
+python -IBS reproduce/check_complete_years.py ../full/companions
 ```
 
 This checks the two source manifests, hashes of the scripts, the identities of all 64 accepted inputs, calendar metadata, all 52 per-year receipt hashes reconstructed from the prediction identifiers, and consistency of the comparison summaries. Hashes do not authenticate a download or substitute for an independent fit.
+
+The second checker reconstructs 51 annual seals in both [runs](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/increment/retrain/through-2025). A separate host fit all complete years in an input directory containing only the 63 required files. Every annual prediction hash matches the longer run.
 
 ## Refit from a pinned cache
 
