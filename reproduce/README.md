@@ -6,6 +6,8 @@ Start with the [offline study kit](VALUE.md) to reproduce the comparisons across
 
 ## Test an independent D2 implementation
 
+For an entry test without any 2026 files, use the [three-file example](VALUE.md#test-a-d2-model-without-the-2026-file).
+
 Use Python 3.11 with the [pinned environment](../experiments/refresh/requirements.txt). From the repository root, check the companion kit and run a second policy with one vote per task. No observations are needed for these two commands.
 
 ~~~sh

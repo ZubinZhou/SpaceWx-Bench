@@ -1,8 +1,10 @@
 # SpaceWx-Bench
 
-**SpaceWx-Bench: Evaluating Space Weather Forecast Updates**
+**SpaceWx-Bench: Measuring the Value of Forecast Updates**
 
-[Quick start](#quick-start) · [Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/updates/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/updates/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Offline examples](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/updates/SpaceWx-Bench-Deadlines.zip) · [Predictions and results](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/updates) · [Evaluation guide](docs/UPDATES.md) · [Reproduction](reproduce/UPDATES.md)
+[Quick start](#quick-start) · [Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/value/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/value/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Earlier deadline examples](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/updates/SpaceWx-Bench-Deadlines.zip) · [Deadline results](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/updates) · [Evaluation guide](docs/UPDATES.md) · [Reproduction](reproduce/VALUE.md)
+
+What does the new forecast add if the observation in the same report is already available? At a fixed deadline, a 21-hour solar radio prediction service beats the old daily reading by 3.334 sfu in mean absolute error in 2023–25. It loses by 0.825 sfu to a fresher reading. Both comparisons use the same verification days. Neither the wider simultaneous band nor the January–September 2026 check establishes a stable winner. [Read the study and check the evidence](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/value/paper).
 
 At 03 UTC on 10 May 2024, a model is due to predict tomorrow’s geomagnetic disturbance at the same hour. Two solar wind inputs are missing. Should a forecaster keep yesterday’s prediction, repeat the latest observation or use partial inputs?
 
