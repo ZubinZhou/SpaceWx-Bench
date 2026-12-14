@@ -1,6 +1,8 @@
 # Experiment workflows
 
-Start with the [75-table replay](../reproduce/VERIFY.md) and [complementary checks](../reproduce/STUDIES.md) to run the CPU studies in one environment.
+For the forecast update study use the [task and timing guide](../docs/UPDATES.md), [templates](../benchmark/update-tasks.json), [submission examples](../reproduce/PORTABLE.md) and [full replay](../reproduce/UPDATES.md). The [peak Kp task](outlook/README.md) is a compact example of three successive deadlines. The [Kp probability task](replication/README.md) combines issuable model and bulletin predictions for the same bin with a fixed calibration cutoff.
+
+For the earlier study start with the [75-table replay](../reproduce/VERIFY.md) and [complementary checks](../reproduce/STUDIES.md) to run the CPU studies in one environment.
 
 Each workflow describes its registered forecast origins, reference forecasts and paired score. Use the [release downloader](../reproduce/README.md) for inputs stored in fixed public archives.
 

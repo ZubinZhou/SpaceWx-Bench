@@ -1,18 +1,56 @@
 # SpaceWx-Bench
 
-**SpaceWx-Bench: Evaluating Space Weather Forecasts under Unequal Coverage**
+**SpaceWx-Bench: Evaluating Space Weather Forecast Updates**
 
-[Try a small example](#quick-start) · [Train a model](examples/fit/README.md) · [Evaluate your forecasts](reproduce/CALENDAR.md) · [Reproduce the results](reproduce/VERIFY.md) · [Public tables](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/time-transfer/outputs) · [Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/time-transfer/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/time-transfer/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip)
+[Quick start](#quick-start) · [Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/updates/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/updates/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Offline examples](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/updates/SpaceWx-Bench-Deadlines.zip) · [Predictions and results](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/updates) · [Evaluation guide](docs/UPDATES.md) · [Reproduction](reproduce/UPDATES.md)
 
-Can a model look more accurate simply by skipping difficult dates? **SpaceWx-Bench** records when a forecast is due, which inputs are available, whether a forecast was issued and whether the target was measured. It evaluates three continuous forecast datasets and two event extensions.
+At 03 UTC on 10 May 2024, a model is due to predict tomorrow’s geomagnetic disturbance at the same hour. Two solar wind inputs are missing. Should a forecaster keep yesterday’s prediction, repeat the latest observation or use partial inputs?
 
-On the original Wind test set, Surya plus scalar inputs appeared to improve RMSE by **13.6%**. On the 346 dates both methods covered, its RMSE was **4.038 nT** against **3.984 nT** for the scalar model alone. The matched interval includes zero. [Read the comparisons](docs/RESULTS.md)
+On 8,744 aligned Dst targets in 2023–25, an older forecast could replace a missed update 633 times. Reuse lowered service RMSE by 0.496 nT compared with repeating the latest value. It raised RMSE by 0.124 nT compared with letting the current model handle missing inputs. [Calendars and comparisons](docs/UPDATES.md)
+
+SpaceWx-Bench keeps every scheduled decision, the inputs and forecast versions eligible by that deadline, and the status of the target observation. It supports prediction, fallback and alert policies, with separate scores for direct forecasts and complete services. The experiments use historical records. Simulated input delays and bulletin timestamps do not prove real-time delivery.
 
 ![Three observed data streams showing an SDO/AIA 193 Å solar image, the May 2024 Kyoto Dst storm profile, and September 2025 radial solar-wind speeds from Solar Orbiter and Parker Solar Probe.](docs/assets/benchmark-observations.png)
 
 *Examples of real observations. The panels use separate historical periods. Gaps in the spacecraft traces are missing or filtered measurements.* [Figure sources and credits](docs/assets/benchmark-observations.md)
 
 ## Quick start
+
+Run from the source root with Python 3.11. The first example needs only the standard library and the files in this checkout.
+
+```sh
+python -IBS reproduce/schedules.py --check
+python -IBS reproduce/bulletins.py --task D5 --period 2026 --out .replay/flare
+```
+
+Inspect `.replay/flare/decisions.csv`. With a five-minute allowance, the last scheduled update changes the forecast probability on 39 of 273 days. The paired Brier difference is about −0.00277 with an interval crossing zero. Use a fresh output directory for every run.
+
+| Goal | Entry |
+|---|---|
+| Explore a historical forecast correction | [Rebuild a small database](reproduce/PORTABLE.md#trace-an-archived-correction) |
+| Train on dated examples | [Probability forecasts](reproduce/PORTABLE.md#try-a-chronological-prediction-problem) · [Single-lead regression](examples/fit/README.md) |
+| Add your own forecasts | [27 template descriptions](benchmark/update-tasks.json) · [Choose a scorer](reproduce/UPDATES.md#enter-a-new-forecast) |
+| Try the deadline tasks with no repository checkout | [Download ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/updates/SpaceWx-Bench-Deadlines.zip) · [Read examples](reproduce/PORTABLE.md) |
+| Check missing files or observations | [Timing examples](examples/archive-timing/README.md) · [Shared observations](examples/shared-verification/README.md) |
+| Reconstruct results | [108-table subset or 156-table replay](reproduce/UPDATES.md) · [Input terms](docs/UPDATE-SOURCES.md) |
+
+## Datasets
+
+| Study | Target | Leads or deadlines | Calendar |
+|---|---|---|---|
+| D1 | Near-Earth magnetic field magnitude from Wind | 24, 48, 72 h | 2,076 scheduled forecasts |
+| D2 | Dst, Kp and Dst threshold entry | 24, 48, 72 h, entry to window end | Registered Dst, three rolling periods and within-year forecasts for 1975–2025 plus January–September 2026 |
+| D2 + D4 | [Kp ≥ 5 probability](experiments/replication/README.md) for the same three-hour bin | 24, 48, 72 h before bin start | 43,416 dated rows under three clocks. At 72 h the short bulletin has no coverage |
+| D3 | Local radial wind speed, trained on the other mission | 24, 48, 72 h | 1,566 forecasts toward Solar Orbiter and 2,421 toward Parker Solar Probe |
+| D4 and D5 | Three-hour Kp and daily R3+ probability, verified with X1+ peaks | Four twice-daily slots across two dates | 49,284 scheduled decisions in 2023–September 2026 |
+| D4 daily maximum | Largest of eight Kp values in one UTC day | 72, 48, 24 h **before day start** | 4,107 decisions with weekly and short forecasts |
+| D5 daily extension | Probability of an X1+ peak | 72, 48, 24 h **before day end** | 15,063 decisions from 2013 through September 2026 |
+
+The [multi-horizon calendars](docs/UPDATES.md#multi-horizon-calendars) specify which records overlap. A daily maximum forecast cannot locate a three-hour peak. In the [Kp exercise](experiments/outlook/README.md) the weekly forecast makes three full days possible. An [evening forecast](experiments/seven/protocol.md) gives both a trajectory and a daily aggregate. On 2,568 matched paths, masking the trajectory and keeping a compatible aggregate determined 96 strict rankings. [Changing the version](experiments/evening/revisions.md) can invalidate such inferences.
+
+## Single-lead reference
+
+The following schedules retain the original primary leads. Their counts differ from those of the [forecast updates](docs/UPDATES.md) above and the [input-filtered release](reproduce/README.md#original-v110-release).
 
 From the repository root, print issue counts and splits using Python 3.11 and the standard library. This checks the four submission templates without downloading data.
 
@@ -40,8 +78,6 @@ In the first example B can win under either backup in isolation, but the same mi
 | Compare backup policies or possible rankings | [Compare entries](reproduce/CALENDAR.md#compare-two-fallbacks-or-several-entries) · [Which verification to recover](reproduce/CALENDAR.md#prioritize-missing-verifications) |
 
 Submit `issue_utc,target_utc,prediction` as a CSV. Omit a row to abstain. The evaluator keeps the full schedule. Do not feed test labels or future availability to a predictor.
-
-## Datasets
 
 ### Continuous core datasets
 
@@ -77,7 +113,9 @@ See [results and limitations](docs/RESULTS.md) for alternate periods, image age,
 
 ## Reproduce the results
 
-Use the [locked Python 3.11 CPU environment](reproduce/VERIFY.md) from a fresh checkout.
+For forecast updates, use the [replay instructions](reproduce/UPDATES.md) and [result inventory](benchmark/update-results.json). The full study includes 156 tables. The smaller check rebuilds 108 offline. Neural rescoring uses archived predictions. Model fitting and independent raw-input checks are separate options.
+
+For the [earlier single-lead paper](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/time-transfer/paper), use the [locked Python 3.11 CPU environment](reproduce/VERIFY.md) from a fresh checkout.
 
 ```sh
 python -B reproduce/replay_paper.py --run .replay/audit
@@ -89,10 +127,10 @@ The [original replay](reproduce/README.md#original-v110-release) uses input-filt
 
 ## Related benchmarks
 
-[SuryaBench](https://www.nature.com/articles/s41597-026-06552-5) provides six heliophysics applications including near-Earth background wind speed. D1 predicts field magnitude. D3 tests transfer of local radial speed across spacecraft. [NOAA MagNet](https://www.drivendata.org/competitions/73/noaa-magnetic-forecasting/) evaluates current- and next-hour Dst. D2 uses a 24-hour lead. Our [MagNet replay](experiments/magnet/README.md) checks unequal coverage on the official test period.
+[SuryaBench](https://www.nature.com/articles/s41597-026-06552-5) provides six heliophysics applications including near-Earth background wind speed. D1 predicts field magnitude. D3 tests transfer of local radial speed across spacecraft. [NOAA MagNet](https://www.drivendata.org/competitions/73/noaa-magnetic-forecasting/) evaluates current- and next-hour Dst. The rolling D2 study uses 24, 48 and 72 hours. Our [MagNet replay](experiments/magnet/README.md) checks unequal coverage on the official test period.
 
 Flare comparisons already use common samples and handle missed forecasts. SpaceWx-Bench also tracks dates excluded before submission, tests decisions in later periods and checks which rankings share a feasible set of missing observations. [Barnes et al.](https://doi.org/10.3847/0004-637X/829/2/89) · [Leka et al.](https://doi.org/10.3847/1538-4365/ab2e12)
 
 ## Citation and data terms
 
-Project code is MIT licensed. Record the exact source commit, calendar or original roster, and fallback used. Cite the benchmark and the providers whose observations or checkpoints you use. [License](LICENSE) · [Citation](CITATION.cff) · [Provider terms and credits](SOURCES.md)
+Project code is MIT licensed. The [additional source terms](docs/UPDATE-SOURCES.md) cover the newer observations and forecasting products. Record the exact source commit, calendar or original roster, and fallback used. Cite the benchmark and the providers whose observations or checkpoints you use. [License](LICENSE) · [Citation](CITATION.cff) · [Provider terms and credits](SOURCES.md)

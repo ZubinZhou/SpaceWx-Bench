@@ -1,0 +1,4246 @@
+{
+  "release": "updates-1",
+  "archive_cutoff_utc": "2026-12-13T15:09:54Z",
+  "core_cutoff_utc": "2026-12-12T15:28:13Z",
+  "tables": 156,
+  "rows": 172950,
+  "files": {
+    "checks/aggregation.json": {
+      "bytes": 568,
+      "sha256": "f09e4b350cb1c77eff3e1771bd3a16b6ea993a432f5ce6803c3a0a652715c1df"
+    },
+    "checks/archive-audit.json": {
+      "bytes": 166,
+      "sha256": "a1dd74cb9b76e047c8d424805755080e1967129bdbf7d222c89c22fb6821a84c"
+    },
+    "checks/archive-bounds.json": {
+      "bytes": 155,
+      "sha256": "42c9632c00ecfa291419f8d650387c69acd4a68d65f5458a5cffddfbd97fcfa8"
+    },
+    "checks/blend.json": {
+      "bytes": 340,
+      "sha256": "4e4b98935c7f8c0cdefdb5d2dcc56370132c611a34345d2a6417087fd55644e9"
+    },
+    "checks/bridge-audit.json": {
+      "bytes": 179,
+      "sha256": "84bb096fba87d492b18d919380f5c3fb8cc0d9bad96b102148653a320d93413a"
+    },
+    "checks/bulletins.json": {
+      "bytes": 146,
+      "sha256": "6dd0a592075bfba4fef60dacc478b0ccc709f2f843fc070a1f9a9a9607113e8a"
+    },
+    "checks/checkpoints.json": {
+      "bytes": 142708,
+      "sha256": "d865135ef02aac7abc679e6a373a2a1c6df1aa971d9817c53579de3907d48b65"
+    },
+    "checks/continuity.json": {
+      "bytes": 653,
+      "sha256": "2468ef521a118539ff0c109962b3cb30e426c4fc615601d4399b24b9e1d3e4aa"
+    },
+    "checks/decade-source.json": {
+      "bytes": 305,
+      "sha256": "822b41fc895fb18ad3850d1658cc4d26917c0a97bd7092344e1ea776130c5daf"
+    },
+    "checks/decade.json": {
+      "bytes": 735,
+      "sha256": "a9219a787576ac75604e390591fba5f51754e2940e955bdcc0c92d4017f48990"
+    },
+    "checks/dispatch-entry.json": {
+      "bytes": 110,
+      "sha256": "950ebf16c26714430516c14b9db3b5ba6c374814e198f602065bd1d07b428284"
+    },
+    "checks/dispatch-listings.json": {
+      "bytes": 28165,
+      "sha256": "76c0f2d2c695d387aa5b9be39f9e3592d7053b94b958dae79dec6a644e47f3ae"
+    },
+    "checks/dispatch-pairs.json": {
+      "bytes": 8751,
+      "sha256": "acddbd93cd7549455a3505b7a18032965631f5d8844dfd228839efd4860feb66"
+    },
+    "checks/dispatch-replay.json": {
+      "bytes": 980,
+      "sha256": "84c9597787aa99d3ab4aeab2120b37ca8b3234b0ea6e9eeb1fc938ccb392bbcc"
+    },
+    "checks/dispatch.json": {
+      "bytes": 653,
+      "sha256": "8d46226bba2344ab2abde4cef4ee7a0d5595308a0cb2c8cf8d9ae588df09f8c4"
+    },
+    "checks/entry-input.json": {
+      "bytes": 449,
+      "sha256": "df2dfab13f9556079206d1b944d9fb376fda0a5f3274adafb031dd8c2d0e4964"
+    },
+    "checks/entry-replay.json": {
+      "bytes": 643,
+      "sha256": "8a6bdc80710bdd6fb54d5e80d64ec82c48ec4a11fd98758dff563bdb044926cb"
+    },
+    "checks/entry-seal.json": {
+      "bytes": 99201,
+      "sha256": "3f470b6f88ae9c930745c0e363df56afae03a88547acc7014f1de2c715a79d5b"
+    },
+    "checks/entry.json": {
+      "bytes": 589,
+      "sha256": "7522d3f533347572f5e7a01f2f8dd89d4178d7e597ad0240edead7806829ca1a"
+    },
+    "checks/epochs-audit.json": {
+      "bytes": 357,
+      "sha256": "4035e077f62b62d64c34fffa4f3d290430f410c9cd1fa90666aa62c125d92ed8"
+    },
+    "checks/evening-entry.json": {
+      "bytes": 270,
+      "sha256": "d6fc24de1b6295d0b24d56f027611bc8dfaee535953e2b737b4be5a7f6ad7fc5"
+    },
+    "checks/evening-source.json": {
+      "bytes": 436,
+      "sha256": "69a02ff3b4ec6700c04c497dcc9da2a9e029876da82f5162ff3efe3bfa5686c8"
+    },
+    "checks/evening.json": {
+      "bytes": 463,
+      "sha256": "517e9208bf0e464d4dfbd78e0f176c50e0ccd3a412550c578fd26075633f5de8"
+    },
+    "checks/exceedance.json": {
+      "bytes": 306,
+      "sha256": "fb17d57c5bc831beb2ba8f19c71f5cd89e15c986b38c71fd13ae82969e38762d"
+    },
+    "checks/flare.json": {
+      "bytes": 338,
+      "sha256": "e59b425cf210a68a3524ed3f1ecca39a294319194cb961ce9469f228acb4d6dd"
+    },
+    "checks/fusion.json": {
+      "bytes": 187,
+      "sha256": "95b9a030fdaa3681f961c6766323b004ea34733d5bc9c9dfd4bdf8894c801a49"
+    },
+    "checks/increment-input.json": {
+      "bytes": 134,
+      "sha256": "85db50f79a90af2f2dc01a3306016a135994f9d90cf0308cfe7b28c6f4c82e26"
+    },
+    "checks/increment-seal.json": {
+      "bytes": 13430,
+      "sha256": "274a75523ebfa0d23648176ff6774bd5ed112abcb09a4bcffa38871efe96acec"
+    },
+    "checks/increment.json": {
+      "bytes": 179,
+      "sha256": "b865f465b499dad3fadf1fd95215e9d0c985b275cf074103a92584ace2842e8d"
+    },
+    "checks/index-check.json": {
+      "bytes": 23570,
+      "sha256": "869ce6016c2e65a2b58c429fd9503e6da7a487d42230a9b500f18ca6d5bf9ce2"
+    },
+    "checks/inputs.json": {
+      "bytes": 1744,
+      "sha256": "ffe7665315881f7b09e4eaf400e195b33bd652d10e765e7c7796f5edcee90d10"
+    },
+    "checks/inverse.json": {
+      "bytes": 433,
+      "sha256": "0983903cd06b9574a0b4aa979ca10de27791e2e53c30cce0eeb69cc1fc323ef6"
+    },
+    "checks/joint-examples.json": {
+      "bytes": 120776,
+      "sha256": "ae87efa30329f5f1543de3f0b3f76b86fc4e27a15049f8a6e110400b31055e51"
+    },
+    "checks/joint-replay.json": {
+      "bytes": 699,
+      "sha256": "f66482bb285e9f2825e1ba7ee4c741f54ebaa253bb1a595ca77b10a36abcc240"
+    },
+    "checks/joint.json": {
+      "bytes": 191,
+      "sha256": "cbc9fd815370a7b7fcef63faa8901a75d2097bcd0189a76c85861adfaa02bc09"
+    },
+    "checks/learning-submission.json": {
+      "bytes": 568,
+      "sha256": "82b4671a954e3426a2753aeccd51f8731eadecf974c125651f7a85a10bdf23dc"
+    },
+    "checks/learning.json": {
+      "bytes": 427,
+      "sha256": "6cfecc7dd46c40e151984b6d86357f4cbe3669d32dabda4d9225fe79a03ead8c"
+    },
+    "checks/lineage.json": {
+      "bytes": 36195,
+      "sha256": "854c48e3287991bc4d8b0c9c381228235cc99c5e01585b11a932dc7a6e691a8c"
+    },
+    "checks/link-proof.json": {
+      "bytes": 282,
+      "sha256": "9e41a91acd1e87c123e4921b89d551d1cf287760ec0adae7f7923967125e26e6"
+    },
+    "checks/links.json": {
+      "bytes": 9627,
+      "sha256": "7ef9e0f4866ccc6cbefd6b569f3d5c308b21dba2c979369150d9a5d840d949ed"
+    },
+    "checks/neural.json": {
+      "bytes": 284,
+      "sha256": "2ad207fdc4debb4070f2922509fbfc116809065685fb06b5a06a6d384278e15d"
+    },
+    "checks/outlook-entry.json": {
+      "bytes": 128,
+      "sha256": "a6fe1f32dcbd837888fe5f3718789f24cf111ec4cfe350b96c1ed66863218ef4"
+    },
+    "checks/outlook-source.json": {
+      "bytes": 494,
+      "sha256": "d0f1881503f6f633bf319e849719dc65e61397e161a42716d4c5bf1cd7f2820a"
+    },
+    "checks/outlook.json": {
+      "bytes": 847,
+      "sha256": "895c4185ff0e4db38308885b9e4f07dece740fd344509707579c95adfac46a3f"
+    },
+    "checks/portable.json": {
+      "bytes": 1482,
+      "sha256": "1eadc8e6aef85b2483bedd092f2505050e282f67cebeef020ecc78037dbed2d1"
+    },
+    "checks/precision-seal.json": {
+      "bytes": 1879,
+      "sha256": "03888d30f8168ab579a20fa16b28c37dda331e57253b813be3c83d82f2379e67"
+    },
+    "checks/precision.json": {
+      "bytes": 234,
+      "sha256": "fc5f2b00ef9fa5516a5f017d3ab61ed6520f048ddc8944abdfc83047db793e60"
+    },
+    "checks/prefix.json": {
+      "bytes": 291,
+      "sha256": "cb08d6005e34ff8796b4bd5d2a8651810bafa0e147992284a97b24f8417c6a3d"
+    },
+    "checks/products.json": {
+      "bytes": 243,
+      "sha256": "c363a844cc8e8629d315bc41ec57daf51e6c382f205dc14f931742c9ba62fbb3"
+    },
+    "checks/regression.json": {
+      "bytes": 630,
+      "sha256": "da903c8b1a1c852da244dae8267ec547a00a8fb0e050084cd056f7fcda3c2b21"
+    },
+    "checks/replication.json": {
+      "bytes": 649,
+      "sha256": "e62456a5fda2845b3ab307868a29acf75381bbc23e8f215434562dd6ddeb1f55"
+    },
+    "checks/revision-audit.json": {
+      "bytes": 243,
+      "sha256": "ec266dea468ad038358fc21b2971f8c041ae558b5f196abd36b9156904e47be4"
+    },
+    "checks/seven-list.json": {
+      "bytes": 44696,
+      "sha256": "e2e24ed5bfed271300055153be4c078cef5119c495c7dacfc95cb41875b6bfa5"
+    },
+    "checks/seven-source.json": {
+      "bytes": 191,
+      "sha256": "1d15968f8164ed334aae446dcf6de2a03a79b25bd3f232ea229c1ca448c172bb"
+    },
+    "checks/seven.json": {
+      "bytes": 814,
+      "sha256": "2da34eb8369cb7266900e5e7784b8efaec6e333f4fbc8ffad4eb7f823234f42d"
+    },
+    "checks/streams-inputs.json": {
+      "bytes": 4236,
+      "sha256": "71d3a4a03ded8d21ffa601211ad9b01355a68c35c126a1d44f019d6748cd8e59"
+    },
+    "checks/streams-models.json": {
+      "bytes": 151,
+      "sha256": "f0d23c2e58e60cc1301e15eeeb39049b7dbe8d0be6a75ffe841ec34985f40acf"
+    },
+    "checks/streams-participant.json": {
+      "bytes": 293,
+      "sha256": "23f5881a23e683671300f60cef57a356e1400a2b64f678d08864a1778c26f12c"
+    },
+    "checks/streams-routes.json": {
+      "bytes": 78394,
+      "sha256": "f52239455ecb365308baab8e6bdf0f9aef21876d9257fc72e0a83da57c1ec48d"
+    },
+    "checks/streams-servers.json": {
+      "bytes": 1111,
+      "sha256": "d3fde99db876b289367554799f927109856716becefe5bb196b1c8edbf256d1e"
+    },
+    "checks/streams-sources.json": {
+      "bytes": 641,
+      "sha256": "7eea27e8321bcec7984040e30e1d3312a36c7586b3510411f3ddf4e35acb35bb"
+    },
+    "checks/streams-tables.json": {
+      "bytes": 313,
+      "sha256": "e7b766f803509e393c6941252d449ab9fa9715e790b7a43b5c99aefa94cd0fa3"
+    },
+    "checks/submissions.json": {
+      "bytes": 152,
+      "sha256": "9310a3af1b5670e967c6ab90f68fdb53173e5c3dbced06179eee0a8ca624e007"
+    },
+    "checks/vintages-seal.json": {
+      "bytes": 3718,
+      "sha256": "1014bf23651f20e19f596c17d9b1213db9014a232324dcee7c8bf6a614302abc"
+    },
+    "checks/vintages-study.json": {
+      "bytes": 845,
+      "sha256": "c02f4c6f47c551fb8e8052ac5fe013d9b7516e365741696cad5c3f6525f7eda9"
+    },
+    "checks/vintages.json": {
+      "bytes": 410,
+      "sha256": "0652a2f8694e79a355f205c2d0bd2c59cee5f8c92037d3dcbdb93e2f8822e57a"
+    },
+    "checks/wait.json": {
+      "bytes": 176,
+      "sha256": "4f727393325bf060e48d1de7207b1bd52089b0a3c768a3f4c5e348d29497f7f9"
+    },
+    "checks/wire-constraints.json": {
+      "bytes": 606,
+      "sha256": "666a5a0423d048bf59e292e5d382e613df371336e5b33c894892c26eea434e87"
+    },
+    "checks/wire.json": {
+      "bytes": 197,
+      "sha256": "2be77e8ff9218b7e6b8f389990a4c3fbfe2f66e8495691994de7f81947742c21"
+    },
+    "forecasts/aggregate/blocks.csv": {
+      "bytes": 1309987,
+      "sha256": "98d2dd99215995d000e80087140bf209f39c9e019d3eaf2d7d53d0088600f04c"
+    },
+    "forecasts/aggregate/horizons.csv": {
+      "bytes": 176922,
+      "sha256": "1ca7ea9c4db2ef7ef03803850b2f645af93194c8161271f78ee3d7efbda0c363"
+    },
+    "forecasts/aggregate/policy.json": {
+      "bytes": 213,
+      "sha256": "8e617d079825b3481a45c0158b63cf4f004b7519a17478ff57fd881fb7ac6c43"
+    },
+    "forecasts/aggregate/summary.json": {
+      "bytes": 807,
+      "sha256": "c539545f8aac18ab68f7cb8bb035f3c1e761b92b0b47bbbb476129921ad51014"
+    },
+    "forecasts/aggregate/weights.csv": {
+      "bytes": 274799,
+      "sha256": "82dba96cc29a431725538d6e96a419c32e37f531c1a35e725fd74bd7f83b6410"
+    },
+    "forecasts/calibration/coefficients.csv": {
+      "bytes": 1345,
+      "sha256": "f3ce143d0871092e54bd5e80548260f9074e67ba74cf34d810c22ea54f7a3739"
+    },
+    "forecasts/calibration/forecasts.csv": {
+      "bytes": 3998472,
+      "sha256": "1a1acd42455e13807e6a5048f6d1bc442c4b07dc0c79f86f881ec9b5274928b2"
+    },
+    "forecasts/calibration/parameters.json": {
+      "bytes": 5306,
+      "sha256": "52663e5408c829198f584d04276cc73559b7423fab1f1c62da2a344ed4e8e687"
+    },
+    "forecasts/calibration/seal.json": {
+      "bytes": 294,
+      "sha256": "666f20803e3729b5f71056ea5f353cfd2fc1705f8c55a700bbd9c48f8eb6eb9d"
+    },
+    "forecasts/continuity/extension.csv.gz": {
+      "bytes": 776415,
+      "sha256": "9534ac329a28881f0391105bff6cfdfafb695941a6dd11394fab20bfa5bd9ee1"
+    },
+    "forecasts/continuity/extension.json": {
+      "bytes": 6724,
+      "sha256": "fca1e95b84b36aa2fdbc453565536150ca918852897287d8d2e836567381f545"
+    },
+    "forecasts/continuity/interval1.csv.gz": {
+      "bytes": 11585992,
+      "sha256": "18b0bbb6bb69823588c76c6b2d2add1124fe229722f539c605019c1e8c5ff1e6"
+    },
+    "forecasts/continuity/interval1.json": {
+      "bytes": 78331,
+      "sha256": "2f802bf54cdf4ed5c64f3354abeb283dff1b1fbe31ff874b1aa7f624e9789d9e"
+    },
+    "forecasts/continuity/interval2.csv.gz": {
+      "bytes": 13546604,
+      "sha256": "b3481c5b960891073b6ce0819851251932753ce75308495fde688fea8322866a"
+    },
+    "forecasts/continuity/interval2.json": {
+      "bytes": 84952,
+      "sha256": "e4975b418aedc4fb23ac85afb5e2ba6c4795341b7e06b677c10a51a9375199de"
+    },
+    "forecasts/exceedance/annual.csv": {
+      "bytes": 4397428,
+      "sha256": "bf30a1fa1a7e78f7b750179c1c2ad088c9ee19bff51f16e14b9cb3dea09fbc92"
+    },
+    "forecasts/exceedance/forecast.csv": {
+      "bytes": 6365068,
+      "sha256": "b636bc5ee489e0a7d5b4f9def01bff1bd7c48f7fb6b128596a7c17eaf76f12ab"
+    },
+    "forecasts/exceedance/seal.json": {
+      "bytes": 14957,
+      "sha256": "a045b08744dac3ba794ebbfbbcda86638abd83b06599b09c4699484b8602d2aa"
+    },
+    "forecasts/learning/models.json": {
+      "bytes": 2030997,
+      "sha256": "30fff531f90f707de49102a669e4842e310e919a2d185ed4552e25f9111eed5e"
+    },
+    "forecasts/learning/probabilities.csv": {
+      "bytes": 9297377,
+      "sha256": "d4bfc3d8ac9e49cbad616854d94062eb71883cae06810cc9d4608a039261262a"
+    },
+    "forecasts/learning/seal.json": {
+      "bytes": 381,
+      "sha256": "b7447d8df1596fdff67fd0b75bce0efba55372179ae35703244ed466564f2c15"
+    },
+    "forecasts/neural/early.npy": {
+      "bytes": 25243616,
+      "sha256": "685c83995ab023959c769efaa90367aadfe95a77fccb461a179f42b17daded80"
+    },
+    "forecasts/neural/historical.npy": {
+      "bytes": 32812256,
+      "sha256": "f0adc9b9353dd077bd061e7883c11259180f79617efe68e72dc020a70bc84635"
+    },
+    "forecasts/neural/manifest.json": {
+      "bytes": 1178057,
+      "sha256": "b821f82474778b5ed5011a6eb4be941d51471e56c0ccf9bf4d8efb668ca591bc"
+    },
+    "forecasts/neural/recent.npy": {
+      "bytes": 7569632,
+      "sha256": "4d55427074a0cebfaed13db67a3b46f814c48d6de8785f59ccf904bd69f446e9"
+    },
+    "forecasts/registered/observations.json": {
+      "bytes": 751,
+      "sha256": "f1f28b21e4668ed91ee3593f0c54046beb713ecadb67692a9bbf4e11a1ba09b3"
+    },
+    "forecasts/registered/predictions.csv": {
+      "bytes": 4339235,
+      "sha256": "425027a0315d43f1132b8dd0ae2a66453cccebc961dbc26601e9871b6feb8996"
+    },
+    "forecasts/registered/projection.json": {
+      "bytes": 818,
+      "sha256": "d4c841fc4376ac6a2ffa90290e275f1faa5b234778138cfe19dcf36c9c0525bd"
+    },
+    "forecasts/registered/seal.json": {
+      "bytes": 21711,
+      "sha256": "fd351c9fddfdfd2c6a6672d3d78c09ec274888c01a59810abef7ef5e5c231505"
+    },
+    "forecasts/replication/base.csv.gz": {
+      "bytes": 644376,
+      "sha256": "170cca25e7827dffcd4ea265d7f324c79d82899d314c338a08fee1af1e000be8"
+    },
+    "forecasts/replication/base.json": {
+      "bytes": 4485,
+      "sha256": "6671b762197079157225750ff774c796f775ddd57265049451a39c91403348d4"
+    },
+    "forecasts/replication/forecast.csv.gz": {
+      "bytes": 2951626,
+      "sha256": "c35c2fd748e2635c58a80e871758418c8bed3c1759e6098b21569b3eac14c5a0"
+    },
+    "forecasts/replication/forecast.json": {
+      "bytes": 410,
+      "sha256": "8eb46b02424cc360097d7764f6c9987f4b143d465476695bc2a96d1a5c3887ed"
+    },
+    "forecasts/rolling/early.csv.gz": {
+      "bytes": 9968705,
+      "sha256": "082858ea373713d32138bed9c5de440a062100689f928e4f17713e907a9d8551"
+    },
+    "forecasts/rolling/forecast.json": {
+      "bytes": 175556,
+      "sha256": "d048ae20b4428553f3780a25a018a69c03c6e215315e7d4e117e03654a66fb89"
+    },
+    "forecasts/rolling/historical.csv.gz": {
+      "bytes": 13572919,
+      "sha256": "cf9c5c7d5b6d5acd112f451b67170e071c24c5ae8676cc770e630a2299cad9a2"
+    },
+    "forecasts/rolling/recent.csv.gz": {
+      "bytes": 3125716,
+      "sha256": "a67f24529ced8ba6ce85af3f4a36d6e77335d7cab06b6da118c6c502acdcf0b2"
+    },
+    "forecasts/streams/forecast.csv.gz": {
+      "bytes": 8420970,
+      "sha256": "6f80227651d2f1ec0e06ab45e02420b8c03a525927727adaa1fe0b19c257183e"
+    },
+    "forecasts/streams/models.json.gz": {
+      "bytes": 497690,
+      "sha256": "6ba7c1f843087cc82707827f1fbe8812b44d101dbd9e09931489e987b5182960"
+    },
+    "forecasts/streams/seal.json": {
+      "bytes": 655,
+      "sha256": "39f57731512a3ebaf2e6807ab8eb93496765475ff47a37db62369ef1cd077cf7"
+    },
+    "forecasts/transfer/forecasts.csv": {
+      "bytes": 3289720,
+      "sha256": "6961d8fff3b910f5e593fbc32d3c319d65c94d208a586be5942d3eecbe811af9"
+    },
+    "forecasts/transfer/seal.json": {
+      "bytes": 536,
+      "sha256": "a3525b3181ca5be06a1793d94c198ca3fa6b44615e1e5efebafae8d60cd5ea35"
+    },
+    "outputs/blend/annual.csv": {
+      "bytes": 159218,
+      "sha256": "f1bc026f43209733b033b573e36018504e16fe39030748552be5feaa98a92c15",
+      "columns": [
+        "era",
+        "task",
+        "base",
+        "metric",
+        "year",
+        "candidate",
+        "n",
+        "from48",
+        "from72",
+        "full",
+        "half",
+        "sum_sq",
+        "sum_sq_half",
+        "sum_q"
+      ],
+      "rows": 1352
+    },
+    "outputs/blend/curves.csv": {
+      "bytes": 73048,
+      "sha256": "9ee7259270b979827787fdc8c922a2e32adcd5fa48e3f680924e1c8920d8cb06",
+      "columns": [
+        "era",
+        "task",
+        "base",
+        "metric",
+        "a",
+        "b",
+        "n",
+        "eligible",
+        "different",
+        "d",
+        "q_diff",
+        "q_a",
+        "q_b",
+        "left_limit",
+        "block_d_lo",
+        "block_d_hi",
+        "block_left_lo",
+        "block_left_hi",
+        "radius95",
+        "min_lower",
+        "max_upper",
+        "year_d_lo",
+        "year_d_hi",
+        "year_left_lo",
+        "year_left_hi",
+        "delete_d_lo",
+        "delete_d_hi",
+        "delete_left_lo",
+        "delete_left_hi"
+      ],
+      "rows": 195
+    },
+    "outputs/blend/donors.csv": {
+      "bytes": 28536,
+      "sha256": "96ec685ad40e0c56c0f19956d83db35b5a78b71b34314ab3a20f36c452a0ea4d",
+      "columns": [
+        "era",
+        "task",
+        "base",
+        "metric",
+        "lead",
+        "candidate",
+        "n",
+        "changed",
+        "improved",
+        "worse",
+        "positives",
+        "sum_sq",
+        "sum_sq_half",
+        "sum_q"
+      ],
+      "rows": 312
+    },
+    "outputs/blend/mixtures.csv": {
+      "bytes": 94814,
+      "sha256": "109760aec4035cd478df57bb985d9b3ef5863762c82c54492089c7fbb4af3db7",
+      "columns": [
+        "era",
+        "task",
+        "base",
+        "metric",
+        "a",
+        "b",
+        "n",
+        "eligible",
+        "different",
+        "weight",
+        "a_score",
+        "b_score",
+        "delta",
+        "sum_a",
+        "sum_b",
+        "block_lo",
+        "block_hi",
+        "year_lo",
+        "year_hi",
+        "delete_lo",
+        "delete_hi"
+      ],
+      "rows": 390
+    },
+    "outputs/calibration/comparisons.csv": {
+      "bytes": 8087,
+      "sha256": "5e79feab052adff5b10e90540fcf4e5463284e86ee1410beb86144ca0b63c790",
+      "columns": [
+        "clock",
+        "cycle",
+        "a",
+        "b",
+        "metric",
+        "delta",
+        "low",
+        "high",
+        "changed",
+        "delete_min",
+        "delete_max"
+      ],
+      "rows": 70
+    },
+    "outputs/calibration/scores.csv": {
+      "bytes": 6341,
+      "sha256": "9631511111d03dd7b06444b557e3bcf7cbd81f69308cf2adb9c31530b8b06732",
+      "columns": [
+        "clock",
+        "cycle",
+        "method",
+        "mae",
+        "rmse",
+        "n",
+        "hits",
+        "false_alarms",
+        "misses",
+        "correct_negatives",
+        "csi",
+        "equal_cost",
+        "brier",
+        "ap",
+        "avg_probability",
+        "observed"
+      ],
+      "rows": 72
+    },
+    "outputs/concealment/concealment.csv": {
+      "bytes": 595,
+      "sha256": "da0e2bb3827fdec26e917d8583416b2c89b639e3daca8dc1513eff5e63219fa2",
+      "columns": [
+        "phase",
+        "length",
+        "windows",
+        "changed",
+        "tied",
+        "reversed",
+        "joint_certified",
+        "cell_certified",
+        "narrowed",
+        "mean_width",
+        "mean_cell_width"
+      ],
+      "rows": 8
+    },
+    "outputs/concealment/windows.csv": {
+      "bytes": 463055,
+      "sha256": "473d4921a19bf046542b51bdcf5daed44ece0b2cabfbb55d70c85d9988611303",
+      "columns": [
+        "phase",
+        "length",
+        "offset",
+        "denominator",
+        "before",
+        "hidden",
+        "lower",
+        "upper",
+        "cell_lower",
+        "cell_upper",
+        "reversed",
+        "tied",
+        "joint",
+        "cell",
+        "tighter"
+      ],
+      "rows": 8588
+    },
+    "outputs/continuity/annual_leads.csv": {
+      "bytes": 172564,
+      "sha256": "f68b9b0de5127bd9b2b334a92f7c543f50ba168f41fa4ae2e01ebf9a42a5681e",
+      "columns": [
+        "period",
+        "task",
+        "lead",
+        "model",
+        "scheduled",
+        "n",
+        "rmse",
+        "mae",
+        "brier",
+        "positive",
+        "mean_probability"
+      ],
+      "rows": 2700
+    },
+    "outputs/continuity/contrasts.csv": {
+      "bytes": 1106303,
+      "sha256": "bc0e52796b7fbb97f023ce34c2dab2eb6d46502cfe79e809515a570ca695eb93",
+      "columns": [
+        "period",
+        "task",
+        "fallback",
+        "years",
+        "blocks",
+        "n",
+        "failed",
+        "use48",
+        "use72",
+        "a",
+        "b",
+        "delta",
+        "active_blocks",
+        "active_years",
+        "low",
+        "high",
+        "year_low",
+        "year_high",
+        "delete_min",
+        "delete_max"
+      ],
+      "rows": 9438
+    },
+    "outputs/continuity/services.csv": {
+      "bytes": 350653,
+      "sha256": "55aef2d9f30a49e620c1b11a49761ac13335f9527d5a9ea02fba7fe9dcc21391",
+      "columns": [
+        "period",
+        "task",
+        "fallback",
+        "years",
+        "blocks",
+        "n",
+        "failed",
+        "use48",
+        "use72",
+        "method",
+        "metric",
+        "score"
+      ],
+      "rows": 5226
+    },
+    "outputs/deadlines/alerts.csv": {
+      "bytes": 6958,
+      "sha256": "dd60661b8950547a9d7d94b044b09e8a3a5b37882ef460f6fedf69e93ae5d112",
+      "columns": [
+        "mode",
+        "lead",
+        "a",
+        "b",
+        "entry",
+        "threshold_thirds",
+        "n",
+        "hits",
+        "misses",
+        "false_alarms",
+        "correct_negatives"
+      ],
+      "rows": 144
+    },
+    "outputs/deadlines/annual.csv": {
+      "bytes": 18014,
+      "sha256": "7b4d5829a7926baf21f2fadc37453e7daa76115c20292978ada418b6ed277961",
+      "columns": [
+        "mode",
+        "lead",
+        "a",
+        "b",
+        "year",
+        "n",
+        "mae_a",
+        "mae_b",
+        "mae_delta",
+        "rmse_a",
+        "rmse_b",
+        "rmse_delta",
+        "changed",
+        "active",
+        "mae_lo",
+        "mae_hi",
+        "rmse_lo",
+        "rmse_hi"
+      ],
+      "rows": 108
+    },
+    "outputs/deadlines/coverage.csv": {
+      "bytes": 459,
+      "sha256": "42b86a35e6f07011f6ad2c3ddd4ab6e2cd4a5abf6564ed51f4f8dc5675b8dfd9",
+      "columns": [
+        "mode",
+        "lead",
+        "scheduled",
+        "not_scheduled",
+        "no_copy",
+        "with_copy",
+        "mean_lead",
+        "min_lead",
+        "max_lead",
+        "strict_missing",
+        "substitutions"
+      ],
+      "rows": 6
+    },
+    "outputs/deadlines/metrics.csv": {
+      "bytes": 6209,
+      "sha256": "dfaef7a0c57130ec9763a24396286fc08dffdaaa63d03c5b0e70f5cf46d6ca6b",
+      "columns": [
+        "mode",
+        "lead",
+        "a",
+        "b",
+        "n",
+        "mae_a",
+        "mae_b",
+        "mae_delta",
+        "rmse_a",
+        "rmse_b",
+        "rmse_delta",
+        "changed",
+        "active",
+        "mae_lo",
+        "mae_hi",
+        "rmse_lo",
+        "rmse_hi"
+      ],
+      "rows": 36
+    },
+    "outputs/decade/bounds.csv": {
+      "bytes": 61674,
+      "sha256": "739b1bd2e708ffe614f6f74ffaf940124e4f355eb67f5ac28aa851291f671ef2",
+      "columns": [
+        "period",
+        "task",
+        "clock",
+        "variant",
+        "old",
+        "new",
+        "effect",
+        "scope",
+        "n",
+        "free",
+        "affected",
+        "low",
+        "high",
+        "observed"
+      ],
+      "rows": 704
+    },
+    "outputs/decade/changes.csv": {
+      "bytes": 1197934,
+      "sha256": "a21332f210aa8f31eafa3f8e2c1afe457f5a702fc3e8515e182c36db84ca8743",
+      "columns": [
+        "period",
+        "task",
+        "clock",
+        "variant",
+        "old",
+        "new",
+        "effect",
+        "n",
+        "changed",
+        "better",
+        "worse",
+        "higher",
+        "lower",
+        "positive",
+        "a_tp",
+        "a_fp",
+        "a_tn",
+        "a_fn",
+        "b_tp",
+        "b_fp",
+        "b_tn",
+        "b_fn",
+        "numerator",
+        "divisor",
+        "a_loss",
+        "b_loss",
+        "delta",
+        "changed_delta",
+        "blocks",
+        "active_blocks",
+        "delete_min",
+        "delete_max",
+        "nonempty",
+        "low",
+        "high",
+        "switched",
+        "a_default",
+        "b_default"
+      ],
+      "rows": 5984
+    },
+    "outputs/decade/conventions.csv": {
+      "bytes": 138284,
+      "sha256": "335f5cb138ad9d277031a7dfcc44848dd663e39289454d685f2cd2a0a1a7560d",
+      "columns": [
+        "period",
+        "task",
+        "clock",
+        "variant",
+        "old",
+        "new",
+        "effect",
+        "n",
+        "affected",
+        "numerator",
+        "divisor",
+        "alternative",
+        "reference",
+        "delta",
+        "blocks",
+        "active_blocks",
+        "delete_min",
+        "delete_max",
+        "nonempty",
+        "low",
+        "high"
+      ],
+      "rows": 1408
+    },
+    "outputs/decade/coverage.csv": {
+      "bytes": 60031,
+      "sha256": "9ebac3aef83845d3fb18866b05a5e7c316dacbeee17953637d2f45fc5934f026",
+      "columns": [
+        "period",
+        "task",
+        "clock",
+        "variant",
+        "cycle",
+        "days",
+        "slots",
+        "available",
+        "on_time",
+        "inverted",
+        "fractional",
+        "fallback",
+        "from0",
+        "from1",
+        "from2",
+        "from3"
+      ],
+      "rows": 1056
+    },
+    "outputs/decade/labels.csv": {
+      "bytes": 1464,
+      "sha256": "ac1a6875a866928d2c173abca2e10c64cfbd335eecd8c850df9146605c433f73",
+      "columns": [
+        "period",
+        "days",
+        "bins",
+        "kp5",
+        "catalog",
+        "legacy",
+        "threshold_peaks",
+        "no_entries",
+        "positive",
+        "code",
+        "scale",
+        "edited",
+        "edited_known",
+        "changed_code",
+        "changed_scale",
+        "changed_edited",
+        "free",
+        "free_wide"
+      ],
+      "rows": 22
+    },
+    "outputs/dispatch/coverage.csv": {
+      "bytes": 5849,
+      "sha256": "cab3a132c02d6fe1fcd034970c2404ca190054b460651893cf486f549ca1eb1c",
+      "columns": [
+        "period",
+        "days",
+        "clock",
+        "deadline",
+        "n",
+        "au_absent",
+        "au_late",
+        "au_previous",
+        "us_unavailable",
+        "alt_eligible",
+        "paired_products",
+        "products_differ",
+        "storm",
+        "au_own_n",
+        "au_own_rmse",
+        "au_own_mae",
+        "au_common_n",
+        "au_common_rmse",
+        "au_common_mae",
+        "us_own_n",
+        "us_own_rmse",
+        "us_own_mae",
+        "us_common_n",
+        "us_common_rmse",
+        "us_common_mae"
+      ],
+      "rows": 30
+    },
+    "outputs/dispatch/delays.csv": {
+      "bytes": 9750,
+      "sha256": "579c9e9ecd194cdac4a01c21123a58fb5f836fc4d8f28d1f45b79acf1e4f0177",
+      "columns": [
+        "period",
+        "deadline",
+        "backup",
+        "minutes",
+        "horizons",
+        "n",
+        "uncertain_edges",
+        "uncertain_files",
+        "active_files",
+        "base_sum",
+        "minimum_sum",
+        "maximum_sum",
+        "base",
+        "lower",
+        "upper",
+        "relaxed_lower",
+        "relaxed_upper"
+      ],
+      "rows": 72
+    },
+    "outputs/dispatch/minutes.csv": {
+      "bytes": 136532,
+      "sha256": "d370136d9cb652ab5b073c67ca2902f5ab3f52812e075851112d67a1278f6189",
+      "columns": [
+        "period",
+        "days",
+        "minute",
+        "backup",
+        "current",
+        "n",
+        "reused",
+        "changed",
+        "better",
+        "worse",
+        "tied",
+        "net_squares",
+        "net_absolute",
+        "blocks",
+        "active",
+        "nonempty",
+        "rmse_immediate",
+        "rmse_reuse",
+        "rmse_difference",
+        "lower",
+        "upper",
+        "delete_min",
+        "delete_max",
+        "mae_immediate",
+        "mae_reuse",
+        "mae_difference",
+        "mae_low",
+        "mae_high",
+        "delete_day_min",
+        "delete_day_max",
+        "most_influential_removal",
+        "max_day_shift"
+      ],
+      "rows": 558
+    },
+    "outputs/dispatch/products.csv": {
+      "bytes": 17477,
+      "sha256": "ea3275d0f0fd2bd13adbe0c004262ed52baf530876a2ba4710dd7de47f3f28e5",
+      "columns": [
+        "period",
+        "days",
+        "clock",
+        "deadline",
+        "subset",
+        "backup",
+        "n",
+        "reused",
+        "changed",
+        "better",
+        "worse",
+        "tied",
+        "net_squares",
+        "net_absolute",
+        "blocks",
+        "active",
+        "nonempty",
+        "rmse_immediate",
+        "rmse_reuse",
+        "rmse_difference",
+        "lower",
+        "upper",
+        "delete_min",
+        "delete_max",
+        "mae_immediate",
+        "mae_reuse",
+        "mae_difference",
+        "mae_low",
+        "mae_high",
+        "delete_day_min",
+        "delete_day_max",
+        "most_influential_removal",
+        "max_day_shift"
+      ],
+      "rows": 96
+    },
+    "outputs/dispatch/services.csv": {
+      "bytes": 172820,
+      "sha256": "f936a58bb71f64dd19078bf3fd6fac3040205fb5d680f3365e39c1daa494cb90",
+      "columns": [
+        "period",
+        "days",
+        "clock",
+        "deadline",
+        "subset",
+        "backup",
+        "n",
+        "reused",
+        "changed",
+        "better",
+        "worse",
+        "tied",
+        "net_squares",
+        "net_absolute",
+        "blocks",
+        "active",
+        "nonempty",
+        "rmse_immediate",
+        "rmse_reuse",
+        "rmse_difference",
+        "lower",
+        "upper",
+        "delete_min",
+        "delete_max",
+        "mae_immediate",
+        "mae_reuse",
+        "mae_difference",
+        "mae_low",
+        "mae_high",
+        "delete_day_min",
+        "delete_day_max",
+        "most_influential_removal",
+        "max_day_shift"
+      ],
+      "rows": 750
+    },
+    "outputs/entry/contrasts.csv": {
+      "bytes": 497957,
+      "sha256": "6c4e96c6cea35fd727bddecde08ee28101c787d21697235b6ced2d285787ee4c",
+      "columns": [
+        "era",
+        "end_h",
+        "a",
+        "b",
+        "a_cooldown",
+        "b_cooldown",
+        "metric",
+        "n",
+        "a_score",
+        "b_score",
+        "delta",
+        "changed",
+        "delete_min",
+        "delete_max",
+        "blocks_27",
+        "usable_27",
+        "low_27",
+        "high_27",
+        "blocks_28",
+        "usable_28",
+        "low_28",
+        "high_28"
+      ],
+      "rows": 2565
+    },
+    "outputs/entry/leads.csv": {
+      "bytes": 29250,
+      "sha256": "de1e9845e65a15fcb9d9198ae89674d7cf08fd6b13a0eb4923a1271e8fe7c25b",
+      "columns": [
+        "era",
+        "end_h",
+        "service",
+        "cooldown_h",
+        "start_h",
+        "offset_00",
+        "offset_01",
+        "offset_02",
+        "offset_03",
+        "offset_04",
+        "offset_05",
+        "offset_06",
+        "offset_07",
+        "offset_08",
+        "offset_09",
+        "offset_10",
+        "offset_11",
+        "offset_12",
+        "offset_13",
+        "offset_14",
+        "offset_15",
+        "offset_16",
+        "offset_17",
+        "offset_18",
+        "offset_19",
+        "offset_20",
+        "offset_21",
+        "offset_22",
+        "offset_23"
+      ],
+      "rows": 378
+    },
+    "outputs/entry/services.csv": {
+      "bytes": 64518,
+      "sha256": "3b412c3b960b2ff66981bb726f802a1fbf123626c6e9695f623cddfa920cecd3",
+      "columns": [
+        "era",
+        "end_h",
+        "service",
+        "cooldown_h",
+        "windows",
+        "negative_windows",
+        "positive_windows",
+        "brier",
+        "sent",
+        "positive_messages",
+        "false_alarms",
+        "test_fpr",
+        "false_per_100_days",
+        "events",
+        "full_opportunity",
+        "full_hits",
+        "full_hits_6h",
+        "hits",
+        "misses",
+        "hits_0h",
+        "hits_6h",
+        "hits_12h",
+        "hits_24h",
+        "hits_48h",
+        "recall",
+        "recall_6h",
+        "first_min",
+        "first_median",
+        "first_max"
+      ],
+      "rows": 378
+    },
+    "outputs/entry/thresholds.csv": {
+      "bytes": 16417,
+      "sha256": "294f376236f0de49dbd478728a7d27e09b437ae92b17092d1e5809df89d5272a",
+      "columns": [
+        "era",
+        "end_h",
+        "service",
+        "cutoff_from",
+        "threshold",
+        "validation",
+        "negatives",
+        "tied_negative",
+        "validation_fp",
+        "validation_fpr"
+      ],
+      "rows": 189
+    },
+    "outputs/entry/years.csv": {
+      "bytes": 446484,
+      "sha256": "a800eb60c41ec1f955d638231d536017886bd14dddb333c6ca8b0bed58f49b00",
+      "columns": [
+        "era",
+        "end_h",
+        "service",
+        "cooldown_h",
+        "year",
+        "windows",
+        "negative_windows",
+        "positive_windows",
+        "brier",
+        "sent",
+        "positive_messages",
+        "false_alarms",
+        "test_fpr",
+        "false_per_100_days",
+        "events",
+        "full_opportunity",
+        "full_hits",
+        "full_hits_6h",
+        "hits",
+        "misses",
+        "hits_0h",
+        "hits_6h",
+        "hits_12h",
+        "hits_24h",
+        "hits_48h",
+        "recall",
+        "recall_6h",
+        "first_min",
+        "first_median",
+        "first_max"
+      ],
+      "rows": 2898
+    },
+    "outputs/evening/coverage.csv": {
+      "bytes": 123610,
+      "sha256": "e92a138e9b3738cf087fe62b492f54079208227d83be537a28beaacf820e3a81",
+      "columns": [
+        "product",
+        "choice",
+        "period",
+        "skip",
+        "slot",
+        "days",
+        "available",
+        "eligible",
+        "late",
+        "carry",
+        "fallback",
+        "positive",
+        "direct_positive",
+        "E3",
+        "M2",
+        "P2",
+        "E2",
+        "M1",
+        "P1",
+        "E1"
+      ],
+      "rows": 2016
+    },
+    "outputs/evening/cycles.csv": {
+      "bytes": 704723,
+      "sha256": "1fcd80f2592de186dd5fa833e88330814bf924111244aa7d75f39f4ece262563",
+      "columns": [
+        "product",
+        "choice",
+        "period",
+        "skip",
+        "study",
+        "slot",
+        "days",
+        "positive",
+        "n",
+        "events",
+        "changes",
+        "source_changes",
+        "improve",
+        "worsen",
+        "equal_after_change",
+        "ambiguous",
+        "affected",
+        "signed_sum",
+        "mean_a",
+        "mean_b",
+        "mean_abs_change",
+        "a_brier",
+        "b_brier",
+        "delta",
+        "scaled_delta",
+        "minimum",
+        "maximum",
+        "changed_blocks",
+        "valid_draws",
+        "low",
+        "high"
+      ],
+      "rows": 3654
+    },
+    "outputs/evening/midnight.csv": {
+      "bytes": 238296,
+      "sha256": "989e2147c7dca2cc0838a750c67fa0583f2992a46025c5de93c0ddd63a9d672d",
+      "columns": [
+        "product",
+        "choice",
+        "period",
+        "skip",
+        "study",
+        "slot",
+        "days",
+        "positive",
+        "n",
+        "events",
+        "changes",
+        "source_changes",
+        "improve",
+        "worsen",
+        "equal_after_change",
+        "ambiguous",
+        "affected",
+        "signed_sum",
+        "mean_a",
+        "mean_b",
+        "mean_abs_change",
+        "a_brier",
+        "b_brier",
+        "delta",
+        "scaled_delta",
+        "minimum",
+        "maximum",
+        "changed_blocks",
+        "valid_draws",
+        "low",
+        "high"
+      ],
+      "rows": 1134
+    },
+    "outputs/exceedance/annual.csv": {
+      "bytes": 6563,
+      "sha256": "642b0e3659b52882ab1a81ebe4f6a061e9eed33383907489daf92c7c09ddb6f6",
+      "columns": [
+        "lead",
+        "issue_year",
+        "method",
+        "scheduled",
+        "n",
+        "brier",
+        "positive",
+        "base_rate",
+        "mean_probability",
+        "log_loss",
+        "average_precision"
+      ],
+      "rows": 60
+    },
+    "outputs/exceedance/calibration.csv": {
+      "bytes": 88164,
+      "sha256": "0bbdc37c84f7ab7f691f8e6ee757dba039c4ee5333e84988e4f6aa2342c3ed4c",
+      "columns": [
+        "clock",
+        "lead",
+        "scope",
+        "method",
+        "low",
+        "high",
+        "n",
+        "mean",
+        "frequency"
+      ],
+      "rows": 1782
+    },
+    "outputs/exceedance/costs.csv": {
+      "bytes": 46421,
+      "sha256": "f7e9abeef4a272e4d8c6620a8ede9f9942507c5f8dd4f7ddce5de26b54eb38c5",
+      "columns": [
+        "clock",
+        "lead",
+        "scope",
+        "method",
+        "miss_cost",
+        "n",
+        "hits",
+        "misses",
+        "false_alarms",
+        "correct_negatives",
+        "cost_per_bin"
+      ],
+      "rows": 792
+    },
+    "outputs/exceedance/coverage.csv": {
+      "bytes": 502,
+      "sha256": "0fec6fa503b4a40a8c896a036cbfb5578f1b00731b6919a6b1bc5413b712732d",
+      "columns": [
+        "clock",
+        "lead",
+        "training",
+        "fit_common",
+        "fit_positive",
+        "n",
+        "not_scheduled",
+        "unavailable",
+        "matched",
+        "positive",
+        "matched_positive"
+      ],
+      "rows": 9
+    },
+    "outputs/exceedance/gaps.csv": {
+      "bytes": 23151,
+      "sha256": "e4907ad272f7934d89cae2bee13f1685e3c02b8d518f603add10a346af835042",
+      "columns": [
+        "clock",
+        "lead",
+        "scope",
+        "a",
+        "b",
+        "n",
+        "changed",
+        "active_blocks",
+        "delta",
+        "low",
+        "high",
+        "delete_min",
+        "delete_max"
+      ],
+      "rows": 198
+    },
+    "outputs/exceedance/scores.csv": {
+      "bytes": 19706,
+      "sha256": "ce6e20b8274909fd545732c2412112bc742eb0d02a0bc55a3858e71e1f906a54",
+      "columns": [
+        "clock",
+        "lead",
+        "scope",
+        "method",
+        "n",
+        "brier",
+        "positive",
+        "base_rate",
+        "mean_probability",
+        "log_loss",
+        "average_precision"
+      ],
+      "rows": 198
+    },
+    "outputs/flare/alerts.csv": {
+      "bytes": 31747,
+      "sha256": "3e8e67c88d3e485244f893b3399bd0fee9b38f4b44876d10e87541c6ee269425",
+      "columns": [
+        "period",
+        "clock",
+        "backup",
+        "cycle",
+        "threshold",
+        "n",
+        "hits",
+        "misses",
+        "false_alarms",
+        "correct_negatives"
+      ],
+      "rows": 768
+    },
+    "outputs/flare/bounds.csv": {
+      "bytes": 12802,
+      "sha256": "4b652e3a235301c99d685385da52bc57ca25ab09946333f05a72aac28cc33e7e",
+      "columns": [
+        "period",
+        "clock",
+        "backup",
+        "new",
+        "old",
+        "n",
+        "ambiguous",
+        "active",
+        "minimum",
+        "maximum"
+      ],
+      "rows": 192
+    },
+    "outputs/flare/calibration.csv": {
+      "bytes": 77622,
+      "sha256": "4f8070a8b876e13f5aa09c828a895ec8e0ef2179840d8d26107676de56866732",
+      "columns": [
+        "period",
+        "clock",
+        "backup",
+        "cycle",
+        "low",
+        "high",
+        "n",
+        "probability",
+        "frequency"
+      ],
+      "rows": 1728
+    },
+    "outputs/flare/changes.csv": {
+      "bytes": 43240,
+      "sha256": "9ba85326bb9b44228e94ac6fa0d03d9e1d15dca1f97060eddcea74907a56e944",
+      "columns": [
+        "period",
+        "clock",
+        "backup",
+        "new",
+        "old",
+        "n",
+        "changed",
+        "higher",
+        "lower",
+        "positive",
+        "improved",
+        "worsened",
+        "older",
+        "newer",
+        "delta",
+        "changed_delta",
+        "step_squared",
+        "twice_alignment",
+        "active_blocks",
+        "nonempty",
+        "low",
+        "high",
+        "delete_min",
+        "delete_max",
+        "source_changes"
+      ],
+      "rows": 192
+    },
+    "outputs/flare/coverage.csv": {
+      "bytes": 1456,
+      "sha256": "8adf1fb6a4e6467f0aa75003332104be43852216dfd703f823a3c98c332634fe",
+      "columns": [
+        "period",
+        "clock",
+        "cycle",
+        "days",
+        "direct",
+        "back",
+        "default"
+      ],
+      "rows": 48
+    },
+    "outputs/flare/joint.csv": {
+      "bytes": 1506,
+      "sha256": "71407550c6936df5b6446afdca5d6a3b55e9aaa7568c23b8951aac8533ab2bf9",
+      "columns": [
+        "period",
+        "new",
+        "old",
+        "kp_delta_sign",
+        "brier_delta_sign",
+        "days",
+        "positive"
+      ],
+      "rows": 72
+    },
+    "outputs/flare/overlap.csv": {
+      "bytes": 258,
+      "sha256": "50839bb76363f22130dce53040beb8a05354eb29dc44ccb29883581f7900aec7",
+      "columns": [
+        "period",
+        "cycle",
+        "days",
+        "ncei",
+        "iem",
+        "both",
+        "different"
+      ],
+      "rows": 8
+    },
+    "outputs/flare/scores.csv": {
+      "bytes": 20194,
+      "sha256": "b144c9ff358505b6b742f3de3e14dfeb5edd08690cdcf86e438c01fc799ab0ca",
+      "columns": [
+        "period",
+        "clock",
+        "cycle",
+        "backup",
+        "n",
+        "positive",
+        "mean",
+        "rate",
+        "brier",
+        "log_loss",
+        "average_precision"
+      ],
+      "rows": 198
+    },
+    "outputs/flare/verification.csv": {
+      "bytes": 130044,
+      "sha256": "fd37718e7a0feda8bc6f5b1be4551776cb16f56f09966f5a43bbe0d909a914c0",
+      "columns": [
+        "period",
+        "clock",
+        "backup",
+        "new",
+        "old",
+        "label",
+        "n",
+        "changed",
+        "higher",
+        "lower",
+        "positive",
+        "improved",
+        "worsened",
+        "older",
+        "newer",
+        "delta",
+        "changed_delta",
+        "step_squared",
+        "twice_alignment",
+        "active_blocks",
+        "nonempty",
+        "low",
+        "high",
+        "delete_min",
+        "delete_max"
+      ],
+      "rows": 576
+    },
+    "outputs/from-jan3/comparisons.csv": {
+      "bytes": 8023,
+      "sha256": "9eb7ed59cd21c1c94abf22cf592e4502d705132dbf64047774d1578027a9d274",
+      "columns": [
+        "clock",
+        "cycle",
+        "a",
+        "b",
+        "metric",
+        "delta",
+        "low",
+        "high",
+        "changed",
+        "delete_min",
+        "delete_max"
+      ],
+      "rows": 70
+    },
+    "outputs/from-jan3/scores.csv": {
+      "bytes": 6272,
+      "sha256": "3bd7aadf916b0a91efab8643035279d7d1af1a1c58b80fd1bc9852147ba731b3",
+      "columns": [
+        "clock",
+        "cycle",
+        "method",
+        "mae",
+        "rmse",
+        "n",
+        "hits",
+        "false_alarms",
+        "misses",
+        "correct_negatives",
+        "csi",
+        "equal_cost",
+        "brier",
+        "ap",
+        "avg_probability",
+        "observed"
+      ],
+      "rows": 72
+    },
+    "outputs/increment/effects.csv": {
+      "bytes": 76381,
+      "sha256": "7009183070c103954448c8c37fb9e2936a10d04dd851d34367b725eda5c33465",
+      "columns": [
+        "task",
+        "period",
+        "clock",
+        "old",
+        "new",
+        "effect",
+        "left",
+        "right",
+        "n",
+        "simultaneous",
+        "switched",
+        "changed",
+        "better",
+        "neutral",
+        "worse",
+        "hits_delta",
+        "false_delta",
+        "left_loss",
+        "right_loss",
+        "delta",
+        "active_blocks",
+        "low",
+        "high",
+        "delete_min",
+        "delete_max"
+      ],
+      "rows": 480
+    },
+    "outputs/influence/deletions.csv": {
+      "bytes": 1500486,
+      "sha256": "7d1ae03dda495a76409a5d21c1d73daf1bda108b37cdbbc7cb37c15adbaf49c0",
+      "columns": [
+        "phase",
+        "mode",
+        "support",
+        "group",
+        "first",
+        "last",
+        "bins_dropped",
+        "remaining",
+        "mae_change",
+        "net_thirds",
+        "false_change",
+        "miss_change",
+        "reversed"
+      ],
+      "rows": 16808
+    },
+    "outputs/influence/influence.csv": {
+      "bytes": 4332,
+      "sha256": "9ac12144a4618ce354933b449d98413ee721c78acc3a219d7b498f58247780d1",
+      "columns": [
+        "phase",
+        "mode",
+        "support",
+        "group",
+        "cuts",
+        "reversals",
+        "ties",
+        "mae_low",
+        "low_first",
+        "mae_high",
+        "high_first",
+        "min_false",
+        "max_false",
+        "min_miss",
+        "max_miss"
+      ],
+      "rows": 40
+    },
+    "outputs/influence/periods.csv": {
+      "bytes": 1159,
+      "sha256": "8eeb44ca42a1f231bc44c999235a05fc70616b4f9417fcd05d5a93b97b039a93",
+      "columns": [
+        "phase",
+        "mode",
+        "support",
+        "cycle",
+        "scored_bins",
+        "positive_bins",
+        "misses",
+        "false_alarms",
+        "positive_days",
+        "quiet_days",
+        "day_misses",
+        "day_false_alarms",
+        "runs",
+        "detected_runs"
+      ],
+      "rows": 16
+    },
+    "outputs/influence/runs.csv": {
+      "bytes": 41505,
+      "sha256": "b610a755ce7d800e6f3c64428a14b26c6dfef3da18aaa6e84e4a1ee5700ef639",
+      "columns": [
+        "phase",
+        "mode",
+        "support",
+        "cycle",
+        "first",
+        "last",
+        "days",
+        "hit"
+      ],
+      "rows": 752
+    },
+    "outputs/inverse/panels.csv": {
+      "bytes": 12442,
+      "sha256": "4f3e617b241dd612a30c88a8d465c8734ce24a0025a840c1e41faa680b7cc460",
+      "columns": [
+        "period",
+        "lag",
+        "study",
+        "n",
+        "files",
+        "min_paths",
+        "median_paths",
+        "max_paths",
+        "unique",
+        "alarm_yes",
+        "alarm_no",
+        "fixed_alarms",
+        "unconstrained_lo",
+        "unconstrained_hi",
+        "box_lo",
+        "box_hi",
+        "lo",
+        "hi",
+        "box_ordered",
+        "better",
+        "worse",
+        "ordered_targets",
+        "ordered_files",
+        "beyond_1",
+        "beyond_3",
+        "beyond_8",
+        "coherent",
+        "loss_inside",
+        "alarms_inside",
+        "false_order",
+        "delta",
+        "false_tie",
+        "false_reversed"
+      ],
+      "rows": 60
+    },
+    "outputs/inverse/paths.csv": {
+      "bytes": 980582,
+      "sha256": "1c20d031e9bcbb41940b62b27b8652974f513decb97c2e0717e789219321f368",
+      "columns": [
+        "period",
+        "issue",
+        "target",
+        "lag",
+        "study",
+        "daily",
+        "proxy_by_2230",
+        "evening_by_2230",
+        "base_slot",
+        "base",
+        "observed",
+        "alarm_count",
+        "coherent",
+        "loss_inside",
+        "alarms_inside",
+        "false_order",
+        "paths",
+        "levels",
+        "alarm_lo",
+        "alarm_hi",
+        "low_alarm_path",
+        "high_alarm_path",
+        "unconstrained_hi",
+        "box_lo",
+        "box_hi",
+        "lo",
+        "hi",
+        "low_path",
+        "high_path"
+      ],
+      "rows": 5892
+    },
+    "outputs/inverse/service.csv": {
+      "bytes": 53424,
+      "sha256": "6b79106b2a13f176551ab70c1e3a580b7f59bf068fc0e513318aef17695915a2",
+      "columns": [
+        "period",
+        "lag",
+        "days",
+        "files",
+        "gaps",
+        "original",
+        "allow_nonarrival",
+        "unrestricted_files",
+        "lower",
+        "upper",
+        "lower_sum",
+        "upper_sum",
+        "scale"
+      ],
+      "rows": 584
+    },
+    "outputs/kp-2026/availability.csv": {
+      "bytes": 5079,
+      "sha256": "a0e5d547ba31e11e1ef63c6082b41687793066c6be588b3338b0488392c5047e",
+      "columns": [
+        "model",
+        "new",
+        "old",
+        "radius",
+        "missing_files",
+        "budget",
+        "baseline",
+        "lower",
+        "upper",
+        "min_strict_reversal"
+      ],
+      "rows": 72
+    },
+    "outputs/kp-2026/constant.csv": {
+      "bytes": 3082,
+      "sha256": "9a706b6d1f8e617fb3261534a5347f6d65b7561cff4d4f182452736028798abc",
+      "columns": [
+        "cycle",
+        "comparison",
+        "thirds",
+        "n",
+        "changed",
+        "improved",
+        "worsened",
+        "mae_a",
+        "mae_b",
+        "delta",
+        "rmse_a",
+        "rmse_b",
+        "blocks",
+        "active_blocks",
+        "delete_min",
+        "delete_max",
+        "low",
+        "high",
+        "hits",
+        "false_alarms",
+        "misses",
+        "constant_misses"
+      ],
+      "rows": 16
+    },
+    "outputs/kp-2026/coverage.csv": {
+      "bytes": 1910,
+      "sha256": "5710e0273ba20660a34cebc869e16013614115d9d4613076359b546a10bed08a",
+      "columns": [
+        "mode",
+        "cycle",
+        "hours_to_day",
+        "slots",
+        "issued",
+        "complete_days",
+        "from_older",
+        "constant",
+        "direct_mae",
+        "direct_rmse",
+        "service_mae",
+        "service_rmse"
+      ],
+      "rows": 20
+    },
+    "outputs/kp-2026/revisions.csv": {
+      "bytes": 4488,
+      "sha256": "bd7b3f7b2fde0e6c149cce9e02087ab3fd557e5753bdc000fc3c1b0153942a30",
+      "columns": [
+        "mode",
+        "comparison",
+        "new",
+        "old",
+        "subset",
+        "n",
+        "step_sq",
+        "twice_cross",
+        "delta_mse"
+      ],
+      "rows": 63
+    },
+    "outputs/kp-2026/sensitivity.csv": {
+      "bytes": 248,
+      "sha256": "82eccd34ca05944be62c0859d456d9057b128c6a7b3be99fd3964fd2543f35ec",
+      "columns": [
+        "new",
+        "old",
+        "slots",
+        "unknown_a",
+        "unknown_b",
+        "loose_lower",
+        "loose_upper"
+      ],
+      "rows": 4
+    },
+    "outputs/kp-2026/thresholds.csv": {
+      "bytes": 5561,
+      "sha256": "cd5845ca2ef4fb1f560f8941f7133d6de0d3940a2e53c715f5586443f835957c",
+      "columns": [
+        "mode",
+        "comparison",
+        "new",
+        "old",
+        "unit",
+        "thirds",
+        "a_n",
+        "a_hits",
+        "a_false_alarms",
+        "a_misses",
+        "a_correct_negatives",
+        "a_csi",
+        "a_equal_cost",
+        "b_n",
+        "b_hits",
+        "b_false_alarms",
+        "b_misses",
+        "b_correct_negatives",
+        "b_csi",
+        "b_equal_cost",
+        "delta_fp",
+        "delta_fn",
+        "cost_low",
+        "cost_high",
+        "break_even_miss_per_false"
+      ],
+      "rows": 32
+    },
+    "outputs/kp-2026/updates.csv": {
+      "bytes": 14157,
+      "sha256": "beab4b057a01acfa42f6b22ecb332021403774d9f175047a39fba67814cd13f3",
+      "columns": [
+        "mode",
+        "comparison",
+        "new",
+        "old",
+        "subset",
+        "unit",
+        "n",
+        "changed",
+        "improved",
+        "worsened",
+        "mae_a",
+        "mae_b",
+        "delta",
+        "rmse_a",
+        "rmse_b",
+        "blocks",
+        "active_blocks",
+        "delete_min",
+        "delete_max",
+        "low",
+        "high"
+      ],
+      "rows": 80
+    },
+    "outputs/kp/availability.csv": {
+      "bytes": 947390,
+      "sha256": "af74ed922903f0e5daf3f85a65e10a5501a3f7c904ce08b1f7dd3fda1ce75634",
+      "columns": [
+        "model",
+        "new",
+        "old",
+        "radius",
+        "missing_files",
+        "budget",
+        "baseline",
+        "lower",
+        "upper",
+        "min_strict_reversal"
+      ],
+      "rows": 13464
+    },
+    "outputs/kp/constant.csv": {
+      "bytes": 3157,
+      "sha256": "d3720664d5999c4b81ec2138c033e56e95b184f9d4c55aa5f6d2d3158b09403f",
+      "columns": [
+        "cycle",
+        "comparison",
+        "thirds",
+        "n",
+        "changed",
+        "improved",
+        "worsened",
+        "mae_a",
+        "mae_b",
+        "delta",
+        "rmse_a",
+        "rmse_b",
+        "blocks",
+        "active_blocks",
+        "delete_min",
+        "delete_max",
+        "low",
+        "high",
+        "hits",
+        "false_alarms",
+        "misses",
+        "constant_misses"
+      ],
+      "rows": 16
+    },
+    "outputs/kp/coverage.csv": {
+      "bytes": 2041,
+      "sha256": "8480010f56801804055c26ed3906626ededd4cd2fad0df92ca0b59037749041b",
+      "columns": [
+        "mode",
+        "cycle",
+        "hours_to_day",
+        "slots",
+        "issued",
+        "complete_days",
+        "from_older",
+        "constant",
+        "direct_mae",
+        "direct_rmse",
+        "service_mae",
+        "service_rmse"
+      ],
+      "rows": 20
+    },
+    "outputs/kp/revisions.csv": {
+      "bytes": 5865,
+      "sha256": "00c3674d7b4fb1748143158f1818d30139fc2758dbea3ef9e5f5b4bc507a3c12",
+      "columns": [
+        "mode",
+        "comparison",
+        "new",
+        "old",
+        "subset",
+        "n",
+        "step_sq",
+        "twice_cross",
+        "delta_mse"
+      ],
+      "rows": 80
+    },
+    "outputs/kp/sensitivity.csv": {
+      "bytes": 248,
+      "sha256": "d3fdb6d6a15dcedc586222ec131815eb69684b90cafcf50d99bfe587f00145bd",
+      "columns": [
+        "new",
+        "old",
+        "slots",
+        "unknown_a",
+        "unknown_b",
+        "loose_lower",
+        "loose_upper"
+      ],
+      "rows": 4
+    },
+    "outputs/kp/thresholds.csv": {
+      "bytes": 5780,
+      "sha256": "627d24161c67ff2090025cd0ded1ec3168a64ba273a5e4481945c90b16fafac5",
+      "columns": [
+        "mode",
+        "comparison",
+        "new",
+        "old",
+        "unit",
+        "thirds",
+        "a_n",
+        "a_hits",
+        "a_false_alarms",
+        "a_misses",
+        "a_correct_negatives",
+        "a_csi",
+        "a_equal_cost",
+        "b_n",
+        "b_hits",
+        "b_false_alarms",
+        "b_misses",
+        "b_correct_negatives",
+        "b_csi",
+        "b_equal_cost",
+        "delta_fp",
+        "delta_fn",
+        "cost_low",
+        "cost_high",
+        "break_even_miss_per_false"
+      ],
+      "rows": 32
+    },
+    "outputs/kp/updates.csv": {
+      "bytes": 17665,
+      "sha256": "60fed107021befd5b182abb4c489f80bd731f2f3160229eb539102cb23848344",
+      "columns": [
+        "mode",
+        "comparison",
+        "new",
+        "old",
+        "subset",
+        "unit",
+        "n",
+        "changed",
+        "improved",
+        "worsened",
+        "mae_a",
+        "mae_b",
+        "delta",
+        "rmse_a",
+        "rmse_b",
+        "blocks",
+        "active_blocks",
+        "delete_min",
+        "delete_max",
+        "low",
+        "high"
+      ],
+      "rows": 96
+    },
+    "outputs/learning/alerts.csv": {
+      "bytes": 89775,
+      "sha256": "1b32836346400447b2ade57dc3d90a5ba40fe7fcebf4cc34d67fa503271b53b4",
+      "columns": [
+        "task",
+        "period",
+        "clock",
+        "labels",
+        "cycle",
+        "method",
+        "threshold",
+        "tp",
+        "fp",
+        "fn",
+        "tn"
+      ],
+      "rows": 1792
+    },
+    "outputs/learning/changes.csv": {
+      "bytes": 86354,
+      "sha256": "20d6cece548666bfc6b251b4af1f9bbf55f7720c969444bb5e19f6306eb402e4",
+      "columns": [
+        "task",
+        "period",
+        "clock",
+        "labels",
+        "later",
+        "earlier",
+        "method",
+        "total",
+        "scored",
+        "lost",
+        "positives",
+        "multiple",
+        "revised",
+        "changed",
+        "changed_revised",
+        "blocks",
+        "active_blocks",
+        "nonempty_draws",
+        "brier_difference",
+        "lower",
+        "upper",
+        "delete_min",
+        "delete_max",
+        "sum_revised",
+        "sum_other"
+      ],
+      "rows": 448
+    },
+    "outputs/learning/comparisons.csv": {
+      "bytes": 105662,
+      "sha256": "6804d867ff2b7bd812d39a4b118dc46821868fc38972650385d808ad0c623bb1",
+      "columns": [
+        "task",
+        "period",
+        "clock",
+        "labels",
+        "cycle",
+        "first",
+        "second",
+        "total",
+        "scored",
+        "lost",
+        "positives",
+        "multiple",
+        "revised",
+        "changed",
+        "changed_revised",
+        "blocks",
+        "active_blocks",
+        "nonempty_draws",
+        "brier_difference",
+        "lower",
+        "upper",
+        "delete_min",
+        "delete_max",
+        "sum_revised",
+        "sum_other"
+      ],
+      "rows": 512
+    },
+    "outputs/learning/coverage.csv": {
+      "bytes": 1187,
+      "sha256": "28fb1179640f8aacbea22df6668c95cb4fa9f670291d41b80b8d4d9b499e7738",
+      "columns": [
+        "task",
+        "period",
+        "clock",
+        "cycle",
+        "scheduled",
+        "available",
+        "multiple",
+        "revised"
+      ],
+      "rows": 32
+    },
+    "outputs/learning/reliability.csv": {
+      "bytes": 295519,
+      "sha256": "a1860b203926147ff6dcb3631c68fb87f80207b5ab84e64018fda451ce15838b",
+      "columns": [
+        "task",
+        "period",
+        "clock",
+        "labels",
+        "cycle",
+        "method",
+        "lower",
+        "upper",
+        "cases",
+        "positive",
+        "predicted",
+        "mean",
+        "observed"
+      ],
+      "rows": 4032
+    },
+    "outputs/learning/scores.csv": {
+      "bytes": 60044,
+      "sha256": "45c9e6c8a0e595daa443fa7b19e69857433ba829595b1ad3126e4313eace4e80",
+      "columns": [
+        "task",
+        "period",
+        "clock",
+        "labels",
+        "cycle",
+        "method",
+        "total",
+        "scored",
+        "lost",
+        "positives",
+        "rate",
+        "mean",
+        "brier",
+        "log_loss",
+        "average_precision"
+      ],
+      "rows": 448
+    },
+    "outputs/neural/annual.csv": {
+      "bytes": 455575,
+      "sha256": "c213b5f0b15e634729a0d6ac47dd41a8eea9684a48db922dc3b5f00e4dc5db13",
+      "columns": [
+        "era",
+        "task",
+        "lead",
+        "year",
+        "subset",
+        "method",
+        "n",
+        "rmse",
+        "mae",
+        "brier",
+        "positive",
+        "base_rate",
+        "mean_probability",
+        "log_loss",
+        "average_precision"
+      ],
+      "rows": 4914
+    },
+    "outputs/neural/contrasts.csv": {
+      "bytes": 132051,
+      "sha256": "eb8f1806cbcaae7066edcbed3608ab18a86220aa709b619712ab92b997b3376d",
+      "columns": [
+        "era",
+        "task",
+        "lead",
+        "subset",
+        "metric",
+        "positive",
+        "a",
+        "b",
+        "n",
+        "a_score",
+        "b_score",
+        "delta",
+        "changed",
+        "block_lo",
+        "block_hi",
+        "deletion_lo",
+        "deletion_hi",
+        "year_lo",
+        "year_hi"
+      ],
+      "rows": 648
+    },
+    "outputs/neural/horizons.csv": {
+      "bytes": 81451,
+      "sha256": "f88d97aaca16a9e588cba3623be627470e7040ec26bab9c262c54013fe8fbed7",
+      "columns": [
+        "era",
+        "task",
+        "lead",
+        "method",
+        "seed",
+        "n",
+        "rmse",
+        "mae",
+        "brier",
+        "positive",
+        "base_rate",
+        "mean_probability",
+        "log_loss",
+        "average_precision"
+      ],
+      "rows": 972
+    },
+    "outputs/neural/seeds.csv": {
+      "bytes": 61724,
+      "sha256": "fa37b9ec3c874ed9286bc16ab4d1c7b71f039b95785300928c4eb9e328c1421e",
+      "columns": [
+        "era",
+        "task",
+        "lead",
+        "subset",
+        "metric",
+        "positive",
+        "seed",
+        "method",
+        "n",
+        "rmse",
+        "mae",
+        "brier",
+        "base_rate",
+        "mean_probability",
+        "log_loss",
+        "average_precision"
+      ],
+      "rows": 648
+    },
+    "outputs/outlook/actions.csv": {
+      "bytes": 13325,
+      "sha256": "be71e9cf5561f1a646b76671008ef7ae5993775408a1670ed62dcb48b1b9d524",
+      "columns": [
+        "period",
+        "version",
+        "truth",
+        "rule",
+        "n",
+        "actions",
+        "misses",
+        "late_twice",
+        "hit72",
+        "hit48",
+        "hit24",
+        "false72",
+        "false48",
+        "false24",
+        "correct_negatives",
+        "shape",
+        "vertices",
+        "area_exact",
+        "equivalent",
+        "cost_per_day"
+      ],
+      "rows": 99
+    },
+    "outputs/outlook/daily.csv": {
+      "bytes": 34052,
+      "sha256": "45c63f42840b3abdd6e9e3d2dfc2497bb65f150d1520d9c7aa9dd99db1df6dcb",
+      "columns": [
+        "period",
+        "version",
+        "truth",
+        "lead_h",
+        "policy",
+        "support",
+        "n",
+        "direct",
+        "error_thirds",
+        "mae",
+        "hits",
+        "false_alarms",
+        "misses",
+        "correct_negatives",
+        "weekly",
+        "evening",
+        "twice",
+        "constant",
+        "backup",
+        "age_n",
+        "age_s_sum",
+        "age_s_max"
+      ],
+      "rows": 324
+    },
+    "outputs/outlook/decisions.csv": {
+      "bytes": 533571,
+      "sha256": "8c686a92ffccafc5bf3419a2610dfef29237145a3dd4670276a3f76be4fb727e",
+      "columns": [
+        "target",
+        "lead_h",
+        "deadline",
+        "latest_file",
+        "latest_thirds",
+        "latest_age_s",
+        "first_file",
+        "first_thirds",
+        "first_age_s",
+        "short_file",
+        "short_thirds",
+        "short_age_s",
+        "short_channel",
+        "weekly_print_changes",
+        "weekly_print_too_soon",
+        "short_print_changes",
+        "short_print_too_soon"
+      ],
+      "rows": 4107
+    },
+    "outputs/outlook/deltas.csv": {
+      "bytes": 45121,
+      "sha256": "0b207bc2114e7e8b0bdaf7da9bff0a69adca32267c0d24294e5dd145ae21cb2a",
+      "columns": [
+        "period",
+        "version",
+        "truth",
+        "lead_h",
+        "reference",
+        "support",
+        "source_only",
+        "source_changes",
+        "values",
+        "alarms",
+        "hit_delta",
+        "false_delta",
+        "n",
+        "raw_delta",
+        "divisor",
+        "delta",
+        "blocks",
+        "active_blocks",
+        "valid_draws",
+        "low",
+        "high",
+        "block_min",
+        "block_max",
+        "block_ties",
+        "block_opposite",
+        "year_min",
+        "year_max",
+        "year_ties",
+        "year_opposite"
+      ],
+      "rows": 306
+    },
+    "outputs/outlook/early.csv": {
+      "bytes": 474,
+      "sha256": "a343be451c44a57fa6e2a3b3d6d271b99b13f5ab28764ce1536751a42ae4450f",
+      "columns": [
+        "period",
+        "version",
+        "truth",
+        "n",
+        "unchanged",
+        "from0_event",
+        "from0_quiet",
+        "from48_event",
+        "from48_quiet",
+        "from24_event",
+        "from24_quiet"
+      ],
+      "rows": 9
+    },
+    "outputs/outlook/losses.csv": {
+      "bytes": 168187,
+      "sha256": "c0dbaa2f4c554dbc5d3a254a17340a8e9c8b814abf434300fe5e5a2971fc3163",
+      "columns": [
+        "period",
+        "version",
+        "truth",
+        "c",
+        "d",
+        "rule",
+        "reference",
+        "cost_per_day",
+        "n",
+        "raw_delta",
+        "divisor",
+        "delta",
+        "blocks",
+        "active_blocks",
+        "valid_draws",
+        "low",
+        "high",
+        "block_min",
+        "block_max",
+        "block_ties",
+        "block_opposite",
+        "year_min",
+        "year_max",
+        "year_ties",
+        "year_opposite"
+      ],
+      "rows": 1053
+    },
+    "outputs/outlook/patterns.csv": {
+      "bytes": 2823,
+      "sha256": "89f4eab2ad45344e9ca98947f9437c910952ff24c317fdf6159c1792daf5ead5",
+      "columns": [
+        "period",
+        "version",
+        "truth",
+        "positives",
+        "n",
+        "events",
+        "same72_48",
+        "same48_24",
+        "same72_24",
+        "changed_distinct",
+        "changed_edition"
+      ],
+      "rows": 72
+    },
+    "outputs/outlook/timing.csv": {
+      "bytes": 1528,
+      "sha256": "fe149c96b61c880f602fee73d561031457af47707910146007e88412ce040042",
+      "columns": [
+        "period",
+        "lead_h",
+        "source",
+        "days",
+        "direct",
+        "oldest_s",
+        "youngest_s",
+        "age_s_sum",
+        "changed_at_print",
+        "too_soon_at_print",
+        "copy_diff",
+        "value_diff"
+      ],
+      "rows": 27
+    },
+    "outputs/precision/bounds.csv": {
+      "bytes": 14552,
+      "sha256": "6fec245c9f47a096bef8c4af402664a1747584234b6a799d3666b871a51e0fb0",
+      "columns": [
+        "archive",
+        "task",
+        "period",
+        "old",
+        "new",
+        "mode",
+        "n",
+        "denominator",
+        "files",
+        "active",
+        "cells",
+        "early_sum",
+        "late_sum",
+        "lower_sum",
+        "upper_sum",
+        "cells_lower_sum",
+        "cells_upper_sum",
+        "early",
+        "late",
+        "lower",
+        "upper",
+        "min_negative",
+        "min_positive"
+      ],
+      "rows": 96
+    },
+    "outputs/precision/files.csv": {
+      "bytes": 431347,
+      "sha256": "73ba6809a587867f5c6dc2cef534b2a4c296c54d6ce9e37e2c58458a02029f25",
+      "columns": [
+        "archive",
+        "task",
+        "period",
+        "slot",
+        "total_01",
+        "scheduled_01",
+        "total_02",
+        "scheduled_02",
+        "total_03",
+        "scheduled_03",
+        "total_12",
+        "scheduled_12",
+        "total_13",
+        "scheduled_13",
+        "total_23",
+        "scheduled_23"
+      ],
+      "rows": 7318
+    },
+    "outputs/precision/grouping.csv": {
+      "bytes": 5333,
+      "sha256": "3c9408e5a748faa33665002df0807f699eef1dd6781725e99cec8f7aa323efb9",
+      "columns": [
+        "archive",
+        "task",
+        "period",
+        "old",
+        "new",
+        "mode",
+        "denominator",
+        "groups",
+        "day_lower_sum",
+        "day_upper_sum",
+        "cell_sign",
+        "day_sign",
+        "file_sign"
+      ],
+      "rows": 96
+    },
+    "outputs/precision/seconds.csv": {
+      "bytes": 201975,
+      "sha256": "4a17462584f5eca1209abdd3871793c376594e74e03117c867b2375e786af579",
+      "columns": [
+        "archive",
+        "task",
+        "period",
+        "old",
+        "new",
+        "mode",
+        "second",
+        "delayed",
+        "recovered_sum",
+        "budget_lower_sum",
+        "budget_upper_sum",
+        "denominator",
+        "recovered"
+      ],
+      "rows": 2880
+    },
+    "outputs/precision/transitions.csv": {
+      "bytes": 102363,
+      "sha256": "bbe19fe5126541853fac9829393423f67143e683a46de7197e534f8ba5fdb6c3",
+      "columns": [
+        "task",
+        "period",
+        "old",
+        "new",
+        "mode",
+        "second",
+        "arrivals",
+        "active",
+        "sum_delta",
+        "minimum_file",
+        "maximum_file",
+        "strict_reversal"
+      ],
+      "rows": 2832
+    },
+    "outputs/products/agreement.csv": {
+      "bytes": 565,
+      "sha256": "87fb7496b4c90ffb7a312afe19d423282840a0b92f983f46b8c872dc6e6f48b1",
+      "columns": [
+        "phase",
+        "year",
+        "n",
+        "days",
+        "equal",
+        "higher",
+        "lower",
+        "mae",
+        "bias",
+        "gfz_positive",
+        "dgd_positive",
+        "only_gfz",
+        "only_dgd",
+        "days_differ"
+      ],
+      "rows": 6
+    },
+    "outputs/products/envelopes.csv": {
+      "bytes": 371068,
+      "sha256": "d753bedbddfb0e06a9286cbcb3e26cf6d24e02c9d66b40061425c27d4ee7ebd6",
+      "columns": [
+        "phase",
+        "new",
+        "old",
+        "n",
+        "baseline",
+        "missing_files",
+        "days_to_reverse",
+        "bins_to_reverse",
+        "budget",
+        "gfz_lower",
+        "gfz_upper",
+        "gfz_files_to_reverse",
+        "dgd_lower",
+        "dgd_upper",
+        "dgd_files_to_reverse",
+        "daily_lower",
+        "daily_upper",
+        "daily_files_to_reverse",
+        "bin_lower",
+        "bin_upper",
+        "bin_files_to_reverse"
+      ],
+      "rows": 2256
+    },
+    "outputs/products/estimates.csv": {
+      "bytes": 39245,
+      "sha256": "6fd5fbcdf9e70ade8a59a7a05771eb9bbd17748d7be878dcb87dc2da4df61010",
+      "columns": [
+        "phase",
+        "clock",
+        "cohort",
+        "new",
+        "old",
+        "n",
+        "changed",
+        "gfz_delta",
+        "gfz_net_loss_blocks",
+        "gfz_nonzero",
+        "gfz_delete_min",
+        "gfz_delete_max",
+        "gfz_low",
+        "gfz_high",
+        "gfz_positive",
+        "gfz_improved",
+        "gfz_worsened",
+        "gfz_new_mae",
+        "gfz_new_hits",
+        "gfz_new_false_alarms",
+        "gfz_new_misses",
+        "gfz_old_mae",
+        "gfz_old_hits",
+        "gfz_old_false_alarms",
+        "gfz_old_misses",
+        "dgd_delta",
+        "dgd_net_loss_blocks",
+        "dgd_nonzero",
+        "dgd_delete_min",
+        "dgd_delete_max",
+        "dgd_low",
+        "dgd_high",
+        "dgd_positive",
+        "dgd_improved",
+        "dgd_worsened",
+        "dgd_new_mae",
+        "dgd_new_hits",
+        "dgd_new_false_alarms",
+        "dgd_new_misses",
+        "dgd_old_mae",
+        "dgd_old_hits",
+        "dgd_old_false_alarms",
+        "dgd_old_misses",
+        "shift_delta",
+        "shift_net_loss_blocks",
+        "shift_nonzero",
+        "shift_delete_min",
+        "shift_delete_max",
+        "shift_low",
+        "shift_high",
+        "discordant_outcome",
+        "discordant_event"
+      ],
+      "rows": 96
+    },
+    "outputs/products/joint.csv": {
+      "bytes": 20226,
+      "sha256": "096180af4e835c638e1e44ec812bc2df632156f8d84e240a596e81af25d83ab9",
+      "columns": [
+        "phase",
+        "gfz_thirds",
+        "dgd_thirds",
+        "n"
+      ],
+      "rows": 1568
+    },
+    "outputs/products/scenarios.csv": {
+      "bytes": 7654,
+      "sha256": "503b308fe59fa454b1d67348c926a149b4f6a0b95f41807f6056fab8f7ddbcc6",
+      "columns": [
+        "radius",
+        "lag0",
+        "lag1",
+        "files",
+        "file0",
+        "file1",
+        "gfz",
+        "dgd",
+        "panel",
+        "once",
+        "contiguous",
+        "daily",
+        "bin",
+        "quarter",
+        "month",
+        "block",
+        "min_days"
+      ],
+      "rows": 75
+    },
+    "outputs/products/stress.csv": {
+      "bytes": 609,
+      "sha256": "f2793744062645b8d759eaaab4b8f0e72f55f5804ca11ab9aca9e2b6c187efe7",
+      "columns": [
+        "radius",
+        "budget",
+        "configurations",
+        "n",
+        "denominator",
+        "gfz",
+        "dgd",
+        "panel",
+        "once",
+        "contiguous",
+        "daily",
+        "bin",
+        "quarter",
+        "month",
+        "block",
+        "min_days"
+      ],
+      "rows": 9
+    },
+    "outputs/registered/bounds.csv": {
+      "bytes": 4968,
+      "sha256": "cb82980fa404592f1d511dc734e4335927f0e48dfdff5176486746a57e3e72dd",
+      "columns": [
+        "task",
+        "scope",
+        "a",
+        "b",
+        "unknown_rows",
+        "unknown_hours",
+        "nonzero_rows",
+        "active_hours",
+        "lower",
+        "upper",
+        "separate_lower",
+        "separate_upper"
+      ],
+      "rows": 50
+    },
+    "outputs/registered/coverage.csv": {
+      "bytes": 409,
+      "sha256": "3f2570158821802029846a73a28886a6b89da1429bd71f82a9680d8c50e27be6",
+      "columns": [
+        "task",
+        "scope",
+        "n",
+        "observed",
+        "absent",
+        "from48",
+        "from72",
+        "verified48",
+        "verified72",
+        "unresolved",
+        "cross_year"
+      ],
+      "rows": 8
+    },
+    "outputs/registered/horizons.csv": {
+      "bytes": 39005,
+      "sha256": "fa6e7d2f1baa23af20e1c9b942c2ff1a2c3761b11045056ae098fda71d0ec410",
+      "columns": [
+        "task",
+        "lead",
+        "subset",
+        "method",
+        "scheduled",
+        "observed",
+        "issued",
+        "n",
+        "changed",
+        "blocks",
+        "active_blocks",
+        "rmse_a",
+        "rmse_b",
+        "delta",
+        "mae_a",
+        "mae_b",
+        "mae_delta",
+        "delete_min",
+        "delete_max",
+        "low",
+        "high",
+        "mae_low",
+        "mae_high"
+      ],
+      "rows": 192
+    },
+    "outputs/registered/services.csv": {
+      "bytes": 43294,
+      "sha256": "d74331c4576e8674cedb4ace76155dccb179f8d7cb3e32f08111230fe57e921b",
+      "columns": [
+        "task",
+        "scope",
+        "a",
+        "b",
+        "subset",
+        "n",
+        "changed",
+        "blocks",
+        "active_blocks",
+        "rmse_a",
+        "rmse_b",
+        "delta",
+        "mae_a",
+        "mae_b",
+        "mae_delta",
+        "delete_min",
+        "delete_max",
+        "low",
+        "high",
+        "mae_low",
+        "mae_high",
+        "adjusted_low",
+        "adjusted_high"
+      ],
+      "rows": 196
+    },
+    "outputs/replication/costs.csv": {
+      "bytes": 208145,
+      "sha256": "c185607dc4cdce09a7d5a18d6752a1cfa505d36e017e409b5eb0c8f959ba0d03",
+      "columns": [
+        "lead",
+        "clock",
+        "skip_days",
+        "scope",
+        "fit",
+        "method",
+        "miss_cost",
+        "n",
+        "hits",
+        "false_alarms",
+        "misses",
+        "correct_negatives",
+        "cost_per_bin"
+      ],
+      "rows": 3168
+    },
+    "outputs/replication/coverage.csv": {
+      "bytes": 802,
+      "sha256": "8ee1b733da25432514ee0bc6a75a1e77c2f137ffd1f7b92f3701bc2ae6d4b997",
+      "columns": [
+        "lead",
+        "clock",
+        "skip_days",
+        "n",
+        "positive",
+        "structural",
+        "missing",
+        "matched",
+        "matched_positive",
+        "fit_common",
+        "fit_positive"
+      ],
+      "rows": 18
+    },
+    "outputs/replication/gaps.csv": {
+      "bytes": 105533,
+      "sha256": "286859945ad0c5d03be09a574ac7fefa96df117d7134fae3c1d4d4a10dece46e",
+      "columns": [
+        "lead",
+        "clock",
+        "skip_days",
+        "scope",
+        "fit",
+        "a",
+        "b",
+        "n",
+        "changed",
+        "blocks",
+        "active_blocks",
+        "draws",
+        "delta",
+        "low",
+        "high",
+        "delete_min",
+        "delete_max"
+      ],
+      "rows": 792
+    },
+    "outputs/replication/reliability.csv": {
+      "bytes": 403099,
+      "sha256": "afb3d3fc9dc04d6e7b4cef4b5244648ba43a8cdc44d70c7ec875c321c52b2232",
+      "columns": [
+        "lead",
+        "clock",
+        "skip_days",
+        "scope",
+        "fit",
+        "method",
+        "lo",
+        "hi",
+        "n",
+        "mean",
+        "rate"
+      ],
+      "rows": 7128
+    },
+    "outputs/replication/retraining.csv": {
+      "bytes": 48603,
+      "sha256": "ea8b6baf59ab5927fbbae4b16454b15b07d15b914b052b5f1c216975bfffc6ee",
+      "columns": [
+        "lead",
+        "clock",
+        "skip_days",
+        "scope",
+        "method",
+        "n",
+        "changed",
+        "blocks",
+        "active_blocks",
+        "draws",
+        "delta",
+        "low",
+        "high",
+        "delete_min",
+        "delete_max"
+      ],
+      "rows": 432
+    },
+    "outputs/replication/scores.csv": {
+      "bytes": 84252,
+      "sha256": "e0e802f710a4a41f8bef7bf93a4976c3e4f3123b87c94bfed1d88fa5b8fc3a51",
+      "columns": [
+        "lead",
+        "clock",
+        "skip_days",
+        "scope",
+        "fit",
+        "method",
+        "n",
+        "brier",
+        "positive",
+        "base_rate",
+        "mean_probability",
+        "log_loss",
+        "average_precision"
+      ],
+      "rows": 792
+    },
+    "outputs/rolling/annual.csv": {
+      "bytes": 84928,
+      "sha256": "17ae5463ab384062b67056ada9dea95298b85edffdece4c608b8a72b1a25a068",
+      "columns": [
+        "era",
+        "task",
+        "year",
+        "method",
+        "n",
+        "rmse",
+        "mae",
+        "brier",
+        "positive",
+        "base_rate",
+        "mean_probability",
+        "log_loss",
+        "average_precision"
+      ],
+      "rows": 1014
+    },
+    "outputs/rolling/calibration.csv": {
+      "bytes": 26648,
+      "sha256": "dae567f6539ae369b5fd08cebe948842f45b4fb60f556b1bd19e36dcfd33c0cf",
+      "columns": [
+        "era",
+        "task",
+        "lead",
+        "method",
+        "scheduled",
+        "unique_entries",
+        "lo",
+        "hi",
+        "n",
+        "mean",
+        "frequency"
+      ],
+      "rows": 405
+    },
+    "outputs/rolling/contrasts.csv": {
+      "bytes": 16129,
+      "sha256": "f094f8758fafc104e9f66799aac557b801b426226a5ebd318c50af57c831f008",
+      "columns": [
+        "era",
+        "task",
+        "a",
+        "b",
+        "metric",
+        "a_score",
+        "b_score",
+        "delta",
+        "changed",
+        "block_lo",
+        "block_hi",
+        "year_lo",
+        "year_hi",
+        "delete_lo",
+        "delete_hi"
+      ],
+      "rows": 84
+    },
+    "outputs/rolling/coverage.csv": {
+      "bytes": 440,
+      "sha256": "8b2f02153535134a244d010cd031b759b89c6b792424e697a26846001da92744",
+      "columns": [
+        "era",
+        "task",
+        "aligned",
+        "absent",
+        "from48",
+        "from72",
+        "unresolved",
+        "changed_positive",
+        "positives"
+      ],
+      "rows": 9
+    },
+    "outputs/rolling/horizons.csv": {
+      "bytes": 11882,
+      "sha256": "0eb635852d9ce21b458ab78eedd0f6520197564f967efbb755cdd4f4738c0a66",
+      "columns": [
+        "era",
+        "task",
+        "lead",
+        "method",
+        "scheduled",
+        "unique_entries",
+        "n",
+        "rmse",
+        "mae",
+        "brier",
+        "positive",
+        "base_rate",
+        "mean_probability",
+        "log_loss",
+        "average_precision"
+      ],
+      "rows": 135
+    },
+    "outputs/seven/ap.csv": {
+      "bytes": 108811,
+      "sha256": "751018ef84038990b736458f0bf27105093832023186cefcf26103c5d8addd01",
+      "columns": [
+        "period",
+        "clock",
+        "evening",
+        "task",
+        "cycle",
+        "effect",
+        "n",
+        "changed",
+        "better",
+        "worse",
+        "higher",
+        "lower",
+        "switched",
+        "a_default",
+        "b_default",
+        "numerator",
+        "divisor",
+        "a_loss",
+        "b_loss",
+        "delta",
+        "changed_delta",
+        "blocks",
+        "active_blocks",
+        "delete_min",
+        "delete_max",
+        "nonempty",
+        "low",
+        "high"
+      ],
+      "rows": 504
+    },
+    "outputs/seven/changes.csv": {
+      "bytes": 275855,
+      "sha256": "8fe66e614087680e3868bff2d0495721caf2b02c337f39c13266ad2fe2e85c09",
+      "columns": [
+        "period",
+        "clock",
+        "evening",
+        "task",
+        "cycle",
+        "effect",
+        "n",
+        "changed",
+        "better",
+        "worse",
+        "higher",
+        "lower",
+        "switched",
+        "a_default",
+        "b_default",
+        "positive",
+        "a_tp",
+        "a_fp",
+        "a_tn",
+        "a_fn",
+        "b_tp",
+        "b_fp",
+        "b_tn",
+        "b_fn",
+        "numerator",
+        "divisor",
+        "a_loss",
+        "b_loss",
+        "delta",
+        "changed_delta",
+        "blocks",
+        "active_blocks",
+        "delete_min",
+        "delete_max",
+        "nonempty",
+        "low",
+        "high"
+      ],
+      "rows": 1368
+    },
+    "outputs/seven/comparisons.csv": {
+      "bytes": 37400,
+      "sha256": "62f5e9497b0a5b591cebdeedc8640b78d0d78516e3aa26d517c3f7a32709255b",
+      "columns": [
+        "period",
+        "clock",
+        "lead",
+        "a",
+        "b",
+        "n",
+        "changed",
+        "positive",
+        "a_tp",
+        "a_fp",
+        "a_tn",
+        "a_fn",
+        "b_tp",
+        "b_fp",
+        "b_tn",
+        "b_fn",
+        "a_loss",
+        "b_loss",
+        "delta",
+        "blocks",
+        "active_blocks",
+        "delete_min",
+        "delete_max",
+        "nonempty",
+        "low",
+        "high"
+      ],
+      "rows": 264
+    },
+    "outputs/seven/coverage.csv": {
+      "bytes": 23128,
+      "sha256": "d6d664b9e0c7700a13cd654253ffbc84e9c03c8ffd3b39efd47d91f72805fb7f",
+      "columns": [
+        "period",
+        "clock",
+        "evening",
+        "task",
+        "cycle",
+        "days",
+        "available",
+        "on_time",
+        "fallback",
+        "from0",
+        "from1",
+        "from2",
+        "from3",
+        "from4",
+        "from5",
+        "from6",
+        "min_hours",
+        "max_hours",
+        "mean_hours"
+      ],
+      "rows": 252
+    },
+    "outputs/seven/exact.csv": {
+      "bytes": 6016,
+      "sha256": "36455126afcdde6f17da7baf284d10dcbc6ae0a273ff130a5d44cf7d5814abf1",
+      "columns": [
+        "period",
+        "clock",
+        "lead",
+        "source",
+        "n",
+        "too_early",
+        "missing",
+        "covered",
+        "from0",
+        "from1",
+        "from2",
+        "from3",
+        "from4",
+        "from5",
+        "from6",
+        "added",
+        "switched",
+        "changed",
+        "mean_hours",
+        "min_hours",
+        "max_hours"
+      ],
+      "rows": 72
+    },
+    "outputs/seven/same_file.csv": {
+      "bytes": 19215,
+      "sha256": "f178b56d7929be45287957b1d065ecc8d4691eae01856b351eb7b324561ac3b4",
+      "columns": [
+        "period",
+        "clock",
+        "evening",
+        "task",
+        "cycle",
+        "within_half",
+        "identical",
+        "within_coarse",
+        "abs_mismatch",
+        "max_mismatch",
+        "bias",
+        "coarsened_mismatch",
+        "coarse_a_loss",
+        "coarse_delta",
+        "coarse_low",
+        "coarse_high",
+        "coarse_better",
+        "coarse_worse",
+        "n",
+        "changed",
+        "better",
+        "worse",
+        "higher",
+        "lower",
+        "numerator",
+        "divisor",
+        "a_loss",
+        "b_loss",
+        "delta",
+        "changed_delta",
+        "blocks",
+        "active_blocks",
+        "delete_min",
+        "delete_max",
+        "nonempty",
+        "low",
+        "high"
+      ],
+      "rows": 63
+    },
+    "outputs/shared/budgets.csv": {
+      "bytes": 10781,
+      "sha256": "348017fe6677a16f14dd793254aef3dec06f5937eda7ea54a6c0d9649628de9d",
+      "columns": [
+        "period",
+        "product",
+        "domain",
+        "new",
+        "old",
+        "budget",
+        "kp_n",
+        "flare_n",
+        "kp_min",
+        "kp_max",
+        "flare_min",
+        "flare_max"
+      ],
+      "rows": 192
+    },
+    "outputs/shared/joint.csv": {
+      "bytes": 4985,
+      "sha256": "3d66f26318ece8a71e3b672a827b5533587d8db200d84dd88e2b68689e9d8dbc",
+      "columns": [
+        "period",
+        "product",
+        "domain",
+        "new",
+        "old",
+        "maximum",
+        "kp_sign",
+        "flare_sign",
+        "kp_only",
+        "flare_only",
+        "independent",
+        "shared_set",
+        "shared_time"
+      ],
+      "rows": 128
+    },
+    "outputs/shared/recovery.csv": {
+      "bytes": 3702,
+      "sha256": "84204abc6571d47913d1c7f994df2818ae6e3bfa926ed0a8d4e67bf0622cce43",
+      "columns": [
+        "period",
+        "product",
+        "domain",
+        "new",
+        "old",
+        "n",
+        "absent",
+        "restored",
+        "kp_sum",
+        "flare_sum",
+        "kp_files",
+        "flare_files",
+        "intersect",
+        "common_files",
+        "kp_pairs",
+        "flare_pairs",
+        "joint_pairs",
+        "kp_zero_endpoints",
+        "flare_zero_endpoints",
+        "kp_min",
+        "kp_max",
+        "flare_min",
+        "flare_max",
+        "real_kp_flips",
+        "real_flare_flips",
+        "real_joint_flips",
+        "outside_kp",
+        "outside_flare",
+        "outside_either",
+        "restored_kp_sum",
+        "restored_flare_sum"
+      ],
+      "rows": 32
+    },
+    "outputs/streams/contrasts.csv": {
+      "bytes": 24396,
+      "sha256": "cfd280b0c44ad4d1f81754ebecf21002c98515557a3c0b1423a74343ec2a96af",
+      "columns": [
+        "segment",
+        "lead",
+        "labels",
+        "backup",
+        "feed_a",
+        "feed_b",
+        "change_a",
+        "change_b",
+        "only_a",
+        "only_b",
+        "both",
+        "gap",
+        "low",
+        "high",
+        "active",
+        "replicates",
+        "min_delete",
+        "max_delete"
+      ],
+      "rows": 162
+    },
+    "outputs/streams/deletions.csv": {
+      "bytes": 569973,
+      "sha256": "e09fe867489951b38e61d43aebac88506f74c94c373c338a5197d2318d69df57",
+      "columns": [
+        "segment",
+        "lead",
+        "labels",
+        "backup",
+        "feed_a",
+        "feed_b",
+        "block",
+        "start",
+        "end",
+        "clock_check",
+        "removed",
+        "change_a",
+        "change_b",
+        "gap"
+      ],
+      "rows": 5022
+    },
+    "outputs/streams/eligibility.csv": {
+      "bytes": 2528,
+      "sha256": "0fc8403300936ce3da0a33aa0ed6feae2a5702646e8e54cc72f06fc68d486604",
+      "columns": [
+        "segment",
+        "lead",
+        "feed",
+        "hours",
+        "usable",
+        "issues",
+        "complete",
+        "measured",
+        "joint",
+        "fitted",
+        "both_M45_O"
+      ],
+      "rows": 48
+    },
+    "outputs/streams/final.csv": {
+      "bytes": 3746,
+      "sha256": "719c1bf6c7a23ee68564b8731fb78078f9a8edbe0b3f78f23567b781e6bd17ce",
+      "columns": [
+        "scope",
+        "part",
+        "product",
+        "scheduled",
+        "compared",
+        "equal",
+        "different",
+        "absolute_sum",
+        "signed_sum",
+        "max_abs"
+      ],
+      "rows": 80
+    },
+    "outputs/streams/gaps.csv": {
+      "bytes": 1698,
+      "sha256": "15e88e812a140aeb7f1ca39b3031bd6498256dd0da41b71b4a3d3736f3b6c5b9",
+      "columns": [
+        "segment",
+        "feed",
+        "grid",
+        "hours",
+        "missing",
+        "affect",
+        "runs",
+        "singleton",
+        "longest",
+        "decisions",
+        "lost",
+        "separate",
+        "overlap",
+        "complete"
+      ],
+      "rows": 24
+    },
+    "outputs/streams/labels.csv": {
+      "bytes": 433,
+      "sha256": "4e9a817a2d6d1b059c6985be46082af8a9531e032e4f7bbf404b27633767a92d",
+      "columns": [
+        "segment",
+        "lead",
+        "n",
+        "magnet",
+        "omni",
+        "paired",
+        "different",
+        "max_abs",
+        "mean_abs"
+      ],
+      "rows": 9
+    },
+    "outputs/streams/leads.csv": {
+      "bytes": 15483,
+      "sha256": "6d9ec3438eeab560c0e6af3c3599f84c72fb32934ca42f30a84d99e75f40eba4",
+      "columns": [
+        "segment",
+        "lead",
+        "labels",
+        "feed",
+        "n",
+        "measured",
+        "strict",
+        "joint",
+        "strict_rmse",
+        "native",
+        "inclusive",
+        "mean"
+      ],
+      "rows": 162
+    },
+    "outputs/streams/offsets.csv": {
+      "bytes": 12622,
+      "sha256": "e88cc8dc0e7acfe7182942513115281b467a8c662cfb0a5077004bc480775947",
+      "columns": [
+        "segment",
+        "feed",
+        "phase",
+        "delay_h",
+        "group",
+        "decisions",
+        "rtsw",
+        "omni",
+        "both",
+        "either",
+        "jaccard"
+      ],
+      "rows": 216
+    },
+    "outputs/streams/overlap.csv": {
+      "bytes": 8649,
+      "sha256": "8ca9320971215762035d8fe58459a8cd652452bf2d672752a6d29106760cee4b",
+      "columns": [
+        "segment",
+        "feed_a",
+        "feed_b",
+        "lead",
+        "set",
+        "n",
+        "a",
+        "b",
+        "both",
+        "only_a",
+        "only_b",
+        "neither",
+        "either",
+        "jaccard",
+        "different_older"
+      ],
+      "rows": 117
+    },
+    "outputs/streams/paths.csv": {
+      "bytes": 49363,
+      "sha256": "699acc4e5507ef5b4a8a61c404eef0462f19194e69de15bc08bd3bea1567150f",
+      "columns": [
+        "segment",
+        "lead",
+        "labels",
+        "backup",
+        "path",
+        "step",
+        "before",
+        "after",
+        "term",
+        "gap",
+        "low",
+        "high",
+        "active",
+        "replicates",
+        "min_delete",
+        "max_delete"
+      ],
+      "rows": 432
+    },
+    "outputs/streams/services.csv": {
+      "bytes": 74804,
+      "sha256": "1bb70f738acccc822c139c10b76e6c3b2147722fb37559c2065cdf544296babe",
+      "columns": [
+        "segment",
+        "lead",
+        "labels",
+        "feed",
+        "backup",
+        "n",
+        "measured",
+        "strict",
+        "older",
+        "used_48",
+        "used_72",
+        "backup_both",
+        "older_measured",
+        "changed",
+        "direct_fallback",
+        "reuse",
+        "gap",
+        "low",
+        "high",
+        "active",
+        "replicates",
+        "min_delete",
+        "max_delete"
+      ],
+      "rows": 486
+    },
+    "outputs/transfer/blend.csv": {
+      "bytes": 19120,
+      "sha256": "93090f13dab0a79978f33885922a1f415fc14863cae47a492ef3f29a568982dd",
+      "columns": [
+        "split",
+        "clock",
+        "a",
+        "b",
+        "w",
+        "thirds",
+        "n",
+        "changed",
+        "improved",
+        "worsened",
+        "mae_a",
+        "mae_b",
+        "delta",
+        "rmse_a",
+        "rmse_b",
+        "blocks",
+        "active_blocks",
+        "hits",
+        "misses",
+        "false_alarms",
+        "delete_min",
+        "delete_max",
+        "low",
+        "high"
+      ],
+      "rows": 96
+    },
+    "outputs/transfer/comparisons.csv": {
+      "bytes": 8012,
+      "sha256": "16789bc262ee86dccb6de1a4324e3c6aab0501f57a1548c30876ebd237a44f6a",
+      "columns": [
+        "clock",
+        "cycle",
+        "a",
+        "b",
+        "metric",
+        "delta",
+        "low",
+        "high",
+        "changed",
+        "delete_min",
+        "delete_max"
+      ],
+      "rows": 70
+    },
+    "outputs/transfer/scores.csv": {
+      "bytes": 6277,
+      "sha256": "d5a6941fc81bf1f544e94dc04cd758cdc639f80600075f4ea61173032e336e80",
+      "columns": [
+        "clock",
+        "cycle",
+        "method",
+        "mae",
+        "rmse",
+        "n",
+        "hits",
+        "false_alarms",
+        "misses",
+        "correct_negatives",
+        "csi",
+        "equal_cost",
+        "brier",
+        "ap",
+        "avg_probability",
+        "observed"
+      ],
+      "rows": 72
+    },
+    "outputs/vintages/availability.csv": {
+      "bytes": 511,
+      "sha256": "226a75758488fde3d7d642ca3d07f9eb2f23e789da1433dadef9d43585917636",
+      "columns": [
+        "minutes",
+        "status",
+        "files",
+        "own",
+        "any_decision",
+        "used_ncei",
+        "used_first",
+        "used_latest",
+        "used_dual"
+      ],
+      "rows": 12
+    },
+    "outputs/vintages/contrasts.csv": {
+      "bytes": 68169,
+      "sha256": "31026ff529345570848c74e546aad3cd6e4631a9b788a735973d660649ce0c07",
+      "columns": [
+        "task",
+        "period",
+        "minutes",
+        "cycle",
+        "a",
+        "b",
+        "support",
+        "n",
+        "events",
+        "changed_object",
+        "changed_archive",
+        "changed_cycle",
+        "changed_value",
+        "changed_gain_direct",
+        "changed_lose_direct",
+        "changed_from_backup",
+        "changed_to_backup",
+        "changed_from_older_to_direct",
+        "changed_same_cycle_value",
+        "a_score",
+        "a_hits",
+        "a_false_alarms",
+        "b_score",
+        "b_hits",
+        "b_false_alarms",
+        "hits_delta",
+        "false_alarms_delta",
+        "delta",
+        "active_blocks",
+        "net_loss_blocks",
+        "nonempty",
+        "low",
+        "high",
+        "delete_min",
+        "delete_max",
+        "uncertain_active",
+        "minimum",
+        "maximum"
+      ],
+      "rows": 384
+    },
+    "outputs/vintages/policies.csv": {
+      "bytes": 27534,
+      "sha256": "aa8e7cebaf5d55c0be59170650f4993274bbb5c5dde067a745292c5a2153b0dc",
+      "columns": [
+        "task",
+        "period",
+        "minutes",
+        "cycle",
+        "policy",
+        "scheduled",
+        "direct",
+        "older",
+        "backup",
+        "ncei",
+        "iem",
+        "later_iem",
+        "direct_n",
+        "direct_positive",
+        "direct_score",
+        "direct_hits",
+        "direct_false_alarms",
+        "complete_n",
+        "complete_positive",
+        "complete_score",
+        "complete_hits",
+        "complete_false_alarms"
+      ],
+      "rows": 256
+    },
+    "outputs/vintages/ranges.csv": {
+      "bytes": 93992,
+      "sha256": "402adaef3f0e6afd3d934e54538c4742d05ebd5c7ff294d61afacf0e61d5a3d7",
+      "columns": [
+        "task",
+        "period",
+        "minutes",
+        "cycle",
+        "a",
+        "b",
+        "omit",
+        "scheduled",
+        "extra",
+        "switched_slot",
+        "switched_copy",
+        "other",
+        "absent",
+        "issued_late",
+        "archive_late",
+        "events",
+        "hits",
+        "false_alarms",
+        "incoming_loss",
+        "extra_contribution",
+        "switched_slot_contribution",
+        "switched_copy_contribution",
+        "other_contribution",
+        "min_gap",
+        "max_gap",
+        "worse_left",
+        "worse_right",
+        "include_left",
+        "include_right",
+        "default",
+        "alt_low",
+        "alt_high"
+      ],
+      "rows": 480
+    },
+    "outputs/wait/complete.csv": {
+      "bytes": 63535,
+      "sha256": "5c266245476945a483b2256b38ab52d7dc929f312cfa176509f3d82a510eeac7",
+      "columns": [
+        "phase",
+        "subset",
+        "minutes",
+        "n",
+        "new",
+        "old",
+        "paired",
+        "changed",
+        "delta",
+        "net_loss_blocks",
+        "low",
+        "high"
+      ],
+      "rows": 732
+    },
+    "outputs/wait/cycles.csv": {
+      "bytes": 86943,
+      "sha256": "7bf4fdfee419a2057786c7e8dc90e43db940604d241a75d58baac37c0951644a",
+      "columns": [
+        "phase",
+        "subset",
+        "minutes",
+        "n",
+        "cycle",
+        "mae",
+        "hits",
+        "misses",
+        "false_alarms",
+        "fallback",
+        "direct",
+        "new_source",
+        "replace_default",
+        "changed",
+        "delta",
+        "net_loss_blocks",
+        "low",
+        "high"
+      ],
+      "rows": 732
+    },
+    "outputs/wait/effects.csv": {
+      "bytes": 80973,
+      "sha256": "c48fdfd4fe36a2fcac9e5392d1311584da73d5f67dfcf74830aef4548bf11d4f",
+      "columns": [
+        "phase",
+        "subset",
+        "minutes",
+        "n",
+        "new",
+        "old",
+        "wait_new",
+        "wait_old",
+        "delta",
+        "net_loss_blocks",
+        "low",
+        "high"
+      ],
+      "rows": 732
+    },
+    "outputs/wire-constraints/agreement.csv": {
+      "bytes": 2033,
+      "sha256": "31b1d542ace1495b1f5c661f02265047af8932ad323510f62a56dfd13c16536f",
+      "columns": [
+        "period",
+        "lag",
+        "product",
+        "other",
+        "schedule",
+        "neither",
+        "IEM",
+        "archive",
+        "agree",
+        "different"
+      ],
+      "rows": 48
+    },
+    "outputs/wire-constraints/recovery.csv": {
+      "bytes": 230943,
+      "sha256": "6c405ab05b8a349990b924e9bb02752316ddedb706e91569fa394a39621576a1",
+      "columns": [
+        "period",
+        "choice",
+        "recovery",
+        "days",
+        "files",
+        "gaps",
+        "original",
+        "allow_nonarrival",
+        "unrestricted_files",
+        "lower",
+        "upper",
+        "lower_sum",
+        "upper_sum",
+        "scale"
+      ],
+      "rows": 2220
+    },
+    "outputs/wire-constraints/selection.csv": {
+      "bytes": 2722,
+      "sha256": "a99cad63469820d874733b014f6129fea7a3337502e692464b20c8b8745c2a86",
+      "columns": [
+        "choice",
+        "period",
+        "field",
+        "scope",
+        "n",
+        "issues",
+        "early",
+        "zero",
+        "better",
+        "worse",
+        "box",
+        "large",
+        "coherent",
+        "contained",
+        "false",
+        "reversed",
+        "contradicted_files"
+      ],
+      "rows": 44
+    },
+    "outputs/wire-constraints/wire_bounds.csv": {
+      "bytes": 1072,
+      "sha256": "1e28eca759ba567a20b1af63bed5eb0791aab219a4f09d71d549626b354dbd80",
+      "columns": [
+        "product",
+        "period",
+        "lag",
+        "field",
+        "present",
+        "n",
+        "by_2230",
+        "better",
+        "worse",
+        "large",
+        "box",
+        "same_ap",
+        "coherent",
+        "contained",
+        "false"
+      ],
+      "rows": 21
+    },
+    "outputs/wire-constraints/wire_paths.csv": {
+      "bytes": 712444,
+      "sha256": "de4e1cce7ad0d24fddf13d689c930d5b3870c7b03b165d5ad1f85fb56057a9df",
+      "columns": [
+        "product",
+        "period",
+        "issue",
+        "target",
+        "lag",
+        "field",
+        "present",
+        "proxy_ready",
+        "path_ready",
+        "daypre",
+        "daily",
+        "base_slot",
+        "base",
+        "ordered",
+        "margin",
+        "paths",
+        "levels",
+        "alarm_lo",
+        "alarm_hi",
+        "low_alarm_path",
+        "high_alarm_path",
+        "unconstrained_hi",
+        "box_lo",
+        "box_hi",
+        "lo",
+        "hi",
+        "low_path",
+        "high_path",
+        "implied",
+        "coherent",
+        "observed",
+        "contained",
+        "false"
+      ],
+      "rows": 4007
+    },
+    "outputs/wire/bounds.csv": {
+      "bytes": 883,
+      "sha256": "bffdd49d2ac561cf0bf97e773e2b9a162e3744e06331bff0fdb938742d90b2cb",
+      "columns": [
+        "phase",
+        "mode",
+        "new",
+        "old",
+        "cohort",
+        "missing",
+        "recovered",
+        "remaining",
+        "initial",
+        "after",
+        "lower",
+        "upper"
+      ],
+      "rows": 8
+    },
+    "outputs/wire/coverage.csv": {
+      "bytes": 2803,
+      "sha256": "48edbe92a852df8e36c37d45b8b974e38ef6a8da6a5c5f71f4501b2d74d56155",
+      "columns": [
+        "phase",
+        "mode",
+        "cycle",
+        "slots",
+        "issued",
+        "from_older",
+        "constant",
+        "direct_mae",
+        "service_mae"
+      ],
+      "rows": 48
+    },
+    "outputs/wire/sources.csv": {
+      "bytes": 116938,
+      "sha256": "f24a5a72d3dc8d08c7d4e05efb10b3b990e15be395de4e551c436d1f77bae97a",
+      "columns": [
+        "phase",
+        "slot",
+        "status",
+        "different",
+        "bins",
+        "issue_diff",
+        "wmo_later",
+        "modified_later"
+      ],
+      "rows": 2742
+    },
+    "outputs/wire/thresholds.csv": {
+      "bytes": 42158,
+      "sha256": "99975ec81b033f277e470e25a90a103256eaec3eaddbac0754a963f660b4af67",
+      "columns": [
+        "phase",
+        "mode",
+        "new",
+        "old",
+        "cohort",
+        "thirds",
+        "a_n",
+        "a_hits",
+        "a_false_alarms",
+        "a_misses",
+        "a_correct_negatives",
+        "a_csi",
+        "a_equal_cost",
+        "b_n",
+        "b_hits",
+        "b_false_alarms",
+        "b_misses",
+        "b_correct_negatives",
+        "b_csi",
+        "b_equal_cost",
+        "delta_fp",
+        "delta_fn",
+        "cost_low",
+        "cost_high",
+        "break_even_miss_per_false"
+      ],
+      "rows": 256
+    },
+    "outputs/wire/updates.csv": {
+      "bytes": 22018,
+      "sha256": "d4fe6f73b61ecae8e0a982cec9838271f2076678284ec88a75fdb2cc6e56e5ce",
+      "columns": [
+        "phase",
+        "mode",
+        "new",
+        "old",
+        "cohort",
+        "n",
+        "changed",
+        "improved",
+        "worsened",
+        "mae_a",
+        "mae_b",
+        "delta",
+        "rmse_a",
+        "rmse_b",
+        "blocks",
+        "active_blocks",
+        "delete_min",
+        "delete_max",
+        "low",
+        "high"
+      ],
+      "rows": 128
+    }
+  }
+}

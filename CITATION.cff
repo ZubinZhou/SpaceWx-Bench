@@ -6,7 +6,7 @@ authors:
   - name: "SpaceWx-Bench contributors"
 repository-code: "https://github.com/ZubinZhou/SpaceWx-Bench"
 license: MIT
-abstract: "SpaceWx-Bench evaluates historical space weather forecasts under unequal coverage. It covers near-Earth solar wind magnetic-field magnitude, geomagnetic Dst, cross-spacecraft radial wind speed, energetic proton events and CME arrival forecasts."
+abstract: "SpaceWx-Bench evaluates historical space weather forecasts across issue times, missing data and decision deadlines. It includes near-Earth magnetic fields, geomagnetic activity, local wind speeds across spacecraft, solar flare probabilities, energetic proton events and CME arrival forecasts."
 keywords:
   - space weather
   - historical forecast evaluation
@@ -14,3 +14,7 @@ keywords:
   - geomagnetic activity
   - solar energetic particles
   - coronal mass ejections
+  - forecast verification
+  - multi-horizon prediction
+  - solar flares
+  - missing data

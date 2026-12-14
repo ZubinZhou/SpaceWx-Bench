@@ -1,6 +1,6 @@
 # Reproduce SpaceWx-Bench
 
-For the current paper follow the [complete CPU verification](VERIFY.md). To evaluate a new submission use the [fixed-calendar guide](CALENDAR.md). The combined replay builds D1, D2 and both D3 transfer directions. Use [selection analysis](../experiments/calendar-selection/README.md) to reproduce the loss accounting and [archived submissions](../experiments/archive-transfer/README.md) to compare denominators.
+For forecast updates follow the [replay instructions](UPDATES.md) or [portable examples](PORTABLE.md). For the earlier paper follow the [complete CPU verification](VERIFY.md). To evaluate a new submission use the [fixed-calendar guide](CALENDAR.md). The combined replay builds D1, D2 and both D3 transfer directions. Use [selection analysis](../experiments/calendar-selection/README.md) to reproduce the loss accounting and [archived submissions](../experiments/archive-transfer/README.md) to compare denominators.
 
 ## Original v1.1.0 release
 
@@ -33,6 +33,6 @@ collect.py checks every downloaded file against the original package, inspects a
 
       PY39 -B reproduce/wheel_locks.py --work WORK --out NEW_WHEEL_RECEIPTS
 
-R2 evaluates the public D2 cohort of 8,055 issues. The full historical cohort also needs the original versions of the 2026 OMNI2 annual file and the GFZ consolidated series. A separate check of the listed URLs and official mirrors on 12 December 2026 returned different versions for both files. The 251 acquired inputs exclude those two out-of-scope files. The historical release also includes 491 Wind issues, 443 eligible Solar Orbiter issues and 268 eligible PSP issues. A verifying radial wind speed is available for 381 and 224 issues, respectively. Each direction uses its own orbit-weighted score. [Two source checks](https://github.com/ZubinZhou/SpaceWx-Bench/blob/3236245f4a8993cec14ebafa350dd997f4122d08/online/full_scope_probe.json) · [Probe script](probe_full_scope.py)
+R2 evaluates the public D2 cohort of 8,055 issues. The full historical cohort also needs the original versions of the 2026 OMNI2 annual file and the GFZ consolidated series. A separate check of the listed URLs and official mirrors on 12 December 2026 returned different versions for both files. The 251 acquired inputs exclude those two out-of-scope files. The separate [forecast update study](UPDATES.md) pins a different OMNI2 edition for January–September 2026. It cannot replace the earlier edition. The historical release also includes 491 Wind issues, 443 eligible Solar Orbiter issues and 268 eligible PSP issues. A verifying radial wind speed is available for 381 and 224 issues, respectively. Each direction uses its own orbit-weighted score. [Two source checks](https://github.com/ZubinZhou/SpaceWx-Bench/blob/3236245f4a8993cec14ebafa350dd997f4122d08/online/full_scope_probe.json) · [Probe script](probe_full_scope.py)
 
 This companion covers the continuous tasks. The SEP and CME extensions have their own event protocols and public-source replay artifacts. The paper's use of model forecasts and the verified participant subsets is documented in the core release.
