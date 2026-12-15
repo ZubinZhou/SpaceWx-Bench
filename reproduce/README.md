@@ -1,6 +1,8 @@
 # Reproduce SpaceWx-Bench
 
-[Current research edition](audit/README.md) · [Complete ZIP](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/26196786edba3564ddf8366a3183378a9ada89e0/companions/audit/paper/SpaceWx-Bench-KDD.zip) · [Verified version](audit/RELEASE-20261215.md) · [Audits and replay](audit/kit/README.md) · [Try the new participant interface](../experiments/audit/PARTICIPANT.md)
+[Current article](action/README.md) · [Complete offline ZIP](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/action/paper/SpaceWx-Bench-KDD.zip) · [Versions and checksums](action/RELEASE-20261215.md) · [Action study](../experiments/action/README.md) · [Bring predictions](../experiments/action/PARTICIPANT.md)
+
+Start with the [two-file example](action/kit/README.md) or the [evidence map](action/kit/EVIDENCE.md). Run `python -IBS check.py out` from the complete download. Use the [preceding edition](audit/README.md) for its original ten-ranking test.
 
 ## Earlier studies and components
 

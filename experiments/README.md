@@ -1,6 +1,8 @@
 # Experiment workflows
 
-[Current paper and replay](../reproduce/audit/README.md) · [Matched timing controls](audit/README.md) · [Independent resampling](audit/REPLAY.md) · [Use a new model](audit/PARTICIPANT.md)
+[Current paper and replay](../reproduce/action/README.md) · [Service decisions and historical clocks](action/README.md) · [Methods](action/METHODS.md) · [Findings and limitations](action/RESULTS.md) · [Submit predictions](action/PARTICIPANT.md)
+
+For the stronger, distinct question of reversing ten rankings together see the [timing controls](audit/README.md), [independent resampling](audit/REPLAY.md) and [bulletin participant guide](audit/PARTICIPANT.md).
 
 ## Earlier studies and components
 

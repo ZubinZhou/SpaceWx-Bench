@@ -1,19 +1,27 @@
 # SpaceWx-Bench
 
-**The Value of Forecast Updates at a Fixed Deadline**
+**What Does a Forecast Update Add?**
 
-[Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/26196786edba3564ddf8366a3183378a9ada89e0/companions/audit/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable source](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/26196786edba3564ddf8366a3183378a9ada89e0/companions/audit/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Complete ZIP](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/26196786edba3564ddf8366a3183378a9ada89e0/companions/audit/paper/SpaceWx-Bench-KDD.zip) · [Five-CSV example](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/92b30fea804bae668522ddcf06ad92cacf47aa97/companions/audit/SpaceWx-Bench-Audit.zip) · [Reproduce](reproduce/audit/README.md) · [Submit predictions](experiments/audit/PARTICIPANT.md) · [Quick start](#quick-start)
+[Read the paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/action/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable source](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/action/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Complete offline package](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/action/paper/SpaceWx-Bench-KDD.zip) · [Reproduce](reproduce/action/README.md) · [Try your forecast](experiments/action/PARTICIPANT.md) · [Earlier studies](#earlier-paired-checks)
 
-**What changes when one report is late?** A solar report contains today's reading and several forecasts. If a robustness check needs the file late at one lead and on time at another, it cannot describe one receiver. Here that distinction changes a conclusion.
+A service already predicts solar activity from past readings. Should it also use today's forecast? A single bulletin supplies three forecasts. If it arrives late, all three uses can disappear together.
 
-**SpaceWx-Bench** records the decision deadline, eligible versions, alternative forecasts, backups and shared outcomes across six space weather tasks. It lets you compare adopting a forecast with adding it to a model, distinguish first coverage from replacement, and test how much evidence survives one shared history. The studies are retrospective. Archive timestamps are proxies for delivery.
+**The same errors can give opposite decisions.** Take the 981 recent reports with all three leads. Even if the 200 most helpful reports arrive late, adding the forecast to the history model saves **0.078** solar flux units of mean absolute error per scheduled use. Keep every paired error by lead and month but discard which forecasts came together. The same data summary now permits a **loss of 0.020**.
 
-In ten solar flux comparisons, each model gain can separately turn into a loss greater than half its size. Together the largest common fraction is **43.126% to 43.134%** at the same 3,542-second cap per file. The result is sensitive to the dates. See [the short arithmetic proof](experiments/audit/why.py) and [which periods change the answer](experiments/audit/EVIDENCE.md).
+![The first report budget that can erase the gain falls from 220 to 196 without the links. In an earlier simulation the corresponding change is from 365 to 310.](reproduce/action/figures/matching.png)
 
-Open `Start-here.html` in the complete ZIP for an offline demonstration, or run `python -IBS quick.py` with CPython 3.11. The smaller five-CSV example needs only the [small kit](experiments/audit/README.md).
+*Shading marks budgets where preserving the file links changes whether improvement is guaranteed. The earlier panel simulates access from printed times. Neither archive establishes delivery to a receiver. [Numerical records](https://github.com/ZubinZhou/SpaceWx-Bench/tree/425a7799814a8061468a4c4bcdcb82a35510a338/companions/action/results) · [What a smaller summary can preserve](reproduce/action/kit/EVIDENCE.md)*
+
+SpaceWx-Bench links six space-weather tasks to the decision schedule, versions, alternative forecasts, backups and shared outcomes. It lets you test whether an update adds information to a model, whether adoption beats a strong alternative and whether the conclusion survives missing inputs or outcomes. The two questions about the model and the alternative can have different answers.
+
+Open `Start-here.html` from the complete package to change the budget, inspect model selection by year and compare clocks. Or try the [two-report example](reproduce/action/kit/README.md) with CPython 3.11 and the standard library.
 
 | Question | What we found | Inspect |
 | --- | --- | --- |
+| Which records must stay together? | On 3,012 scheduled uses, erasing the history model's gain takes 220 whole files, 216 if uses can be lost selectively and 193 with a separate list at each lead. The complete-file comparison above asks a different question. | [Three failure rules](experiments/action/METHODS.md) · [Check a matching](reproduce/action/kit/matching.py) |
+| How much does a validation filter change? | Requiring complete inputs changes the selected learner or stream in 20 of 45 years for Dst. Kp and storm entry each change 15 times but change the actual input in only one and eleven years respectively. Joint bands do not establish a better selector. | [Choices on later years](experiments/action/RESULTS.md) |
+| Does one date range settle it? | Whole files cost more than separate lists in all eleven target years. A stronger simultaneous half-size reversal example fails to repeat in any of the eleven. | [Periods and qualifications](experiments/action/RESULTS.md) · [Earlier reversal test](experiments/audit/EVIDENCE.md) |
+| Is public access evidence of delivery? | Three of 985 recent files were independently captured by the decision deadline. Even counting them as received, the best case needs at least 62 further confirmations to guarantee a positive gain. | [Source clocks](experiments/action/SOURCES.md) |
 | Does the first usable forecast account for the benefit? | On Wind, 42 verified first forecasts contribute 0.592 nT² of the mean gain. A stronger backup cuts that contribution to 0.062. | [Wind comparisons](experiments/fractions/RESULTS.md) |
 | Can less of an update be safer? | On Solar Orbiter, half the speed update beats holding for every missing value in 125–1,000 km/s. The guarantee fails for the full step, a wider range and the reverse mission. | [Transfer and bounds](experiments/fractions/RESULTS.md) |
 | Does more detail improve storm timing? | A three-hour Kp profile detects 39 versus 8 storm days in 2023–25. False alarms rise to 77 from 7. A warning-count control leaves the timing benefit uncertain. | [Bulletin and phase controls](experiments/fractions/RESULTS.md) |
@@ -36,9 +44,9 @@ What survives a stronger fallback, an unobserved wind speed, a warning budget or
 
 ## Reproduce the main comparisons
 
-Download the [current package](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/26196786edba3564ddf8366a3183378a9ada89e0/companions/audit/paper/SpaceWx-Bench-KDD.zip) and compare its SHA-256 with `9f1167fa42f0baadab6b3b9636187688e405427719c56386731f41117d5f56ce`. Extract to a short path. With CPython 3.11 run `python -IBS check.py out`. Check `out/complete.json`. The [version guide](reproduce/audit/README.md) covers the numerical replay, raw refit limits and independent submission formats.
+Download the [complete package](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/action/paper/SpaceWx-Bench-KDD.zip) and compare its SHA-256 with `8a6f4a88fb8db52d344452f394e09d9145ea6f7d98471cc808bc7b109bc8fa76`. Extract to a short path. With CPython 3.11 run `python -IBS check.py out` and inspect `out/complete.json`. See [numerical replay and reference hashes](reproduce/action/README.md), [entry rules](experiments/action/PARTICIPANT.md) and the [independent AWK example](reproduce/action/kit/forecast.awk).
 
-Use the paper and source at the root. The draft awaits the authors' byline and approval. The original [six-task package](reproduce/six/RELEASE-20261215.md) and [shared-file study](experiments/audit/README.md) are preserved inside. Their sampling units now support [a second calculation of the simultaneous bands](experiments/audit/REPLAY.md#independent-block-inference).
+Use the preview and source at the archive root. The authors' byline and approval are pending. The [previous research edition](reproduce/audit/RELEASE-20261215.md), the [six-task package](reproduce/six/RELEASE-20261215.md) and the original releases remain available. Their protocols and results retain their original scope.
 
 ### Earlier paired checks
 
@@ -200,10 +208,12 @@ The [original replay](reproduce/README.md#original-v110-release) uses input-filt
 
 ## Related benchmarks
 
+[WeatherBench-X](https://weatherbench-x.readthedocs.io/en/latest/how_to/forecast_latency.html) can select a forecast under an assumed delay. [NASA's Swift challenge](https://ccmc.gsfc.nasa.gov/swift-challenge/plots/f107_dashboard.html) compares solar radio flux forecasts. SpaceWx-Bench asks what would replace a specific missing input, which other uses have to change with it, and the smallest set of files that can erase a measured improvement. These tests can transfer to another archive if it preserves the necessary links.
+
 [SuryaBench](https://www.nature.com/articles/s41597-026-06552-5) provides six heliophysics applications including near-Earth background wind speed. D1 predicts field magnitude. D3 tests transfer of local radial speed across spacecraft. [NOAA MagNet](https://www.drivendata.org/competitions/73/noaa-magnetic-forecasting/) evaluates current- and next-hour Dst. The rolling D2 study uses 24, 48 and 72 hours. Our [MagNet replay](experiments/magnet/README.md) checks unequal coverage on the official test period.
 
 Flare comparisons already use common samples and handle missed forecasts. SpaceWx-Bench also tracks dates excluded before submission, tests decisions in later periods and checks which rankings share a feasible set of missing observations. [Barnes et al.](https://doi.org/10.3847/0004-637X/829/2/89) · [Leka et al.](https://doi.org/10.3847/1538-4365/ab2e12)
 
 ## Citation and data terms
 
-Project code is MIT licensed. The [additional source terms](docs/UPDATE-SOURCES.md) cover the newer observations and forecasting products. Record the exact source commit, calendar or original roster, and fallback used. Cite the benchmark and the providers whose observations or checkpoints you use. [License](LICENSE) · [Citation](CITATION.cff) · [Provider terms and credits](SOURCES.md)
+Project code is MIT licensed. The [current study credits](experiments/action/SOURCES.md) and [additional source terms](docs/UPDATE-SOURCES.md) cover the newer observations and forecasting products. Record the exact source commit, calendar or original roster, and fallback used. Cite the benchmark and the providers whose observations or checkpoints you use. [License](LICENSE) · [Citation](CITATION.cff) · [Provider terms and credits](SOURCES.md)
