@@ -1,0 +1,30 @@
+{
+  "edition": "transfer-20261216",
+  "files": {
+    "CLOCKS.md": "b3735125365b0286e3e641a1d3d270a3d2cdf9d6239fcecffeb58fe0415fe430",
+    "EVIDENCE.md": "1d7ca1d73b0d659b12152664e4cbf75a1cb22034e190c1f771cd9e7345de9e02",
+    "Explore.html": "a349ab03b9e7436d10924d389277da2883bd163248f1460dbd1dce8af8f4025d",
+    "LICENSE": "73267f31f46580da7d1d95ee8780a386d3678dcbd456d58a51781d92300adbc7",
+    "README.md": "b55a00a781577407fc8800c1c478110334c6e7bd420f67f41c2989d3ee0bc819",
+    "SOURCES.md": "271773aa2a501dcba1afd22d6420484030634a6ca159229584b9e9a6d2dc7ae8",
+    "SpaceWx-Bench-KDD-2027-Overleaf.zip": "fa948f44c6f4d61b686dd58e4dc33231db960b05c8b9c020ac2c2a049d2d6bff",
+    "SpaceWx-Bench-KDD-2027-preview.pdf": "114fa475687f3e141357eb061bc22c5fa5395e03629d876ca9e73843cb5d2de7",
+    "SpaceWx-Bench-Transfer.zip": "7bf9ef6263d9b26c83a1bbad9423673c5539b22b2e1849d261b309790db2c5d0",
+    "Transfer-tables.zip": "0a4ceb6ed23f88101f349389311463c3ac569cdd1ca2afbae322675d63ef2e0a",
+    "US-and-six-task-evidence.zip": "8a6f4a88fb8db52d344452f394e09d9145ea6f7d98471cc808bc7b109bc8fa76",
+    "article.py": "74879ae60395a76c1716aadb8d448d4d7a1cd80bb4a005b32a15b76cc6d36a87",
+    "check.py": "8685db501eb87835952b0786b0807c7b8705d9ff9b1dc54a0c2997f8eec15269",
+    "check_clock.py": "413be61f8212c503534948eb209ecd6506ea85934f4fb8b227c92880f543bfd6",
+    "check_review_pdf.py": "d566b8e1622e70dac16ba9747bd23044aed3106f6b0091ee2483bdaa64bb77a7",
+    "clock.py": "e2153cd9f37d8a7e15e44a7412e66a014e7d4d09bfe48c9f4c84f0541e305c55",
+    "new_model.py": "6268280a0b6520f3311402bb7b5da0a51a1637758ba542f21bd62b4fa5d4db06",
+    "rebuild.py": "ae4e86846e3551624f00e4b73279ddaee9d45ff3d233ca819c84654d4ab9bb19",
+    "requirements.txt": "418d9805dbb52f8e991efe0e68cd06cdd8b960cf922d4930d898188e9ae3d4a0"
+  },
+  "parents": {
+    "previous_code": "8d108f01b985c4949d6e6893e41e4f21548d6e35",
+    "previous_materials": "7743bdc45186a72309051e489be3d9dbb82b9132",
+    "records": "63e1e03b4765c14c0ad3e0ba12220c9cc70fb1a4",
+    "study": "11a6eea98f69436742c511d6562056a049e52842"
+  }
+}
