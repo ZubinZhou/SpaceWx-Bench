@@ -2,7 +2,7 @@
 
 **The Value of Forecast Updates at a Fixed Deadline**
 
-[Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/fractions/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable source](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/fractions/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Single download](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/fractions/paper/SpaceWx-Bench-Six.zip) · [Reproduce](reproduce/six/README.md) · [Enter a model](reproduce/submission/README.md#try-the-participant-interface) · [Quick start](#quick-start)
+[Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/8a022d421c0153f71715e3594ba32b561c691f85/companions/fractions/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable source](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/8a022d421c0153f71715e3594ba32b561c691f85/companions/fractions/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Single download](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/8a022d421c0153f71715e3594ba32b561c691f85/companions/fractions/paper/SpaceWx-Bench-Six.zip) · [Read six calculations](reproduce/six/RELEASE-20261215.md#inspect-selected-calculations-without-running-the-archive) · [Reproduce](reproduce/six/README.md) · [Enter a model](reproduce/submission/README.md#try-the-participant-interface) · [Quick start](#quick-start)
 
 At 23 UTC a solar report gives today's radio flux and a forecast for tomorrow. Should you use the forecast directly? Should a model use that forecast as an extra feature? On the same 1,004 days the answers can differ.
 
@@ -31,7 +31,7 @@ What survives a stronger fallback, an unobserved wind speed, a warning budget or
 
 ## Reproduce the main comparisons
 
-Download the [six-task archive](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/fractions/paper/SpaceWx-Bench-Six.zip) and compare its SHA-256 with `e21fe303ba9137c90dc187a2eb490052756dad178fec0e779e08cd3ad7d736a3`. Extract to a short path. In the extracted directory use CPython 3.11 and run `python -IBS check.py out`. See `out/complete.json`, `out/trace.json` and `out/tables/`. The [version guide](reproduce/six/README.md) covers numerical replay, package recovery, independent submissions and the limits of the released data.
+Download the [six-task archive](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/8a022d421c0153f71715e3594ba32b561c691f85/companions/fractions/paper/SpaceWx-Bench-Six.zip) and compare its SHA-256 with `e21fe303ba9137c90dc187a2eb490052756dad178fec0e779e08cd3ad7d736a3`. Extract to a short path. In the extracted directory use CPython 3.11 and run `python -IBS check.py out`. See `out/complete.json`, `out/trace.json` and `out/tables/`. The [version guide](reproduce/six/README.md) covers numerical replay, package recovery, independent submissions and the limits of the released data.
 
 Use the paper and editable source at the root. This research draft still needs the authors' details and approval. The two inner packages preserve the [earlier study and its 93 comparisons](reproduce/submission/RELEASE-20261215.md) and the [four additional analyses](experiments/fractions/README.md). Historical manuscripts in these packages apply to their own editions.
 

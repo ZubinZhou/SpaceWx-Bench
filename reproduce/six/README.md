@@ -1,12 +1,14 @@
 # Reproduce the six-task paper
 
-[Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/fractions/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable source](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/fractions/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Single download](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/fractions/paper/SpaceWx-Bench-Six.zip) · [Audit and numerical replay](kit/README.md) · [Evidence by task](kit/EVIDENCE.md)
+[Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/8a022d421c0153f71715e3594ba32b561c691f85/companions/fractions/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable source](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/8a022d421c0153f71715e3594ba32b561c691f85/companions/fractions/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Single download](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/8a022d421c0153f71715e3594ba32b561c691f85/companions/fractions/paper/SpaceWx-Bench-Six.zip) · [Audit and numerical replay](kit/README.md) · [Evidence by task](kit/EVIDENCE.md)
 
 This guide identifies the 15 December 2026 six-task draft of **SpaceWx-Bench: The Value of Forecast Updates at a Fixed Deadline**. In the outer download use the PDF next to `check.py`. The two inner archives keep earlier studies and drafts intact. The historical version tag and the underlying protocols are unchanged.
 
+[Fixed commits and receipt hashes](RELEASE-20261215.md) · [Read six calculations](RELEASE-20261215.md#inspect-selected-calculations-without-running-the-archive) · [Cross-platform checks](cold-start.json)
+
 ## Start with one download
 
-Download [SpaceWx-Bench-Six.zip](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/fractions/paper/SpaceWx-Bench-Six.zip) (42,847,494 bytes). Check its SHA-256 before extracting to a short path. Keep the two inner ZIP files closed.
+Download [SpaceWx-Bench-Six.zip](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/8a022d421c0153f71715e3594ba32b561c691f85/companions/fractions/paper/SpaceWx-Bench-Six.zip) (42,847,494 bytes). Check its SHA-256 before extracting to a short path. Keep the two inner ZIP files closed.
 
 ~~~
 e21fe303ba9137c90dc187a2eb490052756dad178fec0e779e08cd3ad7d736a3  SpaceWx-Bench-Six.zip
@@ -37,7 +39,7 @@ The installation requires a package index or local wheels. The calculation then 
 
 ## Recover the outer ZIP
 
-Use [the code directory](kit/) from this edition. Place the unchanged [previous study](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/2e7c32eb8b0b63f64609a5d8f0fa5bfe4d550567/companions/increment/joint/submission/SpaceWx-Bench-Submission.zip), [four-task study](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/921fc68f6a14cd3ef5465f0f069eca12176c2866/companions/fractions/SpaceWx-Bench-Fractions.zip), [PDF](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/fractions/paper/SpaceWx-Bench-KDD-2027-preview.pdf) and [editable source](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/fractions/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) in a new directory named `assets` with their original names. From `reproduce/six`, run the command below. Use a new output path. This verifies each asset against the [manifest](kit/MANIFEST.json) and checks the final archive against [its digest](kit/ARCHIVE.sha256).
+Use [the code directory](kit/) from this edition. Place the unchanged [previous study](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/2e7c32eb8b0b63f64609a5d8f0fa5bfe4d550567/companions/increment/joint/submission/SpaceWx-Bench-Submission.zip), [four-task study](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/921fc68f6a14cd3ef5465f0f069eca12176c2866/companions/fractions/SpaceWx-Bench-Fractions.zip), [PDF](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/8a022d421c0153f71715e3594ba32b561c691f85/companions/fractions/paper/SpaceWx-Bench-KDD-2027-preview.pdf) and [editable source](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/8a022d421c0153f71715e3594ba32b561c691f85/companions/fractions/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) in a new directory named `assets` with their original names. From `reproduce/six`, run the command below. Use a new output path. This verifies each asset against the [manifest](kit/MANIFEST.json) and checks the final archive against [its digest](kit/ARCHIVE.sha256).
 
 ~~~sh
 python -IBS kit/rebuild.py assets recovered.zip

@@ -1,6 +1,6 @@
 # Reproduce SpaceWx-Bench
 
-[Six-task paper and offline replay](six/README.md) · [Single download](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/fractions/paper/SpaceWx-Bench-Six.zip) · [Evidence by task](six/kit/EVIDENCE.md) · [External model example](submission/README.md#try-the-participant-interface)
+[Six-task paper and offline replay](six/README.md) · [Verified version](six/RELEASE-20261215.md) · [Single download](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/8a022d421c0153f71715e3594ba32b561c691f85/companions/fractions/paper/SpaceWx-Bench-Six.zip) · [Evidence by task](six/kit/EVIDENCE.md) · [External model example](submission/README.md#try-the-participant-interface)
 
 Run `python -IBS check.py out` inside the extracted **Six** archive with CPython 3.11. This rebuilds eight tables and one figure and checks the older studies. For the earlier paper and its 93 policy comparisons use the [previous package](submission/RELEASE-20261215.md) and [earlier tests](submission/tests/README.md).
 
