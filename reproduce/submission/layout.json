@@ -1,0 +1,466 @@
+{
+  "changed_trace": "6ab01b05f037d51cf0c1b4b3565368d0ca74c561935048a91f40875c72540145",
+  "checked_fields": 95,
+  "conditional_queries": 259,
+  "conditional_trace": "eae6aeb37230c561b9b8cb1b7e7fe1a46278ddf6682bd8a0c0daffc4f40c6288",
+  "data": "0e836d00ee1df7d15c437d80334746e1e075daba",
+  "evidence": "b8e7304e71ec9d3455ba6d29f5ff52652addf957a2e35c0f62f24dde6f08190b",
+  "figures": 7,
+  "files": 37,
+  "mock": {
+    "author_test": true,
+    "captions": [
+      [
+        "Figure",
+        1,
+        2
+      ],
+      [
+        "Table",
+        1,
+        2
+      ],
+      [
+        "Table",
+        2,
+        4
+      ],
+      [
+        "Figure",
+        2,
+        4
+      ],
+      [
+        "Table",
+        3,
+        4
+      ],
+      [
+        "Table",
+        4,
+        5
+      ],
+      [
+        "Figure",
+        3,
+        5
+      ],
+      [
+        "Table",
+        5,
+        6
+      ],
+      [
+        "Figure",
+        4,
+        7
+      ],
+      [
+        "Figure",
+        5,
+        7
+      ],
+      [
+        "Table",
+        6,
+        10
+      ],
+      [
+        "Table",
+        7,
+        11
+      ],
+      [
+        "Figure",
+        6,
+        12
+      ],
+      [
+        "Table",
+        8,
+        12
+      ],
+      [
+        "Table",
+        9,
+        12
+      ],
+      [
+        "Table",
+        10,
+        13
+      ],
+      [
+        "Table",
+        11,
+        14
+      ],
+      [
+        "Table",
+        12,
+        14
+      ],
+      [
+        "Table",
+        13,
+        14
+      ],
+      [
+        "Table",
+        14,
+        15
+      ],
+      [
+        "Figure",
+        7,
+        15
+      ],
+      [
+        "Table",
+        15,
+        17
+      ],
+      [
+        "Table",
+        16,
+        17
+      ],
+      [
+        "Table",
+        17,
+        18
+      ],
+      [
+        "Table",
+        18,
+        18
+      ],
+      [
+        "Table",
+        19,
+        19
+      ],
+      [
+        "Table",
+        20,
+        20
+      ],
+      [
+        "Table",
+        21,
+        21
+      ],
+      [
+        "Table",
+        22,
+        22
+      ],
+      [
+        "Table",
+        23,
+        22
+      ],
+      [
+        "Table",
+        24,
+        22
+      ],
+      [
+        "Table",
+        25,
+        23
+      ]
+    ],
+    "engine": "This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)",
+    "internal": 124,
+    "links": 248,
+    "pages": 24,
+    "pdf": "2c1dcea5b89d191929fe24ad5d98cd286daeeae65246b85da6238e5b16e60037",
+    "positions": {
+      "Acknowledgments": [
+        8,
+        318.0,
+        367.8
+      ],
+      "Conclusion": [
+        8,
+        334.5,
+        185.0
+      ],
+      "References": [
+        8,
+        318.0,
+        481.2
+      ],
+      "Use of Generative AI": [
+        8,
+        318.0,
+        298.4
+      ]
+    },
+    "rendered": 24,
+    "warnings": [
+      "Package epstopdf Warning: Shell escape feature is not enabled."
+    ],
+    "zip": "b8f6503015a56625a588a8893dced8f0a1e021ce26cb57d5be242b206129d402"
+  },
+  "paired_trace": "135882e5a376ffd86c662b17b7f4010325cc75061956fd1f6de164c41bc8ee82",
+  "policy_and_relabels": {
+    "conditional-fusion.tex": "ceed585d97ee4f034c1cc9285967f4bdc77dbf02e2174bfb54bd3a7d5ce90e4b",
+    "direction-years.tex": "23ad428943062bea470dc60553f27d464787d4bfd797eda8fdb91069bcb8c79d",
+    "direction.tex": "444140c63d1604fab4762ecca2029b590e09b1c7c628940a2f6aa9acab5042ef",
+    "joint-action.tex": "5cc57b794ec38f350cbf38cbd8633a939378a05fa1f73df1da5a32619a3c8ec0",
+    "joint-policy.tex": "166222d8e511db8c34c8d1af781beb1c88e586b174927b91e43bd4ce18e64197",
+    "value-view.tex": "912dc8567997795a867cb011197d33e4faa2b87afe92f1845a206f40a0e88996"
+  },
+  "previous_rebuilds": {
+    "changed.tex": "1906f4a14e6a8ee9e2b6823a4868bc100e328c51927173e086fe40becab90d89",
+    "conditional-coverage.tex": "192128eb43a424af4f14283e1246bdf0e02b4961464ef2acf6492d99e755d783",
+    "conditional-eras.tex": "4216d2cf444ea5c97829acd327a12ee893c1a712141673361b79c0aa5ddba277",
+    "conditional-files.tex": "2a12d94e00c22980c96ac7b0c2018e3ff25667bed0588d57198cf575a5535334",
+    "conditional-folds.tex": "05e3e69820f3cb98292e5ea5f8f1e84c7cf376eed5ff4d3562d76946d3d211b8",
+    "conditional-fusion.tex": "87da5c3beefba1ce70b1aa46481347f9bae49f687e292b9b3583fbfa2a0bd721",
+    "conditional-masks.tex": "03c128ee4a21f32dd9137af3e9e9d6733b8a81935099eaf98e4e4b9824a828f0",
+    "conditional-simul.tex": "dca52b13d6b1b6660dab75d6f05e77fe67a71926544bdcf7fc861b1ac52c1f94",
+    "conditional-years.tex": "0ea88f381536123326b34044970ff782a92bd55494d33a5f46bafd2b69cf78a2",
+    "figures/conditional-availability.pdf": "32e1f2f5c7e5723beba8b115d5bb5c0fe07fc5d1c6b652b166e85b40b2756cf0",
+    "figures/conditional-contrasts.pdf": "675e810b0651b1788375353abfe054584e3dca9f74ea6263d4cf6393f7f394be",
+    "paired-effects.tex": "28a82c8ee4edcec226b9a5fb12525851b26e9e9c658bbc0fc9f3375e755db2f4"
+  },
+  "previous_rows": 242,
+  "previous_tables": 28,
+  "references": 62,
+  "source": "5b34235b11630dcb6beaab9a8c287be0f2edd483",
+  "status": "passed",
+  "tables": 25,
+  "tex": {
+    "author_test": false,
+    "captions": [
+      [
+        "Figure",
+        1,
+        2
+      ],
+      [
+        "Table",
+        1,
+        2
+      ],
+      [
+        "Table",
+        2,
+        3
+      ],
+      [
+        "Table",
+        3,
+        3
+      ],
+      [
+        "Figure",
+        2,
+        4
+      ],
+      [
+        "Table",
+        4,
+        5
+      ],
+      [
+        "Figure",
+        3,
+        5
+      ],
+      [
+        "Figure",
+        4,
+        6
+      ],
+      [
+        "Table",
+        5,
+        6
+      ],
+      [
+        "Figure",
+        5,
+        7
+      ],
+      [
+        "Table",
+        6,
+        10
+      ],
+      [
+        "Table",
+        7,
+        11
+      ],
+      [
+        "Figure",
+        6,
+        12
+      ],
+      [
+        "Table",
+        8,
+        12
+      ],
+      [
+        "Table",
+        9,
+        12
+      ],
+      [
+        "Table",
+        10,
+        13
+      ],
+      [
+        "Table",
+        11,
+        13
+      ],
+      [
+        "Table",
+        12,
+        15
+      ],
+      [
+        "Table",
+        13,
+        15
+      ],
+      [
+        "Table",
+        14,
+        15
+      ],
+      [
+        "Figure",
+        7,
+        15
+      ],
+      [
+        "Table",
+        15,
+        16
+      ],
+      [
+        "Table",
+        16,
+        17
+      ],
+      [
+        "Table",
+        17,
+        18
+      ],
+      [
+        "Table",
+        18,
+        18
+      ],
+      [
+        "Table",
+        19,
+        19
+      ],
+      [
+        "Table",
+        20,
+        20
+      ],
+      [
+        "Table",
+        21,
+        20
+      ],
+      [
+        "Table",
+        22,
+        22
+      ],
+      [
+        "Table",
+        23,
+        22
+      ],
+      [
+        "Table",
+        24,
+        22
+      ],
+      [
+        "Table",
+        25,
+        23
+      ]
+    ],
+    "engine": "This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)",
+    "internal": 124,
+    "links": 242,
+    "pages": 24,
+    "pdf": "21af6634d545aba4d3c93ba8e590d2f0b7c4aeec1cfd4499f6d3438833e5be38",
+    "positions": {
+      "Acknowledgments": [
+        8,
+        318.0,
+        237.8
+      ],
+      "Conclusion": [
+        8,
+        70.3,
+        674.4
+      ],
+      "References": [
+        8,
+        318.0,
+        353.7
+      ],
+      "Use of Generative AI": [
+        8,
+        318.0,
+        165.7
+      ]
+    },
+    "rendered": 24,
+    "warnings": [
+      "Package epstopdf Warning: Shell escape feature is not enabled."
+    ],
+    "zip": "b8f6503015a56625a588a8893dced8f0a1e021ce26cb57d5be242b206129d402"
+  },
+  "trace": "e219e5e80c28c4763c7ddc9b21b102516aba65b5d778d772d6012a6d9d1ec02b",
+  "unchanged": {
+    "acm-template/acmart.cls": "240f8f02aeda394e2912b75751d0cbb671f59159001fc09d6bef682093df4f1b",
+    "acm-template/acmart.dtx": "a9356da563514a1d48c15fe47d0e5022be2ed538a198a7c6c15d047e234ada4d",
+    "acm-template/acmart.ins": "fa7daaa9375775ce699f33f909667bdb83c0408fd8d67606926df86c346c4044",
+    "authors.tex": "f4b0c3303eb8b2cdb7f50f23bd8cb2375e2b3e5b437b887d8b31a185ec91f7e2",
+    "changed.tex": "1906f4a14e6a8ee9e2b6823a4868bc100e328c51927173e086fe40becab90d89",
+    "conditional-coverage.tex": "192128eb43a424af4f14283e1246bdf0e02b4961464ef2acf6492d99e755d783",
+    "conditional-eras.tex": "4216d2cf444ea5c97829acd327a12ee893c1a712141673361b79c0aa5ddba277",
+    "conditional-files.tex": "2a12d94e00c22980c96ac7b0c2018e3ff25667bed0588d57198cf575a5535334",
+    "conditional-folds.tex": "05e3e69820f3cb98292e5ea5f8f1e84c7cf376eed5ff4d3562d76946d3d211b8",
+    "conditional-masks.tex": "03c128ee4a21f32dd9137af3e9e9d6733b8a81935099eaf98e4e4b9824a828f0",
+    "conditional-simul.tex": "dca52b13d6b1b6660dab75d6f05e77fe67a71926544bdcf7fc861b1ac52c1f94",
+    "conditional-years.tex": "0ea88f381536123326b34044970ff782a92bd55494d33a5f46bafd2b69cf78a2",
+    "figures/conditional-availability.pdf": "32e1f2f5c7e5723beba8b115d5bb5c0fe07fc5d1c6b652b166e85b40b2756cf0",
+    "figures/conditional-contrasts.pdf": "675e810b0651b1788375353abfe054584e3dca9f74ea6263d4cf6393f7f394be",
+    "figures/joint.pdf": "d39aed73e0c1f0c495e8563d1175901d7636e97913e0a6596f7bfb9a340dde61",
+    "figures/value-clock.pdf": "1e3bc9e5e2405946152322840544c7ea3014e63c29164181553b832d69aca9ce",
+    "figures/value-eras.pdf": "44d9f5b26971029a17c9534f31195c4e57e966eda7ec67058d7e280880c3ca51",
+    "figures/value-flux.pdf": "3862c6f7397e5ab8ab8a38974a9de415b4bda4f4afe76293fa64705f0526ec3b",
+    "joint-costs.tex": "17adb23393b5fbeff7dfc67fcbb465293255a5716cf58097ff8940973dc36f90",
+    "joint-fields.tex": "e2efb18b2a150fa46915f839b8f5954ad23f6793e33df6a4a4ad0214a3e5a8a8",
+    "paired-effects.tex": "28a82c8ee4edcec226b9a5fb12525851b26e9e9c658bbc0fc9f3375e755db2f4",
+    "update-bulletins.tex": "ed814eba93f013c1a041ae5942db216f700c81baf099b9500f92e42a5ffc4120",
+    "update-contribution.tex": "fbe3baad314117f120d2d73713de7805c67d3aa28955a69edaf5909352dfc28a",
+    "update-flares.tex": "068ed6e99c514f207464dbefeea81fbb1f000ca92c8ce5bfa7645d08a3ec4218",
+    "update-grid.tex": "f6aeedd45b788e47667fb6bd7ad3dc2773bcfcee659f0b3d096f3eeb3d2dc855",
+    "value-event.tex": "32e048f7f6a1cd709f2cb85eea7b71ae87990115f7142b44584ace44ce2f1e17",
+    "value-half.tex": "7b56685c55f5c17b47e9f3a9784adc52a76bb1e11e5d911760125839988c512b",
+    "value-slack.tex": "1f83f0d91d1f0bff78e7083d992d29fa61eb1d761ad8a0487ee667b03a3be580",
+    "value-train.tex": "16088fa7858300a7dd3ad3d3ab1d4bb83808f7fb0be440ca1b6249e909bcc76e"
+  },
+  "zip": "b8f6503015a56625a588a8893dced8f0a1e021ce26cb57d5be242b206129d402"
+}

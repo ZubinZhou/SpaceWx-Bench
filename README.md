@@ -1,10 +1,8 @@
 # SpaceWx-Bench
 
-**What Does a Forecast Update Add?**
+**The Value of Forecast Updates at a Fixed Deadline**
 
-**Final policy controls.** [Check fixed and frozen direction rules](experiments/direction/README.md) · [Offline ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/direction/SpaceWx-Bench-Direction.zip). The 45 h evidence supports splitting by direction on these dates. Further online fitting has no resolved advantage. Use the 93-contrast table for this comparison.
-
-[Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/increment/joint/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf source](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/recovery/SpaceWx-Bench-KDD-2027-Editor.zip) · [Paper and evidence ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/paper/SpaceWx-Bench-Article.zip) · [Check the article](reproduce/final/README.md) · [Enter a model](reproduce/final/GUIDE.md) · [Quick start](#quick-start)
+[Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/increment/joint/submission/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable source](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/submission/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Single download](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/submission/SpaceWx-Bench-Submission.zip) · [Version record](reproduce/submission/RELEASE-20261215.md) · [Check the paper](reproduce/submission/README.md) · [Enter a model](reproduce/submission/README.md#try-the-participant-interface) · [Quick start](#quick-start)
 
 At 23 UTC a solar report gives today's radio flux and a forecast for tomorrow. Should you use the forecast directly? Should a model use that forecast as an extra feature? On the same 1,004 days the answers can differ.
 
@@ -15,7 +13,7 @@ SpaceWx-Bench records **the scheduled decision, eligible inputs, alternatives an
 | Can the same late files overturn several results? | With an extra delay of up to 3,542 seconds per file, the hardest of ten radio comparisons takes 209 files to reverse. All ten together take 230. A single continuous outage cannot reverse all ten at that cap. | [Joint replay](experiments/joint/README.md) · [Proofs and independent entry](experiments/joint/METHOD.md) |
 | Is it better to update Dst or solar wind? | Of a tree model's net advantage for Dst in disturbance occupancy, 96.7% comes from 1975–96. With complete inputs the two choices nearly tie, but each still helps after the other is present. | [Coverage and eras](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/increment/results/storm) · [Four information sets](reproduce/paired/README.md) |
 | Is the new radio forecast useful? | At 21 h the prediction loses to carrying the observation forward on average. Adding it to an observation-history model reduces error. The improved model still trails persistence. | [Paired learning task](experiments/increment/README.md) · [Changing the number in a fitted rule](reproduce/radio_entry/revisions.md) |
-| Can earlier feedback guide the next update? | A rule that learns separate weights when the forecast and the recent trend agree or disagree improves on a global weight at 45 h. Its advantage over the trend alone is uncertain. | [Past feedback and controls](experiments/joint/README.md) · [File timing](reproduce/conditional/README.md) |
+| Does continued fitting help? | At 45 h both an adaptive split by direction and a fixed rule beat a global blend. Further gains from refitting within groups remain uncertain. Neither rule consistently beats all strong alternatives. | [Fixed and frozen controls](experiments/direction/README.md) · [93 comparisons](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/increment/joint/direction/bands.csv) |
 
 ![Three observed data streams showing an SDO/AIA 193 Å solar image, the May 2024 Kyoto Dst storm profile, and September 2025 radial solar-wind speeds from Solar Orbiter and Parker Solar Probe.](docs/assets/benchmark-observations.png)
 
@@ -23,9 +21,9 @@ SpaceWx-Bench records **the scheduled decision, eligible inputs, alternatives an
 
 ## Reproduce the main comparisons
 
-Download the [Article ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/paper/SpaceWx-Bench-Article.zip) and verify SHA-256 `dbdbd61bb078fd168b47ad3ad26e0dde4341a5b68cf2a724460cb33b7cea6329`. Extract it once to a new short path. With CPython 3.11, run `python -IBS check.py out` in the extracted folder. This checks the paper, regenerates 23 table fragments and verifies the delivery proofs with the standard library. Results are in `out/complete.json`. The [replay guide](reproduce/final/README.md) also covers score reconstruction, D6 refits and the 147-file comparison across operating systems. Try the [model walkthrough](reproduce/final/GUIDE.md) to calculate how many delayed files would reverse your own comparisons.
+Download the [Submission ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/submission/SpaceWx-Bench-Submission.zip) and verify SHA-256 `82758238e08bc5256cd7b68f0220441fef096d10fe22f120f82f98e7027b4fb4`. Extract once to a short path. In the extracted directory use CPython 3.11 and run `python -IBS check.py out`. See `out/complete.json` and `out/evidence.json`. [The reproduction guide](reproduce/submission/README.md) covers numerical replay, D6 refits and the participant example.
 
-The studies are retrospective and the research draft still needs author details. The Article ZIP includes the two earlier kits unchanged. Use the top-level PDF for the current article. For manuscript editing use the separate Overleaf link above. Its README links directly to the replay instructions. All typeset files match. The [recovery tools](reproduce/recovery/README.md) can reconstruct the Article ZIP from 40 preserved components.
+Use the PDF and source at the root. This research draft still needs the authors' details and approval. The paper distinguishes a field's incremental value from a service's total accuracy. The policy analysis includes 93 comparisons. Two earlier archives remain intact inside the package. Their own manuscripts and checks are historical. [Rebuild the package from Git](reproduce/submission/README.md#recover-this-package-from-two-git-checkouts) or [recover the earlier Article archive](reproduce/recovery/README.md).
 
 ### Earlier paired checks
 

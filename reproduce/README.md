@@ -1,10 +1,16 @@
 # Reproduce SpaceWx-Bench
 
+[Current paper and offline replay](submission/README.md) · [Single download](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/submission/SpaceWx-Bench-Submission.zip) · [Version record](submission/RELEASE-20261215.md) · [External model example](submission/README.md#try-the-participant-interface) · [Release tests](submission/tests/README.md)
+
+For the December 2026 research edition, run `check.py` inside the Submission ZIP. The root PDF and editable ZIP use the same source, and the policy tables cover all 93 contrasts. The packages below preserve individual analyses and earlier manuscripts.
+
+## Component studies and historical versions
+
 [Final direction controls](../experiments/direction/README.md) · [Download the Direction ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/direction/SpaceWx-Bench-Direction.zip)
 
-[Current article and offline replay](final/README.md) · [Test your own forecasts](final/GUIDE.md) · [Download the Article ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/paper/SpaceWx-Bench-Article.zip)
+[Earlier Article package and proofs](final/README.md) · [Test your own forecasts](final/GUIDE.md) · [Download the Article ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/paper/SpaceWx-Bench-Article.zip)
 
-[Recover an archive without its Article ZIP](recovery/README.md) · [Compile and edit the manuscript](recovery/EDITING.md)
+[Recover an archive without its Article ZIP](recovery/README.md) · [Edit the earlier manuscript](recovery/EDITING.md)
 
 [Check simultaneous reversals](../experiments/joint/README.md), [assess your own comparisons](../experiments/joint/METHOD.md) or download the [Joint ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/SpaceWx-Bench-Joint.zip).
 
