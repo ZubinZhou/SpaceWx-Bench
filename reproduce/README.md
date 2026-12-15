@@ -1,5 +1,7 @@
 # Reproduce SpaceWx-Bench
 
+[Final direction controls](../experiments/direction/README.md) · [Download the Direction ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/direction/SpaceWx-Bench-Direction.zip)
+
 [Current article and offline replay](final/README.md) · [Test your own forecasts](final/GUIDE.md) · [Download the Article ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/paper/SpaceWx-Bench-Article.zip)
 
 [Recover an archive without its Article ZIP](recovery/README.md) · [Compile and edit the manuscript](recovery/EDITING.md)

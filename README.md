@@ -2,6 +2,8 @@
 
 **What Does a Forecast Update Add?**
 
+**Final policy controls.** [Check fixed and frozen direction rules](experiments/direction/README.md) · [Offline ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/direction/SpaceWx-Bench-Direction.zip). The 45 h evidence supports splitting by direction on these dates. Further online fitting has no resolved advantage. Use the 93-contrast table for this comparison.
+
 [Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/increment/joint/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf source](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/recovery/SpaceWx-Bench-KDD-2027-Editor.zip) · [Paper and evidence ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/paper/SpaceWx-Bench-Article.zip) · [Check the article](reproduce/final/README.md) · [Enter a model](reproduce/final/GUIDE.md) · [Quick start](#quick-start)
 
 At 23 UTC a solar report gives today's radio flux and a forecast for tomorrow. Should you use the forecast directly? Should a model use that forecast as an extra feature? On the same 1,004 days the answers can differ.
