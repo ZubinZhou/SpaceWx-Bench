@@ -1,6 +1,6 @@
 # Reproduce SpaceWx-Bench
 
-[Current paper and offline replay](submission/README.md) · [Single download](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/submission/SpaceWx-Bench-Submission.zip) · [Version record](submission/RELEASE-20261215.md) · [External model example](submission/README.md#try-the-participant-interface) · [Release tests](submission/tests/README.md)
+[Current paper and offline replay](submission/README.md) · [Single download](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/2e7c32eb8b0b63f64609a5d8f0fa5bfe4d550567/companions/increment/joint/submission/SpaceWx-Bench-Submission.zip) · [Version record](submission/RELEASE-20261215.md) · [External model example](submission/README.md#try-the-participant-interface) · [Release tests](submission/tests/README.md)
 
 For the December 2026 research edition, run `check.py` inside the Submission ZIP. The root PDF and editable ZIP use the same source, and the policy tables cover all 93 contrasts. The packages below preserve individual analyses and earlier manuscripts.
 

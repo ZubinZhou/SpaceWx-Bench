@@ -2,7 +2,7 @@
 
 **The Value of Forecast Updates at a Fixed Deadline**
 
-[Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/increment/joint/submission/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable source](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/submission/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Single download](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/submission/SpaceWx-Bench-Submission.zip) · [Version record](reproduce/submission/RELEASE-20261215.md) · [Check the paper](reproduce/submission/README.md) · [Enter a model](reproduce/submission/README.md#try-the-participant-interface) · [Quick start](#quick-start)
+[Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/2e7c32eb8b0b63f64609a5d8f0fa5bfe4d550567/companions/increment/joint/submission/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable source](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/2e7c32eb8b0b63f64609a5d8f0fa5bfe4d550567/companions/increment/joint/submission/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Single download](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/2e7c32eb8b0b63f64609a5d8f0fa5bfe4d550567/companions/increment/joint/submission/SpaceWx-Bench-Submission.zip) · [Version record](reproduce/submission/RELEASE-20261215.md) · [Check the paper](reproduce/submission/README.md) · [Enter a model](reproduce/submission/README.md#try-the-participant-interface) · [Quick start](#quick-start)
 
 At 23 UTC a solar report gives today's radio flux and a forecast for tomorrow. Should you use the forecast directly? Should a model use that forecast as an extra feature? On the same 1,004 days the answers can differ.
 
@@ -21,7 +21,7 @@ SpaceWx-Bench records **the scheduled decision, eligible inputs, alternatives an
 
 ## Reproduce the main comparisons
 
-Download the [Submission ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/submission/SpaceWx-Bench-Submission.zip) and verify SHA-256 `82758238e08bc5256cd7b68f0220441fef096d10fe22f120f82f98e7027b4fb4`. Extract once to a short path. In the extracted directory use CPython 3.11 and run `python -IBS check.py out`. See `out/complete.json` and `out/evidence.json`. [The reproduction guide](reproduce/submission/README.md) covers numerical replay, D6 refits and the participant example.
+Download the [Submission ZIP](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/2e7c32eb8b0b63f64609a5d8f0fa5bfe4d550567/companions/increment/joint/submission/SpaceWx-Bench-Submission.zip) and verify SHA-256 `82758238e08bc5256cd7b68f0220441fef096d10fe22f120f82f98e7027b4fb4`. Extract once to a short path. In the extracted directory use CPython 3.11 and run `python -IBS check.py out`. See `out/complete.json` and `out/evidence.json`. [The reproduction guide](reproduce/submission/README.md) covers numerical replay, D6 refits and the participant example.
 
 Use the PDF and source at the root. This research draft still needs the authors' details and approval. The paper distinguishes a field's incremental value from a service's total accuracy. The policy analysis includes 93 comparisons. Two earlier archives remain intact inside the package. Their own manuscripts and checks are historical. [Rebuild the package from Git](reproduce/submission/README.md#recover-this-package-from-two-git-checkouts) or [recover the earlier Article archive](reproduce/recovery/README.md).
 
