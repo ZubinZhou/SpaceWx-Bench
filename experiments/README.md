@@ -1,8 +1,8 @@
 # Experiment workflows
 
-[Current paper and replay](../reproduce/transfer/README.md) · [Transfer across archives](transfer/README.md) · [All comparisons](transfer/RESULTS.md) · [Time and version assumptions](transfer/METHODS.md) · [Submit predictions](transfer/ADAPTER.md)
+[Current paper and replay](../reproduce/transfer/history/README.md) · [How late reports enter history](../reproduce/transfer/history/kit/HISTORY.md) · [Transfer across archives](transfer/README.md) · [All comparisons](transfer/RESULTS.md) · [Time and version assumptions](transfer/METHODS.md) · [Submit predictions](transfer/ADAPTER.md)
 
-Use the [standing schedule and source rules](transfer/DESIGN.md) and [clock diagnostic](../reproduce/transfer/kit/CLOCKS.md) to distinguish issuance, archived versions and subscriber delivery.
+Use the [standing schedule and source rules](transfer/DESIGN.md) and [clock diagnostic](../reproduce/transfer/history/kit/CLOCKS.md) to distinguish issuance, archived versions and subscriber delivery.
 
 ## US regressions and model selection
 

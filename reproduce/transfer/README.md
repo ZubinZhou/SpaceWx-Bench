@@ -1,5 +1,7 @@
 # SpaceWx-Bench · What Does a Forecast Update Add?
 
+**First transfer edition.** The [revised article and package](history/README.md) also test whether a late report may enter later history. The links and commands below reproduce the first edition.
+
 [Complete download](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/7471f9eae5f5f4f5cbaca84cea12bf6dca3b030c/companions/transfer/paper/SpaceWx-Bench-KDD.zip) · [Review PDF](https://github.com/ZubinZhou/SpaceWx-Bench/blob/7471f9eae5f5f4f5cbaca84cea12bf6dca3b030c/companions/transfer/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable source](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/7471f9eae5f5f4f5cbaca84cea12bf6dca3b030c/companions/transfer/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Evidence map](kit/EVIDENCE.md) · [Data terms](kit/SOURCES.md) · [Checksums](https://github.com/ZubinZhou/SpaceWx-Bench/blob/7471f9eae5f5f4f5cbaca84cea12bf6dca3b030c/companions/transfer/paper/SHA256SUMS) · [Fixed version and recovery](RELEASE-20261216.md)
 
 **Which record should a benchmark keep?** A file can supply several forecasts. If it is missing, all of those uses may switch together. Keeping the error pairs at every lead can still lose the information needed to decide whether the update helps. The manuscript studies this question and the roles of verification, model choice and missing forecasts across six tasks.

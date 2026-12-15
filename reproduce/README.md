@@ -1,8 +1,10 @@
 # Reproduce SpaceWx-Bench
 
-[Current article](transfer/README.md) · [Offline ZIP](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/7471f9eae5f5f4f5cbaca84cea12bf6dca3b030c/companions/transfer/paper/SpaceWx-Bench-KDD.zip) · [Fixed inputs and receipts](transfer/RELEASE-20261216.md) · [Coverage and clocks](transfer/kit/CLOCKS.md) · [Add your own model](../experiments/transfer/ADAPTER.md)
+[Current article](transfer/history/README.md) · [Offline ZIP](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/3567f774dd4a34c60488a0eaa439f5de2f04418f/companions/transfer/history/paper/SpaceWx-Bench-KDD.zip) · [Fixed inputs and receipts](transfer/history/RELEASE-HISTORY-20261216.md) · [Coverage and clocks](transfer/history/kit/CLOCKS.md) · [Add your own model](../experiments/transfer/ADAPTER.md)
 
-Run `python -IBS check.py out` in the extracted complete ZIP with CPython 3.11. See the [audit and numerical replay guide](transfer/kit/README.md), [evidence map](transfer/kit/EVIDENCE.md) and [source terms](transfer/kit/SOURCES.md).
+Run `python -IBS check.py out` in the extracted complete ZIP with CPython 3.11. See the [audit and numerical replay guide](transfer/history/kit/README.md), [evidence map](transfer/history/kit/EVIDENCE.md) and [source terms](transfer/history/kit/SOURCES.md).
+
+The revised article adds a [test of two history rules](transfer/history/kit/HISTORY.md) and incorporates the [decision-window replay](transfer/history/kit/ASOF.md). The [first transfer paper and recovery files](transfer/RELEASE-20261216.md) remain available.
 
 ## Preceding US and six-task edition
 
