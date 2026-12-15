@@ -1,6 +1,6 @@
 # Reproduce SpaceWx-Bench
 
-[Current research edition](audit/README.md) · [Complete ZIP](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/audit/paper/SpaceWx-Bench-KDD.zip) · [Verified version](audit/RELEASE-20261215.md) · [Audits and replay](audit/kit/README.md) · [Try the new participant interface](../experiments/audit/PARTICIPANT.md)
+[Current research edition](audit/README.md) · [Complete ZIP](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/26196786edba3564ddf8366a3183378a9ada89e0/companions/audit/paper/SpaceWx-Bench-KDD.zip) · [Verified version](audit/RELEASE-20261215.md) · [Audits and replay](audit/kit/README.md) · [Try the new participant interface](../experiments/audit/PARTICIPANT.md)
 
 ## Earlier studies and components
 

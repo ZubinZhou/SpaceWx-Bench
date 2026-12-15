@@ -2,7 +2,7 @@
 
 **The Value of Forecast Updates at a Fixed Deadline**
 
-[Read the paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/audit/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable Overleaf source](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/audit/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Complete download](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/audit/paper/SpaceWx-Bench-KDD.zip) · [Verified version](RELEASE-20261215.md) · [Checks and limitations](kit/EVIDENCE.md)
+[Read the paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/26196786edba3564ddf8366a3183378a9ada89e0/companions/audit/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable Overleaf source](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/26196786edba3564ddf8366a3183378a9ada89e0/companions/audit/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Complete download](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/26196786edba3564ddf8366a3183378a9ada89e0/companions/audit/paper/SpaceWx-Bench-KDD.zip) · [Verified version](RELEASE-20261215.md) · [Checks and limitations](kit/EVIDENCE.md)
 
 ## What would you have forecast without the update?
 
@@ -14,9 +14,9 @@ The smallest example has two reports. Change only which entries came from the sa
 
 | Goal | What to do | Evidence and limit |
 | --- | --- | --- |
-| Understand the research question | Open `Start-here.html` in the [complete download](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/audit/paper/SpaceWx-Bench-KDD.zip). | Eight synthetic cases, six task examples and 25 overlapping historical panels at three thresholds. The interactive table presents checked results. |
+| Understand the research question | Open `Start-here.html` in the [complete download](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/26196786edba3564ddf8366a3183378a9ada89e0/companions/audit/paper/SpaceWx-Bench-KDD.zip). | Eight synthetic cases, six task examples and 25 overlapping historical panels at three thresholds. The interactive table presents checked results. |
 | Challenge the main finding independently | Extract the [small ZIP](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/92b30fea804bae668522ddcf06ad92cacf47aa97/companions/audit/SpaceWx-Bench-Audit.zip) and run `python -IBS audit/why.py data/inputs.zip`. | Recomputes the obstruction using five CSVs. No solver, NumPy or stored scores. |
-| Check both new and earlier results | Extract the [complete ZIP](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/audit/paper/SpaceWx-Bench-KDD.zip) to a short path and run `python -IBS check.py out`. | Reconstructs the paper displays, checks integer proofs, historical consistency and participant cases. Reads sampling bands. |
+| Check both new and earlier results | Extract the [complete ZIP](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/26196786edba3564ddf8366a3183378a9ada89e0/companions/audit/paper/SpaceWx-Bench-KDD.zip) to a short path and run `python -IBS check.py out`. | Reconstructs the paper displays, checks integer proofs, historical consistency and participant cases. Reads sampling bands. |
 | Recompute the uncertainty calculations | Install [two hash-locked packages](kit/requirements.txt) and use `python -IB check.py rerun --mode replay`. | Rebuilds the four-task families from resampling units, checks the additional timing and verification tests. Physical refits require the original editions. |
 | Test another model | Read the [bulletin walkthrough](../../experiments/audit/PARTICIPANT.md), [streaming radio interface](../radio_stream/README.md) or [D2 submission format](../../experiments/refresh/entry.md). | Keep clocks, alternatives and backups identical. A participant can see public outcomes, so the tests cannot enforce blindness. |
 
@@ -39,4 +39,4 @@ At 3,542 seconds of extra delay per file the hardest individual sign change amon
 
 For Kp and flare guidance sharing increases the file count while leaving the largest relative size unchanged. In all 75 settings, simplified perturbations give the same joint minimum or impossibility as full reselection. See the [unabridged study](../../experiments/audit/EVIDENCE.md) for the exceptions and their meaning. No receiver times or future performance are inferred.
 
-[Data sources and permissions](kit/SOURCES.md) · [Evidence by task](kit/EVIDENCE.md) · [Design history](../../experiments/audit/DESIGN.md) · [Full materials](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/audit/paper)
+[Data sources and permissions](kit/SOURCES.md) · [Evidence by task](kit/EVIDENCE.md) · [Design history](../../experiments/audit/DESIGN.md) · [Full materials](https://github.com/ZubinZhou/SpaceWx-Bench/tree/26196786edba3564ddf8366a3183378a9ada89e0/companions/audit/paper)

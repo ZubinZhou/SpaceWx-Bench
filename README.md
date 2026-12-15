@@ -2,7 +2,7 @@
 
 **The Value of Forecast Updates at a Fixed Deadline**
 
-[Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/audit/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable source](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/audit/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Complete ZIP](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/audit/paper/SpaceWx-Bench-KDD.zip) · [Five-CSV example](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/92b30fea804bae668522ddcf06ad92cacf47aa97/companions/audit/SpaceWx-Bench-Audit.zip) · [Reproduce](reproduce/audit/README.md) · [Submit predictions](experiments/audit/PARTICIPANT.md) · [Quick start](#quick-start)
+[Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/26196786edba3564ddf8366a3183378a9ada89e0/companions/audit/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable source](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/26196786edba3564ddf8366a3183378a9ada89e0/companions/audit/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Complete ZIP](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/26196786edba3564ddf8366a3183378a9ada89e0/companions/audit/paper/SpaceWx-Bench-KDD.zip) · [Five-CSV example](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/92b30fea804bae668522ddcf06ad92cacf47aa97/companions/audit/SpaceWx-Bench-Audit.zip) · [Reproduce](reproduce/audit/README.md) · [Submit predictions](experiments/audit/PARTICIPANT.md) · [Quick start](#quick-start)
 
 **What changes when one report is late?** A solar report contains today's reading and several forecasts. If a robustness check needs the file late at one lead and on time at another, it cannot describe one receiver. Here that distinction changes a conclusion.
 
@@ -36,7 +36,7 @@ What survives a stronger fallback, an unobserved wind speed, a warning budget or
 
 ## Reproduce the main comparisons
 
-Download the [current package](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/audit/paper/SpaceWx-Bench-KDD.zip) and compare its SHA-256 with `9f1167fa42f0baadab6b3b9636187688e405427719c56386731f41117d5f56ce`. Extract to a short path. With CPython 3.11 run `python -IBS check.py out`. Check `out/complete.json`. The [version guide](reproduce/audit/README.md) covers the numerical replay, raw refit limits and independent submission formats.
+Download the [current package](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/26196786edba3564ddf8366a3183378a9ada89e0/companions/audit/paper/SpaceWx-Bench-KDD.zip) and compare its SHA-256 with `9f1167fa42f0baadab6b3b9636187688e405427719c56386731f41117d5f56ce`. Extract to a short path. With CPython 3.11 run `python -IBS check.py out`. Check `out/complete.json`. The [version guide](reproduce/audit/README.md) covers the numerical replay, raw refit limits and independent submission formats.
 
 Use the paper and source at the root. The draft awaits the authors' byline and approval. The original [six-task package](reproduce/six/RELEASE-20261215.md) and [shared-file study](experiments/audit/README.md) are preserved inside. Their sampling units now support [a second calculation of the simultaneous bands](experiments/audit/REPLAY.md#independent-block-inference).
 
