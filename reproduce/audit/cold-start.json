@@ -1,0 +1,120 @@
+{
+  "archive": "9f1167fa42f0baadab6b3b9636187688e405427719c56386731f41117d5f56ce",
+  "edition": "audit-20261215",
+  "exercise": {
+    "additional_negative_cases": 18,
+    "budgets_by_year_and_archive": [
+      4,
+      4,
+      8,
+      8
+    ],
+    "enumerated_examples": 327,
+    "rows": 7409,
+    "scheduled": 2738,
+    "sha256": "5afe20a3fb43d7659d4a0317f4e94152cf45797a6625abaaa8e886cfaa4b1393"
+  },
+  "outputs": {
+    "csv_identical": 1053,
+    "diagnostic_order": [
+      "Windows",
+      "Linux"
+    ],
+    "environment": 8,
+    "files_per_run": 2332,
+    "identical": 2282,
+    "legacy_diagnostics_and_dependent_receipts": 8,
+    "logs": 34,
+    "max_abs_difference": 2.4868995751603507e-14,
+    "numeric_diagnostics": {
+      "rerun/legacy/earlier/core/paired/run/replay/base/scores/equations.json|outputs.initial.gradient_max": [
+        6.683631426085412e-11,
+        6.683809061769352e-11
+      ],
+      "rerun/legacy/earlier/core/paired/run/replay/base/scores/equations.json|outputs.offset.gradient_max": [
+        4.5911718871138874e-11,
+        4.588684987538727e-11
+      ],
+      "rerun/legacy/earlier/core/paired/run/replay/second/independent.json|max_abs.D6_interval": [
+        4.995087121706376e-10,
+        4.995081015479741e-10
+      ]
+    },
+    "only_one_platform": 0
+  },
+  "platforms": [
+    {
+      "architecture": "AMD64",
+      "python": "3.11.14",
+      "system": "Windows"
+    },
+    {
+      "architecture": "x86_64",
+      "python": "3.11.14",
+      "system": "Linux"
+    }
+  ],
+  "results": {
+    "audit": {
+      "receipt_sha256": "e8ceffbe4636fa164af9a67c4089d3ce621b2ae70f2f3e67825eab2fb5cdaa78",
+      "record": {
+        "current_groups": 11,
+        "edition": "audit-20261215",
+        "manifest": "59e8385bee35b1c923adc3780cbc6f58178a195e3c36ab233fc57bc2032be479",
+        "mode": "audit",
+        "negative_cases": 17,
+        "paper": "241724c45b86dd755cf3ec62636be94b8ef0bf64f878c5fe27b640d212afc4f7",
+        "previous_groups": 25,
+        "prior": "4e83fa05847d7092683eb3439f1dc87ce9ac8cc823cfb6e13018fa6251a77b23",
+        "records": {
+          "Start-here.html": "b0adccfa70f0e53ab9adea241b6bc75cb6a968f6fde2fb2bf12859d8de7b44d5",
+          "claims.json": "6d2fe5b530d3286b7491d71901511d6ff149248690fb4926ed05752341e6718c",
+          "legacy/article.json": "2cf93e54f068b1c5fb78db5442d42f25d9ba5d07a43ea9a7bb2c18f0cee76f26",
+          "legacy/complete.json": "4e83fa05847d7092683eb3439f1dc87ce9ac8cc823cfb6e13018fa6251a77b23",
+          "reader.json": "92938c776fc44ef25da0916a38cc82db36c3339345124468970bc28426fd8d1e",
+          "rejections.json": "c9d2de7ed3b092c59df97125afbca739a822d560626650e033e362c8b5c2ccbd",
+          "tables/audit-figure.tex": "a042841154555cd1e6b9c629127e17cbfb7b161ab7d8cec7051cf99644081abb",
+          "tables/audit-sizes.tex": "6160370f4b5731a28c1b9c5dfa5a9c321d001aba706ba604b02d376f702573da",
+          "timing/receipt.json": "5dd5030d2442288e359888ffddf0a953714545379d0ecb986d2d5af73c603fa7"
+        },
+        "source": "70c1614d80ffb0a9bee8de29c09433cc9f0bf2b6e13d18da721dc7a4113d76de",
+        "status": "verified",
+        "study": "5dd5030d2442288e359888ffddf0a953714545379d0ecb986d2d5af73c603fa7"
+      }
+    },
+    "replay": {
+      "receipt_sha256": "7837cc64a3ef470c06c2b51709af72dd67d51553701fb977981b0e5f9d1a4303",
+      "record": {
+        "current_groups": 16,
+        "edition": "audit-20261215",
+        "manifest": "59e8385bee35b1c923adc3780cbc6f58178a195e3c36ab233fc57bc2032be479",
+        "mode": "replay",
+        "negative_cases": 22,
+        "paper": "241724c45b86dd755cf3ec62636be94b8ef0bf64f878c5fe27b640d212afc4f7",
+        "previous_groups": 25,
+        "prior": "9d548203a4f29b809b23090fd31dc9bcd2cd347cf2a84cabf2087fa28b61fb5b",
+        "records": {
+          "Start-here.html": "b0adccfa70f0e53ab9adea241b6bc75cb6a968f6fde2fb2bf12859d8de7b44d5",
+          "claims.json": "55c672385e034832655eecf969f7fa4ed3679c922954a04b9b3ec18aa5bc267d",
+          "legacy/article.json": "2cf93e54f068b1c5fb78db5442d42f25d9ba5d07a43ea9a7bb2c18f0cee76f26",
+          "legacy/complete.json": "9d548203a4f29b809b23090fd31dc9bcd2cd347cf2a84cabf2087fa28b61fb5b",
+          "reader.json": "92938c776fc44ef25da0916a38cc82db36c3339345124468970bc28426fd8d1e",
+          "rejections.json": "009ecca10ef8ad60cc79c0d6d17a9b24991c367cfbc8bd85cbe22ae6253cb13d",
+          "tables/audit-figure.tex": "a042841154555cd1e6b9c629127e17cbfb7b161ab7d8cec7051cf99644081abb",
+          "tables/audit-sizes.tex": "6160370f4b5731a28c1b9c5dfa5a9c321d001aba706ba604b02d376f702573da",
+          "timing/receipt.json": "6779b714923e4d04a8a50d2267ac2a19dc0bb9820e366746f3bcd05c88bafda9"
+        },
+        "source": "70c1614d80ffb0a9bee8de29c09433cc9f0bf2b6e13d18da721dc7a4113d76de",
+        "status": "verified",
+        "study": "6779b714923e4d04a8a50d2267ac2a19dc0bb9820e366746f3bcd05c88bafda9"
+      }
+    }
+  },
+  "scope": [
+    "Run by the project on Windows and Linux x86-64, including an extra extraction and participant example",
+    "Counts include repeated inputs and outputs from both modes, generated files and run logs",
+    "Changed numerical diagnostics were two gradient residuals and one maximum D6 interval discrepancy",
+    "No upstream raw observation refit or prospective test in this check"
+  ],
+  "status": "checked"
+}

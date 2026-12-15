@@ -1,5 +1,9 @@
 # Experiment workflows
 
+[Current paper and replay](../reproduce/audit/README.md) · [Matched timing controls](audit/README.md) · [Independent resampling](audit/REPLAY.md) · [Use a new model](audit/PARTICIPANT.md)
+
+## Earlier studies and components
+
 [Six-task study and reproduction guide](../reproduce/six/README.md) · [What the audits verify](../reproduce/six/kit/EVIDENCE.md)
 
 [Partial updates for Wind, transfer, planetary Kp and X-class events](fractions/README.md) · [Fraction certificates](fractions/CERTIFICATE.md) · [All four analyses](fractions/RESULTS.md)
