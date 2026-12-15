@@ -2,7 +2,7 @@
 
 **The Value of Forecast Updates at a Fixed Deadline**
 
-[Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/2e7c32eb8b0b63f64609a5d8f0fa5bfe4d550567/companions/increment/joint/submission/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable source](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/2e7c32eb8b0b63f64609a5d8f0fa5bfe4d550567/companions/increment/joint/submission/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Single download](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/2e7c32eb8b0b63f64609a5d8f0fa5bfe4d550567/companions/increment/joint/submission/SpaceWx-Bench-Submission.zip) · [Version record](reproduce/submission/RELEASE-20261215.md) · [Check the paper](reproduce/submission/README.md) · [Enter a model](reproduce/submission/README.md#try-the-participant-interface) · [Quick start](#quick-start)
+[Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/fractions/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable source](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/fractions/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Single download](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/fractions/paper/SpaceWx-Bench-Six.zip) · [Reproduce](reproduce/six/README.md) · [Enter a model](reproduce/submission/README.md#try-the-participant-interface) · [Quick start](#quick-start)
 
 At 23 UTC a solar report gives today's radio flux and a forecast for tomorrow. Should you use the forecast directly? Should a model use that forecast as an extra feature? On the same 1,004 days the answers can differ.
 
@@ -10,6 +10,10 @@ SpaceWx-Bench records **the scheduled decision, eligible inputs, alternatives an
 
 | Question | What we found | Inspect |
 | --- | --- | --- |
+| Does the first usable forecast account for the benefit? | On Wind, 42 verified first forecasts contribute 0.592 nT² of the mean gain. A stronger backup cuts that contribution to 0.062. | [Wind comparisons](experiments/fractions/RESULTS.md) |
+| Can less of an update be safer? | On Solar Orbiter, half the speed update beats holding for every missing value in 125–1,000 km/s. The guarantee fails for the full step, a wider range and the reverse mission. | [Transfer and bounds](experiments/fractions/RESULTS.md) |
+| Does more detail improve storm timing? | A three-hour Kp profile detects 39 versus 8 storm days in 2023–25. False alarms rise to 77 from 7. A warning-count control leaves the timing benefit uncertain. | [Bulletin and phase controls](experiments/fractions/RESULTS.md) |
+| Do two services support the same fraction? | Only in 2023–25 does an interior fraction of a flare probability update beat both endpoints for every permitted label in both schedules. The sampling comparison of the full updates remains uncertain. | [Shared labels](experiments/fractions/RESULTS.md) · [Try your own](experiments/fractions/CERTIFICATE.md) |
 | Can the same late files overturn several results? | With an extra delay of up to 3,542 seconds per file, the hardest of ten radio comparisons takes 209 files to reverse. All ten together take 230. A single continuous outage cannot reverse all ten at that cap. | [Joint replay](experiments/joint/README.md) · [Proofs and independent entry](experiments/joint/METHOD.md) |
 | Is it better to update Dst or solar wind? | Of a tree model's net advantage for Dst in disturbance occupancy, 96.7% comes from 1975–96. With complete inputs the two choices nearly tie, but each still helps after the other is present. | [Coverage and eras](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/increment/results/storm) · [Four information sets](reproduce/paired/README.md) |
 | Is the new radio forecast useful? | At 21 h the prediction loses to carrying the observation forward on average. Adding it to an observation-history model reduces error. The improved model still trails persistence. | [Paired learning task](experiments/increment/README.md) · [Changing the number in a fitted rule](reproduce/radio_entry/revisions.md) |
@@ -27,9 +31,9 @@ What survives a stronger fallback, an unobserved wind speed, a warning budget or
 
 ## Reproduce the main comparisons
 
-Download the [Submission ZIP](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/2e7c32eb8b0b63f64609a5d8f0fa5bfe4d550567/companions/increment/joint/submission/SpaceWx-Bench-Submission.zip) and verify SHA-256 `82758238e08bc5256cd7b68f0220441fef096d10fe22f120f82f98e7027b4fb4`. Extract once to a short path. In the extracted directory use CPython 3.11 and run `python -IBS check.py out`. See `out/complete.json` and `out/evidence.json`. [The reproduction guide](reproduce/submission/README.md) covers numerical replay, D6 refits and the participant example.
+Download the [six-task archive](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/fractions/paper/SpaceWx-Bench-Six.zip) and compare its SHA-256 with `e21fe303ba9137c90dc187a2eb490052756dad178fec0e779e08cd3ad7d736a3`. Extract to a short path. In the extracted directory use CPython 3.11 and run `python -IBS check.py out`. See `out/complete.json`, `out/trace.json` and `out/tables/`. The [version guide](reproduce/six/README.md) covers numerical replay, package recovery, independent submissions and the limits of the released data.
 
-Use the PDF and source at the root. This research draft still needs the authors' details and approval. The paper distinguishes a field's incremental value from a service's total accuracy. The policy analysis includes 93 comparisons. Two earlier archives remain intact inside the package. Their own manuscripts and checks are historical. [Rebuild the package from Git](reproduce/submission/README.md#recover-this-package-from-two-git-checkouts) or [recover the earlier Article archive](reproduce/recovery/README.md).
+Use the paper and editable source at the root. This research draft still needs the authors' details and approval. The two inner packages preserve the [earlier study and its 93 comparisons](reproduce/submission/RELEASE-20261215.md) and the [four additional analyses](experiments/fractions/README.md). Historical manuscripts in these packages apply to their own editions.
 
 ### Earlier paired checks
 

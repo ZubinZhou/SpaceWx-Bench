@@ -1,8 +1,8 @@
 # Reproduce SpaceWx-Bench
 
-[Current paper and offline replay](submission/README.md) · [Single download](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/2e7c32eb8b0b63f64609a5d8f0fa5bfe4d550567/companions/increment/joint/submission/SpaceWx-Bench-Submission.zip) · [Version record](submission/RELEASE-20261215.md) · [External model example](submission/README.md#try-the-participant-interface) · [Release tests](submission/tests/README.md)
+[Six-task paper and offline replay](six/README.md) · [Single download](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/fractions/paper/SpaceWx-Bench-Six.zip) · [Evidence by task](six/kit/EVIDENCE.md) · [External model example](submission/README.md#try-the-participant-interface)
 
-For the December 2026 research edition, run `check.py` inside the Submission ZIP. The root PDF and editable ZIP use the same source, and the policy tables cover all 93 contrasts. The packages below preserve individual analyses and earlier manuscripts.
+Run `python -IBS check.py out` inside the extracted **Six** archive with CPython 3.11. This rebuilds eight tables and one figure and checks the older studies. For the earlier paper and its 93 policy comparisons use the [previous package](submission/RELEASE-20261215.md) and [earlier tests](submission/tests/README.md).
 
 [Replay the four partial-update tests](../experiments/fractions/README.md) or [evaluate a forecast pair with the Python standard library](../experiments/fractions/CERTIFICATE.md).
 

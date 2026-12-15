@@ -1,5 +1,7 @@
 # Experiment workflows
 
+[Six-task study and reproduction guide](../reproduce/six/README.md) · [What the audits verify](../reproduce/six/kit/EVIDENCE.md)
+
 [Partial updates for Wind, transfer, planetary Kp and X-class events](fractions/README.md) · [Fraction certificates](fractions/CERTIFICATE.md) · [All four analyses](fractions/RESULTS.md)
 
 [Common delivery histories, adaptive blending and historical verification](joint/README.md) · [Bring your own comparison](joint/METHOD.md)

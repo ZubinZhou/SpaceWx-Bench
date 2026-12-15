@@ -1,0 +1,25 @@
+{
+  "edition": "six-20261215",
+  "files": {
+    "EVIDENCE.md": "17fa2e2a87c2fc21ee68f117489e74c2a852a7a1d1b9c82dbd830f98a6d89e37",
+    "LICENSE": "73267f31f46580da7d1d95ee8780a386d3678dcbd456d58a51781d92300adbc7",
+    "README.md": "e83e0130cc8e8f2ea0d3f404b462061cff1bc206d8f56c44e166f3fe0dc08663",
+    "SOURCES.md": "9b69653f8a833c4aedb2233d15b2c9e4527a7e10e85e49cf5b7d15cae1a2c0f1",
+    "SpaceWx-Bench-Fractions.zip": "934f89b5fb99b39b553f2b044c04e5bb97e5aa68e60e1818dca6c1c719dcacb4",
+    "SpaceWx-Bench-KDD-2027-Overleaf.zip": "f34ae07d2164b986991ae36f223f72183e77d5613d6c365e178cc55201ecf175",
+    "SpaceWx-Bench-KDD-2027-preview.pdf": "fabec6b970cc5eb5dcca17b57115036b7a89df51208e7938fd21b3970fd806b1",
+    "SpaceWx-Bench-Submission.zip": "82758238e08bc5256cd7b68f0220441fef096d10fe22f120f82f98e7027b4fb4",
+    "check.py": "258659f2f3229d6fc4f53732f29d72a5398b7fe50d0b2a71e86536dd02d65ee9",
+    "crosscheck.py": "a5e2531189b184a0d036336401dc424f99dc2f9946178555f55c1bfab2ce40ae",
+    "docs/UPDATE-SOURCES.md": "27276e62c8758a4573e5c587d7826c87278d469f492e8d1bff48ed25652009f9",
+    "editions.py": "d321c429c984b5974826a42d456c544645ffca9d0cc10ba3a82c393b92eccecb",
+    "exhibits.py": "6bfce635907fbf38033e8226f3b696f1441838afacdd8911520edba5ad2d2440",
+    "requirements.txt": "418d9805dbb52f8e991efe0e68cd06cdd8b960cf922d4930d898188e9ae3d4a0",
+    "tests.py": "79f94f4db6c1a674cfaffe44c6351e3e6cb0d715e8f959ed51a4116371b05355"
+  },
+  "inputs": {
+    "code": "4c31bd038af6b959370e99e529b72c06a7541a38",
+    "materials": "921fc68f6a14cd3ef5465f0f069eca12176c2866",
+    "prior_record": "4edda84f394ad9eabc66e0a3a1aa0be8c4f558e0"
+  }
+}
