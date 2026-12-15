@@ -2,7 +2,7 @@
 
 **What Does a Forecast Update Add?**
 
-[Read the paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/action/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable source](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/action/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Complete offline package](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/action/paper/SpaceWx-Bench-KDD.zip) · [Reproduce](reproduce/action/README.md) · [Try your forecast](experiments/action/PARTICIPANT.md) · [Earlier studies](#earlier-paired-checks)
+[Read the paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/9eeba854b08271dbf042b1e19d13481dd623330c/companions/action/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable source](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/9eeba854b08271dbf042b1e19d13481dd623330c/companions/action/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Complete offline package](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/9eeba854b08271dbf042b1e19d13481dd623330c/companions/action/paper/SpaceWx-Bench-KDD.zip) · [Reproduce](reproduce/action/README.md) · [Try your forecast](experiments/action/PARTICIPANT.md) · [Verified version](reproduce/action/RELEASE-20261215.md) · [Earlier studies](#earlier-paired-checks)
 
 A service already predicts solar activity from past readings. Should it also use today's forecast? A single bulletin supplies three forecasts. If it arrives late, all three uses can disappear together.
 
@@ -44,7 +44,7 @@ What survives a stronger fallback, an unobserved wind speed, a warning budget or
 
 ## Reproduce the main comparisons
 
-Download the [complete package](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/action/paper/SpaceWx-Bench-KDD.zip) and compare its SHA-256 with `8a6f4a88fb8db52d344452f394e09d9145ea6f7d98471cc808bc7b109bc8fa76`. Extract to a short path. With CPython 3.11 run `python -IBS check.py out` and inspect `out/complete.json`. See [numerical replay and reference hashes](reproduce/action/README.md), [entry rules](experiments/action/PARTICIPANT.md) and the [independent AWK example](reproduce/action/kit/forecast.awk).
+Download the [complete package](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/9eeba854b08271dbf042b1e19d13481dd623330c/companions/action/paper/SpaceWx-Bench-KDD.zip) and compare its SHA-256 with `8a6f4a88fb8db52d344452f394e09d9145ea6f7d98471cc808bc7b109bc8fa76`. Extract to a short path. With CPython 3.11 run `python -IBS check.py out` and inspect `out/complete.json`. See [numerical replay and reference hashes](reproduce/action/README.md), [entry rules](experiments/action/PARTICIPANT.md) and the [independent AWK example](reproduce/action/kit/forecast.awk).
 
 Use the preview and source at the archive root. The authors' byline and approval are pending. The [previous research edition](reproduce/audit/RELEASE-20261215.md), the [six-task package](reproduce/six/RELEASE-20261215.md) and the original releases remain available. Their protocols and results retain their original scope.
 

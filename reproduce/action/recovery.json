@@ -1,0 +1,249 @@
+{
+  "anonymous_fetches": 44,
+  "archive": "8a6f4a88fb8db52d344452f394e09d9145ea6f7d98471cc808bc7b109bc8fa76",
+  "article": "76db2bad9e62534b31e58e2854ce8e7c74ee1b9cd9dbba033457ec30f9e8e724",
+  "bytes": 133032203,
+  "copies": [
+    {
+      "bytes": 27076,
+      "sha256": "7f1bb59f20ce844b025c5d561fb581ac918a912a9415f0d1f472e289c899bcc0",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/README.md"
+    },
+    {
+      "bytes": 4738,
+      "sha256": "74c7c30c33a01fcfca8d01529137d0c4879b1d65c6f1b43358cd65c873885cea",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/experiments/README.md"
+    },
+    {
+      "bytes": 12358,
+      "sha256": "b9a140cce5fe06652ccaa5d500a127f16bd215d0c543b2da712131974521cd0f",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/reproduce/README.md"
+    },
+    {
+      "bytes": 4872,
+      "sha256": "d5bd67a37dd0701014e6fbb776009c5291c31e09b5fb1bb36ab69f248816d415",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/reproduce/action/README.md"
+    },
+    {
+      "bytes": 5428,
+      "sha256": "aae2db1f60dcd3a444beb643bf8ce240e5a09a21f8677058bbf4a7ac938523f4",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/reproduce/action/RELEASE-20261215.md"
+    },
+    {
+      "bytes": 6046,
+      "sha256": "40896e8804a02fb0d54f40d439f7348ff48178d073dc0930c638fc8c49264394",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/reproduce/action/cold-start.json"
+    },
+    {
+      "bytes": 76591,
+      "sha256": "302d54fa31797f90e22d9bfd04ddd52b8aff71799de7dd95475c6050e349e94b",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/reproduce/action/figures/matching.png"
+    },
+    {
+      "bytes": 29400,
+      "sha256": "e8cd73c7ccacb9943738eb65abd99f3e0895f03b734ef1eaa4468c031aa3a819",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/reproduce/action/figures/two-files.png"
+    },
+    {
+      "bytes": 9510,
+      "sha256": "fbfb0b676a545ce2f93c8fe06b00dad0c3ea4c2532adea399666f8077fe0a646",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/reproduce/action/kit/EVIDENCE.md"
+    },
+    {
+      "bytes": 1086,
+      "sha256": "73267f31f46580da7d1d95ee8780a386d3678dcbd456d58a51781d92300adbc7",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/reproduce/action/kit/LICENSE"
+    },
+    {
+      "bytes": 2856,
+      "sha256": "b0925fceb981be6c737007c0e89bbfbf49d6a98652ebfb122c3e525f3bfe938d",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/reproduce/action/kit/MANIFEST.json"
+    },
+    {
+      "bytes": 6806,
+      "sha256": "a3b88083538f5bbe1030c8363a01cc271512a00ee1e6ad9a2b5efa92a2f875aa",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/reproduce/action/kit/README.md"
+    },
+    {
+      "bytes": 3782,
+      "sha256": "27d6655664d9dcdabcb6128b7c0cd42097129e3a31cf57d357d2c9f801b96eb8",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/reproduce/action/kit/SOURCES.md"
+    },
+    {
+      "bytes": 8087,
+      "sha256": "54b391cc85c901dc33739c9b07e47951fe20a08d971ede00a102291d9199dc2d",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/reproduce/action/kit/check.py"
+    },
+    {
+      "bytes": 3957,
+      "sha256": "14b9d50ba5c1f19d00898bfdf92272c4844ef8c74985ff0fc7e5b032591b31d2",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/reproduce/action/kit/check_entry.py"
+    },
+    {
+      "bytes": 6740,
+      "sha256": "80fb30574619ba8589858e17c24b7b97258a65e333777d5b2b00181329bb47c7",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/reproduce/action/kit/check_review_pdf.py"
+    },
+    {
+      "bytes": 20591,
+      "sha256": "4691390a48b78dd7e37cae9400cd8e517afb1efa607cb796fa4a51db58fe9ebb",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/reproduce/action/kit/claims.py"
+    },
+    {
+      "bytes": 2312,
+      "sha256": "2bb2a3ccc16f994d3a5f580e61d4f37152ef25bad5427b1993d314625002d950",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/reproduce/action/kit/collect.py"
+    },
+    {
+      "bytes": 10868,
+      "sha256": "d1e511e2c9d78926b6bc695be40f5d2c661b2f2e13fa41052cca8a43b67d8b2d",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/reproduce/action/kit/evidence.py"
+    },
+    {
+      "bytes": 6162,
+      "sha256": "b4d2af7971b2a9b3b0a42581376d9e26516681c271b5d2ff3bcc6cc6b631d613",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/reproduce/action/kit/exercise.py"
+    },
+    {
+      "bytes": 1245,
+      "sha256": "ffe0c1c0100cc545698c4c35d76d613b303e08a9ee7ce1869766437c8c1c17ba",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/reproduce/action/kit/forecast.awk"
+    },
+    {
+      "bytes": 5652,
+      "sha256": "77649a33044f1a1e6c1d9b5fa624a230feeea03c190215e6b463b8e78477a7b6",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/reproduce/action/kit/matching.py"
+    },
+    {
+      "bytes": 9831,
+      "sha256": "2b16b3b2d528cfe6a3138252ce32ff6f6df26365d05fdfb18d4ba7150bd348bc",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/reproduce/action/kit/plots.py"
+    },
+    {
+      "bytes": 9369,
+      "sha256": "717f84a777b5712ec17000aadc4f62a3b955c5fdc35c74f7002453f46801500e",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/reproduce/action/kit/quick.py"
+    },
+    {
+      "bytes": 19946,
+      "sha256": "9f75e260dc75c3e27e948e3ba18942e0a6fd38c0e086cb487bbe89f562400e0a",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/reproduce/action/kit/reader.html.in"
+    },
+    {
+      "bytes": 3525,
+      "sha256": "d18bd0a988573695b5ad0aef05524c4e9ed710ea3c4a0651f2b112a44041d333",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/reproduce/action/kit/reader.py"
+    },
+    {
+      "bytes": 3963,
+      "sha256": "c66dfe71ab84534bcea25ec1e15ccbbb9a6f7ca3e3c6729159983f1290412b8b",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/reproduce/action/kit/rebuild.py"
+    },
+    {
+      "bytes": 313,
+      "sha256": "418d9805dbb52f8e991efe0e68cd06cdd8b960cf922d4930d898188e9ae3d4a0",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/reproduce/action/kit/requirements.txt"
+    },
+    {
+      "bytes": 7282,
+      "sha256": "82b62cde1d18e7b5596c09a5460cecac7271136b9bedc36a08e5937cd8ee04d2",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/reproduce/action/kit/selection.py"
+    },
+    {
+      "bytes": 52,
+      "sha256": "fcc810719f926305f187e53b23a139b7aa0b4198881f5983a61f0046903cf42f",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/reproduce/action/kit/two-reports.csv"
+    },
+    {
+      "bytes": 5081,
+      "sha256": "b93c3521f71a21c29447acf5cc84092d1940f43117e284300a405da76c8b361b",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/773393e146ae7e29a873139ae2b0727ca8c41801/reproduce/action/kit/verify_matching.py"
+    },
+    {
+      "bytes": 172350,
+      "sha256": "62ec67a8f2fa93cf6ac32f8f260fc64e1d1c457e2561f1c12119dd536cb9e94f",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/9eeba854b08271dbf042b1e19d13481dd623330c/MATERIALS-SHA256SUMS"
+    },
+    {
+      "bytes": 8403,
+      "sha256": "8836e0b2405d33e8a33e12f9b9ab64952a9df9dd4ff46fc58d56da3917861ade",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/9eeba854b08271dbf042b1e19d13481dd623330c/MATERIALS.md"
+    },
+    {
+      "bytes": 9590,
+      "sha256": "80906bff72204f97a10d00877d2a24b7bddbb11a10d7a00752dfdb37ae477790",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/9eeba854b08271dbf042b1e19d13481dd623330c/README.md"
+    },
+    {
+      "bytes": 1180,
+      "sha256": "5110fca4de1df4aa21cb3d19ae01956516fd95f8275d62f756aeae5142fac196",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/9eeba854b08271dbf042b1e19d13481dd623330c/companions/action/README.md"
+    },
+    {
+      "bytes": 11866898,
+      "sha256": "846429f87401ee426e7317f982f60a867740eff4cf53bad4551154e3f58176d0",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/9eeba854b08271dbf042b1e19d13481dd623330c/companions/action/SpaceWx-Bench-Action.zip"
+    },
+    {
+      "bytes": 1855145,
+      "sha256": "625b82529752265a8448ba9b11cf7167c151a8785d4e283463fe4ee7e1d7a423",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/9eeba854b08271dbf042b1e19d13481dd623330c/companions/action/paper/Action-tables.zip"
+    },
+    {
+      "bytes": 1660,
+      "sha256": "1b256a7ffd2a0d4e7d7e0c79ae9c52c270715d49372eb8fde28fcec170564eda",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/9eeba854b08271dbf042b1e19d13481dd623330c/companions/action/paper/README.md"
+    },
+    {
+      "bytes": 457,
+      "sha256": "f19d4738bbbf5a55c7a56afb83ce87fa71fa44928708c36699f2a3aa3ddd9f9a",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/9eeba854b08271dbf042b1e19d13481dd623330c/companions/action/paper/SHA256SUMS"
+    },
+    {
+      "bytes": 477810,
+      "sha256": "1da60438137d209326f48ac6274040da8602eccae4b5ab0da49b04ea9fe9eaeb",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/9eeba854b08271dbf042b1e19d13481dd623330c/companions/action/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip"
+    },
+    {
+      "bytes": 1062879,
+      "sha256": "76db2bad9e62534b31e58e2854ce8e7c74ee1b9cd9dbba033457ec30f9e8e724",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/9eeba854b08271dbf042b1e19d13481dd623330c/companions/action/paper/SpaceWx-Bench-KDD-2027-preview.pdf"
+    },
+    {
+      "bytes": 66337552,
+      "sha256": "8a6f4a88fb8db52d344452f394e09d9145ea6f7d98471cc808bc7b109bc8fa76",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/9eeba854b08271dbf042b1e19d13481dd623330c/companions/action/paper/SpaceWx-Bench-KDD.zip"
+    },
+    {
+      "bytes": 858035,
+      "sha256": "b1164984ffbceeb1344a65aceb5b40177a0fbdf45150d57a142b249883c10bba",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/9eeba854b08271dbf042b1e19d13481dd623330c/companions/action/paper/Start-here.html"
+    },
+    {
+      "bytes": 50064719,
+      "sha256": "9f1167fa42f0baadab6b3b9636187688e405427719c56386731f41117d5f56ce",
+      "url": "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/9eeba854b08271dbf042b1e19d13481dd623330c/companions/audit/paper/SpaceWx-Bench-KDD.zip"
+    }
+  ],
+  "edition": "action-20261215",
+  "heads": {
+    "main": "773393e146ae7e29a873139ae2b0727ca8c41801",
+    "materials": "9eeba854b08271dbf042b1e19d13481dd623330c"
+  },
+  "malformed_bundles_refused": [
+    "SpaceWx-Bench-KDD-2027-preview.pdf",
+    "SpaceWx-Bench-KDD-2027-Overleaf.zip",
+    "Preceding-evidence.zip",
+    "SpaceWx-Bench-Action.zip",
+    "Action-tables.zip",
+    "matching.py",
+    "Start-here.html"
+  ],
+  "records": {
+    "independent": "b6d48cc12835fd637e3c27d2ce1ec04e24803514e1502686fef784db39c41dd7",
+    "out": "2beaf863b6d518e063b45bd7ed9f34c61681fdf358ca996900ffc801567beb01",
+    "rerun": "438f2640a57d727a9f5d83b0625c4c34c9dd79ecfa074b3f4069b178e43cf82d"
+  },
+  "scope": "Anonymous fetches by commit, reconstructed ZIP and tables, PDF build and offline replay. Same authors. External providers, network reliability and author signoff are outside the check.",
+  "tables": "625b82529752265a8448ba9b11cf7167c151a8785d4e283463fe4ee7e1d7a423"
+}

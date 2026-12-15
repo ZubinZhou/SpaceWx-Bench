@@ -1,6 +1,8 @@
 # SpaceWx-Bench · What Does a Forecast Update Add?
 
-[Preview PDF](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/action/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable Overleaf archive](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/action/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [One complete ZIP](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/action/paper/SpaceWx-Bench-KDD.zip) · [Hashes and checks](RELEASE-20261215.md) · [Sources and permissions](kit/SOURCES.md)
+[Preview PDF](https://github.com/ZubinZhou/SpaceWx-Bench/blob/9eeba854b08271dbf042b1e19d13481dd623330c/companions/action/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable Overleaf archive](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/9eeba854b08271dbf042b1e19d13481dd623330c/companions/action/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [One complete ZIP](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/9eeba854b08271dbf042b1e19d13481dd623330c/companions/action/paper/SpaceWx-Bench-KDD.zip) · [Hashes and checks](RELEASE-20261215.md) · [Sources and permissions](kit/SOURCES.md)
+
+The [public recovery record](recovery.json) covers both independent rebuilds from published components and a fresh replay from those components. The [code](https://github.com/ZubinZhou/SpaceWx-Bench/tree/773393e146ae7e29a873139ae2b0727ca8c41801/reproduce/action/kit) and [matching materials](https://github.com/ZubinZhou/SpaceWx-Bench/tree/9eeba854b08271dbf042b1e19d13481dd623330c/companions/action/paper) refer to the exact checked edition.
 
 ## Choose the smallest test that answers your question
 
