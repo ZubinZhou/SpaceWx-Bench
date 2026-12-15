@@ -1,0 +1,15 @@
+{
+  "at_Shanghai": "2026-12-16T02:43:36+08:00",
+  "cutoff_utc": "2026-12-13T15:09:54Z",
+  "earlier": {
+    "refs/heads/full-materials": "ea4f411401353b2c86abc255af3beecb3b9b59b6",
+    "refs/heads/main": "83e9ff499469691160e753e52bcf651da0745b59",
+    "refs/tags/v1.1.0": "a97dd4cff3f97086f24f1f705c979948cc85e176"
+  },
+  "known": "All previous results and one incorrect reading of N15 as permanent expiry. Exploratory consistency check with no new inputs.",
+  "plan": "90fe28667e0fb793e4c8d41ad1870b859c183f8839d2562be432136dd90f7384",
+  "sources": {
+    "SpaceWx-Bench-Transfer.zip": "7bf9ef6263d9b26c83a1bbad9423673c5539b22b2e1849d261b309790db2c5d0",
+    "Transfer-tables.zip": "0a4ceb6ed23f88101f349389311463c3ac569cdd1ca2afbae322675d63ef2e0a"
+  }
+}
