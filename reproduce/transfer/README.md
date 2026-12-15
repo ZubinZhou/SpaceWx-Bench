@@ -26,6 +26,8 @@ Read `out/complete.json` and `out/claims.json`. See `out/entry/compared.json` fo
 
 For just the transfer study, take the [small standalone ZIP](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/63e1e03b4765c14c0ad3e0ba12220c9cc70fb1a4/companions/transfer/SpaceWx-Bench-Transfer.zip) and use `python -IBS quick.py fresh` in the extracted `transfer/` directory. Try the [CSV entry tutorial](https://github.com/ZubinZhou/SpaceWx-Bench/blob/11a6eea98f69436742c511d6562056a049e52842/experiments/transfer/ADAPTER.md) with your own forecasts. A separate [two-file example](kit/README.md#work-on-a-different-problem) works on loss differences from other domains.
 
+The optional [decision-window check](ASOF.md) removes later rows before selecting any report. It reproduces all issued records and separately tests the fallback by withholding an admitted input.
+
 ## Inspect the reported fields
 
 The reading and three forecasts are parsed from each archived product. In a diagnostic formulated after inspection we compared the **literal** `:10cm_flux:` row with both A-index vectors in all 978 eligible DAYPRE messages. On 27 February 2024 it reads `8 5 5`, exactly matching `A_Planetary`. There are no other such matches and none to `A_Fredericksburg`. This rules out a misplaced parser row for those three numbers. It cannot identify the origin of the values. They remain unchanged.
