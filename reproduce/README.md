@@ -1,6 +1,12 @@
 # Reproduce SpaceWx-Bench
 
-[Current article](action/README.md) · [Complete offline ZIP](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/9eeba854b08271dbf042b1e19d13481dd623330c/companions/action/paper/SpaceWx-Bench-KDD.zip) · [Versions and checksums](action/RELEASE-20261215.md) · [Action study](../experiments/action/README.md) · [Bring predictions](../experiments/action/PARTICIPANT.md)
+[Current article](transfer/README.md) · [Offline ZIP](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/7471f9eae5f5f4f5cbaca84cea12bf6dca3b030c/companions/transfer/paper/SpaceWx-Bench-KDD.zip) · [Fixed inputs and receipts](transfer/RELEASE-20261216.md) · [Coverage and clocks](transfer/kit/CLOCKS.md) · [Add your own model](../experiments/transfer/ADAPTER.md)
+
+Run `python -IBS check.py out` in the extracted complete ZIP with CPython 3.11. See the [audit and numerical replay guide](transfer/kit/README.md), [evidence map](transfer/kit/EVIDENCE.md) and [source terms](transfer/kit/SOURCES.md).
+
+## Preceding US and six-task edition
+
+[US article](action/README.md) · [Complete offline ZIP](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/9eeba854b08271dbf042b1e19d13481dd623330c/companions/action/paper/SpaceWx-Bench-KDD.zip) · [Versions and checksums](action/RELEASE-20261215.md) · [Action study](../experiments/action/README.md) · [Bring predictions](../experiments/action/PARTICIPANT.md)
 
 Start with the [two-file example](action/kit/README.md) or the [evidence map](action/kit/EVIDENCE.md). Run `python -IBS check.py out` from the complete download. Use the [preceding edition](audit/README.md) for its original ten-ranking test.
 

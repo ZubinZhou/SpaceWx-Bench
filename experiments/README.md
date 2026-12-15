@@ -1,6 +1,12 @@
 # Experiment workflows
 
-[Current paper and replay](../reproduce/action/README.md) · [Service decisions and historical clocks](action/README.md) · [Methods](action/METHODS.md) · [Findings and limitations](action/RESULTS.md) · [Submit predictions](action/PARTICIPANT.md)
+[Current paper and replay](../reproduce/transfer/README.md) · [Transfer across archives](transfer/README.md) · [All comparisons](transfer/RESULTS.md) · [Time and version assumptions](transfer/METHODS.md) · [Submit predictions](transfer/ADAPTER.md)
+
+Use the [standing schedule and source rules](transfer/DESIGN.md) and [clock diagnostic](../reproduce/transfer/kit/CLOCKS.md) to distinguish issuance, archived versions and subscriber delivery.
+
+## US regressions and model selection
+
+[US article and replay](../reproduce/action/README.md) · [Service decisions and historical clocks](action/README.md) · [Methods](action/METHODS.md) · [Findings and limitations](action/RESULTS.md) · [Submit predictions](action/PARTICIPANT.md)
 
 For the stronger, distinct question of reversing ten rankings together see the [timing controls](audit/README.md), [independent resampling](audit/REPLAY.md) and [bulletin participant guide](audit/PARTICIPANT.md).
 

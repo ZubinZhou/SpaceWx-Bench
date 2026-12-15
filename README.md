@@ -2,7 +2,7 @@
 
 **What Does a Forecast Update Add?**
 
-[Read the paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/9eeba854b08271dbf042b1e19d13481dd623330c/companions/action/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable source](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/9eeba854b08271dbf042b1e19d13481dd623330c/companions/action/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Complete offline package](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/9eeba854b08271dbf042b1e19d13481dd623330c/companions/action/paper/SpaceWx-Bench-KDD.zip) · [Reproduce](reproduce/action/README.md) · [Try your forecast](experiments/action/PARTICIPANT.md) · [Verified version](reproduce/action/RELEASE-20261215.md) · [Earlier studies](#earlier-paired-checks)
+[Read the paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/7471f9eae5f5f4f5cbaca84cea12bf6dca3b030c/companions/transfer/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable source](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/7471f9eae5f5f4f5cbaca84cea12bf6dca3b030c/companions/transfer/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Complete offline package](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/7471f9eae5f5f4f5cbaca84cea12bf6dca3b030c/companions/transfer/paper/SpaceWx-Bench-KDD.zip) · [Explore the evidence](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/63e1e03b4765c14c0ad3e0ba12220c9cc70fb1a4/companions/transfer/Explore.html) · [Reproduce](reproduce/transfer/README.md) · [Submit forecasts](experiments/transfer/ADAPTER.md) · [Fixed version](reproduce/transfer/RELEASE-20261216.md) · [Earlier work](#earlier-paired-checks)
 
 A service already predicts solar activity from past readings. Should it also use today's forecast? A single bulletin supplies three forecasts. If it arrives late, all three uses can disappear together.
 
@@ -14,7 +14,11 @@ A service already predicts solar activity from past readings. Should it also use
 
 SpaceWx-Bench links six space-weather tasks to the decision schedule, versions, alternative forecasts, backups and shared outcomes. It lets you test whether an update adds information to a model, whether adoption beats a strong alternative and whether the conclusion survives missing inputs or outcomes. The two questions about the model and the alternative can have different answers.
 
-Open `Start-here.html` from the complete package to change the budget, inspect model selection by year and compare clocks. Or try the [two-report example](reproduce/action/kit/README.md) with CPython 3.11 and the standard library.
+**Does this also happen in other archives?** Take a fixed update rule and compare it to the latest reading. On 4,574 later Belgian reports, the first failure budget that can erase the gain is 292 reports with the actual links and 250 after those links are removed. A gap occurs in five historical panels across both centers. No single failure rate reproduces the conflict in more than two. Only 30 of 48 full years, counted by archive, show it. [Transfer results](experiments/transfer/RESULTS.md) · [Limits of a common rate](experiments/transfer/RESOLUTION.md)
+
+**The original message matters too.** On 664 earlier Belgian dates the historical table would allow a forecast by 13 UTC even though its bulletin fails the printed timing rule. The three predictions match. Replacing the latest US bulletin with two alternative products also changes both coverage and measured gain. The historical clocks do not establish receipt. [Time comparison](reproduce/transfer/kit/CLOCKS.md) · [Two exports of the same table](experiments/transfer/TABLE.md)
+
+Download and open `Explore.html` from the [complete package](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/7471f9eae5f5f4f5cbaca84cea12bf6dca3b030c/companions/transfer/paper/SpaceWx-Bench-KDD.zip) or the [viewer alone](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/63e1e03b4765c14c0ad3e0ba12220c9cc70fb1a4/companions/transfer/Explore.html). Try 250 missed files and then 5%. See [the small transfer study](experiments/transfer/README.md) or [the two-report example](reproduce/transfer/kit/README.md#work-on-a-different-problem). The previous US viewer becomes available at `out/action/Start-here.html` after the audit.
 
 | Question | What we found | Inspect |
 | --- | --- | --- |
@@ -44,9 +48,9 @@ What survives a stronger fallback, an unobserved wind speed, a warning budget or
 
 ## Reproduce the main comparisons
 
-Download the [complete package](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/9eeba854b08271dbf042b1e19d13481dd623330c/companions/action/paper/SpaceWx-Bench-KDD.zip) and compare its SHA-256 with `8a6f4a88fb8db52d344452f394e09d9145ea6f7d98471cc808bc7b109bc8fa76`. Extract to a short path. With CPython 3.11 run `python -IBS check.py out` and inspect `out/complete.json`. See [numerical replay and reference hashes](reproduce/action/README.md), [entry rules](experiments/action/PARTICIPANT.md) and the [independent AWK example](reproduce/action/kit/forecast.awk).
+Download the [complete package](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/7471f9eae5f5f4f5cbaca84cea12bf6dca3b030c/companions/transfer/paper/SpaceWx-Bench-KDD.zip). Verify SHA-256 `52f32681d52325a6715907cd5ed71a0a108ad3d51e0f5ea3bd4f91c3162adfd0`. Extract to a short path. With CPython 3.11 run `python -IBS check.py out` and inspect `out/complete.json`. The [version guide](reproduce/transfer/README.md) covers numerical replay, independent submissions, data rights and the separate source audit. [Rebuild from individual public files](reproduce/transfer/RELEASE-20261216.md#recover-without-the-combined-zip) · [Transfer data and tables](experiments/transfer/README.md) · [US models and AWK submission](reproduce/action/README.md)
 
-Use the preview and source at the archive root. The authors' byline and approval are pending. The [previous research edition](reproduce/audit/RELEASE-20261215.md), the [six-task package](reproduce/six/RELEASE-20261215.md) and the original releases remain available. Their protocols and results retain their original scope.
+Use the preview and source at the archive root. The byline and author approval remain pending. The [preceding US and six-task edition](reproduce/action/RELEASE-20261215.md), [shared-delay study](reproduce/audit/RELEASE-20261215.md), [earlier six-task package](reproduce/six/RELEASE-20261215.md) and original releases keep their own protocols, evidence and results.
 
 ### Earlier paired checks
 
@@ -216,4 +220,4 @@ Flare comparisons already use common samples and handle missed forecasts. SpaceW
 
 ## Citation and data terms
 
-Project code is MIT licensed. The [current study credits](experiments/action/SOURCES.md) and [additional source terms](docs/UPDATE-SOURCES.md) cover the newer observations and forecasting products. Record the exact source commit, calendar or original roster, and fallback used. Cite the benchmark and the providers whose observations or checkpoints you use. [License](LICENSE) · [Citation](CITATION.cff) · [Provider terms and credits](SOURCES.md)
+Project code is MIT licensed. Use the [combined credits and data conditions](reproduce/transfer/kit/SOURCES.md), [earlier US study credits](experiments/action/SOURCES.md) and [additional source terms](docs/UPDATE-SOURCES.md). Keep project and source URLs for [SIDC, RWC Belgium, Royal Observatory of Belgium](https://www.sidc.be/spaceweatherservices/managed/services/applications/archive/) and the [ROB forecast table](https://vo-tap.oma.be/tableinfo/sidc_f107_forecast.epn_core). Record the exact source commit, calendar or original roster, and fallback used. Cite the benchmark and the providers whose observations or checkpoints you use. [License](LICENSE) · [Citation](CITATION.cff) · [Provider terms and credits](SOURCES.md)

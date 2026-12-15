@@ -1,6 +1,6 @@
 # SpaceWx-Bench · What Does a Forecast Update Add?
 
-[Complete download](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/transfer/paper/SpaceWx-Bench-KDD.zip) · [Review PDF](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/transfer/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable source](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/transfer/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Evidence map](kit/EVIDENCE.md) · [Data terms](kit/SOURCES.md) · [Checksums](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/transfer/paper/SHA256SUMS)
+[Complete download](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/7471f9eae5f5f4f5cbaca84cea12bf6dca3b030c/companions/transfer/paper/SpaceWx-Bench-KDD.zip) · [Review PDF](https://github.com/ZubinZhou/SpaceWx-Bench/blob/7471f9eae5f5f4f5cbaca84cea12bf6dca3b030c/companions/transfer/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable source](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/7471f9eae5f5f4f5cbaca84cea12bf6dca3b030c/companions/transfer/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Evidence map](kit/EVIDENCE.md) · [Data terms](kit/SOURCES.md) · [Checksums](https://github.com/ZubinZhou/SpaceWx-Bench/blob/7471f9eae5f5f4f5cbaca84cea12bf6dca3b030c/companions/transfer/paper/SHA256SUMS) · [Fixed version and recovery](RELEASE-20261216.md)
 
 **Which record should a benchmark keep?** A file can supply several forecasts. If it is missing, all of those uses may switch together. Keeping the error pairs at every lead can still lose the information needed to decide whether the update helps. The manuscript studies this question and the roles of verification, model choice and missing forecasts across six tasks.
 
@@ -16,7 +16,7 @@ These are historical stress tests. The records do not establish the frequency of
 
 ## Audit the whole article
 
-Use the **outermost** PDF and sources in the [complete ZIP](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/transfer/paper/SpaceWx-Bench-KDD.zip). Compare its SHA-256 with `52f32681d52325a6715907cd5ed71a0a108ad3d51e0f5ea3bd4f91c3162adfd0`. The byline awaits author confirmation. Extract to a short writable path. With CPython 3.11 and no installed packages run
+Use the **outermost** PDF and sources in the [complete ZIP](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/7471f9eae5f5f4f5cbaca84cea12bf6dca3b030c/companions/transfer/paper/SpaceWx-Bench-KDD.zip). Compare its SHA-256 with `52f32681d52325a6715907cd5ed71a0a108ad3d51e0f5ea3bd4f91c3162adfd0`. The byline awaits author confirmation. Extract to a short writable path. With CPython 3.11 and no installed packages run
 
 ```sh
 python -IBS check.py out
