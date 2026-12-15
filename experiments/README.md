@@ -1,5 +1,7 @@
 # Experiment workflows
 
+[Partial updates for Wind, transfer, planetary Kp and X-class events](fractions/README.md) · [Fraction certificates](fractions/CERTIFICATE.md) · [All four analyses](fractions/RESULTS.md)
+
 [Common delivery histories, adaptive blending and historical verification](joint/README.md) · [Bring your own comparison](joint/METHOD.md)
 
 For the forecast update study use the [task and timing guide](../docs/UPDATES.md), [templates](../benchmark/update-tasks.json), [submission examples](../reproduce/PORTABLE.md) and [full replay](../reproduce/UPDATES.md). The [peak Kp task](outlook/README.md) is a compact example of three successive deadlines. The [Kp probability task](replication/README.md) combines issuable model and bulletin predictions for the same bin with a fixed calibration cutoff.

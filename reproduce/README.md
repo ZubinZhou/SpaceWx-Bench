@@ -4,6 +4,8 @@
 
 For the December 2026 research edition, run `check.py` inside the Submission ZIP. The root PDF and editable ZIP use the same source, and the policy tables cover all 93 contrasts. The packages below preserve individual analyses and earlier manuscripts.
 
+[Replay the four partial-update tests](../experiments/fractions/README.md) or [evaluate a forecast pair with the Python standard library](../experiments/fractions/CERTIFICATE.md).
+
 ## Component studies and historical versions
 
 [Final direction controls](../experiments/direction/README.md) · [Download the Direction ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/direction/SpaceWx-Bench-Direction.zip)

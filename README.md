@@ -19,6 +19,12 @@ SpaceWx-Bench records **the scheduled decision, eligible inputs, alternatives an
 
 *Examples of real observations. The panels use separate historical periods. Gaps in the spacecraft traces are missing or filtered measurements.* [Figure sources and credits](docs/assets/benchmark-observations.md)
 
+## Four tests of partial updates
+
+[Results and limits](experiments/fractions/RESULTS.md) · [Reproduce the four tasks](experiments/fractions/README.md) · [Try a forecast pair](experiments/fractions/CERTIFICATE.md)
+
+What survives a stronger fallback, an unobserved wind speed, a warning budget or disputed flare dates? A common target and one verification per outcome make these retrospective comparisons auditable. The earlier manuscript and its evidence remain available.
+
 ## Reproduce the main comparisons
 
 Download the [Submission ZIP](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/2e7c32eb8b0b63f64609a5d8f0fa5bfe4d550567/companions/increment/joint/submission/SpaceWx-Bench-Submission.zip) and verify SHA-256 `82758238e08bc5256cd7b68f0220441fef096d10fe22f120f82f98e7027b4fb4`. Extract once to a short path. In the extracted directory use CPython 3.11 and run `python -IBS check.py out`. See `out/complete.json` and `out/evidence.json`. [The reproduction guide](reproduce/submission/README.md) covers numerical replay, D6 refits and the participant example.
