@@ -2,7 +2,7 @@
 
 **What Does a Forecast Update Add?**
 
-[Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/increment/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf source](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Paper and evidence ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/paper/SpaceWx-Bench-Evidence.zip) · [Check the paper](reproduce/ARTICLE.md) · [Enter a model](reproduce/radio_stream/README.md) · [Quick start](#quick-start)
+[Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/increment/joint/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf source](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Paper and evidence ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/paper/SpaceWx-Bench-Article.zip) · [Check the article](reproduce/final/README.md) · [Enter a model](reproduce/final/GUIDE.md) · [Quick start](#quick-start)
 
 At 23 UTC a solar report gives today's radio flux and a forecast for tomorrow. Should you use the forecast directly? Should a model use that forecast as an extra feature? On the same 1,004 days the answers can differ.
 
@@ -13,13 +13,19 @@ SpaceWx-Bench records **the scheduled decision, eligible inputs, alternatives an
 | Can the same late files overturn several results? | With an extra delay of up to 3,542 seconds per file, the hardest of ten radio comparisons takes 209 files to reverse. All ten together take 230. A single continuous outage cannot reverse all ten at that cap. | [Joint replay](experiments/joint/README.md) · [Proofs and independent entry](experiments/joint/METHOD.md) |
 | Is it better to update Dst or solar wind? | Of a tree model's net advantage for Dst in disturbance occupancy, 96.7% comes from 1975–96. With complete inputs the two choices nearly tie, but each still helps after the other is present. | [Coverage and eras](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/increment/results/storm) · [Four information sets](reproduce/paired/README.md) |
 | Is the new radio forecast useful? | At 21 h the prediction loses to carrying the observation forward on average. Adding it to an observation-history model reduces error. The improved model still trails persistence. | [Paired learning task](experiments/increment/README.md) · [Changing the number in a fitted rule](reproduce/radio_entry/revisions.md) |
-| Could late delivery change which service wins? | A single report can affect forecasts at multiple leads. The results give attainable bounds for a fixed delay limit and share one arrival time per file. | [Delivery experiments](reproduce/conditional/README.md) |
+| Can earlier feedback guide the next update? | A rule that learns separate weights when the forecast and the recent trend agree or disagree improves on a global weight at 45 h. Its advantage over the trend alone is uncertain. | [Past feedback and controls](experiments/joint/README.md) · [File timing](reproduce/conditional/README.md) |
 
 ![Three observed data streams showing an SDO/AIA 193 Å solar image, the May 2024 Kyoto Dst storm profile, and September 2025 radial solar-wind speeds from Solar Orbiter and Parker Solar Probe.](docs/assets/benchmark-observations.png)
 
 *Examples of real observations. The panels use separate historical periods. Gaps in the spacecraft traces are missing or filtered measurements.* [Figure sources and credits](docs/assets/benchmark-observations.md)
 
 ## Reproduce the main comparisons
+
+Download the [Article ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/paper/SpaceWx-Bench-Article.zip) and verify SHA-256 `dbdbd61bb078fd168b47ad3ad26e0dde4341a5b68cf2a724460cb33b7cea6329`. Extract it once to a new short path. With CPython 3.11, run `python -IBS check.py out` in the extracted folder. This checks the paper, regenerates 23 table fragments and verifies the delivery proofs with the standard library. Results are in `out/complete.json`. The [replay guide](reproduce/final/README.md) also covers score reconstruction, D6 refits and the 147-file comparison across operating systems. Try the [model walkthrough](reproduce/final/GUIDE.md) to calculate how many delayed files would reverse your own comparisons.
+
+The studies are retrospective and the research draft still needs author details. The Article ZIP includes the two earlier kits unchanged. Use the top-level PDF for the current article.
+
+### Earlier paired checks
 
 Download the [Evidence ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/paper/SpaceWx-Bench-Evidence.zip) and check SHA-256 `18b3c7515f4e5cbcb42d3d60c0be7ca1effa12babcf5873765e763588afb6bc1`. Extract the outer archive into a short writable directory. With CPython 3.11, run `python -IBS check.py audit` there. The standard library is enough to build 19 table files and trace selected claims. See `audit/complete.json` and [the offline guide](reproduce/EVIDENCE.md) for score replay and model entry.
 
