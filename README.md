@@ -2,7 +2,7 @@
 
 **What Does a Forecast Update Add?**
 
-[Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/increment/joint/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf source](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Paper and evidence ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/paper/SpaceWx-Bench-Article.zip) · [Check the article](reproduce/final/README.md) · [Enter a model](reproduce/final/GUIDE.md) · [Quick start](#quick-start)
+[Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/increment/joint/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf source](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/recovery/SpaceWx-Bench-KDD-2027-Editor.zip) · [Paper and evidence ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/paper/SpaceWx-Bench-Article.zip) · [Check the article](reproduce/final/README.md) · [Enter a model](reproduce/final/GUIDE.md) · [Quick start](#quick-start)
 
 At 23 UTC a solar report gives today's radio flux and a forecast for tomorrow. Should you use the forecast directly? Should a model use that forecast as an extra feature? On the same 1,004 days the answers can differ.
 
@@ -23,7 +23,7 @@ SpaceWx-Bench records **the scheduled decision, eligible inputs, alternatives an
 
 Download the [Article ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/paper/SpaceWx-Bench-Article.zip) and verify SHA-256 `dbdbd61bb078fd168b47ad3ad26e0dde4341a5b68cf2a724460cb33b7cea6329`. Extract it once to a new short path. With CPython 3.11, run `python -IBS check.py out` in the extracted folder. This checks the paper, regenerates 23 table fragments and verifies the delivery proofs with the standard library. Results are in `out/complete.json`. The [replay guide](reproduce/final/README.md) also covers score reconstruction, D6 refits and the 147-file comparison across operating systems. Try the [model walkthrough](reproduce/final/GUIDE.md) to calculate how many delayed files would reverse your own comparisons.
 
-The studies are retrospective and the research draft still needs author details. The Article ZIP includes the two earlier kits unchanged. Use the top-level PDF for the current article.
+The studies are retrospective and the research draft still needs author details. The Article ZIP includes the two earlier kits unchanged. Use the top-level PDF for the current article. For manuscript editing use the separate Overleaf link above. Its README links directly to the replay instructions. All typeset files match. The [recovery tools](reproduce/recovery/README.md) can reconstruct the Article ZIP from 40 preserved components.
 
 ### Earlier paired checks
 

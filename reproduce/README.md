@@ -2,6 +2,8 @@
 
 [Current article and offline replay](final/README.md) · [Test your own forecasts](final/GUIDE.md) · [Download the Article ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/paper/SpaceWx-Bench-Article.zip)
 
+[Recover an archive without its Article ZIP](recovery/README.md) · [Compile and edit the manuscript](recovery/EDITING.md)
+
 [Check simultaneous reversals](../experiments/joint/README.md), [assess your own comparisons](../experiments/joint/METHOD.md) or download the [Joint ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/SpaceWx-Bench-Joint.zip).
 
 [Check the earlier paired article](ARTICLE.md) or [use the paired evidence download](EVIDENCE.md) to trace the tables and test a model.
