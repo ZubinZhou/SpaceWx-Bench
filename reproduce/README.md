@@ -1,5 +1,7 @@
 # Reproduce SpaceWx-Bench
 
+[Check simultaneous reversals](../experiments/joint/README.md), [assess your own comparisons](../experiments/joint/METHOD.md) or download the [Joint ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/increment/joint/SpaceWx-Bench-Joint.zip).
+
 [Check the current article](ARTICLE.md) or [use the single offline download](EVIDENCE.md) to trace the tables and test a model.
 
 [Evaluate one decision at a time](radio_stream/README.md) to avoid passing a year of unlabelled test inputs to a new predictor.

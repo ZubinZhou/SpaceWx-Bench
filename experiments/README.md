@@ -1,5 +1,7 @@
 # Experiment workflows
 
+[Common delivery histories, adaptive blending and historical verification](joint/README.md) · [Bring your own comparison](joint/METHOD.md)
+
 For the forecast update study use the [task and timing guide](../docs/UPDATES.md), [templates](../benchmark/update-tasks.json), [submission examples](../reproduce/PORTABLE.md) and [full replay](../reproduce/UPDATES.md). The [peak Kp task](outlook/README.md) is a compact example of three successive deadlines. The [Kp probability task](replication/README.md) combines issuable model and bulletin predictions for the same bin with a fixed calibration cutoff.
 
 For the earlier study start with the [75-table replay](../reproduce/VERIFY.md) and [complementary checks](../reproduce/STUDIES.md) to run the CPU studies in one environment.

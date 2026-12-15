@@ -10,6 +10,7 @@ SpaceWx-Bench records **the scheduled decision, eligible inputs, alternatives an
 
 | Question | What we found | Inspect |
 | --- | --- | --- |
+| Can the same late files overturn several results? | With an extra delay of up to 3,542 seconds per file, the hardest of ten radio comparisons takes 209 files to reverse. All ten together take 230. A single continuous outage cannot reverse all ten at that cap. | [Joint replay](experiments/joint/README.md) · [Proofs and independent entry](experiments/joint/METHOD.md) |
 | Is it better to update Dst or solar wind? | Of a tree model's net advantage for Dst in disturbance occupancy, 96.7% comes from 1975–96. With complete inputs the two choices nearly tie, but each still helps after the other is present. | [Coverage and eras](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/increment/results/storm) · [Four information sets](reproduce/paired/README.md) |
 | Is the new radio forecast useful? | At 21 h the prediction loses to carrying the observation forward on average. Adding it to an observation-history model reduces error. The improved model still trails persistence. | [Paired learning task](experiments/increment/README.md) · [Changing the number in a fitted rule](reproduce/radio_entry/revisions.md) |
 | Could late delivery change which service wins? | A single report can affect forecasts at multiple leads. The results give attainable bounds for a fixed delay limit and share one arrival time per file. | [Delivery experiments](reproduce/conditional/README.md) |
