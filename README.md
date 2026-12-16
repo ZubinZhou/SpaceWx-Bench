@@ -1,8 +1,8 @@
 # SpaceWx-Bench
 
-**What Must a Forecast Archive Keep?**
+**When Do Forecast Updates Help?**
 
-[Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/e7e998e77b0b90da4cd4d987e653edc0d13af6a6/companions/records/paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Try one decision, 29 KB](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/e7e998e77b0b90da4cd4d987e653edc0d13af6a6/companions/records/paper/SpaceWx-Bench-Example.zip) · [Full offline kit, 84 MB](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/e7e998e77b0b90da4cd4d987e653edc0d13af6a6/companions/records/paper/SpaceWx-Bench-KDD.zip) · [Reproduce](reproduce/records/paper/README.md) · [Editable source](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/e7e998e77b0b90da4cd4d987e653edc0d13af6a6/companions/records/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Fixed versions and checks](reproduce/records/paper/RELEASE-RECORDS-20261216.md)
+[Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/records/review/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable source](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/review/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Article check, 1.2 MB](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/review/SpaceWx-Bench-Review.zip) · [Reading guide and both numerical packages](reproduce/records/review/README.md) · [Try one decision, 29 KB](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/e7e998e77b0b90da4cd4d987e653edc0d13af6a6/companions/records/paper/SpaceWx-Bench-Example.zip)
 
 A report can update several forecasts today and serve as tomorrow's backup. **If it goes missing, is a new service still worth adopting?** SpaceWx-Bench connects decisions to the reports, alternative predictions and outcomes they share. It covers [six space-weather tasks](#datasets), from magnetic storms to solar radio flux, and tests the same evaluator on British electricity demand.
 
@@ -21,7 +21,7 @@ A report can update several forecasts today and serve as tomorrow's backup. **If
 | Find which old values a smaller archive still needs, before using labels | [Planner and examples](reproduce/records/paper/ARCHIVE.md) · [When deleting cases suffices](reproduce/records/paper/BASELINE.md) |
 | Score my own forecasts | [What the scorer supports](reproduce/records/leads/SCORER.md) · [Three CSVs](experiments/records/TOOL.md) · [Solar submission](experiments/transfer/ADAPTER.md) · [Other tasks](reproduce/UPDATES.md#enter-a-new-forecast) |
 | Check whether accounting for missing reports helps later choices | [12 later quarters and fixed rules](experiments/records/RESULTS.md) · [Holdout and feedback clocks](experiments/records/DESIGN.md) |
-| Check the paper without retraining models | [Figure and table map](reproduce/records/paper/EVIDENCE.md) · [Smaller numerical study, 6.14 MB](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/96a8e81bdc0a6ae4d51ddf6e6b40171264c2cac8/companions/records/SpaceWx-Bench-Records.zip) · [Cross-platform results](reproduce/records/paper/cold-start.json) |
+| Check the paper without retraining models | [Article, figures and checks](reproduce/records/review/README.md) · [Original evidence](reproduce/records/paper/EVIDENCE.md) · [Smaller numerical study, 6.14 MB](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/96a8e81bdc0a6ae4d51ddf6e6b40171264c2cac8/companions/records/SpaceWx-Bench-Records.zip) · [Cross-platform results](reproduce/records/paper/cold-start.json) |
 
 **Before requesting a worst case.** The ordered-forecast scorer can replay specified missing IDs even when sources interleave. With up to 14 exposed reports it can enumerate the worst set. Above 14 it needs NumPy and each nonzero interaction must span consecutive releases in time order. The limit concerns the whole exposed roster, even if the budget is two. [Check your case](reproduce/records/leads/SCORER.md)
 

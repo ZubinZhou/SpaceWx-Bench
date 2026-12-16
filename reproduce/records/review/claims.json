@@ -1,0 +1,291 @@
+{
+  "citations": 73,
+  "expected": {
+    "display/B01": [
+      "Belgium 2001--12 & 3,356 & 0.412 & 101 & 104 & 114 & 114 & 96 & 117\\\\"
+    ],
+    "display/B13": [
+      "Belgium 2013--26 & 4,574 & 0.548 & 250 & 260 & 289 & 292 & 240 & 288\\\\"
+    ],
+    "display/N15": [
+      "US 2015--22 & 2,880 & 0.237 & 79 & 81 & 90 & 92 & 59 & 66\\\\"
+    ],
+    "display/N24": [
+      "US 2024--26 & 981 & 0.985 & 107 & 114 & 130 & 131 & 101 & 113\\\\"
+    ],
+    "display/N96": [
+      "US 1996--2012 & 6,072 & 0.474 & 234 & 242 & 264 & 266 & 211 & 248\\\\"
+    ],
+    "display/decision_P": [
+      "Dated, permanent & 1,119.47 & 1,119.47 & 1,119.47\\\\"
+    ],
+    "display/decision_T": [
+      "Dated, next day & 1,072.97 & 1,085.53 & 1,101.98\\\\"
+    ],
+    "display/decision_fixed0": [
+      "Always keep earlier & 1,119.47 & 1,119.47 & 1,119.47\\\\"
+    ],
+    "display/decision_fixed50": [
+      "Always use midpoint & 1,073.25 & 1,084.73 & 1,099.40\\\\"
+    ],
+    "display/decision_month": [
+      "Month only, next day & 1,073.25 & 1,084.73 & 1,099.40\\\\"
+    ],
+    "display/decision_ordinary": [
+      "Ordinary MAE & 1,065.85 & 1,086.26 & 1,120.39\\\\"
+    ],
+    "display/limits": [
+      "2 & 12 & 1,457 & 33 & 19 & $-24.20$ & $-86.47$ & $-57.76$ & $-174.90$\\\\\n3 & 11 & 2,914 & 80 & 27 & $+2.47$ & $-70.10$ & $-23.22$ & $-154.01$\\\\\n4 & 10 & 4,371 & 157 & 39 & $+26.79$ & $-45.24$ & $+2.84$ & $-125.63$\\\\\n5 & 9 & 5,828 & 172 & 42 & $+29.89$ & $-37.97$ & $+6.79$ & $-112.10$\\\\\n6 & 8 & 7,285 & 175 & 42 & $+28.59$ & $-34.66$ & $+6.87$ & $-102.25$\\\\\n7 & 7 & 8,742 & 218 & 55 & $+38.52$ & $-17.29$ & $+16.24$ & $-77.91$\\\\\n8 & 6 & 10,199 & 223 & 63 & $+37.80$ & $-9.29$ & $+16.64$ & $-63.85$\\\\\n9 & 5 & 11,656 & 226 & 72 & $+37.32$ & $-0.86$ & $+16.65$ & $-48.27$\\\\\n10 & 4 & 13,113 & 223 & 85 & $+35.20$ & $+6.94$ & $+15.70$ & $-32.88$\\\\\n11 & 3 & 14,570 & 220 & 102 & $+32.27$ & $+12.97$ & $+13.92$ & $-18.10$\\\\\n12 & 2 & 16,027 & 218 & 129 & $+29.10$ & $+18.89$ & $+12.23$ & $-4.94$\\\\\n13 & 1 & 17,484 & 239 & 239 & $+28.58$ & $+28.58$ & $+13.48$ & $+13.48$\\\\"
+    ],
+    "display/paired": [
+      "0\\% & 0 & $0.00$ & $0.00$ & $0.00$ & $0.00$ & $0.00$ & 0 & $0.00$\\\\\n1\\% & 10 & $+3.58$ & $+3.58$ & $+3.58$ & $+1.45$ & $+4.79$ & 2 & $-2.02$\\\\\n5\\% & 12 & $-0.92$ & $-0.92$ & $+71.13$ & $-5.42$ & $+2.15$ & 3 & $-141.57$\\\\\n10\\% & 12 & $-158.53$ & $-158.53$ & $+98.56$ & $-173.38$ & $-143.43$ & 3 & $-318.07$\\\\\n25\\% & 12 & $-577.00$ & $-577.00$ & $+134.55$ & $-608.48$ & $-542.01$ & 3 & $-737.18$\\\\\n100\\% & 12 & $-1,600.20$ & $-1,600.20$ & $+151.11$ & $-1,654.64$ & $-1,519.89$ & 3 & $-1,680.16$\\\\"
+    ],
+    "display/power_M": [
+      "Next day, month only & 75 & $+0.58$ & $-33.10$\\\\"
+    ],
+    "display/power_P": [
+      "Permanent, dated & 17 & $-175.92$ & $-372.68$\\\\"
+    ],
+    "display/power_T": [
+      "Next day, dated & 216 & $+28.01$ & $+11.90$\\\\"
+    ],
+    "display/power_shared": [
+      "Permanent, shared losses & 670 & $+42.92$ & $+34.65$\\\\"
+    ],
+    "display/rates": [
+      "0\\% & 0 & $+56.30$ & $+56.30$ & $+56.30$ & $+56.30$ & $+63.29$ & $+63.29$ & $+63.29$ & $+63.29$\\\\\n1\\% & 14 & $+47.54$ & $+10.95$ & $+52.41$ & $+55.72$ & $+51.52$ & $+20.76$ & $+47.26$ & $+62.60$\\\\\n5\\% & 73 & $+28.01$ & $-175.92$ & $+42.92$ & $+53.05$ & $+22.83$ & $-166.36$ & $+11.35$ & $+58.87$\\\\\n10\\% & 146 & $+11.90$ & $-372.68$ & $+34.65$ & $+48.81$ & $-3.05$ & $-362.90$ & $-14.86$ & $+51.93$\\\\\n25\\% & 365 & $-18.68$ & $-823.26$ & $+15.98$ & $+28.38$ & $-51.78$ & $-816.38$ & $-57.18$ & $+15.33$\\\\\n100\\% & 1,461 & $-42.90$ & $-1,697.23$ & $-8.81$ & $-1,623.61$ & $-85.57$ & $-1,713.63$ & $-79.57$ & $-1,651.12$\\\\"
+    ],
+    "display/select": [
+      "Ordinary & 1,065.85 & 1,065.85 & 1,120.39 & 1,278.00 & 1,696.47 & 2,719.68\\\\\nMonth only & 1,065.85 & 1,066.71 & 1,099.40 & 1,123.35 & 1,119.47 & 1,119.47\\\\\nTemporary & 1,065.85 & 1,065.85 & 1,101.98 & 1,169.34 & 1,340.35 & 1,119.47\\\\\nPermanent & 1,065.85 & 1,069.42 & 1,119.47 & 1,119.47 & 1,119.47 & 1,119.47\\\\\n\\midrule\nKeep earlier & 1,119.47 & 1,119.47 & 1,119.47 & 1,119.47 & 1,119.47 & 1,119.47\\\\\nThrough day 2 & 1,116.24 & 1,116.24 & 1,121.37 & 1,128.79 & 1,168.53 & 1,272.06\\\\\nThrough day 4 & 1,101.65 & 1,101.65 & 1,115.71 & 1,138.90 & 1,259.49 & 1,562.87\\\\\nThrough day 7 & 1,083.34 & 1,083.34 & 1,107.56 & 1,155.92 & 1,393.70 & 1,968.54\\\\\nThrough day 10 & 1,069.57 & 1,069.57 & 1,099.81 & 1,199.17 & 1,535.38 & 2,348.59\\\\\nThrough day 13 & 1,065.85 & 1,065.85 & 1,120.39 & 1,278.00 & 1,696.47 & 2,719.68\\\\\nMidpoint & 1,073.25 & 1,073.25 & 1,099.40 & 1,169.34 & 1,340.35 & 1,722.42\\\\"
+    ],
+    "display/splits": [
+      "Pooled & 216 & 17 & 670 & 16,027 & 146 & $+12.23$ & $+19.18$ & $-4.94$\\\\\n2022 & 58 & 8 & 155 & 3,993 & 36 & $+14.62$ & $+21.84$ & $-9.49$\\\\\n2023 & 63 & 7 & 180 & 3,993 & 36 & $+22.48$ & $+30.83$ & $+11.28$\\\\\n2024 & 52 & 7 & 141 & 4,026 & 36 & $+12.18$ & $+17.32$ & $-3.67$\\\\\n2025 & 46 & 8 & 180 & 4,015 & 36 & $+2.03$ & $+8.14$ & $-14.28$\\\\\nOmit 2022 & 159 & 13 & 516 & 12,034 & 109 & $+11.70$ & $+18.46$ & $-3.04$\\\\\nOmit 2023 & 154 & 15 & 491 & 12,034 & 109 & $+9.20$ & $+15.70$ & $-9.94$\\\\\nOmit 2024 & 164 & 14 & 506 & 12,001 & 109 & $+12.71$ & $+20.04$ & $-4.58$\\\\\nOmit 2025 & 172 & 14 & 471 & 12,012 & 109 & $+15.92$ & $+23.13$ & $-1.09$\\\\"
+    ],
+    "display/whole": [
+      "US 1996--2012 & 18,627 & 18,225 & 402 & 6,077 & 0.464 & 266 & 211 & 248\\\\\nBelgium 2001--12 & 12,696 & 10,071 & 2,625 & 3,358 & 0.326 & 114 & 95 & 117\\\\\nBelgium 2013--26 & 15,063 & 13,728 & 1,335 & 4,580 & 0.499 & 292 & 240 & 288\\\\\nUS 2015--22 & 8,760 & 8,644 & 116 & 2,898 & 0.233 & 91 & 58 & 66\\\\\nUS 2024--26 & 3,012 & 2,949 & 63 & 1,001 & 0.963 & 131 & 101 & 113\\\\"
+    ],
+    "earlier/D1 coverage": [
+      "0.592",
+      "1.500",
+      "0.062",
+      "[-0.548,3.547]"
+    ],
+    "earlier/D2/bands": [
+      "93 active contrasts",
+      "96 excludes zero",
+      "0.00470",
+      "[-0.0020,0.0114]"
+    ],
+    "earlier/D2/inputs": [
+      "All & 147,800 & $+0.810$ & $-7.161$\\\\",
+      "Complete & 85,905 & $+1.708$ & $+0.008$\\\\",
+      "At least one gap & 61,895 & $-0.437$ & $-17.111$\\\\"
+    ],
+    "earlier/D2/years": [
+      "Dst (nT) & 4 & 2 & 14 & 18.669 & 18.905\\\\",
+      "Kp & 14 & 0 & 1 & 1.279 & 1.281\\\\",
+      "Entry & 4 & 10 & 1 & 60.166 & 60.224\\\\",
+      "Presence & 1 & 7 & 4 & 75.549 & 80.253\\\\"
+    ],
+    "earlier/D3 missing speeds": [
+      "419",
+      "349 of 818",
+      "1,041"
+    ],
+    "earlier/D4 timing": [
+      "139 days reaching Kp",
+      "39",
+      "45.5"
+    ],
+    "earlier/D5 scope": [
+      "0.575",
+      "0.692",
+      "0.0000266"
+    ],
+    "earlier/confirm/H-to-H_plus": [
+      "$-0.663$~sfu",
+      "62 additional confirmations"
+    ],
+    "earlier/confirm/x-to-direction": [
+      "$-0.535$~sfu",
+      "56 additional confirmations"
+    ],
+    "earlier/fitted": [
+      "from 9.74 to 8.52",
+      "[0.478,1.972]",
+      "404 help",
+      "220 and 196",
+      "365 and 310",
+      "220 to 216",
+      "lower it to 193"
+    ],
+    "earlier/panels": [
+      "30 of 48 full years",
+      "Eight tie and ten lack a positive",
+      "Of 210 cells",
+      "three decisions depend"
+    ],
+    "earlier/participant": [
+      "58,161 uses across five periods",
+      "saves 0.219~sfu",
+      "147 reports to erase it"
+    ],
+    "earlier/products": [
+      "from 0.963 to 0.578",
+      "the gain is 0.578",
+      "932 of the 1,161.5"
+    ],
+    "earlier/table/conditional-fusion": [
+      "\\begin{table*}[t]\n\\caption{D6. Solar flux MAE (sfu) on 1,004 days per lead. Gain equals before minus after using unrounded scores. Top rows replace observation persistence ($x$). Remaining rows add the current forecast to a regression. Prior uses earlier forecasts of the target. Offset holds the coefficient of $x$ fixed. Siblings are the two other leads issued today.}\n\\label{tab:fusion}\n\\centering\\footnotesize\\setlength{\\tabcolsep}{1.7pt}\n\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}lrrrrrrrrr@{}}\n\\toprule\nComparison & \\multicolumn{3}{c}{21 h} & \\multicolumn{3}{c}{45 h} & \\multicolumn{3}{c}{69 h}\\\\\n\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}\\cmidrule(l){8-10}\n & Before & After & Gain & Before & After & Gain & Before & After & Gain\\\\\n\\midrule\n$x\\to f$ & 7.714 & 8.191 & $-0.477$ & 12.109 & 11.682 & $+0.426$ & 16.381 & 15.109 & $+1.273$\\\\\n$x\\to$ midpoint & 7.714 & 7.740 & $-0.025$ & 12.109 & 11.528 & $+0.581$ & 16.381 & 15.228 & $+1.153$\\\\\n$x\\to$ trend & 7.714 & 7.679 & $+0.035$ & 12.109 & 11.357 & $+0.751$ & 16.381 & 15.784 & $+0.598$\\\\\n\\midrule\nHistory (H) & 9.743 & 8.518 & $+1.225$ & 13.975 & 12.376 & $+1.599$ & 18.007 & 16.381 & $+1.627$\\\\\nHistory + prior (P) & 9.272 & 8.457 & $+0.814$ & 13.419 & 12.339 & $+1.080$ & -- & -- & --\\\\\nOffset (G) & 8.499 & 7.899 & $+0.600$ & 12.118 & 11.196 & $+0.921$ & 15.467 & 14.384 & $+1.083$\\\\\nOffset + prior (Q) & 8.396 & 7.940 & $+0.456$ & 11.827 & 11.212 & $+0.614$ & -- & -- & --\\\\\nWith siblings (S) & 8.458 & 8.451 & $+0.007$ & 12.299 & 12.298 & $+0.001$ & 16.462 & 16.349 & $+0.113$\\\\\n\\bottomrule\n\\end{tabular*}\n\\end{table*}"
+    ],
+    "earlier/table/conditional-simul": [
+      "\\begin{table*}[t]\n\\caption{All 56 joint comparisons of the radio stress test. Difference in scheduled MAE (sfu), first minus second. Bands use 56-day target blocks. Residual adds only the part of $f-x$ orthogonal to the base design in training. Copy adds another $x$. A dash is structural.}\n\\label{tab:simul}\n\\centering\\footnotesize\\setlength{\\tabcolsep}{1.7pt}\n\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}lrrrrrr@{}}\n\\toprule\nContrast & 21 h & Joint 95\\% & 45 h & Joint 95\\% & 69 h & Joint 95\\%\\\\\n\\midrule\n$f-x$ & $+0.477$ & $[-0.162,+1.117]$ & $-0.426$ & $[-1.367,+0.514]$ & $-1.273$ & $[-2.548,+0.002]$\\\\\n\\midrule\nH$^+$ vs H & $-1.225$ & $[-1.972,-0.478]$ & $-1.599$ & $[-2.429,-0.769]$ & $-1.627$ & $[-2.619,-0.634]$\\\\\nP$^+$ vs P & $-0.814$ & $[-1.267,-0.362]$ & $-1.080$ & $[-1.578,-0.582]$ & -- & --\\\\\nG$^+$ vs G & $-0.600$ & $[-0.962,-0.239]$ & $-0.921$ & $[-1.478,-0.365]$ & $-1.083$ & $[-1.888,-0.278]$\\\\\nQ$^+$ vs Q & $-0.456$ & $[-0.743,-0.169]$ & $-0.614$ & $[-0.923,-0.306]$ & -- & --\\\\\nS$^+$ vs S & $-0.007$ & $[-0.053,+0.039]$ & $-0.001$ & $[-0.014,+0.013]$ & $-0.113$ & $[-0.274,+0.048]$\\\\\n\\midrule\nResidual vs H & $-1.297$ & $[-2.109,-0.484]$ & $-1.667$ & $[-2.572,-0.762]$ & $-1.668$ & $[-2.714,-0.623]$\\\\\nResidual vs P & $-0.859$ & $[-1.353,-0.365]$ & $-1.119$ & $[-1.662,-0.576]$ & -- & --\\\\\nCopy vs H & $+0.149$ & $[+0.022,+0.277]$ & $+0.222$ & $[+0.016,+0.428]$ & $+0.288$ & $[+0.015,+0.562]$\\\\\nCopy vs P & $+0.109$ & $[+0.019,+0.200]$ & $+0.190$ & $[+0.010,+0.369]$ & -- & --\\\\\n\\midrule\nG$^+$ vs $x$ & $+0.185$ & $[-0.297,+0.667]$ & $-0.912$ & $[-1.879,+0.055]$ & $-1.998$ & $[-3.529,-0.467]$\\\\\nG$^+$ vs midpoint & $+0.159$ & $[-0.146,+0.465]$ & $-0.331$ & $[-0.969,+0.307]$ & $-0.844$ & $[-1.940,+0.251]$\\\\\nG$^+$ vs trend & $+0.220$ & $[-0.269,+0.708]$ & $-0.161$ & $[-0.933,+0.612]$ & $-1.400$ & $[-2.648,-0.152]$\\\\\nQ$^+$ vs $x$ & $+0.226$ & $[-0.290,+0.742]$ & $-0.896$ & $[-1.856,+0.064]$ & -- & --\\\\\nQ$^+$ vs midpoint & $+0.200$ & $[-0.130,+0.530]$ & $-0.316$ & $[-0.925,+0.294]$ & -- & --\\\\\nQ$^+$ vs trend & $+0.261$ & $[-0.261,+0.782]$ & $-0.145$ & $[-0.943,+0.654]$ & -- & --\\\\\n\\midrule\nH$^+$ vs $x$ & $+0.804$ & $[-0.088,+1.696]$ & $+0.268$ & $[-1.275,+1.810]$ & $-0.001$ & $[-2.346,+2.345]$\\\\\nH$^+$ vs midpoint & $+0.778$ & $[+0.100,+1.457]$ & $+0.848$ & $[-0.269,+1.966]$ & $+1.153$ & $[-0.663,+2.968]$\\\\\nH$^+$ vs trend & $+0.839$ & $[-0.054,+1.731]$ & $+1.019$ & $[-0.284,+2.322]$ & $+0.597$ & $[-1.504,+2.698]$\\\\\nP$^+$ vs $x$ & $+0.743$ & $[-0.117,+1.603]$ & $+0.230$ & $[-1.291,+1.751]$ & -- & --\\\\\nP$^+$ vs midpoint & $+0.718$ & $[+0.064,+1.372]$ & $+0.811$ & $[-0.282,+1.904]$ & -- & --\\\\\nP$^+$ vs trend & $+0.778$ & $[-0.084,+1.640]$ & $+0.982$ & $[-0.293,+2.256]$ & -- & --\\\\\n\\bottomrule\n\\end{tabular*}\n\\end{table*}"
+    ],
+    "earlier/table/joint-action": [
+      "\\begin{table}[t]\n\\caption{Radio flux MAE (sfu) on all 1,004 days at each lead. Global and Split update their weights. Fixed uses a sign rule. Frozen holds the first Split weights.}\n\\label{tab:action}\n\\centering\\footnotesize\\setlength{\\tabcolsep}{1.7pt}\n\\begin{tabular*}{\\columnwidth}{@{\\extracolsep{\\fill}}lrrr@{}}\n\\toprule\nRule & 21 h & 45 h & 69 h\\\\\n\\midrule\nMidpoint & 7.740 & 11.528 & 15.228\\\\\nHalf-trend & 7.679 & 11.357 & 15.784\\\\\nRidge G$^+$ & 7.899 & 11.196 & 14.384\\\\\n\\midrule\nGlobal & 7.711 & 11.550 & 15.109\\\\\nSplit & 7.506 & 11.033 & 14.795\\\\\nFixed & 7.475 & 11.015 & 14.825\\\\\nFrozen & 7.551 & 11.056 & 14.907\\\\\n\\bottomrule\n\\end{tabular*}\n\\end{table}"
+    ],
+    "earlier/table/six-path": [
+      "\\begin{table}[t]\n\\caption{D4. Keeping the eight Kp bins instead of their daily mean. The first ratio gives days with guidance over scheduled days. MSE gain in Kp$^2$ equals alignment minus profile power. Hits compare correct three-hour warnings to the mean over all eight rotations. No guidance in 2020--22. Here and below 2026 ends in September.}\n\\label{tab:path}\n\\centering\\footnotesize\\setlength{\\tabcolsep}{1.5pt}\n\\begin{tabular*}{\\columnwidth}{@{\\extracolsep{\\fill}}lrrrrr@{}}\n\\toprule\nPeriod & Coverage & Align & Power & Gain & Hits / shifts\\\\\n\\midrule\n2013--19 & 2189 / 2556 & 0.083 & 0.349 & $-0.266$ & 62 / 57.625\\\\\n2020--22 & 0 / 1096 & -- & -- & -- & --\\\\\n2023--25 & 766 / 1096 & 0.057 & 0.285 & $-0.228$ & 54 / 45.5\\\\\n2026 & 273 / 273 & 0.030 & 0.436 & $-0.406$ & 15 / 17.125\\\\\n\\bottomrule\n\\end{tabular*}\n\\end{table}"
+    ],
+    "earlier/table/six-spacecraft": [
+      "\\begin{table*}[t]\n\\caption{D3. Strict 72 to 24 h updates. RMSE (km/s) and scored MSE gain use measured speeds. The next two columns give MSE gains on the full schedule with unobserved speeds in $[125,1000]$ km/s, in (km/s)$^2$. The last column allows any real missing speed for MAE gain (km/s). Each orbit has equal weight.}\n\\label{tab:spacecraft}\n\\centering\\footnotesize\\setlength{\\tabcolsep}{1.5pt}\n\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}llrrrrr@{}}\n\\toprule\nTarget & When 72 h is absent & RMSE before / after & Scored gain & Full range & Half min. & Absolute gain range\\\\\n\\midrule\nOrbiter & 400 & 125.5 / 102.0 & $5340$ & $[-165,9231]$ & $1041$ & $[11.401,22.140]$\\\\\nOrbiter & Latest or 400 & 121.8 / 100.8 & $4663$ & $[-372,8356]$ & $861$ & $[9.917,19.891]$\\\\\nPSP & 400 & 90.3 / 86.8 & $632$ & $[-2016,3113]$ & $-745$ & $[0.022,5.884]$\\\\\nPSP & Latest or 400 & 91.2 / 86.8 & $781$ & $[-1625,2904]$ & $-607$ & $[0.119,5.294]$\\\\\n\\bottomrule\n\\end{tabular*}\n\\end{table*}"
+    ],
+    "earlier/table/six-wind": [
+      "\\begin{table}[t]\n\\caption{D1. Contributions to the reduction in mean squared error (nT$^2$) over the 671 verified targets. Columns change only the backup when the 72 h fit is absent. Entries include the frequency of each case.}\n\\label{tab:wind}\n\\centering\\footnotesize\\setlength{\\tabcolsep}{1.5pt}\n\\begin{tabular*}{\\columnwidth}{@{\\extracolsep{\\fill}}lrrrr@{}}\n\\toprule\nUse of 24 h fit & All & Scored & Persist & Ridge\\\\\n\\midrule\nReplace 72 h & 457 & 452 & $0.908$ & $0.908$\\\\\nFirst issue & 43 & 42 & $0.592$ & $0.062$\\\\\nNo new fit & 192 & 177 & $0.000$ & $0.000$\\\\\n\\midrule\nTotal & 692 & 671 & $1.500$ & $0.970$\\\\\n\\bottomrule\n\\end{tabular*}\n\\end{table}"
+    ],
+    "earlier/table/six-x": [
+      "\\begin{table}[t]\n\\caption{D5 in 2023--25. Brier gain times 1,000. Changed counts revised probabilities on 1,096 days. Each row uses a common label per target. The difference subtracts the control gain from the evening gain. Sampling uses catalog labels and 28-day blocks.}\n\\label{tab:x}\n\\centering\\footnotesize\\setlength{\\tabcolsep}{1.5pt}\n\\begin{tabular*}{\\columnwidth}{@{\\extracolsep{\\fill}}lrrrr@{}}\n\\toprule\nService & Changed & Gain & Label range & Sampling band\\\\\n\\midrule\nControl & 268 & $0.500$ & $[-0.577,0.500]$ & $[-2.052,3.052]$\\\\\nEvening & 361 & $1.142$ & $[0.521,1.507]$ & $[-1.436,3.719]$\\\\\nDifference &  & $0.642$ & $[0.295,1.810]$ & $[-2.483,3.766]$\\\\\n\\bottomrule\n\\end{tabular*}\n\\end{table}"
+    ],
+    "earlier/table/value-event": [
+      "\\begin{table}[t]\n\\caption{D$-$W Brier gaps times 1,000. The last two columns pool probabilities when entry (E) exceeds occupancy (O). All uses 147,800 targets, 00 uses the 18,475 disjoint midnight windows. The two event definitions need not favor the same stream.}\n\\label{tab:event}\n\\centering\\footnotesize\\setlength{\\tabcolsep}{1.7pt}\n\\begin{tabular*}{\\columnwidth}{@{\\extracolsep{\\fill}}llrrrr@{}}\n\\toprule\nModel & UTC & E & O & E pooled & O pooled\\\\\n\\midrule\nTree & All & $+0.81$ & $-7.16$ & $+0.86$ & $-7.16$\\\\\nTree & 00 & $+0.83$ & $-6.89$ & $+0.85$ & $-6.87$\\\\\nLinear & All & $+2.10$ & $+0.42$ & $+2.35$ & $+0.05$\\\\\nLinear & 00 & $+2.05$ & $-0.16$ & $+2.31$ & $-0.51$\\\\\nAttention & All & $+1.75$ & $-6.26$ & $+1.76$ & $-6.28$\\\\\nAttention & 00 & $+1.67$ & $-6.10$ & $+1.68$ & $-6.12$\\\\\n\\bottomrule\n\\end{tabular*}\n\\end{table}"
+    ],
+    "earlier/unstable": [
+      "43.126\\% and 43.134\\%",
+      "none of the eleven individual years",
+      "bands for the three-lead margin include zero"
+    ],
+    "results/choice_sequence": [
+      "the monthly rule picks the midpoint in all twelve quarters",
+      "the midpoint ten times and all updates twice",
+      "slightly raises next-day test error"
+    ],
+    "results/common": [
+      "19.18 MW",
+      "4.94 MW",
+      "146 dates",
+      "16,027 scored uses",
+      "12.23 MW"
+    ],
+    "results/completed/older": [
+      "8,841 of 19,045",
+      "1,453",
+      "19,070 archived",
+      "at 20."
+    ],
+    "results/completed/seasonal": [
+      "8,841 of 19,045",
+      "1,459",
+      "19,070 archived",
+      "to 17."
+    ],
+    "results/cost/P": [
+      "0.92 MW"
+    ],
+    "results/cost/fixed50": [
+      "20.99 MW"
+    ],
+    "results/coverage": [
+      "35,787 solar history positions",
+      "68,176 electricity stress positions",
+      "2,016 objectives",
+      "288 winning choices"
+    ],
+    "results/enumeration": [
+      "1,024 disagreements among 8,192 named sets",
+      "costs 198 MW",
+      "First erasure remains 20."
+    ],
+    "results/envelope": [
+      "1,462 worst-case scores",
+      "4,371 verified sparse uses",
+      "0.064 MW",
+      "Both remain positive.",
+      "271,639 and 271,359"
+    ],
+    "results/grouped": [
+      "disjoint groups of uses",
+      "temporary loss (216)",
+      "permanent loss (17)",
+      "18 overlapping schedules",
+      "216 deleted batches leaves 14,897 scored uses",
+      "the counts are 137 and 20",
+      "Every permanent-loss threshold is lower."
+    ],
+    "results/hidden": [
+      "31,714 MW",
+      "31,580 & 134",
+      "$+82$",
+      "$-198$",
+      "April 2022 decision"
+    ],
+    "results/iid": [
+      "$+53.05$ MW"
+    ],
+    "results/missing": [
+      "[607036,622116]",
+      "[-166576,-151016]",
+      "18.88 MW",
+      "$-4.69$ MW"
+    ],
+    "results/negative": [
+      "none of the six fixed rates",
+      "No single failure fraction",
+      "no clear benefit",
+      "The results are retrospective"
+    ],
+    "results/ordinary": [
+      "from 1,130.36 to 1,074.06",
+      "17,484 verified uses",
+      "1,460 adjacent pairs"
+    ],
+    "results/partition": [
+      "at least 11.28 MW",
+      "three individual years"
+    ],
+    "results/planning": [
+      "2,918 more values",
+      "needs 10,204",
+      "18,992 exposed keys"
+    ],
+    "results/reserve": [
+      "964,588 from emergency",
+      "50,174 comes from older forecasts",
+      "95\\% of the damage",
+      "27 December 2023 to 12 January 2024"
+    ],
+    "results/selection": [
+      "53.63 MW",
+      "$+71.13$ MW",
+      "141.57 MW",
+      "1\\% quarterly limit rounds down to zero"
+    ],
+    "scope": [
+      "15:09:54 UTC",
+      "Use of Generative AI",
+      "Actual delivery remains unknown.",
+      "does not estimate a future risk",
+      "No endorsement is implied.",
+      "Retain this notice",
+      "Elexon Limited copyright and database right 2026",
+      "RWC Belgium, Royal Observatory of Belgium"
+    ]
+  },
+  "figures": {
+    "recovery": "fc4a975727074cef8624b68e437362661c23c133d415699b2561e5f5b7ea5ded",
+    "stream-choices": "51b8a33be2acced49e7564c738f92fe4b2bf920aa133348b8fd21ae8bad5e023",
+    "two-days": "e66243207a2f99590bc03e62ef4832e57c1cee089dae6751fc5070fb85cd7fd1"
+  },
+  "groups": 63,
+  "omission_tests": 63,
+  "source": "814708c71bf1c8f8c40b0460d2ce10a0dfe5a94265a2ef78656315f41f6da88c"
+}

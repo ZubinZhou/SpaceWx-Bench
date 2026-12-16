@@ -1,0 +1,149 @@
+{
+  "declared_authors": false,
+  "manual": "Rendered main pages and appendix overviews inspected. Real author names and publication layout still need author review.",
+  "mock": {
+    "build": {
+      "author_test": true,
+      "engine": "This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)",
+      "links": 288,
+      "pages": 23,
+      "pdf": "bd6687977771517cbdbb7d7269f806c41afdfb35fe1009defc0e37027f6676de",
+      "positions": {
+        "Acknowledgments": [
+          8,
+          318.0,
+          538.0
+        ],
+        "Conclusion": [
+          8,
+          334.5,
+          369.6
+        ],
+        "References": [
+          9,
+          53.8,
+          85.4
+        ],
+        "Use of Generative AI": [
+          8,
+          318.0,
+          470.2
+        ]
+      },
+      "warnings": [
+        "Package epstopdf Warning: Shell escape feature is not enabled."
+      ],
+      "zip": "f3da343614b0642dea78ff4eb6add70f3c469be37067bb3718a46f9bc5306bc8"
+    },
+    "layout": {
+      "captions": {
+        "Figure": {
+          "in_main": 4,
+          "total": 4
+        },
+        "Table": {
+          "in_main": 6,
+          "total": 23
+        }
+      },
+      "font_objects": 24,
+      "headings": {
+        "Acknowledgments": [
+          8
+        ],
+        "Conclusion": [
+          8
+        ],
+        "References": [
+          9
+        ],
+        "Use of Generative AI": [
+          8
+        ]
+      },
+      "internal_destinations": 148,
+      "issues": [],
+      "manual_author_confirmation_required": true,
+      "pages": 23,
+      "possible_placeholder": true,
+      "reference_preview": false,
+      "references": 75,
+      "result": "complete_byline",
+      "sha256": "bd6687977771517cbdbb7d7269f806c41afdfb35fe1009defc0e37027f6676de",
+      "uri_annotations": 140
+    }
+  },
+  "test_byline": "six synthetic entries, checked locally only",
+  "tex": {
+    "build": {
+      "author_test": false,
+      "engine": "This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)",
+      "links": 282,
+      "pages": 23,
+      "pdf": "a18d519031c538e241a5ef2aff6601b21cde68746d023d1df6412a31cfbb89c9",
+      "positions": {
+        "Acknowledgments": [
+          8,
+          318.0,
+          362.6
+        ],
+        "Conclusion": [
+          8,
+          334.5,
+          194.2
+        ],
+        "References": [
+          9,
+          53.8,
+          85.4
+        ],
+        "Use of Generative AI": [
+          8,
+          318.0,
+          294.9
+        ]
+      },
+      "warnings": [
+        "Package epstopdf Warning: Shell escape feature is not enabled."
+      ],
+      "zip": "f3da343614b0642dea78ff4eb6add70f3c469be37067bb3718a46f9bc5306bc8"
+    },
+    "layout": {
+      "captions": {
+        "Figure": {
+          "in_main": 4,
+          "total": 4
+        },
+        "Table": {
+          "in_main": 6,
+          "total": 23
+        }
+      },
+      "font_objects": 24,
+      "headings": {
+        "Acknowledgments": [
+          8
+        ],
+        "Conclusion": [
+          8
+        ],
+        "References": [
+          9
+        ],
+        "Use of Generative AI": [
+          8
+        ]
+      },
+      "internal_destinations": 148,
+      "issues": [],
+      "manual_author_confirmation_required": true,
+      "pages": 23,
+      "possible_placeholder": true,
+      "reference_preview": true,
+      "references": 75,
+      "result": "complete_byline",
+      "sha256": "a18d519031c538e241a5ef2aff6601b21cde68746d023d1df6412a31cfbb89c9",
+      "uri_annotations": 134
+    }
+  }
+}
