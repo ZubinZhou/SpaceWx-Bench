@@ -1,0 +1,215 @@
+{
+  "agreement": "Both receipt files, the replay report and the CSV participant results match across platforms. These checks reuse stored predictions where specified. Historical floating point checks include documented tolerances. Matching receipts do not imply bitwise identity of all intermediate computations.",
+  "environment": "CPython 3.11.14, NumPy 2.2.6 and threadpoolctl 3.6.0 from pinned wheels. Fresh environments. Offline after downloading study packages and wheels.",
+  "kit": {
+    "bytes": 3325696,
+    "components": {
+      "SpaceWx-Bench-Horizons.zip": "124f04dc6562bafea60a5c5d8a050b111df64ba8e9645095b84e8595dcb42e58",
+      "SpaceWx-Bench-KDD.zip": "943e9a9ffc233b24418c0df87a64d71c79881d98de459e96fc78821de385d1c2",
+      "SpaceWx-Bench-Lead-Audit.zip": "be4d425ed8aacc529d130a7d94385eaba373608fc2f116c67017357b813b87ff"
+    },
+    "members": 37,
+    "name": "SpaceWx-Bench-Priorities.zip",
+    "offline_manifest": "5e7dd4a198e5bc13244ba5a402ffd0a85fe4991fe90bd6913a01c70e2b5303e4",
+    "sha256": "2f6ccfc19cae0650e2c61d7c08e79e709771d2ac3fb94e945a2bce57fdf37e20"
+  },
+  "limits": "Independent implementations and platform tests within the project. No external endorsement, prospective test or subscriber logs. Layout checks are separate. Actual byline and author sign-off are pending.",
+  "numerical_study_commits": {
+    "full-materials": "683c9855195b99e6886cbc8150489be471c31cca",
+    "main": "010e8680518f58272b3a0296c05b66129b5df1cf"
+  },
+  "participant": {
+    "active": 2949,
+    "calendar": "f99170e04e4c2245d2454d3724eb22023139815d21b642e0283d0246f2d185dc",
+    "controls": [
+      {
+        "budget": 0,
+        "contract": "T",
+        "minimum": "2779/6024"
+      },
+      {
+        "budget": 10,
+        "contract": "T",
+        "minimum": "1741/6024"
+      },
+      {
+        "budget": 50,
+        "contract": "T",
+        "minimum": "-953/6024"
+      },
+      {
+        "budget": 100,
+        "contract": "T",
+        "minimum": "-3463/6024"
+      },
+      {
+        "budget": 250,
+        "contract": "T",
+        "minimum": "-2677/2008"
+      },
+      {
+        "budget": 1001,
+        "contract": "T",
+        "minimum": "-1321/753"
+      },
+      {
+        "budget": 0,
+        "contract": "P",
+        "minimum": "2779/6024"
+      },
+      {
+        "budget": 10,
+        "contract": "P",
+        "minimum": "677/3012"
+      },
+      {
+        "budget": 50,
+        "contract": "P",
+        "minimum": "-705/2008"
+      },
+      {
+        "budget": 100,
+        "contract": "P",
+        "minimum": "-199/251"
+      },
+      {
+        "budget": 250,
+        "contract": "P",
+        "minimum": "-2769/2008"
+      },
+      {
+        "budget": 1001,
+        "contract": "P",
+        "minimum": "-2897/2008"
+      }
+    ],
+    "inputs": "a9ca512ebebfc3a152a0d69ed52e478ab05be12ea3cef8927cb336491c2843ed",
+    "issued": "130734a49cff1f949cfe0a28bff6731ab05a0182eb538aa9546981c9ede6a57d",
+    "linked": 3003,
+    "negative_checks": 4,
+    "pooled_and_lead_checks": 48
+  },
+  "platform_note": "A Windows sandbox refused access to a temporary file in a legacy negative test on a first replay. We started over in a fresh accessible directory and kept all tests unchanged.",
+  "platforms": {
+    "Linux": {
+      "elapsed_seconds": {
+        "offline": 1.69,
+        "quick": 25.67,
+        "replay": 967.04
+      },
+      "machine": "Linux x86_64 3.11.14 2.2.6 3.6.0",
+      "sha256_receipt": {
+        "quick": "286a99803e85706ddd73213c29715eafe246e271502674fb24741495e7dc7861",
+        "replay": "e9d4376e2245af6c2d4a0a4da8ad859af1c2f6d756bee9639b4b395a9e7af7d8"
+      }
+    },
+    "Windows": {
+      "elapsed_seconds": {
+        "offline": 0.83,
+        "quick": 21.48,
+        "replay": 1358.01
+      },
+      "machine": "Windows AMD64 3.11.14 2.2.6 3.6.0",
+      "sha256_receipt": {
+        "quick": "286a99803e85706ddd73213c29715eafe246e271502674fb24741495e7dc7861",
+        "replay": "e9d4376e2245af6c2d4a0a4da8ad859af1c2f6d756bee9639b4b395a9e7af7d8"
+      }
+    }
+  },
+  "replay": {
+    "article": {
+      "article_sha256": "27d043eb3eccb16db54a61fc6e1d648c4409ac238685dfa8a411ad50b3af3aaa",
+      "crossing_rows": 15,
+      "horizon_tables_supplied": true,
+      "join_tables_supplied": true,
+      "lead_rows": 240,
+      "omission_tests": 111,
+      "original_packages_checked": true,
+      "priorities_and_join_groups": 42,
+      "regenerated_claims_checked": true,
+      "result": "verified",
+      "selected_groups": 111
+    },
+    "attestation": "86a18a81279031b7c66bf1ce3d5ec222222047ccd061cc1f8925a2b6a66b0679",
+    "earlier": "774c10ac2727c208479752ffd0d77a96f7eaa9c432ab93a5bb967d7f95f31e0c",
+    "joins": {
+      "bounds.csv": "b535943f1f83c63235eb2d182095978389e721fc192d753df0ba85d077975ad8",
+      "grid.csv": "665e19f139efdd93a1a6803e6d70a438190cd52f2872ded84bd0134b3d6f6e70",
+      "moves.csv": "b01240c1b7e71c02e535da3e94b5326e196e3c4a8e07d3f366c23fb3a680f7fc",
+      "ranges.csv": "9343517aa8ccc10dc96a0d8ce7dcc461e5f9a02aa9caf3d0b6278d7e10c8048b"
+    },
+    "leads": "a037e64c95d73b070ebc653bab7895cac844c4c4856b80a850104ab6f3c25717",
+    "mode": "replay",
+    "packages": {
+      "SpaceWx-Bench-Horizons.zip": "124f04dc6562bafea60a5c5d8a050b111df64ba8e9645095b84e8595dcb42e58",
+      "SpaceWx-Bench-KDD.zip": "943e9a9ffc233b24418c0df87a64d71c79881d98de459e96fc78821de385d1c2",
+      "SpaceWx-Bench-Lead-Audit.zip": "be4d425ed8aacc529d130a7d94385eaba373608fc2f116c67017357b813b87ff"
+    },
+    "participant": "60fcc7914f797c79f07b926ba78b0e5080a7fa9ea5f1dd3b0e9700e0b5686d39",
+    "tables": {
+      "GB/leads.csv": "7e31dbbf657108678fcbe66ae846082259e50785cb8c1010926fa412116942eb",
+      "GB/test.csv": "5b9d6819c65437b96f41416457a5b54c4903226445a43d708b46d902b6f1a3d9",
+      "US/leads.csv": "6d01e819c7e0c82c383f414f819160554c76cae72b24db0f845ae3fe7e899b08",
+      "US/test.csv": "6ccfa4f49e5aec7af86c89d1b1902ab42a0791f42f792bc7a3d4d52696d39e79",
+      "chronology/bands.csv": "a3f353c76c2467a1261a37b5d43b36092b51984687df31f6eb97c7afa86aa53e",
+      "chronology/crossings.csv": "6a06fb8f7b8777288683bfe3e349e9f0360bf75f3b84da62a52d1df5f079f981",
+      "chronology/grid.csv": "08e56fc265e9ff239942bd25c1cab5729b407e69adfb61bf8d4ff050832b8255",
+      "chronology/use.csv": "61e02fb339892c3a8246ebc6da3b40e70d41fef84f90ecc5d423192f34aec6e9",
+      "chronology/witnesses.csv": "81382cc8fe17529f5637e8dbdad2892603633b9d89f05ffe9355603b49d55d22",
+      "chronology/years.csv": "0e085da23ca34c326994d8d0a16a940b6f08466b04b5ee423fd04ec45ebc4f69",
+      "demand/crossings.csv": "288fa0f3d5d8832c625b0f85c47e25b3e1e0e8639faab84745be3dc15c21bf0e",
+      "demand/grid.csv": "c6dcff8dce29d26a2c9798e0ffda352f495690e7d6dc0eb43021cb4a200b0067",
+      "demand/mechanism.csv": "1b5bbadc1ed8474a9d26cc034d66325dac2fdbd24976fdb541ad0c42c4da8d5e",
+      "demand/peaks.csv": "87e3958b94cb40a77bf7f10cafe8f243b65d4cfd5104ab43296bf5aac4fc1537",
+      "demand/witnesses.csv": "4b5c29cd961cea20f2ca9ceb176d8e3087eb28d008399e47bd9715916acc541a",
+      "fitted/crossings.csv": "9808d0765d1d25c06e69f5ab2987484e5a6214b6994073c108e08978c9957196",
+      "fitted/grid.csv": "aa6dbdb52a882a301555fb33e5c38311473c1cd1ca6ee77ae067b4c14cfb4368",
+      "fitted/mechanism.csv": "b72e9f2d73e63e3ffc6f0eb718ee3c61d67f1adf056fa5564d54fc32cfe31f87",
+      "fitted/witnesses.csv": "a188180c8ae9d44e22b3a3eeb6d2fc7afddc2c2831dd8812409e072b89e85f85",
+      "guide/regions.json": "3b19e9fb5eb3f70aaa7adb695becdd315a904a98de15e9ec52e4856f49e2ba08",
+      "plans/picks.csv": "84e1c01469fe1c424f8e80a678aff2558c91f035247680d0daf457fe22e4a2aa",
+      "plans/plans.json": "5d894981ab8c6d1501590916dfcc4eed1219f48ff0c33b81024c3735951529e6",
+      "plans/validation.csv": "d16133fd7d4893db4105ff839381e8020165ea029e1bcfb2dfc418e9ad0b99a3",
+      "solar/allocation.csv": "7f47e6ce4e251169209d7951692da7e823782f8dbba58108715096870acd1ed0",
+      "solar/crossings.csv": "ee1afd3f3ec3dc62307f93d51383db529dafef01880d0fa3c60f49ab2f20476a",
+      "solar/grid.csv": "9ca1476a37899b99a8c4debecf36defd5f5d48a9a0b89f51ceca7243579eb056",
+      "solar/mechanism.csv": "ffa67e915bafeb9987b3983f9f283cca58368f639a1115ba7ca54860be151586",
+      "solar/witnesses.csv": "a27b97d0cf494452de10b23f0137261a3440fcef37acd4d15401fcedc0424eea"
+    },
+    "weights": "9c0028de179cf27926e0fe4b7ad844107f4cf8922d80380300b2555f315690bb"
+  },
+  "tutorial": {
+    "cli": {
+      "flip": [
+        "fails",
+        "-53/1962"
+      ],
+      "floor": [
+        "fails",
+        "461/5886"
+      ],
+      "my_model": [
+        "fails",
+        "-199/251"
+      ],
+      "null": [
+        "fails",
+        "0"
+      ],
+      "tie": [
+        "fails",
+        "0"
+      ]
+    },
+    "note": "Windows tutorial run. Pairs give strict-guarantee status and exact score. The floor check requests 0.1. The null control replicates persistence.",
+    "reproduced_profile": "e87743961a7c774851bb3bb512e56faeb1db2f05db89ba561bd81e54f949b14c",
+    "reproduced_vector_hashes": {
+      "lead.pdf": "b66f9346dc22622cf7624327e674e583323475834d49151daa6452a189142b2b",
+      "preference.pdf": "81c9114071031cc20e7972ca4fdd24bb41c870d24dae88983b61a726597347cd",
+      "recovery.pdf": "fc4a975727074cef8624b68e437362661c23c133d415699b2561e5f5b7ea5ded",
+      "report.pdf": "a9a7525177bed0e737caf014caf5c24d78a2e4ffe5262c20023852c0acb022dd",
+      "stream-choices.pdf": "51b8a33be2acced49e7564c738f92fe4b2bf920aa133348b8fd21ae8bad5e023",
+      "two-days.pdf": "e66243207a2f99590bc03e62ef4832e57c1cee089dae6751fc5070fb85cd7fd1"
+    }
+  }
+}

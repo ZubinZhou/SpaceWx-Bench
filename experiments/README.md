@@ -1,6 +1,10 @@
 # Experiment workflows
 
-[Paper and checks](../reproduce/records/review/README.md) · [New forecast feeds](records/TOOL.md) · [Selection and time split](records/DESIGN.md) · [All results](records/RESULTS.md) · [Source terms](records/RIGHTS.md)
+[Paper and checks](../reproduce/records/priorities/README.md) · [New forecast feeds](records/TOOL.md) · [Selection and time split](records/DESIGN.md) · [All results](records/RESULTS.md) · [Source terms](records/RIGHTS.md)
+
+**Run the current article.** Extract [the article kit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/priorities/SpaceWx-Bench-Priorities.zip). See the [commands and three numerical packages](../reproduce/records/priorities/README.md), [reference receipts](../reproduce/records/priorities/verified.json) and [preceding article](../reproduce/records/review/README.md).
+
+**Change one assumption.** [Score a new CSV](../reproduce/records/priorities/SCORING.md) · [Test other lead weights](../reproduce/records/horizon/SCORING.md) · [Remove a report key](../reproduce/records/priorities/join/README.md) · [See negative results](../reproduce/records/horizon/RESULTS.md)
 
 **Before requesting a worst case.** The ordered-forecast scorer can replay specified missing IDs even when sources interleave. With up to 14 exposed reports it can enumerate the worst set. Above 14 it needs NumPy and each nonzero interaction must span consecutive releases in time order. The limit concerns the whole exposed roster, even if the budget is two. [Check your case](../reproduce/records/leads/SCORER.md)
 

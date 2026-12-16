@@ -2,41 +2,54 @@
 
 **When Do Forecast Updates Help?**
 
-[Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/records/review/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable source](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/review/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Article check, 1.2 MB](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/review/SpaceWx-Bench-Article.zip) · [Reading guide and both numerical packages](reproduce/records/review/README.md) · [Try one decision, 29 KB](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/e7e998e77b0b90da4cd4d987e653edc0d13af6a6/companions/records/paper/SpaceWx-Bench-Example.zip)
+[Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/records/priorities/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable source](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/priorities/SpaceWx-Bench-KDD-2027-Overleaf.zip) · **[Article kit, 3.33 MB](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/priorities/SpaceWx-Bench-Priorities.zip)** · [Replication guide](reproduce/records/priorities/README.md) · [Checks](reproduce/records/priorities/verified.json)
 
-A report can update several forecasts today and serve as tomorrow's backup. **If it goes missing, is a new service still worth adopting?** SpaceWx-Bench connects decisions to the reports, alternative predictions and outcomes they share. It covers [six space-weather tasks](#datasets), from magnetic storms to solar radio flux, and tests the same evaluator on British electricity demand.
+A daily report supplies three forecasts. Tomorrow, its measurement can also change a model input. **If one report goes missing, which users still benefit from updating?** SpaceWx-Bench links deadlines, inputs, predictions, backups and observations across [six space-weather tasks](#datasets). It also tests the method on British electricity demand.
 
-**Try it without an installation.** Extract the [example](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/e7e998e77b0b90da4cd4d987e653edc0d13af6a6/companions/records/paper/SpaceWx-Bench-Example.zip) and open `Try.html`. Remove 6 and 7 April. Two archives agree on every single failure and every worst-case score, yet disagree on this particular pair. The prediction for one use saves 82 MW of error in the recorded history and costs 198 MW in the constructed alternative. On the four-year sparse calendar, both aggregate gains stay positive. [Work it out by hand](reproduce/records/paper/EXAMPLE.md).
+## One report, six uses
 
-![The smallest losses erasing improvement depend on recovery. For 981 US solar reports the thresholds are 131 versus 113. For 1,461 GB demand reports with a two-day run limit they are 218 versus 129.](reproduce/records/paper/figures/recovery.png)
+![Withholding the 5 January 2024 US bulletin loses 21 solar flux units of total relative advantage on its three predictions. If the report stays missing, three later trend decisions cost another 8.5 units.](reproduce/records/priorities/report.png)
 
-*Above zero the update lowers mean absolute error for every allowed set of missing reports. Left, the US solar direction rule pools all three leads from each report. Right, the GB reference keeps a protected copy of the earlier forecasts. Only the updating service loses reports, for days 2–12 with at most two consecutive misses. Shading shows where recovery changes the decision. The adverse dates are chosen after scoring. No arrival probability is estimated.* [What if both services lose reports?](reproduce/records/leads/SCORER.md#which-electricity-service-has-a-backup)
+The rule takes the solar radio forecast when its direction agrees with the recent trend and otherwise repeats the reading. Without the past reading it uses the midpoint. For the 6 January target, predicting 155 instead of 153 for an observed 159 saves two units of absolute error. If both services use the backup, that advantage disappears. The table adds changes in **relative** error over predictions. The same missing report can affect several deadlines.
 
-**Can the average hide a failure at one lead?** Yes. Allow 98 of 981 recent US solar reports to go missing. Even the worst permanent losses leave a pooled gain of +0.078 sfu. At 45 h the minimum falls from +0.115 sfu with recovery to −0.058 sfu with permanent loss. This was the only such change in 90 post-hoc lead comparisons on complete reports. [Replay the same dates](reproduce/records/leads/README.md) · [See all decisions](reproduce/records/leads/GRID.md) · [Download the separate check, 6.2 MB](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/leads/SpaceWx-Bench-Lead-Audit.zip)
+## One archive, two users
+
+Open `Weights.html` in the [article kit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/priorities/SpaceWx-Bench-Priorities.zip). Try the US 2024–September 2026 archive with up to 98 of 981 complete reports missing. Each entry is the **smallest reduction in mean absolute error** over allowed sets of missing reports. Positive favors updating. The unit is sfu, a solar flux unit.
+
+| Weights on 21, 45 and 69 hours | Back by the next decision | Missing permanently |
+| --- | ---: | ---: |
+| 1 ∶ 1 ∶ 1 | +0.166 | +0.078 |
+| 3 ∶ 1 ∶ 1 | +0.074 | −0.027 |
+
+Change the short weight from 3 to 2. Both guarantees now hold. [Compute the exact minima](reproduce/records/priorities/SCORING.md) or [inspect the dates and critical weights](reproduce/records/horizon/RESULTS.md). The illustration was chosen after scoring. Differences are small and depend on the period. Removing 2025 changes the conclusion. No receipt probabilities or operating costs are inferred.
+
+**When are summaries enough?** For a fixed score, priority and budget, a published minimum answers the worst-case question. To change priorities, separate minima may refer to incompatible dates. Even keeping all equal-weight scores and every single-lead minimum can leave the answer open. [Three reports prove why](reproduce/records/horizon/THEORY.md). On 17,863 real solar reports we deliberately hid part of the link between already scored entries. Under next-day recovery, daily gains left the minimum number of reports needed to erase the advantage unresolved in 42 of 60 comparisons. Keeping both error totals reduced that count to six. Adding the current reading resolved those six. All 360 signs at the six original rates were fixed even in the first case. [Scope, limits and replay](reproduce/records/priorities/join/README.md).
 
 ## Start with your question
 
 | I want to… | Start here |
-|---|---|
-| Find which old values a smaller archive still needs, before using labels | [Planner and examples](reproduce/records/paper/ARCHIVE.md) · [When deleting cases suffices](reproduce/records/paper/BASELINE.md) |
-| Score my own forecasts | [What the scorer supports](reproduce/records/leads/SCORER.md) · [Three CSVs](experiments/records/TOOL.md) · [Solar submission](experiments/transfer/ADAPTER.md) · [Other tasks](reproduce/UPDATES.md#enter-a-new-forecast) |
-| Check whether accounting for missing reports helps later choices | [12 later quarters and fixed rules](experiments/records/RESULTS.md) · [Holdout and feedback clocks](experiments/records/DESIGN.md) |
-| Check the paper without retraining models | [Article, figures and checks](reproduce/records/review/README.md) · [Original evidence](reproduce/records/paper/EVIDENCE.md) · [Smaller numerical study, 6.14 MB](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/96a8e81bdc0a6ae4d51ddf6e6b40171264c2cac8/companions/records/SpaceWx-Bench-Records.zip) · [Cross-platform results](reproduce/records/paper/cold-start.json) |
+| --- | --- |
+| Check the paper | [Guide and commands](reproduce/records/priorities/README.md) · [Windows and Linux receipts](reproduce/records/priorities/verified.json) · [Source terms](reproduce/records/priorities/RIGHTS.md) |
+| Score my predictions | [Independent CSV example](reproduce/records/priorities/SCORING.md) · [Ordered backups](experiments/records/TOOL.md) · [Other tasks](reproduce/UPDATES.md#enter-a-new-forecast) |
+| Change the user or the loss budget | [Exact solver](reproduce/records/horizon/SCORING.md) · [Assumptions](reproduce/records/horizon/METHODS.md) · [By lead](reproduce/records/leads/GRID.md) |
+| Decide which inputs to keep | [Outcome-free planning](reproduce/records/paper/ARCHIVE.md) · [When deletion suffices](reproduce/records/paper/BASELINE.md) |
+| Compare selection rules on later dates | [Findings and costs](reproduce/records/horizon/RESULTS.md) · [Selection and clocks](experiments/records/DESIGN.md) |
+| Recover the preceding version | [23-page paper and check](reproduce/records/review/README.md) · [Earlier studies](reproduce/records/paper/RELEASE-RECORDS-20261216.md) |
 
-**Before requesting a worst case.** The ordered-forecast scorer can replay specified missing IDs even when sources interleave. With up to 14 exposed reports it can enumerate the worst set. Above 14 it needs NumPy and each nonzero interaction must span consecutive releases in time order. The limit concerns the whole exposed roster, even if the budget is two. [Check your case](reproduce/records/leads/SCORER.md)
-
-From a main checkout with Python 3.11, the first command below reads the calendar and forecasts only. The second opens verification and compares all 8,192 loss sets for one use. Both run offline with the standard library.
+**Try a decision from the repository.** In a main checkout with CPython 3.11 the first command reads the calendar and predictions. The second adds outcomes and checks all 8,192 missing sets for one electricity forecast. Both work offline with the standard library.
 
 ```sh
 python -IBS reproduce/records/paper/try_archive.py --plan-only
 python -IBS reproduce/records/paper/try_archive.py
 ```
 
-A precomputed score table is enough for some questions. In all five solar panels, pooling the three leads gives the same decision under both recovery rules at all six fixed rates. The exact crossing still changes. In the GB comparison above, recovery changes the decision at 10% in three of four individual years. [2023 is an exception](experiments/records/RESULTS.md). These stress tests do not establish a generally superior rule for selecting a model.
+Or extract the [29 KB example](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/e7e998e77b0b90da4cd4d987e653edc0d13af6a6/companions/records/paper/SpaceWx-Bench-Example.zip) and open `Try.html`. Remove 6 and 7 April. One local improvement becomes a loss in an alternative completion. The pooled decision stays the same. [Work it out by hand](reproduce/records/paper/EXAMPLE.md).
 
-[Data rights](experiments/records/RIGHTS.md) · [Source credits](reproduce/records/paper/CREDIT.txt) · [Benchmark scope](#datasets) · [Related benchmarks](#related-benchmarks)
+**Before requesting a worst case.** The ordered-forecast scorer can replay specified missing IDs even when sources interleave. With up to 14 exposed reports it can enumerate the worst set. Above 14 it needs NumPy and each nonzero interaction must span consecutive releases in time order. The limit concerns the whole exposed roster, even if the budget is two. [Check your case](reproduce/records/leads/SCORER.md)
 
-Contains BMRS data © Elexon Limited copyright and database right 2026. [BMRS licence](https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/). Retain the credit and link, including in adaptations, and require the same attribution and onward requirement in further sublicences. SpaceWx-Bench, scientific use. SIDC, RWC Belgium, Royal Observatory of Belgium, [archive](https://www.sidc.be/spaceweatherservices/managed/services/applications/archive/), [catalog](https://vo-tap.oma.be/tableinfo/sidc_f107_forecast.epn_core). Preserve source notices in both components.
+[Benchmark scope](#datasets) · [Related benchmarks](#related-benchmarks) · [Data rights](reproduce/records/priorities/RIGHTS.md) · [Source credits](reproduce/records/priorities/CREDIT.txt)
+
+Contains BMRS data © Elexon Limited copyright and database right 2026. [BMRS licence](https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/). Retain the credit and link, including in adaptations, and require the same attribution and onward requirement in further sublicences. SpaceWx-Bench, scientific use. SIDC, RWC Belgium, Royal Observatory of Belgium, [archive](https://www.sidc.be/spaceweatherservices/managed/services/applications/archive/), [catalog](https://vo-tap.oma.be/tableinfo/sidc_f107_forecast.epn_core). Preserve source notices with all components.
 
 <details>
 <summary>Earlier paper, six-task findings, and their original reproduction paths</summary>
@@ -145,7 +158,7 @@ The kit runs forecasts from dated records, evaluates policies, checks delay sens
 
 ## Quick start
 
-For the two missing reports, see [the new example](reproduce/records/paper/EXAMPLE.md). The following is a separate D5 example using the original deadline tasks.
+For the two missing reports, see [the electricity example](reproduce/records/paper/EXAMPLE.md). The following is a separate D5 example using the original deadline tasks.
 
 Run from the source root with Python 3.11. The first example needs only the standard library and the files in this checkout.
 
@@ -275,6 +288,6 @@ Flare comparisons already use common samples and handle missed forecasts. SpaceW
 
 ## Citation and data terms
 
-For this article use the [records edition](reproduce/records/paper/RELEASE-RECORDS-20261216.md). See the [term-by-term source notes](experiments/records/RIGHTS.md). Earlier editions remain under their own terms.
+For the current paper give the commit of the [replication guide](reproduce/records/priorities/README.md) and the [SHA-256 of the article kit](reproduce/records/priorities/verified.json). The earlier [records edition](reproduce/records/paper/RELEASE-RECORDS-20261216.md) includes the original six-task results. See the [term-by-term source notes](experiments/records/RIGHTS.md). Earlier editions remain under their own terms.
 
 Project code is MIT licensed. Use the [combined credits and data conditions](reproduce/transfer/history/kit/SOURCES.md), [earlier US study credits](experiments/action/SOURCES.md) and [additional source terms](docs/UPDATE-SOURCES.md). Keep project and source URLs for [SIDC, RWC Belgium, Royal Observatory of Belgium](https://www.sidc.be/spaceweatherservices/managed/services/applications/archive/) and the [ROB forecast table](https://vo-tap.oma.be/tableinfo/sidc_f107_forecast.epn_core). Record the exact source commit, calendar or original roster, and fallback used. Cite the benchmark and the providers whose observations or checkpoints you use. [License](LICENSE) · [Citation](CITATION.cff) · [Provider terms and credits](SOURCES.md)
