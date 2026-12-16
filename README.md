@@ -24,3 +24,16 @@ Inspect the 36 comparisons in demo/comparison.csv. Change the prediction functio
 - [Data permissions](SOURCES.md), [bulletin attribution](docs/UPDATE-SOURCES.md), [paper credits](paper/CREDIT.txt) and checksums
 
 These are retrospective tests. Delivery is simulated. Some original observations and prediction arrays cannot be redistributed. Public replay of aggregate comparisons and retraining from provider data have different requirements. See the [task guide](experiments/decisions/START.md) before training.
+
+## Datasets
+
+| ID | Task |
+|---|---|
+| D1 | Wind magnetic field magnitude |
+| D2 | Dst, Kp and storm probabilities |
+| D3 | Solar wind speed across Parker Solar Probe and Solar Orbiter |
+| D4 | Geomagnetic forecasts and warnings |
+| D5 | Strong flare probabilities |
+| D6 | Solar radio flux |
+
+See [task calendars and access conditions](experiments/decisions/START.md). The observation tasks D1, D2 and D3 use the source identifiers C1, C2 and C5 respectively. The electricity study tests shared fallback decisions separately.

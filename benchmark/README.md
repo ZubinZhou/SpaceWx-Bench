@@ -8,3 +8,15 @@ Use the fixed issue roster for each task. Keep the fallback when an input is una
 - [D2 storm forecast roster](dst_grid/README.md)
 - [Example classifier and bulletin](../experiments/decisions/README.md)
 - [Public data and provider terms](../SOURCES.md)
+
+## Score a new model
+
+Use the [submission workflow](../reproduce/CALENDAR.md#submit-a-forecast). Start with a blank issue template. Keep the issue time and target time fixed when attaching predictions.
+
+## Compare two models
+
+Use the [paired comparison](../examples/compare-d3/README.md) and report how many predictions share measured outcomes. Preserve the same fallback when comparing policies.
+
+### D3 multi-horizon comparison
+
+Use [both transfer directions](../experiments/time-transfer/README.md). Check that each target and its input history lie on the same orbit. The [distance audit](../experiments/alerts/METHODS.md) holds the fitted mapping fixed when comparing readings.
