@@ -2,7 +2,7 @@
 
 At a fixed cutoff, withholding a whole report can change multiple forecasts. The same release must be either present or absent at every affected comparison. This extension checks that requirement, tests an online decision rule and measures sensitivity to the archived verification field.
 
-[Verified outputs and ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/increment/joint) · [Initial design](design.md) · [Post-result checks](sensitivity.md) · [Proof and entry guide](METHOD.md)
+Verified outputs and ZIP · [Initial design](design.md) · [Post-result checks](sensitivity.md) · [Proof and entry guide](METHOD.md)
 
 ## Verify the timing results
 
@@ -15,7 +15,7 @@ python -IBS replay.py timing
 
 The example has two leads. Either sign can be flipped by delaying one report. Reversing both is impossible. The second command checks 32 real scenarios and writes six results plus a receipt. Open `timing/joint.csv`. The `radio_3542_reverse_all10` row must contain 209 under `max_separate` and 230 under `minimum`. A blank minimum with status `impossible` means a proof rules out every schedule. For a witness, look up the same key in `certificates.json`.
 
-To work from the source checkout instead, obtain the [matching numerical archives](https://github.com/ZubinZhou/SpaceWx-Bench/tree/6238859f3d8777957929aeb420b3ed9ce8437684/companions) and run `python -IBS archive.py MAIN MATERIALS inputs.zip` in this directory first. Replace MAIN and MATERIALS with the two checkout roots. The exact paths, revisions and hashes are in [inputs.json](inputs.json) and [design.md](design.md). Repackaging checks all 15 input members. The one-download route needs neither checkout.
+To work from the source checkout instead, obtain the [matching numerical archives](../../companions) and run `python -IBS archive.py MAIN MATERIALS inputs.zip` in this directory first. Replace MAIN and MATERIALS with the two checkout roots. The exact paths, revisions and hashes are in [inputs.json](inputs.json) and [design.md](design.md). Repackaging checks all 15 input members. The one-download route needs neither checkout.
 
 ## Reproduce all follow-up tables
 
@@ -37,7 +37,7 @@ Use an unused output directory for each invocation. Installation can use a local
 | What does the split add? | `split.csv`, `control_differences.csv`, `expanded.csv` | Conditional on the observed paths. Each alignment and width has its own simultaneous family. |
 | Which labels differ? | `verifiers.csv`, `overlap.csv`, `common.csv` | Compare different products and editions of the same product separately. |
 
-For the full input and timing definitions see the original [paired study](https://github.com/ZubinZhou/SpaceWx-Bench/blob/d519451d1c180cac191610677bf8179a65c1faaf/experiments/increment/protocol.md), [delivery rules](https://github.com/ZubinZhou/SpaceWx-Bench/blob/d519451d1c180cac191610677bf8179a65c1faaf/reproduce/conditional/arrival.md), [bulletin analysis](https://github.com/ZubinZhou/SpaceWx-Bench/blob/d519451d1c180cac191610677bf8179a65c1faaf/experiments/arrival/protocol.md) and [DAYIND follow-up](https://github.com/ZubinZhou/SpaceWx-Bench/blob/d519451d1c180cac191610677bf8179a65c1faaf/experiments/radio/curation.md). We reissue published fixed models and replay the new sequential rules. A full raw-data reconstruction depends on the versions identified in the original studies.
+For the full input and timing definitions see the original [paired study](../increment/protocol.md), delivery rules, [bulletin analysis](../arrival/protocol.md) and [DAYIND follow-up](../radio/curation.md). We reissue published fixed models and replay the new sequential rules. A full raw-data reconstruction depends on the versions identified in the original studies.
 
 ## Interpretation
 
@@ -49,4 +49,4 @@ These exploratory designs followed inspection of earlier results on the same dat
 
 ## Attribution and reuse
 
-The software uses the [project MIT license](https://github.com/ZubinZhou/SpaceWx-Bench/blob/d519451d1c180cac191610677bf8179a65c1faaf/LICENSE). Input observations, bulletins, predictions and data terms remain with their providers. See [project attribution](https://github.com/ZubinZhou/SpaceWx-Bench/blob/d519451d1c180cac191610677bf8179a65c1faaf/SOURCES.md), [radio sources](https://github.com/ZubinZhou/SpaceWx-Bench/blob/d519451d1c180cac191610677bf8179a65c1faaf/experiments/radio/sources.md) and [space weather products](https://github.com/ZubinZhou/SpaceWx-Bench/blob/d519451d1c180cac191610677bf8179a65c1faaf/docs/UPDATE-SOURCES.md). Credit NOAA/NWS SWPC, NOAA NCEI, Iowa Environmental Mesonet, GFZ, GOES and the Canadian solar radio flux program at Penticton (National Research Council, Dominion Radio Astrophysical Observatory and Natural Resources Canada). Use research scenarios only. No operational recommendations are made.
+The software uses the [project MIT license](../../LICENSE). Input observations, bulletins, predictions and data terms remain with their providers. See [project attribution](../../SOURCES.md), [radio sources](../radio/sources.md) and [space weather products](../../docs/UPDATE-SOURCES.md). Credit NOAA/NWS SWPC, NOAA NCEI, Iowa Environmental Mesonet, GFZ, GOES and the Canadian solar radio flux program at Penticton (National Research Council, Dominion Radio Astrophysical Observatory and Natural Resources Canada). Use research scenarios only. No operational recommendations are made.

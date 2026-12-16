@@ -346,7 +346,7 @@ def run(a):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", type=Path, required=True, help="A new work directory")
-    p.add_argument("--reference", type=Path, help="full-materials/companions/updates directory")
+    p.add_argument("--reference", type=Path, help="main/companions/updates directory")
     p.add_argument(
         "--reuse",
         action="store_true",

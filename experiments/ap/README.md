@@ -2,7 +2,7 @@
 
 These checks compare Australia's Space Weather Forecasting Centre (ASWFC) and NOAA using the same GFZ definitive planetary Ap observations. They use published error tables, matched forecast fields and block sums. They do not redownload bulletins or reconstruct the arrival time at either center.
 
-After the [CPU replay](../../reproduce/VERIFY.md), run the [scores section](../../reproduce/STUDIES.md) to verify both analyses. To run the scripts separately, use the two directories from the same [materials revision](https://github.com/ZubinZhou/SpaceWx-Bench/tree/8af33a2dde444eee6443316b41aa33b8e7cecd02/companions) and Python 3.11 with NumPy 2.2.6.
+After the [CPU replay](../../reproduce/VERIFY.md), run the [scores section](../../reproduce/STUDIES.md) to verify both analyses. To run the scripts separately, use the two directories from the same [materials revision](../../companions) and Python 3.11 with NumPy 2.2.6.
 
 ```sh
 python -B experiments/ap/availability.py --study PATH/companions/coverage-followup/ap --out ap-coverage.json
@@ -13,4 +13,4 @@ python -B experiments/ap/products.py --study PATH/companions/verification-follow
 * `products.py` verifies the product match and the sensitivity of the estimates to the choice of NOAA bulletin. First, substituting just two disputed November 2016 values from `daypre` for RSGA changes the paired midnight difference from −0.365 to −0.254 Ap on 4,664 dates. The second 95% interval includes zero.
 * A broader overlap scan found 2,397 eligible midnight dates. The two NOAA products differ on the first-day value on 121 dates. On the 2,387 dates also served by ASWFC, the gap changes from −0.403 to −0.111 Ap. With NOAA filling the ten missing ASWFC forecasts, the full-schedule gap changes from −0.402 to −0.111. These product comparisons cannot determine which bulletin users received.
 
-The [archived study](https://github.com/ZubinZhou/SpaceWx-Bench/tree/8af33a2dde444eee6443316b41aa33b8e7cecd02/companions/verification-followup/ap) documents archive omissions, uncertainty intervals and the source products. The two cutoffs have different eligibility rules. Do not pool them.
+The archived study documents archive omissions, uncertainty intervals and the source products. The two cutoffs have different eligibility rules. Do not pool them.

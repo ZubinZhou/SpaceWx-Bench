@@ -2,7 +2,7 @@
 
 One forecast file can serve several lead times. A delivery failure at one receiver affects **all uses at that decision**. A table of lead-specific errors loses that fact unless it preserves the mapping back to the file. This study adds executable action tests and two time periods to [SpaceWx-Bench](https://github.com/ZubinZhou/SpaceWx-Bench).
 
-[Download the standalone study](https://github.com/ZubinZhou/SpaceWx-Bench/raw/full-materials/companions/action/SpaceWx-Bench-Action.zip) and extract once. The commands below start in the folder containing `action` and `data`. Use a new output directory for each run. All computations after installation are offline.
+[Download the standalone study](../../kits/SpaceWx-Bench-Action.zip) and extract once. The commands below start in the folder containing `action` and `data`. Use a new output directory for each run. All computations after installation are offline.
 
 ## Start with two reports
 
@@ -12,7 +12,7 @@ python -IBS action/bundle.py action/demo.csv -k 1
 
 Two reports give gains of (+3, −1) and (−1, +3) at two leads. Positive means lower error with the update. With at most one whole report late, the worst average gain is +0.5. If each lead can lose a different report it is −0.5. Edit a copy to put the two +3 gains in one row and the two −1 gains in the other. The per-lead scores are unchanged. Now one whole lost report really can reverse the gain. The tool also reports how many distinct reports are needed to erase the gain, including equality, and how many are needed for a strict loss. Null means no such budget.
 
-Use this tool on your own loss differences with any number of leads. Put one file per row. `exposed=1` allows that file to miss. An empty lead is unscheduled. A zero gain is a scheduled tie and counts in the denominator. The gain must drop to zero on a miss. Multiple files per decision, multiple fallback steps or shared verification values need a richer action ledger. See the [multi-file scorer](https://github.com/ZubinZhou/SpaceWx-Bench/tree/d46a4b670d65fe70cbea9af95791e4fb65787c41/experiments/audit).
+Use this tool on your own loss differences with any number of leads. Put one file per row. `exposed=1` allows that file to miss. An empty lead is unscheduled. A zero gain is a scheduled tie and counts in the denominator. The gain must drop to zero on a miss. Multiple files per decision, multiple fallback steps or shared verification values need a richer action ledger. See the [multi-file scorer](../audit).
 
 ## Score your own forecasts
 

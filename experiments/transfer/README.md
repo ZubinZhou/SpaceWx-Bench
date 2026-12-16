@@ -12,7 +12,7 @@ These are fixed historical stress tests. The clocks differ across centers, targe
 
 ## Start in a fresh directory
 
-Download [SpaceWx-Bench-Transfer.zip](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/transfer/SpaceWx-Bench-Transfer.zip) and extract it. Work in the resulting `transfer` directory. A code-only checkout also works after copying both ZIPs from [the scientific inputs](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/transfer/data) next to `run.py`. Preserve line endings. See the [study release](https://github.com/ZubinZhou/SpaceWx-Bench/tree/main/reproduce/transfer) for fixed versions. All output paths must be new.
+Download SpaceWx-Bench-Transfer.zip and extract it. Work in the resulting `transfer` directory. A code-only checkout also works after copying both ZIPs from the scientific inputs next to `run.py`. Preserve line endings. See the study release for fixed versions. All output paths must be new.
 
 **First check** with CPython 3.11 and no dependencies or network. This issues the rules, evaluates every whole-file budget and verifies four output identities. The printed numbers are the first counts that can erase a gain, so a larger count means greater tolerance.
 
@@ -20,7 +20,7 @@ Download [SpaceWx-Bench-Transfer.zip](https://github.com/ZubinZhou/SpaceWx-Bench
 python -IBS quick.py quick-out
 ```
 
-For Belgium in 2013–September 2026 the first counts are **292 with file links, 250 by month and 289 by month plus the exact reading**. In the offline [viewer](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/transfer/Explore.html), save and open `Explore.html` locally. Try 250 late reports and then 5%. The viewer can also be generated locally.
+For Belgium in 2013–September 2026 the first counts are **292 with file links, 250 by month and 289 by month plus the exact reading**. In the offline viewer, save and open `Explore.html` locally. Try 250 late reports and then 5%. The viewer can also be generated locally.
 
 **Full replay** on Windows or Linux x86-64. Use a fresh CPython 3.11 virtual environment, activate it and run the following. The first command needs wheel access or an existing wheel cache. Numerical replay needs no network. For offline installation add `--no-index --find-links PATH_TO_WHEELS`.
 

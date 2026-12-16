@@ -1,6 +1,6 @@
 """Account for every changed table field after the D2 parameter replay.
 
-Run with SOURCE/experiments/refresh, full-materials/companions/refresh/results,
+Run with SOURCE/experiments/refresh, main/companions/refresh/results,
 the observation run, and a fresh JSON output. No provider data are copied.
 """
 

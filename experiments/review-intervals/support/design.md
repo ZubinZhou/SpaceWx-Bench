@@ -1,6 +1,6 @@
 # Is there a record at a time that could decide first place?
 
-This follow-up uses the [one-reveal decision design](https://github.com/ZubinZhou/SpaceWx-Bench/blob/7cb2c0ecd73f6eaaf189800b3c443873f351a65c/experiments/review-intervals/design.md). We have seen the decision results, the versioned NASA SPDF directory, the HTTP metadata and a CDF dictionary. We have not inspected the selected daily Solar Orbiter samples. Fix this screen first. The separate [midnight AR check](../../time-transfer/parent-archive/design.md) is closed. Its two-competitor contrast and 52 missing times remain unchanged.
+This follow-up uses the [one-reveal decision design](../design.md). We have seen the decision results, the versioned NASA SPDF directory, the HTTP metadata and a CDF dictionary. We have not inspected the selected daily Solar Orbiter samples. Fix this screen first. The separate [midnight AR check](../../time-transfer/parent-archive/design.md) is closed. Its two-competitor contrast and 52 missing times remain unchanged.
 
 ## Selection
 

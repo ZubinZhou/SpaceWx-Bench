@@ -165,7 +165,7 @@ python -IBS experiments/streams/submit.py --template --out two-feeds.csv
 
 Inspect `recovery/counts.csv`. In `test_a`, a missing +24 h update can use a strict older prediction on 2,545 MagNet decisions or 970 OMNI2 decisions. Only 294 are in both sets. `recovery/shifts.csv` compares the intersection with all 8,487 circular shifts on this segment. Their mean is 290.87. Shifts apply to decision indicators, never to observations. The descriptive quantiles use nearest ranks. The script checks 72 set comparisons and writes a source for each feed and aligned decision. A source of 0 means immediate fallback. At +72 h no earlier update exists.
 
-For your own model, read [the paired protocol](../experiments/streams/protocol.md). Fill every `M45` and `O` cell with a Dst forecast in nT, including fallback values for incomplete histories. Preserve all 58,959 keys in order. Validate the completed file with `python -IBS experiments/streams/submit.py --submission two-feeds.csv`. Add `--submission two-feeds.csv` to the first command with a **new** directory to trace your decisions. Full scoring requires the provider archives and study dependencies in the [reconstruction guide](https://github.com/ZubinZhou/SpaceWx-Bench/blob/main/reproduce/UPDATES.md).
+For your own model, read [the paired protocol](../experiments/streams/protocol.md). Fill every `M45` and `O` cell with a Dst forecast in nT, including fallback values for incomplete histories. Preserve all 58,959 keys in order. Validate the completed file with `python -IBS experiments/streams/submit.py --submission two-feeds.csv`. Add `--submission two-feeds.csv` to the first command with a **new** directory to trace your decisions. Full scoring requires the provider archives and study dependencies in the [reconstruction guide](UPDATES.md).
 
 ## Distinguish entry warnings from positive windows
 
@@ -176,7 +176,7 @@ python -IBS experiments/entry/test_input.py --out warning-tests
 
 The [entry protocol](../experiments/entry/protocol.md) asks for complete probability streams. A 24 h end lead predicts the interval starting now. Use the issue time on each row and keep validation and test rows in order. The second command checks boundary cases, false-alarm calibration, cooldown and 24 rejection cases without observations. See `reference/outputs/entry/services.csv` for window Brier scores, distinct hits and false alarms.
 
-With the verified OMNI2 cache from the [reconstruction guide](https://github.com/ZubinZhou/SpaceWx-Bench/blob/main/reproduce/UPDATES.md), run `python -IBS experiments/entry/alerts.py --era recent --cache CACHE --submission warnings.csv --out warned`. This scorer opens the validation year, writes dated test decisions and a receipt, then verifies using the remaining years. The supplied file and its history remain the participant's responsibility. Choose among `early`, `historical` and `recent`.
+With the verified OMNI2 cache from the [reconstruction guide](UPDATES.md), run `python -IBS experiments/entry/alerts.py --era recent --cache CACHE --submission warnings.csv --out warned`. This scorer opens the validation year, writes dated test decisions and a receipt, then verifies using the remaining years. The supplied file and its history remain the participant's responsibility. Choose among `early`, `historical` and `recent`.
 
 ## Try your own daily Ap service
 

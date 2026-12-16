@@ -4,7 +4,7 @@
 
 Two retrospective follow-ups prompted by an outside reading of the public results. The hypotheses, D2 pooled and split estimates, early-year share, and five favorable D6 Ridge estimates are known. D2 has also had an exploratory check of annual uncertainty, learners and the two-window partition. We have checked D6 file coverage, standalone errors and release counts. We have no executable specification of the outside fits. Our new calculations are an independent specification, with no search for matching estimates. We fixed this document before fitting this extension or comparing its errors. **All periods have been seen.** Neither sample splitting nor simultaneous bands remove that selection.
 
-Use only the previously fixed archive (upper bound 2026-12-13 15:09:54 UTC) and existing test calendars ending 30 September 2026. Preserve every earlier experiment, including its own lock, inference family, and failure records. No new feeds, revisions, simulated receipt claims, protocol overrides or prospective tests. Inputs are from main commit 4c589c29b537652de507f2d2ae3459b2e1aad629 and the corresponding full-materials commit 65bb3745bf47c05c658a5b3ed57ed87238a946a2. Publish hashes and all signs.
+Use only the previously fixed archive (upper bound 2026-12-13 15:09:54 UTC) and existing test calendars ending 30 September 2026. Preserve every earlier experiment, including its own lock, inference family, and failure records. No new feeds, revisions, simulated receipt claims, protocol overrides or prospective tests. Inputs are from main commit 4c589c29b537652de507f2d2ae3459b2e1aad629 and the corresponding main commit 65bb3745bf47c05c658a5b3ed57ed87238a946a2. Publish hashes and all signs.
 
 ## D2. Where does the apparent switch of inputs come from?
 

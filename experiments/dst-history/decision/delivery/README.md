@@ -1,6 +1,6 @@
 # What happens if the same model delivers fewer forecasts?
 
-[Recorded design](https://github.com/ZubinZhou/SpaceWx-Bench/blob/bf2a3b29165049f748d0e6f6b3161901ce9dc5b3/experiments/dst-history/decision/delivery/protocol.md) · [Original quarterly choices](../README.md) · [Four public tables](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/time-transfer/outputs/delivery)
+[Recorded design](protocol.md) · [Original quarterly choices](../README.md) · Four public tables
 
 The 1976–84 comparison had much lower tree coverage than the two later periods. The archives also differ in their training data and storms. We ask a narrower question. Holding the weather, inputs, predictions and backup fixed, can a change in delivery alone alter which service is chosen and how it fares next quarter?
 
@@ -33,7 +33,7 @@ At 75%, Service changes 28 decisions. Common and Service disagree for 45 quarter
 
 Both selectors have higher absolute error. Service loses less and beats leaving the original Service choices unchanged by 1.114 nT. **It always chooses Ridge at the highest rate**, tying a fixed service. Conditional on the assumed delivery policy, selection on the overlap can miss the cost of a backup. These comparisons do not show that adaptive selection beats a strong fixed choice.
 
-![Common and Service error on the same Dst quarters as missed forecasts increase. Analytic service gaps and the ranges over realized phase offsets are shown separately for all periods.](../../../../docs/assets/delivery.png)
+!Common and Service error on the same Dst quarters as missed forecasts increase. Analytic service gaps and the ranges over realized phase offsets are shown separately for all periods.
 
 In the right panel, symbols give the analytic gaps. Vertical spans give the full range across realized four- and 28-day cycles together. These spans describe sensitivity to outage timing. They are not confidence intervals.
 

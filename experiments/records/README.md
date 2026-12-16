@@ -1,12 +1,12 @@
 # SpaceWx-Bench · What must a forecast archive keep?
 
-**Code checkout.** [Get the two numerical archives and a checked copy of this directory](../../reproduce/records/README.md) before running the studies. The three-file toy runs here as supplied.
+**Code checkout.** [Get the two numerical archives and a checked copy of this directory](../../REPRODUCE.md) before running the studies. The three-file toy runs here as supplied.
 
 A release can be today's update and tomorrow's backup. If two services look identical in every test that removes a **single** release, do they still agree when two releases in a row go missing? Try [the offline explorer](Explore.html) or [the two-decision example](TOOL.md). No provider account or network is needed.
 
 On one GB electricity schedule every decision retains a real past forecast. Withhold the same 146 publication dates from two versions of the replacement service. Relative to a protected lagged alternative, a feed that recovers by the next day still saves **19.18 MW**. A feed that permanently loses those releases costs **4.94 MW**. The dates maximize the latter cost on this record. The same 10% rule does not give opposite decisions in 2023 alone. The budget and two-day cap are a stress test, not an estimate of reliability.
 
-The benchmark covers six space-weather tasks. This kit isolates two questions about reusable records. It revisits solar radio forecasts in five US and Belgian panels, then tests the same evaluation principle in electricity. GB demand is an external challenge, outside the six-task ranking. Read [all results](RESULTS.md), [the proof and scope](METHOD.md), [the file dictionary](FILES.md) and [source conditions](RIGHTS.md). The [previous six-task offline kit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/3567f774dd4a34c60488a0eaa439f5de2f04418f/companions/transfer/history/paper/SpaceWx-Bench-KDD.zip) remains unchanged.
+The benchmark covers six space-weather tasks. This kit isolates two questions about reusable records. It revisits solar radio forecasts in five US and Belgian panels, then tests the same evaluation principle in electricity. GB demand is an external challenge, outside the six-task ranking. Read [all results](RESULTS.md), [the proof and scope](METHOD.md), [the file dictionary](FILES.md) and [source conditions](RIGHTS.md). The previous six-task offline kit remains unchanged.
 
 ## Three ways to use these records
 

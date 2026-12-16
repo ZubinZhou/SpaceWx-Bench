@@ -53,7 +53,7 @@ A forecast of Kp ≥ 5 in any bin detects 39 of 139 storm days in 2023–25 with
 
 Score an X1-or-larger UTC peak-day event. A midnight decision counts 24 h from the end of that day. It compares using all eligible slots against withholding the final group of slots, while allowing an older release to arrive by that same deadline. All forecasts use the same binary verification each day. R3+ is a proxy for this task. It does not directly measure radio outages.
 
-The [earlier archive audit](https://github.com/ZubinZhou/SpaceWx-Bench/blob/4edda84f394ad9eabc66e0a3a1aa0be8c4f558e0/experiments/evening/curation.md) had already established that only two DAYDSF messages carry the required X table. The original combination with DAYTDF is effectively a twice-daily control. Keep the 4,867 first valid DAYPRE tables as a distinct service with DAYTDF. No substitution at the same nominal slot. Scores below are 1,000 times the reduction in Brier loss. Bounds also free days with no listed flares. The service columns are not independent replications.
+The [earlier archive audit](../evening/curation.md) had already established that only two DAYDSF messages carry the required X table. The original combination with DAYTDF is effectively a twice-daily control. Keep the 4,867 first valid DAYPRE tables as a distinct service with DAYTDF. No substitution at the same nominal slot. Scores below are 1,000 times the reduction in Brier loss. Bounds also free days with no listed flares. The service columns are not independent replications.
 
 | Era | DAYDSF control | DAYPRE service | Common interval beating hold and full |
 |---|---:|---:|---|

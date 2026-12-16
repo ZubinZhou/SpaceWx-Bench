@@ -2,7 +2,7 @@
 
 Exploratory extension, 15 December 2026. Lock before computing any new contrasts, timing costs or verification ranges below. The original tables, their marginal and pooled timing bounds, and the disagreement of some radio readings are known. We have inspected the archive schemas and time rules. There is no unseen test set. Leave all previous releases and protocols intact. Retain negative results, zero changes, ties, infeasibilities and any gaps between lower and upper bounds.
 
-Use only the published numeric archive in SpaceWx-Bench main d519451d1c180cac191610677bf8179a65c1faaf and full-materials 6238859f3d8777957929aeb420b3ed9ce8437684. No source after 2026-12-13 15:09:54 UTC or after its original earlier cutoff. No fresh retrieval. The last target is 30 September 2026. These historical timestamp proxies cannot establish receipt.
+Use only the published numeric archive in SpaceWx-Bench main d519451d1c180cac191610677bf8179a65c1faaf and main 6238859f3d8777957929aeb420b3ed9ce8437684. No source after 2026-12-13 15:09:54 UTC or after its original earlier cutoff. No fresh retrieval. The last target is 30 September 2026. These historical timestamp proxies cannot establish receipt.
 
 ## One timing scenario for several signs
 

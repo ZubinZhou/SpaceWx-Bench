@@ -4,7 +4,7 @@ Use the [CPU replay](../../reproduce/VERIFY.md) to generate these files under `R
 
 * The [transfer plan](protocol.md) and [archive identities](lock.json) fix the two later tests, forecast rules and times. The six original Solar Orbiter and eleven PSP orbits were known in development.
 * The [recovery design](recovery-design.md) followed the first pairwise results. The [three-service design](leaderboard-design.md) followed the pairwise and recovery results. Both reuse recorded forecasts. Their new calculations were specified before computing their endpoints.
-* The [public tables](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/time-transfer/outputs/transfer) contain schedule keys, estimates and diagnostics. The local issuance files and observations stay with the user.
+* The public tables contain schedule keys, estimates and diagnostics. The local issuance files and observations stay with the user.
 
 ## A change of fallback can reverse the ordering
 
@@ -19,7 +19,7 @@ R and S use the same source autoregression. R needs only the latest eligible spe
 
 The last column allows every unmeasured speed to range from 125 to 1,000 km/s, shared by all service comparisons for the same target. This is an assumption. The measured and scheduled estimands differ. Uncertainty over other orbits is a separate question.
 
-![Left, measured gaps on 24 overlapping issue schedules. Right, the feasible set of PVO gaps for the same missing speeds.](../../docs/assets/crossing.png)
+!Left, measured gaps on 24 overlapping issue schedules. Right, the feasible set of PVO gaps for the same missing speeds.
 
 The 2026 arc is a portion of **one** orbit. The same directional reversal occurs at 11 of 24 issue hours. Five show the opposite reversal and eight favor R twice. Pooling the hourly schedule favors R twice on measured dates. No hour was selected for best performance. On the original Solar Orbiter panel, dropping 5 November 2023 or its orbit makes the full-schedule result under 400 unresolved. See `influence.csv`. The [orbit-weight sensitivity check](orbit-mix/README.md) shows how the same reversal can lose its guarantee without dropping any orbit.
 

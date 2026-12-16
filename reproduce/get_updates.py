@@ -18,7 +18,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "benchmark/update-results.json"
 BASE = "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/"
-REVISION = "full-materials"
+REVISION = "main"
 
 
 def inventory():
@@ -68,7 +68,7 @@ def in_bulletin_package(name):
 
 def download(folder, revision, sections, check, bulletins=False):
     if revision != REVISION and not re.fullmatch("[0-9a-f]{40}", revision):
-        raise ValueError("Use full-materials or a full lowercase commit SHA")
+        raise ValueError("Use main or a full lowercase commit SHA")
     root = folder.resolve()
     files = {k: m for k, m in inventory().items() if k.split("/")[0] in sections}
     if bulletins:

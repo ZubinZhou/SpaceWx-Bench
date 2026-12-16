@@ -194,6 +194,6 @@ if __name__=="__main__":
     p.add_argument("--extended",action="store_true",
                    help="Include quarterly decisions, the fitted example and comparison with all 52 tables")
     p.add_argument("--expected",type=Path,help="Directory for the 52 reference files (default CACHE/expected)")
-    p.add_argument("--revision",default="full-materials",help="Full-materials commit for downloading results")
+    p.add_argument("--revision",default="main",help="Full-materials commit for downloading results")
     p.add_argument("--bundle", action="store_true", help="Get core and checks from one fixed public ZIP")
     verify(p.parse_args())

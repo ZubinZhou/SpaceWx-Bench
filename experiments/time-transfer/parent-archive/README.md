@@ -1,6 +1,6 @@
 # Can we recover missing D3 observations from the instrument files?
 
-[Design fixed before opening the samples](design.md) · [Counts and errors](https://github.com/ZubinZhou/SpaceWx-Bench/tree/1ab930596c1c2c7600b2f70724ba9308238f9bf1/companions/time-transfer/parent-archive) · [Simulated verification outages](../review/README.md)
+[Design fixed before opening the samples](design.md) · Counts and errors · [Simulated verification outages](../review/README.md)
 
 The original 00 UTC D3 calendar has 572 missing target speeds. In the comparison of relaxed and strict AR under the same fallback, 520 drop out of the squared-error difference because the two predictions coincide. This leaves 52 potentially consequential targets. We used NASA SPDF's dated listings for the collections identified by [PSP COHOWeb](https://omniweb.gsfc.nasa.gov/coho/form/psp.html) and [Solar Orbiter COHOWeb](https://omniweb.gsfc.nasa.gov/coho/form/solo.html).
 

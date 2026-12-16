@@ -11,7 +11,7 @@ Every row counts the 46,656 equally weighted ordered draws with replacement, usi
 
 Starting from equal weights, the smallest amount of weight that can erase a guaranteed reversal is **6.52 percentage points**. Move it from `solo_20231007` to `solo_20250916`. Under 400 km/s the largest possible signed MSE gap rises from −76.36 to the boundary of strict preference. On measured dates alone at least 16.40 points must move. Dropping one orbit and redistributing its weight uniformly moves 16.67 points, but the destination matters.
 
-On the original PSP midnight test, R wins twice on measured dates in 98.7% of draws. Both winners are unresolved on the whole schedule in **every** draw. We retained the pooled hourly analyses and the different-model pair as controls. [All eight settings and checks](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/time-transfer/orbit-mix) · [Design recorded after the original per-orbit results](design.md)
+On the original PSP midnight test, R wins twice on measured dates in 98.7% of draws. Both winners are unresolved on the whole schedule in **every** draw. We retained the pooled hourly analyses and the different-model pair as controls. All eight settings and checks · [Design recorded after the original per-orbit results](design.md)
 
 ## Calculation
 
@@ -23,11 +23,11 @@ Use the signed differences of **mean squared errors** within each orbit. Their w
 
 ## Reproduce
 
-Use the [locked CPU environment](../../../reproduce/VERIFY.md) and the `transfer` directory from that replay. Alternatively download just [groups.csv](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/b71321ea84ac69541d974259c6cd2fc08f09276c/companions/time-transfer/outputs/transfer/groups.csv) and [scores.csv](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/b71321ea84ac69541d974259c6cd2fc08f09276c/companions/time-transfer/outputs/transfer/scores.csv) as raw files to the input directory. This follow-up requires no new observations. Its checksum gate accepts the two verified platform outputs. Use the published inputs if another environment differs.
+Use the [locked CPU environment](../../../reproduce/VERIFY.md) and the `transfer` directory from that replay. Alternatively download just groups.csv and scores.csv as raw files to the input directory. This follow-up requires no new observations. Its checksum gate accepts the two verified platform outputs. Use the published inputs if another environment differs.
 
 ```sh
 python -B experiments/time-transfer/orbit-mix/check.py
 python -B experiments/time-transfer/orbit-mix/run.py --input .replay/audit/transfer --out .replay/orbits
 ```
 
-The optional `--reference` accepts the [published summary](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/time-transfer/orbit-mix/summary.csv). Run in a fresh output directory. The script checks every uniform comparison and every single-orbit deletion against the source tables.
+The optional `--reference` accepts the published summary. Run in a fresh output directory. The script checks every uniform comparison and every single-orbit deletion against the source tables.

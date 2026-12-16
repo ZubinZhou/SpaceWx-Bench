@@ -1,4 +1,4 @@
-"""Optional comparison with the historical publication on full-materials."""
+"""Optional comparison with the historical publication on main."""
 
 from argparse import ArgumentParser
 import csv

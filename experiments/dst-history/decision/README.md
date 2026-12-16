@@ -1,6 +1,6 @@
 # Would a different validation score change the next quarter's forecast?
 
-The [analysis plan](https://github.com/ZubinZhou/SpaceWx-Bench/blob/fe7bf9c8aa34fd7c92cd6eef3ae680ca771249a6/experiments/dst-history/decision/protocol.md) and [archive identities](lock.json) preceded fitting the additional 1975–84 forecasts. We had already studied the two later forecast rosters. We report those periods as descriptive comparisons. The three periods have separate training and test histories. The targets are public historical Dst values. Availability here means availability in the replay.
+The [analysis plan](protocol.md) and [archive identities](lock.json) preceded fitting the additional 1975–84 forecasts. We had already studied the two later forecast rosters. We report those periods as descriptive comparisons. The three periods have separate training and test histories. The targets are public historical Dst values. Availability here means availability in the replay.
 
 **Dependence on the backup.** These results use persistence. A [follow-up on the same issues](backup/README.md) lets the fitted tree handle incomplete histories. The 1976–84 Service advantage then falls from 2.182 to 0.005 nT. The fixed native tree has the lowest point error.
 
@@ -20,7 +20,7 @@ RMSE is pooled over all test issues within a period, in nT. A negative differenc
 | 1998–2009 | 35,056 | 8.5% | 17/48 | 5/17 | 19.428 | 19.389 | 19.440 | 19.654 | −0.039 |
 | 2024–25 | 5,840 | 8.1% | 2/8 | 0/2 | 24.079 | 24.374 | 24.079 | 24.585 | +0.296 |
 
-![Share of issues without a direct tree prediction in each test quarter, and the two validation rules' difference in the subsequent quarter.](../../../docs/assets/decisions.png)
+!Share of issues without a direct tree prediction in each test quarter, and the two validation rules' difference in the subsequent quarter.
 
 * **1976–84.** Service always chose R, matching a fixed strategy. The 27 disagreements affect 19,728 issues. The pooled MSE difference has a +5.05 nT² contribution from complete histories and −103.19 nT² from incomplete histories. As a post hoc diagnostic, excluding the five test quarters with no direct T forecasts leaves 31 quarters and 22,656 issues. The gap is still −1.980 nT. The diagnostic uses future coverage only to describe results, never to make choices.
 * **Other periods.** A different validation choice often changed later predictions. It did not reliably improve later scores. In 1998–2009 the slight pooled gain coexists with losses in 12 of the 17 quarters that differ. The size of the errors matters.
@@ -34,7 +34,7 @@ A [controlled delivery study](delivery/README.md) keeps the forecast values, bac
 
 ## Inspect and reproduce
 
-Follow the [extended CPU replay](../../../reproduce/VERIFY.md). The following files are in `.replay/audit/decision`. The [public outputs](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/time-transfer/outputs/decision) also allow checking the pooled contrast without downloading observations.
+Follow the [extended CPU replay](../../../reproduce/VERIFY.md). The following files are in `.replay/audit/decision`. The public outputs also allow checking the pooled contrast without downloading observations.
 
 | Output | Contents |
 | --- | --- |

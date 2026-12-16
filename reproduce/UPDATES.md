@@ -5,7 +5,7 @@ Use a fresh checkout of [SpaceWx-Bench](https://github.com/ZubinZhou/SpaceWx-Ben
 | Goal | Inputs beyond this checkout | Expected check |
 |---|---|---|
 | See one complete score | Python standard library | 273 days, 39 changed probabilities |
-| Test archived decisions and your own entries | [Deadline ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/updates/SpaceWx-Bench-Deadlines.zip) or corresponding source and results | [Step-by-step examples](PORTABLE.md) |
+| Test archived decisions and your own entries | Deadline ZIP or corresponding source and results | [Step-by-step examples](PORTABLE.md) |
 | Regenerate 108 tables | CPU environment and small reference subset | Bulletin experiments and annual combinations |
 | Regenerate 156 tables | Full reference, core replay, paired feeds and Australian mail archive | 172,950 result rows plus scope and digest checks |
 | Fit the 51 full years and 2026 D2 extension | Annual OMNI2 records and CPU environment | 468 year, task and lead fits and 611 annual rules |
@@ -37,7 +37,7 @@ python -IBS reproduce/get_updates.py .replay/reference --bulletins
 python -B reproduce/verify_updates.py --reference .replay/reference --out .replay/small
 ```
 
-The first command downloads missing public results under `full-materials/companions/updates`. It uses the [inventory](../benchmark/update-results.json) in this checkout for byte counts and SHA-256. Existing incorrect files stop the command. To read a particular published version, add `--revision` and the full 40-character materials commit. With `--check` the program only verifies local files. For a mounted copy of the materials branch, pass `companions/updates` as `--reference` directly. `--section outputs` alone is enough to rebuild paper tables.
+The first command downloads missing public results under `main/companions/updates`. It uses the [inventory](../benchmark/update-results.json) in this checkout for byte counts and SHA-256. Existing incorrect files stop the command. To read a particular published version, add `--revision` and the full 40-character materials commit. With `--check` the program only verifies local files. For a mounted copy of the materials branch, pass `companions/updates` as `--reference` directly. `--section outputs` alone is enough to rebuild paper tables.
 
 The second command is offline. It uses the frozen numerical panels, selected forecasts and sufficient statistics. It rebuilds the compared tables and runs independent arithmetic checks. Inspect `.replay/small/report.json` for `status`, `omitted_groups`, byte agreement, numerical differences and script times. Each run also keeps logs and component checks. The [ZIP guide](PORTABLE.md) starts from an extracted subset with the same results. Build that ZIP with `python -IBS reproduce/pack_deadlines.py --reference .replay/reference --out .replay/SpaceWx-Bench-Deadlines.zip`. The ZIP is a convenience copy. Its internal checksum list detects changes after extraction.
 
@@ -83,7 +83,7 @@ This command needs the source inputs, without a separate results download. It ch
 
 ### Optional network training
 
-The [network protocol](../experiments/epochs/neural.md) covers nine outputs and three seeds for each of eight configurations in 26 years. The public release contains predictions and fit records. The default replay checks those outputs and model inputs. A separate [checkpoint audit](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/updates/checks/checkpoints.json) reran inference for 624 local training runs with a second CPU implementation. Model weights are unnecessary for public rescoring.
+The [network protocol](../experiments/epochs/neural.md) covers nine outputs and three seeds for each of eight configurations in 26 years. The public release contains predictions and fit records. The default replay checks those outputs and model inputs. A separate [checkpoint audit](../companions/updates/checks/checkpoints.json) reran inference for 624 local training runs with a second CPU implementation. Model weights are unnecessary for public rescoring.
 
 Use a separate compatible PyTorch environment for training. The archived run used PyTorch 2.4.1 on HIP with NumPy 1.26.4. The CPU scoring lock alone does not install this runtime. Below `TRAIN` denotes the training environment's Python executable, with the scientific libraries required by `epochs/fit.py`. The default training device is CPU. To use an accelerator, expose one visible device, request `--device cuda` and on HIP use `--pci` to check its physical identity. Keep the methods, random seeds and training budget unchanged. Use `--smoke --era recent --year 2023 --method conv24` for a short shape check with no reportable fit.
 
@@ -122,7 +122,7 @@ Read the aligned and per-lead results separately. The scorer cannot tell whether
 python -IBS reproduce/update_tables.py .replay/checked/outputs --out .replay/tables --paper SpaceWx-Bench-KDD-2027-Overleaf.zip
 ```
 
-Supply the [update manuscript ZIP](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/updates/paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) for the exact comparison of each generated table and its inclusion in `main.tex`. Alternatively, rebuild from `.replay/reference/outputs`, or omit `--paper` to generate only. [The older checker](TABLES.md) uses the archived single-lead report.
+Supply the update manuscript ZIP for the exact comparison of each generated table and its inclusion in `main.tex`. Alternatively, rebuild from `.replay/reference/outputs`, or omit `--paper` to generate only. The older checker uses the archived single-lead report.
 
 Use a separate plotting environment. Choose CPython 3.11 on Linux x86-64 or CPython 3.9 on Windows x64 for the supplied wheel hashes. These dependencies differ from the CPU scoring lock.
 

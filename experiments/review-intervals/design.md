@@ -2,7 +2,7 @@
 
 ## Status and scope
 
-This secondary study follows the [fixed-width study](https://github.com/ZubinZhou/SpaceWx-Bench/blob/f5ce2014236a2b9685f22b6f4d7d98b91e14aa14/experiments/time-transfer/review/README.md). The D3 midnight results are known. Of 3,308 simulated verification outages, 443 lack two guaranteed winners. The largest width reduction settles 179, using just the 400 km/s policy settles 196, and the best possible single reveal in hindsight settles 262. On genuine gaps [a separate archive audit](../time-transfer/parent-archive/README.md) found no admissible observation on the 52 missing R versus S dates at midnight. The D1 and D2 forecast results and the measured outcomes are also public. We have not computed the following interval sets, choices or cross-task reveal counts. Record the design first.
+This secondary study follows the [fixed-width study](../time-transfer/review/README.md). The D3 midnight results are known. Of 3,308 simulated verification outages, 443 lack two guaranteed winners. The largest width reduction settles 179, using just the 400 km/s policy settles 196, and the best possible single reveal in hindsight settles 262. On genuine gaps [a separate archive audit](../time-transfer/parent-archive/README.md) found no admissible observation on the 52 missing R versus S dates at midnight. The D1 and D2 forecast results and the measured outcomes are also public. We have not computed the following interval sets, choices or cross-task reveal counts. Record the design first.
 
 We ask two questions.
 
@@ -13,7 +13,7 @@ The tests concern restoring a previously hidden verification with all forecasts 
 
 ## Population
 
-No new fits. Use the [75-table CPU replay](https://github.com/ZubinZhou/SpaceWx-Bench/blob/a16bd545a831e4f5b53296dc4cbbdcf6cefeb96f/reproduce/VERIFY.md) and its published model outputs. Keep three competitors in the stated order and use two backups for each task.
+No new fits. Use the [75-table CPU replay](../../reproduce/VERIFY.md) and its published model outputs. Keep three competitors in the stated order and use two backups for each task.
 
 | Panel | Competitors | Backups | Missing target interval |
 | --- | --- | --- | --- |

@@ -11,4 +11,4 @@ KIT is the extracted core benchmark, REPLAY is the completed benchmark run and P
 |D1, Wind magnetic-field magnitude +72 h|346|145|4.7038 nT|4.6714 nT|+0.0324 [−0.0778, +0.1429] nT|
 |D2, Dst +24 h|6,058|1,997|20.7201 nT|20.3331 nT|+0.3870 [+0.1364, +0.6705] nT|
 
-The D1 interval includes zero. Routing to Surya when its input was available increased D2 error relative to the tree on this public archive. Both comparisons keep the same full denominator. The route inherits the archive's time-availability assumptions. See [machine-readable scores](https://github.com/ZubinZhou/SpaceWx-Bench/blob/3236245f4a8993cec14ebafa350dd997f4122d08/fallback/results.json).
+The D1 interval includes zero. Routing to Surya when its input was available increased D2 error relative to the tree on this public archive. Both comparisons keep the same full denominator. The route inherits the archive's time-availability assumptions. See machine-readable scores.

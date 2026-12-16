@@ -4,7 +4,7 @@ A solar bulletin contains today's measurement and forecasts for three days. A me
 
 **Try to overturn ten gains by half their original size.** On this calendar every gain can be overturned that far separately. A single delivery history cannot do it. The example takes just five public CSVs and the Python standard library. It explains why the link between a prediction and its source file matters even when the scores are known.
 
-[Small offline kit](https://github.com/ZubinZhou/SpaceWx-Bench/raw/refs/heads/full-materials/companions/audit/SpaceWx-Bench-Audit.zip) · [All settings](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/audit/results) · [Submit predictions](PARTICIPANT.md) · [Numbers and limits](EVIDENCE.md) · [Rebuild and extend](REPLAY.md) · [Data credits](SOURCES.md)
+Small offline kit · All settings · [Submit predictions](PARTICIPANT.md) · [Numbers and limits](EVIDENCE.md) · [Rebuild and extend](REPLAY.md) · [Data credits](SOURCES.md)
 
 ## See the contradiction without an optimizer
 
@@ -38,6 +38,6 @@ python -IB audit/run.py data numerical --mode replay
 | Can I rebuild the joint intervals without original physical measurements? | `numerical/intervals/stress.csv` rebuilds all 174 positions at both block widths from sums and counts. |
 | Can I score my own method? | The [paired bulletin example](PARTICIPANT.md) starts from version-specific features and ends with checked budgets. |
 
-For a source checkout, replace `audit/` by `experiments/audit/` and `data` by the matching `companions/audit/data` in full-materials. The programs use the adjacent `joint` directory. Nothing is fetched at run time.
+For a source checkout, replace `audit/` by `experiments/audit/` and `data` by the matching `companions/audit/data` in main. The programs use the adjacent `joint` directory. Nothing is fetched at run time.
 
 **Scope.** Use standard paired scores for one fixed set of predictions. Use this benchmark when testing a change to an information set, an available backup, a shared outcome or a shared delivery history. The results are retrospective. This is an exploratory extension with no new training or time period. A timestamp proxy cannot establish end-user receipt.

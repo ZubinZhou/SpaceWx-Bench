@@ -1,0 +1,687 @@
+{
+  "protocol": "3d88edb881b64162b2f52ba61425090785dbe65c0c58c6cec9f8f25be5e77d7f",
+  "predictions": "54bd188ea93a7574ff408b9730fa0c8ae03f4572ad9d2081717a7af956088c93",
+  "n": 32319,
+  "folds": [
+    {
+      "task": "Wind",
+      "fold": "2023",
+      "lead": 24,
+      "source": "Wind",
+      "n": 1421,
+      "original_n": 1428,
+      "late": 0,
+      "unobserved": 7,
+      "cutoff": "2022-12-05T00:00:00Z",
+      "last_ready": "2022-12-01T02:00:00Z",
+      "issued_grid": 183,
+      "outside": 0,
+      "train_issue": "8e9aec35b4d91a7507d013de67d7eed72f68bc0f0e32158725e8b949d43f6fd2",
+      "x": "15b51b4580881c9cd6bde4b789a0755820ba42688ec500aaee0e8cf1beb99b6d",
+      "y": "c1357bb436ec071dcfa06fa4bbbe676a2d4601633440ce46228bed8ff755c598",
+      "history": "2210bdfda154372edcba3b9d39d043122ef796021d7541e61d49f6ec13aeeced"
+    },
+    {
+      "task": "Wind",
+      "fold": "2023",
+      "lead": 48,
+      "source": "Wind",
+      "n": 1423,
+      "original_n": 1428,
+      "late": 0,
+      "unobserved": 5,
+      "cutoff": "2022-12-05T00:00:00Z",
+      "last_ready": "2022-12-02T02:00:00Z",
+      "issued_grid": 183,
+      "outside": 0,
+      "train_issue": "cfb3e86cf0f10938b47db4f0c652deae37605b05f3c34a0f945029211f6e3598",
+      "x": "5f2d8aa9fd55a965f69c73bd1dae493ba6ff32d0fb87ed9cd9d3f533d7f722f0",
+      "y": "05006ae9b5345f84ec000ef1a5c573a65298985bd61d85ae52d1340b217a2493",
+      "history": "2210bdfda154372edcba3b9d39d043122ef796021d7541e61d49f6ec13aeeced"
+    },
+    {
+      "task": "Wind",
+      "fold": "2023",
+      "lead": 72,
+      "source": "Wind",
+      "n": 1428,
+      "original_n": 1428,
+      "late": 0,
+      "unobserved": 0,
+      "cutoff": "2022-12-05T00:00:00Z",
+      "last_ready": "2022-12-03T02:00:00Z",
+      "issued_grid": 183,
+      "outside": 0,
+      "train_issue": "5d188defef0422ee446c61769293d51948bcbf581d87279541e2975d164a92e5",
+      "x": "aa9bceef5c047363ee82b6e8935fdf39d9d403bc8acc76cb608edcb0352c07f4",
+      "y": "b4b7bf7abc39497fb1a8dbf558ffd50a47b53ce7b2672f7ebad405d41ab39591",
+      "history": "2210bdfda154372edcba3b9d39d043122ef796021d7541e61d49f6ec13aeeced"
+    },
+    {
+      "task": "Wind",
+      "fold": "2024",
+      "lead": 24,
+      "source": "Wind",
+      "n": 1570,
+      "original_n": 1579,
+      "late": 0,
+      "unobserved": 9,
+      "cutoff": "2023-12-05T00:00:00Z",
+      "last_ready": "2023-12-02T02:00:00Z",
+      "issued_grid": 183,
+      "outside": 0,
+      "train_issue": "eb93d0a6628e4ef632e2a6b69b33a0f59aa32532e8958f6c1aef6dc1387c1c1f",
+      "x": "66e9bd6de55ca8df9178bacbca6b3135c764ab2dd51703cc24b56aff522c540a",
+      "y": "e1d45b9cc34fbcdbed42af14dd0a7c49100c8ab499d7cc9e75c34dbfd5f25b65",
+      "history": "094186f8e89b0ee6ecab9138f7f07731dc4696df83ed7840caedd07af212c409"
+    },
+    {
+      "task": "Wind",
+      "fold": "2024",
+      "lead": 48,
+      "source": "Wind",
+      "n": 1571,
+      "original_n": 1579,
+      "late": 0,
+      "unobserved": 8,
+      "cutoff": "2023-12-05T00:00:00Z",
+      "last_ready": "2023-12-03T02:00:00Z",
+      "issued_grid": 183,
+      "outside": 0,
+      "train_issue": "3c67a9cf836ef1d2b23718d77600593287ac33b870e893b100895c907c33ed10",
+      "x": "600ceff4cff43aa868842005b6dbac66dd0c341bce732296aec164c6a4b5f9ed",
+      "y": "c1dbdbb76a784119caa7498d4ab72e5c74517ea48339ac14f1369263cc40a744",
+      "history": "094186f8e89b0ee6ecab9138f7f07731dc4696df83ed7840caedd07af212c409"
+    },
+    {
+      "task": "Wind",
+      "fold": "2024",
+      "lead": 72,
+      "source": "Wind",
+      "n": 1579,
+      "original_n": 1579,
+      "late": 0,
+      "unobserved": 0,
+      "cutoff": "2023-12-05T00:00:00Z",
+      "last_ready": "2023-12-04T02:00:00Z",
+      "issued_grid": 183,
+      "outside": 0,
+      "train_issue": "712095d8e533bcdb75e4f9f204f655929dae0c2a129c5716bffaa4c379c8f295",
+      "x": "8455abfbafcb5f3942840c6f694bff0efd120c32398eb9aaa5b767e3ef164868",
+      "y": "2d9adc2609f74f9776f29f01ea2d2d8d44f8997ddcf489c3dfe19c44a5a63463",
+      "history": "094186f8e89b0ee6ecab9138f7f07731dc4696df83ed7840caedd07af212c409"
+    },
+    {
+      "task": "Wind",
+      "fold": "2025",
+      "lead": 24,
+      "source": "Wind",
+      "n": 1724,
+      "original_n": 1734,
+      "late": 0,
+      "unobserved": 10,
+      "cutoff": "2024-12-05T00:00:00Z",
+      "last_ready": "2024-12-02T02:00:00Z",
+      "issued_grid": 182,
+      "outside": 0,
+      "train_issue": "f6015638c56b7dd88627b6d5cb7df484d25b5504e6d8170eefe981c450c15c96",
+      "x": "c1f11c37281d69726c0964d99b7212989ae5157b9d00c6cb62e9a996dc31e12e",
+      "y": "1feab449fc6141438ea5b11edcb57cb97163f724d2843a2e33bf7bfeb6757642",
+      "history": "dc56afefc4dc599878e7d7c8413a38a8cd52bd832005179356ae6c190e8c999c"
+    },
+    {
+      "task": "Wind",
+      "fold": "2025",
+      "lead": 48,
+      "source": "Wind",
+      "n": 1724,
+      "original_n": 1734,
+      "late": 0,
+      "unobserved": 10,
+      "cutoff": "2024-12-05T00:00:00Z",
+      "last_ready": "2024-12-03T02:00:00Z",
+      "issued_grid": 182,
+      "outside": 0,
+      "train_issue": "047fb4b55c7b3abe2493be83ef5ec7cb9aa199e26e5d51554f3d7472580b8b20",
+      "x": "e8bb2aab51494939a59da4a691d9138a2869bfcaafa496b4dbaf86e0af9c34c1",
+      "y": "a0f978eea5d027758940f0ddeed792dcab669cfb4997c2b9432d60c540b6300c",
+      "history": "dc56afefc4dc599878e7d7c8413a38a8cd52bd832005179356ae6c190e8c999c"
+    },
+    {
+      "task": "Wind",
+      "fold": "2025",
+      "lead": 72,
+      "source": "Wind",
+      "n": 1734,
+      "original_n": 1734,
+      "late": 0,
+      "unobserved": 0,
+      "cutoff": "2024-12-05T00:00:00Z",
+      "last_ready": "2024-12-04T02:00:00Z",
+      "issued_grid": 182,
+      "outside": 0,
+      "train_issue": "32ee07e5763a0f2741d329db3132b4f16b27c9523125f06412c3855d2c4f992d",
+      "x": "3cb35d7501ddfe1614ac4298978c04bfefc0786584dccb5fc0a41f9da00b7420",
+      "y": "88661d32c9c310d2d306a74c1bc5e8423c3495d52292ddd2791da122e6048257",
+      "history": "dc56afefc4dc599878e7d7c8413a38a8cd52bd832005179356ae6c190e8c999c"
+    },
+    {
+      "task": "Wind",
+      "fold": "2026",
+      "lead": 24,
+      "source": "Wind",
+      "n": 1814,
+      "original_n": 1824,
+      "late": 0,
+      "unobserved": 10,
+      "cutoff": "2025-12-05T00:00:00Z",
+      "last_ready": "2025-06-24T02:00:00Z",
+      "issued_grid": 144,
+      "outside": 0,
+      "train_issue": "1ebfc171110c5beae5f76b50b6b7c6f871a856f048787c7edb7e19e8e4423293",
+      "x": "a7ade3efc2016c96b57d87a92970ee30210fb04bc4cb48673d06c82aa2dc15bd",
+      "y": "2c7513e17d989f65fcfe0d6a66da9860587f6a906e0e7c1fe51098d53352b45d",
+      "history": "f9c5e2ae306ef222be95739f85e594d95329156569a99d92c24410cdc8750abf"
+    },
+    {
+      "task": "Wind",
+      "fold": "2026",
+      "lead": 48,
+      "source": "Wind",
+      "n": 1813,
+      "original_n": 1824,
+      "late": 0,
+      "unobserved": 11,
+      "cutoff": "2025-12-05T00:00:00Z",
+      "last_ready": "2025-06-23T02:00:00Z",
+      "issued_grid": 144,
+      "outside": 0,
+      "train_issue": "c7aa3650f466d8c9541918e7937ddff8a9425ac2041b0ee38db93d4536907cc8",
+      "x": "f12d625298ac5d89378925cf076c4f71aef776e9ab5b011e926591d14490f8ec",
+      "y": "7bb8aad677ae56eec6d240ce1a3cd3f67e211ab8838f7c0d896a439b2ba3c487",
+      "history": "f9c5e2ae306ef222be95739f85e594d95329156569a99d92c24410cdc8750abf"
+    },
+    {
+      "task": "Wind",
+      "fold": "2026",
+      "lead": 72,
+      "source": "Wind",
+      "n": 1824,
+      "original_n": 1824,
+      "late": 0,
+      "unobserved": 0,
+      "cutoff": "2025-12-05T00:00:00Z",
+      "last_ready": "2025-06-26T02:00:00Z",
+      "issued_grid": 144,
+      "outside": 0,
+      "train_issue": "931d264c57144f9bee74a01a4449dced3e561151bb1693971a3d4fc5c8040b4f",
+      "x": "e600ef5de084d57fc2d812385af6b9cf24fc0eb4c32b8ad6b56015d8f849c05d",
+      "y": "175648e7f4b4fb0317d0b7817ff45bd180c4a40978a3a495114d56607f9f6944",
+      "history": "f9c5e2ae306ef222be95739f85e594d95329156569a99d92c24410cdc8750abf"
+    },
+    {
+      "task": "Dst",
+      "fold": "2023",
+      "lead": 24,
+      "source": "Dst",
+      "n": 73606,
+      "original_n": 73606,
+      "late": 0,
+      "unobserved": 0,
+      "cutoff": "2022-12-05T00:00:00Z",
+      "last_ready": "2022-12-02T17:00:00Z",
+      "issued_grid": 2920,
+      "outside": 0,
+      "train_issue": "59ae6fc3559961d64f27d51c7757441cd0795a43fe06d5e6feb90c014f0c3e92",
+      "x": "fa524ba2b01e65298dc967a924f7980e2afeff9b70499663a8b503f1dead2dcf",
+      "y": "1864d303ef839cea9013ad532a1ab47f6c256e2aaa05d5d6dcabe4cc8508caf8",
+      "history": "62cfe344e8e455fa875e503d0dcc05c7b6c84393ba687126d5cfcdba78c07c73"
+    },
+    {
+      "task": "Dst",
+      "fold": "2023",
+      "lead": 48,
+      "source": "Dst",
+      "n": 73606,
+      "original_n": 73606,
+      "late": 0,
+      "unobserved": 0,
+      "cutoff": "2022-12-05T00:00:00Z",
+      "last_ready": "2022-12-03T17:00:00Z",
+      "issued_grid": 2920,
+      "outside": 0,
+      "train_issue": "59ae6fc3559961d64f27d51c7757441cd0795a43fe06d5e6feb90c014f0c3e92",
+      "x": "fa524ba2b01e65298dc967a924f7980e2afeff9b70499663a8b503f1dead2dcf",
+      "y": "c6a45244370a98b9062141c42ce12a42c8d38ca656be21c4b12493fa7965320d",
+      "history": "62cfe344e8e455fa875e503d0dcc05c7b6c84393ba687126d5cfcdba78c07c73"
+    },
+    {
+      "task": "Dst",
+      "fold": "2023",
+      "lead": 72,
+      "source": "Dst",
+      "n": 73606,
+      "original_n": 73606,
+      "late": 0,
+      "unobserved": 0,
+      "cutoff": "2022-12-05T00:00:00Z",
+      "last_ready": "2022-12-04T17:00:00Z",
+      "issued_grid": 2920,
+      "outside": 0,
+      "train_issue": "59ae6fc3559961d64f27d51c7757441cd0795a43fe06d5e6feb90c014f0c3e92",
+      "x": "fa524ba2b01e65298dc967a924f7980e2afeff9b70499663a8b503f1dead2dcf",
+      "y": "866b6030461bce0e3d4bde42e6c9910e035a8349b852fa5f0732a82366fde46c",
+      "history": "62cfe344e8e455fa875e503d0dcc05c7b6c84393ba687126d5cfcdba78c07c73"
+    },
+    {
+      "task": "Dst",
+      "fold": "2024",
+      "lead": 24,
+      "source": "Dst",
+      "n": 81653,
+      "original_n": 81653,
+      "late": 0,
+      "unobserved": 0,
+      "cutoff": "2023-12-05T00:00:00Z",
+      "last_ready": "2023-12-02T22:00:00Z",
+      "issued_grid": 2928,
+      "outside": 0,
+      "train_issue": "df9156ca2fa1cda64032bb1e0cf1bb71936dd750a681c157cb1a0c27ec1a89e2",
+      "x": "2d9ef246fecf0bba8a017f0b983f872e9fcb01b4b42ad3202de1dce3a73dcfaf",
+      "y": "236e87276d0a4543062d84efa99a9e5c870f8766f028bdd3c1848ebe902e34fa",
+      "history": "7cae5310b5503fc577f414c5680e5a89cb531e4c71612f3b4e058f7d05ca067a"
+    },
+    {
+      "task": "Dst",
+      "fold": "2024",
+      "lead": 48,
+      "source": "Dst",
+      "n": 81653,
+      "original_n": 81653,
+      "late": 0,
+      "unobserved": 0,
+      "cutoff": "2023-12-05T00:00:00Z",
+      "last_ready": "2023-12-03T22:00:00Z",
+      "issued_grid": 2928,
+      "outside": 0,
+      "train_issue": "df9156ca2fa1cda64032bb1e0cf1bb71936dd750a681c157cb1a0c27ec1a89e2",
+      "x": "2d9ef246fecf0bba8a017f0b983f872e9fcb01b4b42ad3202de1dce3a73dcfaf",
+      "y": "cbcfe8770bf567ed4b4d81938ea47fd3061633674cad876f56bcbedd4b6664d8",
+      "history": "7cae5310b5503fc577f414c5680e5a89cb531e4c71612f3b4e058f7d05ca067a"
+    },
+    {
+      "task": "Dst",
+      "fold": "2024",
+      "lead": 72,
+      "source": "Dst",
+      "n": 81653,
+      "original_n": 81653,
+      "late": 0,
+      "unobserved": 0,
+      "cutoff": "2023-12-05T00:00:00Z",
+      "last_ready": "2023-12-04T22:00:00Z",
+      "issued_grid": 2928,
+      "outside": 0,
+      "train_issue": "df9156ca2fa1cda64032bb1e0cf1bb71936dd750a681c157cb1a0c27ec1a89e2",
+      "x": "2d9ef246fecf0bba8a017f0b983f872e9fcb01b4b42ad3202de1dce3a73dcfaf",
+      "y": "4ab415da3b4179eeb55df3fe66c8521e2fc1c68f16d808abcafd5d07382aa93e",
+      "history": "7cae5310b5503fc577f414c5680e5a89cb531e4c71612f3b4e058f7d05ca067a"
+    },
+    {
+      "task": "Dst",
+      "fold": "2025",
+      "lead": 24,
+      "source": "Dst",
+      "n": 89553,
+      "original_n": 89553,
+      "late": 0,
+      "unobserved": 0,
+      "cutoff": "2024-12-05T00:00:00Z",
+      "last_ready": "2024-12-02T22:00:00Z",
+      "issued_grid": 2912,
+      "outside": 0,
+      "train_issue": "54473b7a5493cf8e08294164b12989d66b58aee02c8c77f959d14d4efdd755ac",
+      "x": "e8195ec2191116f862191fbab55cb615b50596c6da1951d1f40e1f2fe4da9d43",
+      "y": "1a7912c71b8c6bc1c884cad9e5d97499ef1ae6561d635bdbe45d97fc037db961",
+      "history": "a1ae0c1ef6a930d8b013e72205a4564da643ddb631cfe2927ae0271853d31d98"
+    },
+    {
+      "task": "Dst",
+      "fold": "2025",
+      "lead": 48,
+      "source": "Dst",
+      "n": 89553,
+      "original_n": 89553,
+      "late": 0,
+      "unobserved": 0,
+      "cutoff": "2024-12-05T00:00:00Z",
+      "last_ready": "2024-12-03T22:00:00Z",
+      "issued_grid": 2904,
+      "outside": 8,
+      "train_issue": "54473b7a5493cf8e08294164b12989d66b58aee02c8c77f959d14d4efdd755ac",
+      "x": "e8195ec2191116f862191fbab55cb615b50596c6da1951d1f40e1f2fe4da9d43",
+      "y": "f6cde1903cb7ee12d70e72568d6af7ca048c8ff74a28d30297247d959e5df72a",
+      "history": "be126d370ddc5b2d4f9b5563ac2cc5f787123a7eccf9adb9f8c6e37ed9d49517"
+    },
+    {
+      "task": "Dst",
+      "fold": "2025",
+      "lead": 72,
+      "source": "Dst",
+      "n": 89553,
+      "original_n": 89553,
+      "late": 0,
+      "unobserved": 0,
+      "cutoff": "2024-12-05T00:00:00Z",
+      "last_ready": "2024-12-04T22:00:00Z",
+      "issued_grid": 2896,
+      "outside": 16,
+      "train_issue": "54473b7a5493cf8e08294164b12989d66b58aee02c8c77f959d14d4efdd755ac",
+      "x": "e8195ec2191116f862191fbab55cb615b50596c6da1951d1f40e1f2fe4da9d43",
+      "y": "caf1bbe10ee90e2f479801bcdafcab8187d56191c1c2cebaf01aba3868a48031",
+      "history": "b3348c0f616555f4eb26dfb65fd1cbbd2a6983c99b88a0dd33c0eb54d4cb4da5"
+    },
+    {
+      "task": "solo",
+      "fold": "transfer",
+      "lead": 24,
+      "source": "psp",
+      "n": 119,
+      "original_n": 150,
+      "late": 0,
+      "unobserved": 31,
+      "cutoff": "2023-01-01T00:00:00Z",
+      "last_ready": "2022-10-22T01:00:00Z",
+      "issued_grid": 522,
+      "outside": 0,
+      "train_issue": "c15df4e2a15f7bb110863654dd8389436ba1d8a6d358fd4e346cd901c8870870",
+      "x": "e99ff4ffff590e62196e1a8c27b9314497bc2eb996dafbed87120ab67d7baa80",
+      "y": "93221d08df42d23400241392535725277c9d2ae0d4e2c3724bef0faf0b862d3e",
+      "history": "05d821f97c60c21e7f71d3b64000a12d086ec648d9c2dd2c12e4c6812fcd2f51",
+      "train_orbits": [
+        "psp_20190405",
+        "psp_20190901",
+        "psp_20200129",
+        "psp_20200607",
+        "psp_20200927",
+        "psp_20210117",
+        "psp_20210809",
+        "psp_20220225",
+        "psp_20220602",
+        "psp_20220906"
+      ],
+      "fit": {
+        "variables": [
+          "last"
+        ],
+        "mean": [
+          346.6394763012043
+        ],
+        "scale": [
+          68.99780738718322
+        ],
+        "slopes": [
+          47.45361364159229
+        ],
+        "intercept": 341.2907310445546,
+        "training_orbits": [
+          "psp_20190405",
+          "psp_20190901",
+          "psp_20200129",
+          "psp_20200607",
+          "psp_20200927",
+          "psp_20210117",
+          "psp_20210809",
+          "psp_20220225",
+          "psp_20220602",
+          "psp_20220906"
+        ],
+        "n": 119
+      }
+    },
+    {
+      "task": "solo",
+      "fold": "transfer",
+      "lead": 48,
+      "source": "psp",
+      "n": 105,
+      "original_n": 150,
+      "late": 0,
+      "unobserved": 45,
+      "cutoff": "2023-01-01T00:00:00Z",
+      "last_ready": "2022-10-24T01:00:00Z",
+      "issued_grid": 522,
+      "outside": 0,
+      "train_issue": "e81e08d6841484f85ef2c589ef21d4272ed58dddf50554cb40b104389eaa440b",
+      "x": "4e8f1c74d63c3a3be9f5b7ba6ce354086e5fdf8484bb94f9cd332fe20d3d34ad",
+      "y": "0314c01e7f3638a9325ac23286ed1a572a5bee02d1b3c7e1de14669d8cbf8d6d",
+      "history": "05d821f97c60c21e7f71d3b64000a12d086ec648d9c2dd2c12e4c6812fcd2f51",
+      "train_orbits": [
+        "psp_20190405",
+        "psp_20190901",
+        "psp_20200129",
+        "psp_20200607",
+        "psp_20200927",
+        "psp_20210117",
+        "psp_20210809",
+        "psp_20220225",
+        "psp_20220602",
+        "psp_20220906"
+      ],
+      "fit": {
+        "variables": [
+          "last"
+        ],
+        "mean": [
+          345.6037348516218
+        ],
+        "scale": [
+          71.87331102493118
+        ],
+        "slopes": [
+          23.265583608259064
+        ],
+        "intercept": 375.03596880607324,
+        "training_orbits": [
+          "psp_20190405",
+          "psp_20190901",
+          "psp_20200129",
+          "psp_20200607",
+          "psp_20200927",
+          "psp_20210117",
+          "psp_20210809",
+          "psp_20220225",
+          "psp_20220602",
+          "psp_20220906"
+        ],
+        "n": 105
+      }
+    },
+    {
+      "task": "solo",
+      "fold": "transfer",
+      "lead": 72,
+      "source": "psp",
+      "n": 104,
+      "original_n": 150,
+      "late": 1,
+      "unobserved": 45,
+      "cutoff": "2023-01-01T00:00:00Z",
+      "last_ready": "2022-10-24T01:00:00Z",
+      "issued_grid": 522,
+      "outside": 0,
+      "train_issue": "7d2f5df374228bcc36925d132c3a9f36721ba8ef8f5d89ebb15621a94141ceb1",
+      "x": "6147a060aa6d307d1830a58b7eaed271bb59a48f2f0548b7f5913ee793b53650",
+      "y": "a060dfc5131f6301aeb01bb26fca4c5fde2bd1a4518459a7ac7107d26142448c",
+      "history": "05d821f97c60c21e7f71d3b64000a12d086ec648d9c2dd2c12e4c6812fcd2f51",
+      "train_orbits": [
+        "psp_20190405",
+        "psp_20190901",
+        "psp_20200129",
+        "psp_20200607",
+        "psp_20200927",
+        "psp_20210117",
+        "psp_20210429",
+        "psp_20210809",
+        "psp_20220225",
+        "psp_20220602",
+        "psp_20220906"
+      ],
+      "fit": {
+        "variables": [
+          "last"
+        ],
+        "mean": [
+          348.017775974026
+        ],
+        "scale": [
+          70.31461823905354
+        ],
+        "slopes": [
+          20.58270094781007
+        ],
+        "intercept": 344.9452700708382,
+        "training_orbits": [
+          "psp_20190405",
+          "psp_20190901",
+          "psp_20200129",
+          "psp_20200607",
+          "psp_20200927",
+          "psp_20210117",
+          "psp_20210429",
+          "psp_20210809",
+          "psp_20220225",
+          "psp_20220602",
+          "psp_20220906"
+        ],
+        "n": 104
+      }
+    },
+    {
+      "task": "psp",
+      "fold": "transfer",
+      "lead": 24,
+      "source": "solo",
+      "n": 84,
+      "original_n": 116,
+      "late": 0,
+      "unobserved": 32,
+      "cutoff": "2023-01-01T00:00:00Z",
+      "last_ready": "2022-05-13T01:00:00Z",
+      "issued_grid": 818,
+      "outside": 0,
+      "train_issue": "f5e51eb486f112c8aa418d63b7eabc883fdb3f80cccbc448dd6dba3327c3e6e5",
+      "x": "15b38dbc472e375639ace7f07899ae201cbe19d606cc85af925848c1dca1f774",
+      "y": "3199b7066e9d83571b44cea07f290fe960ec0b1ebeaa130b71a0421082ebb1c1",
+      "history": "19cf039bcebe02d8af6c81415479ea0a65b83f5e56d5f6f6e2b6274aa8158512",
+      "train_orbits": [
+        "solo_20210912",
+        "solo_20220326"
+      ],
+      "fit": {
+        "variables": [
+          "last"
+        ],
+        "mean": [
+          399.10119047619054
+        ],
+        "scale": [
+          101.382399024269
+        ],
+        "slopes": [
+          63.2900107797099
+        ],
+        "intercept": 398.13095238095246,
+        "training_orbits": [
+          "solo_20210912",
+          "solo_20220326"
+        ],
+        "n": 84
+      }
+    },
+    {
+      "task": "psp",
+      "fold": "transfer",
+      "lead": 48,
+      "source": "solo",
+      "n": 81,
+      "original_n": 116,
+      "late": 0,
+      "unobserved": 35,
+      "cutoff": "2023-01-01T00:00:00Z",
+      "last_ready": "2022-05-14T01:00:00Z",
+      "issued_grid": 807,
+      "outside": 11,
+      "train_issue": "f3e2dcc6c7d361351c477729e1c83784c7e69aa582a3ed7ee94e3557d09825c1",
+      "x": "9305403f9e262d79f70a90c03cad0a10749e7ae496411cf8b5436888558d8782",
+      "y": "fc4d23c6d7e4c5362b9e003798d0a682b35b958b39e37288916536fa0c53bb2e",
+      "history": "3efc84ba0aa8bfa8a4f9587d269e580f529e006c69833f0cee4c1107a0405eea",
+      "train_orbits": [
+        "solo_20210912",
+        "solo_20220326"
+      ],
+      "fit": {
+        "variables": [
+          "last"
+        ],
+        "mean": [
+          399.63021341463417
+        ],
+        "scale": [
+          102.178381406165
+        ],
+        "slopes": [
+          28.064225269064348
+        ],
+        "intercept": 394.52527439024396,
+        "training_orbits": [
+          "solo_20210912",
+          "solo_20220326"
+        ],
+        "n": 81
+      }
+    },
+    {
+      "task": "psp",
+      "fold": "transfer",
+      "lead": 72,
+      "source": "solo",
+      "n": 81,
+      "original_n": 116,
+      "late": 0,
+      "unobserved": 35,
+      "cutoff": "2023-01-01T00:00:00Z",
+      "last_ready": "2022-05-15T01:00:00Z",
+      "issued_grid": 796,
+      "outside": 22,
+      "train_issue": "93c90f3e03e5098e5dff5298e46813d4ca93c0a8fb3e93a901d3ff220f826223",
+      "x": "01adfe4c7e948e990e947b63b89e2a81a8291b388077208bfdff13e071db6200",
+      "y": "70a4096378a457f574f60ce99c1d70df0ed75bd021de01067a0d5b1f9a4bea17",
+      "history": "7a5dd78c3a4178cb1627c3bf101e4a7fcdb12a11bd4ec43c8f906204a1219f61",
+      "train_orbits": [
+        "solo_20210912",
+        "solo_20220326"
+      ],
+      "fit": {
+        "variables": [
+          "last"
+        ],
+        "mean": [
+          394.07994505494514
+        ],
+        "scale": [
+          95.96665110047451
+        ],
+        "slopes": [
+          23.35702873556784
+        ],
+        "intercept": 398.232783882784,
+        "training_orbits": [
+          "solo_20210912",
+          "solo_20220326"
+        ],
+        "n": 81
+      }
+    }
+  ]
+}

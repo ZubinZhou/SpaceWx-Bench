@@ -2,7 +2,7 @@
 
 A model and its missed-forecast rule form a service. Compare direct forecasts first, then specify what the service returns when either model abstains. This extension also asks whether a full-calendar ordering persists across plausible missing outcomes and fallback choices.
 
-[Study design](protocol.md) · [Dst-only fit](d2/README.md) · [Helios transfer](external/README.md) · [Independent-input example](../../examples/calendar-external/README.md) · [Paper and aggregate results](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/coverage-robustness)
+[Study design](protocol.md) · [Dst-only fit](d2/README.md) · [Helios transfer](external/README.md) · [Independent-input example](../../examples/calendar-external/README.md) · Paper and aggregate results
 
 ## Rebuild the paper comparisons
 

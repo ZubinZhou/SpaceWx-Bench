@@ -2,7 +2,7 @@
 
 **What would users have received at every scheduled time?** A model can skip a difficult issue when an input is missing. Dropping that issue before scoring hides the effect of the skip. Here eligibility depends only on UTC time and the archive cutoff. Models can abstain. The evaluation retains the issue, records who issued and applies the same fallback to each missing forecast.
 
-[Protocol fixed before the new comparison](protocol.md) · [Data card and credits](data-card.md) · [Submission template](../origins/dst-grid.csv) · [Full results and independent scoring code](https://github.com/ZubinZhou/SpaceWx-Bench/tree/a94c9722524872b9f9fd9794ba30951b3b3ac1e6/companions/dst-calendar)
+[Protocol fixed before the new comparison](protocol.md) · [Data card and credits](data-card.md) · [Submission template](../origins/dst-grid.csv) · Full results and independent scoring code
 
 ## Rebuild and test
 

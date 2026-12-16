@@ -1,6 +1,6 @@
 # Can training on incomplete inputs help on those dates?
 
-The calendar experiment keeps the original fit fixed. Here we also change the training support. We published the [comparison plan and eligibility code](https://github.com/ZubinZhou/SpaceWx-Bench/tree/aa737b788454d038e10153e05798b926de2a4523/experiments/training-coverage) after counting eligible histories and before fitting the expanded models. We knew the original scores. These are the same public verification dates.
+The calendar experiment keeps the original fit fixed. Here we also change the training support. We published the [comparison plan and eligibility code](.) after counting eligible histories and before fitting the expanded models. We knew the original scores. These are the same public verification dates.
 
 ## Reproduce
 
@@ -36,4 +36,4 @@ We added [scheduled.py](scheduled.py) after inspecting the measured comparisons.
 
 On PSP, the measured training effect remains positive on removing each orbit (+0.561 to +0.731 km/s). On all 818 scheduled dates the expanded-minus-original A difference can range from −220.87 to +493.43 (km/s)² for speeds in [125, 1000] km/s. The direction is unresolved. For Wind, allowing arbitrary nonnegative field magnitude leaves the MSE comparison unbounded in both directions. The corresponding full-schedule MAE gap lies in [−0.032, −0.006] nT. Changing the loss changes what can be concluded.
 
-These comparisons quantify sensitivity to training membership. They do not separate the contribution of extra sample count, temporal composition and missingness. The task calendars and primary fits remain fixed. See the [six result tables](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/time-transfer/outputs/training).
+These comparisons quantify sensitivity to training membership. They do not separate the contribution of extra sample count, temporal composition and missingness. The task calendars and primary fits remain fixed. See the six result tables.

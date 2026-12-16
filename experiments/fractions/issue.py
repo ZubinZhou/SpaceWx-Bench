@@ -334,5 +334,5 @@ if __name__=="__main__":
     ap.add_argument("--registered", type=Path)
     ap.add_argument("--full", type=Path)
     args=ap.parse_args()
-    need(bool(args.full)==bool(args.registered),"Supply both private-run and full-materials roots or neither")
+    need(bool(args.full)==bool(args.registered),"Supply both private-run and main roots or neither")
     issue(args.main,args.out,args.registered,args.full)

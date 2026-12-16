@@ -32,7 +32,7 @@ The registered and recent rolling Dst calendars overlap, with different fits. Ke
 
 An issue at `t` uses 24 hourly bins starting at `t−25` through `t−2` hours. Forecast the bin starting at `t+h` for point targets. Kp uses three-hour bins with OMNI codes converted to thirds. It never enters the input window. The entry event is whether an hour with Dst ≤ −50 nT following 24 hours above −50 occurs in `[t+h−24,t+h)`. This lead is to the **exclusive end** of a 24-hour window. Consecutive issues can include the same event. Ongoing storms stay on the calendar.
 
-At a given issue, the three leads predict different intervals. For the same target, align different issues. For example, the 24-hour decision can try the 48-hour and then the 72-hour forecast. Wind has no matching 48-hour intermediate issue. The full schedule includes boundary decisions. The aligned schedule requires the relevant earlier **slots** even if no forecast was produced. See the [registered](../experiments/revision/protocol.md) and [rolling](../experiments/epochs/protocol.md) definitions for training and quality gates.
+At a given issue, the three leads predict different intervals. For the same target, align different issues. For example, the 24-hour decision can try the 48-hour and then the 72-hour forecast. Wind has no matching 48-hour intermediate issue. The full schedule includes boundary decisions. The aligned schedule requires the relevant earlier **slots** even if no forecast was produced. See the registered and [rolling](../experiments/epochs/protocol.md) definitions for training and quality gates.
 
 ### D2 · Does the old information help?
 

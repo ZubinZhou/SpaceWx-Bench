@@ -1,7 +1,7 @@
 """Retrieve a historical JPL vector table without relying on a live query.
 
 The archive wraps only the exact bytes between the original Horizons markers.
-See companions/horizons-vectors on full-materials for provenance and terms.
+See companions/horizons-vectors on main for provenance and terms.
 """
 from hashlib import sha256
 import json

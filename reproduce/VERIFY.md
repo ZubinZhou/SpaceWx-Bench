@@ -1,20 +1,20 @@
 # Rebuild and check the calendar and historical experiments
 
-This CPU workflow covers four main forecast directions, temporal tests on Wind and Dst, four solar-wind transfer panels, a user submission example and a score replay of the original 26 rows. It makes no live forecast. The [complementary checks](STUDIES.md) use the same environment to refit MagNet, recompute Ap and image comparisons, test one-reveal decisions and audit raw instrument records. Image training, additional horizons and the event archives have [separate workflows](README.md).
+This CPU workflow covers four main forecast directions, temporal tests on Wind and Dst, four solar-wind transfer panels, a user submission example and a score replay of the original 26 rows. It makes no live forecast. The [complementary checks](STUDIES.md) use the same environment to refit MagNet, recompute Ap and image comparisons, test one-reveal decisions and audit raw instrument records. Image training, additional horizons and the event archives have separate workflows.
 
 | Goal | Start here |
 | --- | --- |
-| Check the templates and split counts with no downloads | [Data guide](../docs/DATA.md) |
+| Check the templates and split counts with no downloads | Data guide |
 | Train and score on just D1, D2 or D3 | [One-dataset example](CALENDAR.md#run-one-dataset) |
 | Try the missing-outcome analysis without data | [One missing value, two rankings](../examples/shared-verification/README.md) |
 | Evaluate a new forecast on the main tasks | [Calendar guide and CSV interface](CALENDAR.md) |
 | Train a model with the released splits | [Training example](../examples/fit/README.md) |
 | Check the current studies against their public results | Run the steps below |
-| Generate the 11 manuscript figures and compare their files | [Figure replay](FIGURES.md) |
-| Compare the printed tables to an Overleaf ZIP or rebuild the event counts | [Manuscript check](TABLES.md) |
+| Generate the 11 manuscript figures and compare their files | Figure replay |
+| Compare the printed tables to an Overleaf ZIP or rebuild the event counts | Manuscript check |
 | Reweight the original D3 orbits while allowing for missing speeds | [Orbit sensitivity](../experiments/time-transfer/orbit-mix/README.md) |
 | Verify Ap, MagNet, image scores, reveal decisions or parent instruments | [Companion study runner](STUDIES.md) |
-| Refit the original release in its original environment | [v1.1.0 replay](README.md#original-v110-release) |
+| Refit the original release in its original environment | v1.1.0 replay |
 
 ## 1. Install one CPU environment and run
 
@@ -42,7 +42,7 @@ Use `PY311` below for that environment's executable. Each new run and each outpu
 
 ## 2. Verify the records
 
-The paper workflow runs the core calendars, [quarterly Dst decisions](../experiments/dst-history/decision/README.md), nine [training folds](../examples/fit/README.md), [MAE](../experiments/absolute-loss/README.md), [one-hour verification study](../experiments/time-transfer/review/README.md), [controlled Dst delivery test](../experiments/dst-history/decision/delivery/README.md), [training-support study](../experiments/training-coverage/README.md) and [joint error tolerances](../experiments/time-transfer/near-first.md). The last stage checks that changes to dates, choices, counts and missingness are rejected. Inspect these files in `.replay/audit`.
+The paper workflow runs the core calendars, [quarterly Dst decisions](../experiments/dst-history/decision/README.md), nine [training folds](../examples/fit/README.md), MAE, [one-hour verification study](../experiments/time-transfer/review/README.md), [controlled Dst delivery test](../experiments/dst-history/decision/delivery/README.md), [training-support study](../experiments/training-coverage/README.md) and [joint error tolerances](../experiments/time-transfer/near-first.md). The last stage checks that changes to dates, choices, counts and missingness are rejected. Inspect these files in `.replay/audit`.
 
 * **`paper-verification.json`** must say `passed`. It links the component checks, runtime and operating system. A missing final record means the run is incomplete.
 * **`paper-comparison.json`** compares 75 tables with 284,278 CSV rows and 1,559,460 fields including JSON leaves. It distinguishes byte identity from numerical agreement.
@@ -53,7 +53,7 @@ The paper workflow runs the core calendars, [quarterly Dst decisions](../experim
 * `near-first/checks.json` verifies both constructed completions for each of 612 pairs including the four wider-range schedules. The verification reads no new data.
 * `growth-check.json` tests the two partial-year products and two completed annual files with simulated changes.
 
-The default uses a [fixed public ZIP](https://codeload.github.com/ZubinZhou/SpaceWx-Bench/zip/0a1e337420a216eac8a866370d43d25fda178049) from the [materials revision](https://github.com/ZubinZhou/SpaceWx-Bench/tree/0a1e337420a216eac8a866370d43d25fda178049/companions/time-transfer). It verifies 86 entries by SHA-256 before use. These include the core kit, seven historical checks, three Horizons tables and 75 [reference outputs](https://github.com/ZubinZhou/SpaceWx-Bench/tree/0a1e337420a216eac8a866370d43d25fda178049/companions/time-transfer/outputs). The seven result indices cover the [core](result-hashes.json), [quarterly decisions](decision-hashes.json), [absolute error](absolute-hashes.json), [verification](review-hashes.json), [delivery](delivery-hashes.json), [training](training-hashes.json) and [simultaneous tolerances](near-first-hashes.json) studies. The two later Dst forecast rosters are also available in the [pre-decision archive](https://github.com/ZubinZhou/SpaceWx-Bench/tree/7a51597120593c9b47b958a17b84ad726a972ce1/companions/time-transfer/outputs/dst-history).
+The default uses a [fixed public ZIP](https://codeload.github.com/ZubinZhou/SpaceWx-Bench/zip/0a1e337420a216eac8a866370d43d25fda178049) from the materials revision. It verifies 86 entries by SHA-256 before use. These include the core kit, seven historical checks, three Horizons tables and 75 reference outputs. The seven result indices cover the [core](result-hashes.json), [quarterly decisions](decision-hashes.json), [absolute error](absolute-hashes.json), [verification](review-hashes.json), [delivery](delivery-hashes.json), [training](training-hashes.json) and [simultaneous tolerances](near-first-hashes.json) studies. The two later Dst forecast rosters are also available in the pre-decision archive.
 
 The one-archive path reduces the number of GitHub requests after timeouts on individual files. `--individual` requests the files separately. Explicit input paths also disable automatic bundling. To prefetch the GitHub inputs separately from measurements, use the following commands. If you already have the fixed ZIP, add `--archive materials.zip` to the first command. The second command still needs network access for the provider observations.
 
@@ -155,4 +155,4 @@ The first command requires the extended replay and adds the six MAE tables. Skip
 
 Optionally run `PY311 -B reproduce/report_replay.py --run .replay/audit`. Supply `--expected PATH` for a separate reference cache. This local command rechecks the tables and receipt digests. It prints a small JSON summary without raw values, paths, account names or host names. It sends nothing. The optional commit ID is for the current checkout, so report any local changes and verify that it matches the run. The summary cannot establish independence or prove a clean environment.
 
-If you choose to share a result, review the summary and use the [public report template](../.github/ISSUE_TEMPLATE/reproduction.md). For a useful public report, include the source commit, OS and CPU architecture, Python version, chosen workflow, clean or cached status, first failing step or verification summary, and comparison counts. For a model submission also describe its training cutoff, admissible fields, missing-input handling, fallback, coverage and common-date score. Redact local paths and credentials. Do not upload observations, labels or environment dumps. A user report is distinct from the authors' own cross-machine tests.
+If you choose to share a result, review the summary and use the public report template. For a useful public report, include the source commit, OS and CPU architecture, Python version, chosen workflow, clean or cached status, first failing step or verification summary, and comparison counts. For a model submission also describe its training cutoff, admissible fields, missing-input handling, fallback, coverage and common-date score. Redact local paths and credentials. Do not upload observations, labels or environment dumps. A user report is distinct from the authors' own cross-machine tests.

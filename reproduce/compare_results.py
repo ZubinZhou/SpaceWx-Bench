@@ -101,7 +101,7 @@ def download(folder, revision, extended=False, keys=None, absolute=False, review
     from urllib.request import Request,urlopen
     from urllib.error import URLError
     from http.client import IncompleteRead
-    require(revision=="full-materials" or re.fullmatch("[0-9a-f]{40}",revision),"Use a full commit ID")
+    require(revision=="main" or re.fullmatch("[0-9a-f]{40}",revision),"Use a full commit ID")
     url = ("https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/"+revision+
            "/companions/time-transfer/outputs/")
     def get(item):
@@ -294,7 +294,7 @@ if __name__=="__main__":
     p.add_argument("--run",type=Path,required=True)
     p.add_argument("--reference",type=Path,required=True,help="Extracted time-transfer/outputs directory")
     p.add_argument("--download",action="store_true",help="Fetch missing Windows reference tables")
-    p.add_argument("--revision",default="full-materials",help="Optional full-materials commit with --download")
+    p.add_argument("--revision",default="main",help="Optional main commit with --download")
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--extended",action="store_true",help="Also verify the six quarterly decision tables")
     p.add_argument("--absolute",action="store_true",help="Verify 58 tables including the decision and MAE results")

@@ -9,7 +9,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 SOURCE = (
     "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/"
-    "full-materials/companions/refresh/models/"
+    "main/companions/refresh/models/"
 )
 MANIFEST = "30348f047a2faf5f628bdb96c41a9a5e40e0821dc9d3002e89d87873ad756417"
 

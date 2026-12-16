@@ -1,6 +1,6 @@
 # Which rule settles first place with one more measurement?
 
-[Follow-up design](https://github.com/ZubinZhou/SpaceWx-Bench/blob/5c6a0d4b451be11693d12eb84c8253f3221eac05/experiments/review-intervals/controls/design.md) · [Original experiment](../README.md) · [Result tables](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/time-transfer/review-intervals/controls)
+[Follow-up design](design.md) · [Original experiment](../README.md) · Result tables
 
 **A simple median rule ties the empirical rule on D3 at midnight.** The original width comparison uses forecasts only. Length and empirical mass also use observed errors. We therefore ran three controls with access to the same information. All six rules choose an hour before seeing the hidden values. Success requires that, after restoring its true value, each backup policy has a guaranteed winner regardless of all remaining missing values in the specified range.
 

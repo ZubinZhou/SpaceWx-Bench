@@ -1,6 +1,6 @@
 # Which single measurement could decide first place?
 
-[Plan before computing the new decisions](https://github.com/ZubinZhou/SpaceWx-Bench/blob/7cb2c0ecd73f6eaaf189800b3c443873f351a65c/experiments/review-intervals/design.md) · [Worked example](../../examples/shared-verification/README.md#which-one-could-settle-both-rankings) · [Published counts](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/time-transfer/review-intervals) · [Try your own forecasts](../../reproduce/CALENDAR.md#prioritize-missing-verifications)
+[Plan before computing the new decisions](design.md) · [Worked example](../../examples/shared-verification/README.md#which-one-could-settle-both-rankings) · Published counts · [Try your own forecasts](../../reproduce/CALENDAR.md#prioritize-missing-verifications)
 
 Suppose a forecast comparison has several missing measurements. Someone can check a single record. **Is there any possible reading that would settle the winner under each of two fallback policies?** If so, which record should they look for? The answer can differ from the choice that removes the most uncertainty about numerical gaps.
 
@@ -27,7 +27,7 @@ Hide the measurements in each 7- or 27-day window, retaining the original foreca
 | D1 Wind | 1,342 | 1,189 | 581 | 298 | 149 | 164 | 297 |
 | D2 Dst | 17,520 | 8,590 | 7,476 | 317 | 288 | 307 | 311 |
 
-![At midnight, 307 of 443 unresolved outages could be settled in principle and only 262 using the actual values. Selecting with the visible median or distribution settles all 262. The share resolved differs across tasks.](../../docs/assets/review-intervals.png)
+!At midnight, 307 of 443 unresolved outages could be settled in principle and only 262 using the actual values. Selecting with the visible median or distribution settles all 262. The share resolved differs across tasks.
 
 The right panel divides by all initially unresolved windows, including those where no single reading could help. In the 443 unresolved midnight windows, single-target decisions are possible for some reading in 307 and for some **actual** reading in only 262. Length succeeds in 78 windows missed by width and loses none. Against the stronger 400-only width baseline (196), the corresponding counts are 61 and zero. At other D3 hours the length rule gains 2,851 and loses 12 against that baseline. Its gains need not transfer to another sample.
 

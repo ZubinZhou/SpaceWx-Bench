@@ -2,7 +2,7 @@
 
 Input availability is a property of a submitted method. Here we choose test dates from time and orbital geometry, then record inputs, forecasts and verifying observations separately. The expanded tables preserve the original public results. The old tasks and archived paper still use the original rosters.
 
-[Study design](protocol.md) · [D3 geometry and sensitivity](d3/protocol.md) · [Provider credits and terms](../../SOURCES.md) · [Results and independent checks](https://github.com/ZubinZhou/SpaceWx-Bench/tree/b92cb822809b89dde0157777ed9a5187b0e6ba7f/companions/input-selection)
+[Study design](protocol.md) · [D3 geometry and sensitivity](d3/protocol.md) · [Provider credits and terms](../../SOURCES.md) · Results and independent checks
 
 ## Reproduce
 
@@ -22,7 +22,7 @@ Each task writes `ledger.csv` for evaluation and `scores.json` for the study. D1
 
 ## Score a method
 
-Use [the blank templates](../origins/) with exactly `issue_utc,target_utc,prediction`. Keep the actual UTC keys and submit one finite prediction per issued row. Omit an entire row to abstain. Single submissions need `--partial` if incomplete. Two-model comparison accepts partial submissions. The single-model command uses the strict model as B. All differences use A minus B. Lower RMSE is better.
+Use [the blank templates](../origins) with exactly `issue_utc,target_utc,prediction`. Keep the actual UTC keys and submit one finite prediction per issued row. Omit an entire row to abstain. Single submissions need `--partial` if incomplete. Two-model comparison accepts partial submissions. The single-model command uses the strict model as B. All differences use A minus B. Lower RMSE is better.
 
 | Task | Scheduled / verified | Single-model reference | Common fallback |
 | --- | ---: | --- | --- |
@@ -52,7 +52,7 @@ The original input rule required a valid latest value, at least 4 valid hours ou
 
 D1 uses the annual training target mean and D3 uses 400 km/s to compare measured difficulty without conditioning the reference on test inputs. D1 resamples 27-day blocks within year. D3 weights target orbits equally and resamples whole orbits. These are pointwise 95% intervals.
 
-![Observed share of excluded issues and reference error on excluded versus retained targets](../../docs/assets/input-selection.png)
+!Observed share of excluded issues and reference error on excluded versus retained targets
 
 The D1 difference remains negative after matching the annual mix and after omitting the longest gap of 96 consecutive issues. The persistence contrast includes zero. For D3, neither direction establishes higher reference error on all excluded dates. Only 125 of 550 extra PSP issues have measurements. The estimates describe observable cases for these references.
 

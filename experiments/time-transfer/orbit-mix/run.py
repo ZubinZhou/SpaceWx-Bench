@@ -212,7 +212,7 @@ def analyze(src):
     files = ("groups.csv", "scores.csv")
     hashes = tuple(digest(src / file) for file in files)
     require(digest(ROOT / "design.md") == DESIGN, "Check the published design")
-    require(hashes in LOCKS, "Unrecognized replay. Use the two original files from full-materials.")
+    require(hashes in LOCKS, "Unrecognized replay. Use the two original files from main.")
     groups, scores = map(load, files)
     result = []
     checks = dict(

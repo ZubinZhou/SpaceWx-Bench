@@ -1,6 +1,6 @@
 # What remains of an update when different files can arrive late?
 
-[Study design](protocol.md) · [Additional controls](controls.md) · [Tables](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/arrival) · [Archive sources](../../docs/UPDATE-SOURCES.md) · [Radio sources](../radio/sources.md)
+[Study design](protocol.md) · [Additional controls](controls.md) · [Tables](../../companions/arrival) · [Archive sources](../../docs/UPDATE-SOURCES.md) · [Radio sources](../radio/sources.md)
 
 Run from the main repository with Python 3.11 and NumPy 2.2.6. Use the original LF files. Each output must be new. The commands need no network or model weights.
 

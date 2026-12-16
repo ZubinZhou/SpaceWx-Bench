@@ -1,6 +1,6 @@
 # Solar Orbiter parent-product check
 
-[Design](design.md) · [Archive files and stop report](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/time-transfer/review-intervals/support) · [Why these hours?](../README.md)
+[Design](design.md) · Archive files and stop report · [Why these hours?](../README.md)
 
 We fixed 40 targets for which a single recovered reading could potentially settle both rankings, plus 40 same-phase controls. The NASA SPDF listing lacked four of the 53 days, all for candidates, covering seven of the 40 hours. We downloaded the other 49 versioned daily files (267,463,032 bytes).
 
@@ -8,7 +8,7 @@ We fixed 40 targets for which a single recovered reading could potentially settl
 
 ## Reproduce the stopping condition
 
-Use the [CPU environment](../../../reproduce/VERIFY.md) with `cdflib==1.3.6`. Obtain the small study directory from the [full-materials branch](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/time-transfer/review-intervals/support). The following command assumes that checkout is beside the code, named `materials`.
+Use the [CPU environment](../../../reproduce/VERIFY.md) with `cdflib==1.3.6`. Obtain the small study directory from the numerical study kits. The following command assumes that checkout is beside the code, named `materials`.
 
 ```sh
 python -B experiments/review-intervals/support/replay.py --study ../materials/companions/time-transfer/review-intervals/support --cache .replay/pas --out .replay/halt.json --run .replay/audit

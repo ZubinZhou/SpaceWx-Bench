@@ -2,7 +2,7 @@
 
 Suppose a curator can recover one exact speed from an archive. The forecasts are already fixed. Can we choose a time without seeing the observation? Does that help identify the best service?
 
-[Design recorded before selecting hours](https://github.com/ZubinZhou/SpaceWx-Bench/blob/fea272bd79e85484f5927d880825e72578c16002/experiments/time-transfer/review-design.md) · [Aggregate results](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/time-transfer/outputs/review) · [Use your forecasts](../../../reproduce/CALENDAR.md#prioritize-missing-verifications)
+[Design recorded before selecting hours](../review-design.md) · Aggregate results · [Use your forecasts](../../../reproduce/CALENDAR.md#prioritize-missing-verifications)
 
 A [follow-up study](../../review-intervals/README.md) uses observed errors outside each window to target winner decisions directly. It tests the same D3 outages, transfers the method to D1 and D2 and checks structural impossibility on genuine gaps.
 
@@ -22,7 +22,7 @@ We reuse three forecasts and the two common fallback rules on four [D3 panels](.
 
 Each policy has a certified winner when one entry beats both rivals for every completion, by more than 10⁻⁹ in average loss. The primary endpoint counts windows that gain certificates under **both** rules together, including cases where just one was previously missing. The winners can differ. We use fixed measured-population weights for this exercise. With MSE and [125,1000] km/s the two winners were already known for 2,865 of 3,308 windows. Of the remaining 443, at most 262 can be settled with one exact observation even in hindsight.
 
-![Seven review rules for the measured midnight D3 panels. Maximizing width removal resolves 179 additional windows. Constant-only resolves 196. The gains vary across the four panels.](../../../docs/assets/review.png)
+!Seven review rules for the measured midnight D3 panels. Maximizing width removal resolves 179 additional windows. Constant-only resolves 196. The gains vary across the four panels.
 
 The width rule gains 179 versus **77.25 expected** for a uniform draw among disagreements, an advantage of 3.08 percentage points of the 3,308 windows. The uniform control averages all eligible choices and falls back to all concealed times when every forecast agrees. It is not a single random draw. The constant-only rule gains 196 while removing slightly less width. The extra gains come from PSP and PVO. No accuracy claim about future storms follows.
 

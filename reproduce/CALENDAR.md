@@ -11,7 +11,7 @@ One run covers three datasets and four targets. D3 names give the training space
 | D3 Solar Orbiter radial speed (km/s) | [psp-to-solo-grid](../benchmark/origins/psp-to-solo-grid.csv) | 24 h | 522 | 419 | 443 | 443 |
 | D3 Parker Solar Probe radial speed (km/s) | [solo-to-psp-grid](../benchmark/origins/solo-to-psp-grid.csv) | 24 h | 818 | 349 | 268 | 268 |
 
-The D1 release also required a measured target. Nine of its 500 complete histories lack one. The D3 rosters include unmeasured targets, with 381 and 224 measured under the old rule. The original [release](../ARTIFACTS.json) stays separate.
+The D1 release also required a measured target. Nine of its 500 complete histories lack one. The D3 rosters include unmeasured targets, with 381 and 224 measured under the old rule. The original release stays separate.
 
 For the complete cross-platform study, including the historical folds, see the [CPU replay](VERIFY.md). The commands below cover only the primary calendars.
 
@@ -24,7 +24,7 @@ PY311 -B reproduce/run_calendar.py replay --run .replay/calendar
 PY311 -B reproduce/check_calendar.py --run .replay/calendar --out .replay/calendar-check.json
 ```
 
-The replay verifies the v1.1.0 core ZIP, reconstructs the calendars, checks the eight study prediction files and scores five policy comparisons. Default downloads use the [release manifest](../ARTIFACTS.json) and [provider archives](../SOURCES.md). The files include 219 Wind files, 14 COHOWeb annual files, two JPL Horizons vector tables and 16 OMNI2 annual files for 2010–2025. Source revisions or different numerical results can stop verification. Preserve matching inputs.
+The replay verifies the v1.1.0 core ZIP, reconstructs the calendars, checks the eight study prediction files and scores five policy comparisons. Default downloads use the release manifest and [provider archives](../SOURCES.md). The files include 219 Wind files, 14 COHOWeb annual files, two JPL Horizons vector tables and 16 OMNI2 annual files for 2010–2025. Source revisions or different numerical results can stop verification. Preserve matching inputs.
 
 For an offline replay, point the following placeholders to your exact cached files. The spacecraft folder must include its receipt files. Omit any source option to use that source's downloader.
 
@@ -65,7 +65,7 @@ The single-dataset default downloads the fixed [GitHub archive](VERIFY.md#2-veri
 PY311 -B reproduce/run_calendar.py score --run .replay/d3 --task psp-to-solo-grid --csv .replay/d3/fitted/psp-to-solo-grid.csv --partial --out .replay/solar-orbiter.json
 ```
 
-The [data guide](../docs/DATA.md) explains inputs, missingness and timing. The [training example](../examples/fit/README.md) shows where to substitute your own model. If you also ran the full paper replay in the **same environment**, use the following optional test. It checks the fold archives, example predictions and scores, and rebuilds the six-hour median independently.
+The data guide explains inputs, missingness and timing. The [training example](../examples/fit/README.md) shows where to substitute your own model. If you also ran the full paper replay in the **same environment**, use the following optional test. It checks the fold archives, example predictions and scores, and rebuilds the six-hour median independently.
 
 ```sh
 PY311 -B reproduce/check_dataset.py --run .replay/d3 --full .replay/audit --out .replay/d3-comparison.json
@@ -178,7 +178,7 @@ For the same prediction pair, use `absolute` to get direct and service MAE plus 
 PY311 -B reproduce/run_calendar.py absolute --run .replay/calendar --task wind-field-grid --a .replay/calendar/input-grid/d1/filled.csv --b .replay/calendar/input-grid/d1/strict.csv --out .replay/wind-absolute.json
 ```
 
-Each policy has `measured`, `unrestricted` and `restricted` entries. The unrestricted MAE range needs no cap on missing observations. The optional sensitivity uses nonnegative field magnitudes on D1 and 125 to 1,000 km/s on D3. D2 has complete verification. A winner `?` means that no strict sign is guaranteed, including a possible tie. Use `--alternate` to include a complete fallback. The MAE ranges are for each comparison separately. The joint ranking command uses squared loss. [Method and reanalysis](../experiments/absolute-loss/README.md)
+Each policy has `measured`, `unrestricted` and `restricted` entries. The unrestricted MAE range needs no cap on missing observations. The optional sensitivity uses nonnegative field magnitudes on D1 and 125 to 1,000 km/s on D3. D2 has complete verification. A winner `?` means that no strict sign is guaranteed, including a possible tie. Use `--alternate` to include a complete fallback. The MAE ranges are for each comparison separately. The joint ranking command uses squared loss. Method and reanalysis
 
 ## Verify joint rankings offline
 

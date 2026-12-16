@@ -1,6 +1,6 @@
 # Does the Solar Orbiter reversal survive both missing values and a change in orbit mix?
 
-This sensitivity analysis reuses the [published per-orbit results](https://github.com/ZubinZhou/SpaceWx-Bench/blob/b71321ea84ac69541d974259c6cd2fc08f09276c/companions/time-transfer/outputs/transfer/groups.csv). The individual orbits, the original ordering, the simulation on measured dates and all one-orbit omissions are known. In particular, one omitted Solar Orbiter orbit makes the full 00 UTC ordering uncertain under the constant backup. We have not yet computed the simultaneous reweighting results below. These are descriptive stress tests of fixed forecasts, never a new holdout or a confidence statement about an unseen spacecraft.
+This sensitivity analysis reuses the published per-orbit results. The individual orbits, the original ordering, the simulation on measured dates and all one-orbit omissions are known. In particular, one omitted Solar Orbiter orbit makes the full 00 UTC ordering uncertain under the constant backup. We have not yet computed the simultaneous reweighting results below. These are descriptive stress tests of fixed forecasts, never a new holdout or a confidence statement about an unseen spacecraft.
 
 ## Population and estimands
 

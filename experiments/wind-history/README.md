@@ -1,6 +1,6 @@
 # Wind at +72 hours across two periods
 
-[Fixed design](protocol.md) · [Input identities](lock.json) · [Rebuild](../../reproduce/VERIFY.md) · [Public tables](https://github.com/ZubinZhou/SpaceWx-Bench/tree/full-materials/companions/time-transfer/outputs/wind-history)
+[Fixed design](protocol.md) · [Input identities](lock.json) · [Rebuild](../../reproduce/VERIFY.md) · Public tables
 
 This scalar check asks whether test-time filling of missing inputs has the same benefit on earlier archives. It covers the same D1 target as the main study. It does not test solar images.
 

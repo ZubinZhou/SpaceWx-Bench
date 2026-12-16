@@ -1,6 +1,6 @@
 # How much could a first-place exclusion matter?
 
-[Analysis plan on known outcomes](https://github.com/ZubinZhou/SpaceWx-Bench/blob/2d3d1de603f05f8313b901e3634995d11b925b3e/experiments/time-transfer/near-first-design.md) · [Small example](../../examples/shared-verification/README.md#how-close-can-a-pair-get) · [Scoring interface](../../reproduce/CALENDAR.md#compare-two-fallbacks-or-several-entries) · [Full pairs](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/time-transfer/outputs/near-first/pairs.csv) · [Counts](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/time-transfer/outputs/near-first/summary.csv)
+[Analysis plan on known outcomes](near-first-design.md) · [Small example](../../examples/shared-verification/README.md#how-close-can-a-pair-get) · [Scoring interface](../../reproduce/CALENDAR.md#compare-two-fallbacks-or-several-entries) · Full pairs · Counts
 
 In the [three-entry study](README.md), the two rules use either 400 km/s or the latest eligible speed with 400 as backup. R and S apply the same autoregression under relaxed and strict input conditions. M takes a trailing median. For each rule, nominate an entry that could win under some assignment of missing speeds. Ask how close **both** entries can get to first place using the **same** assignment. In this post hoc analysis the scores and ranking margins were known before we recorded the method for summarizing their size.
 

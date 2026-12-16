@@ -2,7 +2,7 @@
 
 ## Status and question
 
-This is a **post hoc magnitude analysis** of [published scores](https://github.com/ZubinZhou/SpaceWx-Bench/tree/b5c0473fb66bd7a8c0d5a2547380beca7fd53083/companions/time-transfer/outputs/transfer). The forecasts, fitted rules, observations, 81 excluded pairs out of 586 candidates, 11 exclusions beyond every two-gap check, and numerical optimization margins are already public. We have discussed individual margins. We fix the interpretation, scales and checks here before computing the new summary. No new forecasts, independent tests, rankings or deployment thresholds are claimed.
+This is a **post hoc magnitude analysis** of published scores. The forecasts, fitted rules, observations, 81 excluded pairs out of 586 candidates, 11 exclusions beyond every two-gap check, and numerical optimization margins are already public. We have discussed individual margins. We fix the interpretation, scales and checks here before computing the new summary. No new forecasts, independent tests, rankings or deployment thresholds are claimed.
 
 A pair nominates a service for each of the two fallback rules. How close could both nominations come to first place under **one** set of missing speeds? Distinguish the cost of an inconsistent nomination from worst-case regret over completions and from the improvement of a validation strategy.
 

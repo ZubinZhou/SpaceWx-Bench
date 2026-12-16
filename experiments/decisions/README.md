@@ -2,11 +2,11 @@
 
 **Try a forecast** · [Read the findings](RESULTS.md) · [Design before new contrasts](PLAN.md) · [Six tasks and data access](START.md)
 
-This supplement to the 31-page review edition uses already inspected historical records. It adds a model exercise, a paired test of two storm definitions and a decision audit for missing solar bulletins. It does not replace the article or any earlier release.
+These analyses use previously inspected historical records. See Appendix L for the paired contrasts and the decision audit.
 
 ## Run one model on real records
 
-Download the [offline kit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/decisions/SpaceWx-Bench-Decisions.zip). Extract into a new folder. All commands below start there. Use CPython 3.11. The participant exercise needs only the standard library. No account, GPU, upstream data download or installation is needed.
+Download the [offline kit](../../kits/SpaceWx-Bench-Decisions.zip). Extract into a new folder. All commands below start there. Use CPython 3.11. The participant exercise needs only the standard library. No account, GPU, upstream data download or installation is needed.
 
 ~~~sh
 python -IBS experiments/decisions/participant.py reference demo
@@ -20,7 +20,7 @@ python -IBS experiments/decisions/participant.py reference demo
 4. Inspect `demo/frozen.json`. The runner hashes the code, feature manifest and all four ordered submissions before opening test outcomes. The public scorer checks keys and probabilities. It cannot enforce what arbitrary participant code reads. Keep your model, training record and hashes.
 5. Compare `demo/comparison.csv` with the [reference run](results/comparison.csv). Lower Brier loss is better. The four columns are native probability, your blend, a matched classifier-only calibration and the published joint calibration. The last two have the same calibration support and missing-bulletin fallback. Each service folder also has log loss and average precision. Empty matched groups at 72 h are undefined.
 
-The three clocks rely on the bulletin header, an additional archive modification stamp, or a WMO stamp. None measures actual receipt. See the [schema and split rules](https://github.com/ZubinZhou/SpaceWx-Bench/tree/1a4ba45298b13eb20ceb88d9c392a89249a0b784/experiments/replication). In a source checkout use `python -IBS reproduce/get_updates.py reference --bulletins --revision 8e7d46d2a1659a3a41af0ee192456c1d4a569f26` before the participant example.
+The three clocks rely on the bulletin header, an additional archive modification stamp, or a WMO stamp. None measures actual receipt. See the [schema and split rules](../replication). In a source checkout use `python -IBS reproduce/get_updates.py reference --bulletins` before the participant example.
 
 ## Recompute the entire supplement
 

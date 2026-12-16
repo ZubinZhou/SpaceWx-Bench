@@ -1,6 +1,6 @@
 # Retrospective supplement
 
-Only historical inputs from main 1a4ba45298b13eb20ceb88d9c392a89249a0b784 and full-materials 8e7d46d2a1659a3a41af0ee192456c1d4a569f26 (original 2026-12-13 15:09:54 UTC ceiling, stricter fold cutoffs). No new labels or tuning. D6 examples and equal-weight grid, D2 counts and signs of 28 pooled differences already seen. Lock before the new contrasts. All analyses exploratory.
+Only historical inputs from main 1a4ba45298b13eb20ceb88d9c392a89249a0b784 and main 8e7d46d2a1659a3a41af0ee192456c1d4a569f26 (original 2026-12-13 15:09:54 UTC ceiling, stricter fold cutoffs). No new labels or tuning. D6 examples and equal-weight grid, D2 counts and signs of 28 pooled differences already seen. Lock before the new contrasts. All analyses exploratory.
 
 ## Decisions
 

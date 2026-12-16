@@ -58,7 +58,7 @@ def main():
     p.add_argument("--workers", type=int, choices=(1, 2, 3, 4), default=3)
     source = p.add_mutually_exclusive_group()
     source.add_argument("--archive", type=Path, help="Offline materials ZIP at the pinned revision")
-    source.add_argument("--study", type=Path, help="Offline study from full-materials")
+    source.add_argument("--study", type=Path, help="Offline study from main")
     a = p.parse_args()
     if a.offline and not (a.archive or a.study):
         p.error("Offline runs require --study or --archive")

@@ -4,7 +4,7 @@ This is a follow-up to the [one-measurement experiment](../design.md). All forec
 
 ## Fixed population and outcome
 
-Use every simulated verification outage and both choices of D1 and D2 limits (base and doubled bounds) exactly as in the [existing run](https://github.com/ZubinZhou/SpaceWx-Bench/tree/d8d4fc154c898d1a6504c4737a8d6bdd21ebb762/experiments/review-intervals). Use squared loss throughout. This is 132,914 windows, including the 3,308 primary D3 midnight windows. Report results only among initially unresolved cases. A success requires a guaranteed first place under each of the two backup rules after restoring **one** hidden value. Check the guarantees against the full measured outcomes and the previous selected rows. The three existing comparators are width over both policies, joint length and joint empirical mass. We do not evaluate gains for naturally missing observations.
+Use every simulated verification outage and both choices of D1 and D2 limits (base and doubled bounds) exactly as in the [existing run](..). Use squared loss throughout. This is 132,914 windows, including the 3,308 primary D3 midnight windows. Report results only among initially unresolved cases. A success requires a guaranteed first place under each of the two backup rules after restoring **one** hidden value. Check the guarantees against the full measured outcomes and the previous selected rows. The three existing comparators are width over both policies, joint length and joint empirical mass. We do not evaluate gains for naturally missing observations.
 
 ## Three controls
 

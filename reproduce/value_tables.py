@@ -1,7 +1,7 @@
 """Recreate the update study tables and figures from public result files.
 
 Python 3.9+ with Matplotlib 3.9.4 for PDF figures. No archive credentials.
-Pass the companions/ directory from full-materials and an empty destination.
+Pass the companions/ directory from main and an empty destination.
 """
 import argparse
 import csv

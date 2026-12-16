@@ -11,7 +11,7 @@ python -m pip install --only-binary=:all: --require-hashes --no-deps -r requirem
 python -IB check.py fresh
 ~~~
 
-In a source checkout run the same files from experiments/alerts, passing the original [Fractions ZIP](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/921fc68f6a14cd3ef5465f0f069eca12176c2866/companions/fractions/SpaceWx-Bench-Fractions.zip) as the second argument to check.py after a new output folder. The archive digest is checked before extraction. For a different model, try the separate [Kp tutorial](https://github.com/ZubinZhou/SpaceWx-Bench/tree/17555cde4d21f714b17f5163b5c08d227d29756e/experiments/decisions).
+In a source checkout run the same files from experiments/alerts, passing the original [Fractions ZIP](../../kits/SpaceWx-Bench-Fractions.zip) as the second argument to check.py after a new output folder. The archive digest is checked before extraction. For a different model, try the separate [Kp tutorial](../decisions).
 
 ## One UTC day, one event
 
@@ -38,8 +38,8 @@ Use the previous 24 h target roster and the reading-only 72 to 24 h contrast on 
 
 On orbits supporting both sides, inside minus outside averages 1,638 and 809. Deleting one orbit gives ranges 281–2,382 and 221–1,216. Only 4/6 and 6/10 individual differences are positive. One Parker orbit has zero usable outer cases. Orbit phase, sensor coverage and target availability vary with distance. No claim of a radial law, representative missing speeds or independence across orbits follows.
 
-The offline command checks these summaries from orbit totals. To rebuild them use radius.py with the extracted Fractions root, the restricted registered forecast directory, the pinned full-materials checkout and a new orbit CSV. Pass that CSV then the first three arguments to geometry.py for a second reconstruction. These files require the original sealed evaluation and predictions. No private series is included.
+The offline command checks these summaries from orbit totals. To rebuild them use radius.py with the extracted Fractions root, the restricted registered forecast directory, the repository root and a new orbit CSV. Pass that CSV then the first three arguments to geometry.py for a second reconstruction. These files require the original sealed evaluation and predictions. No private series is included.
 
 ## Attribution
 
-Retain the embedded Fractions archive, its SOURCES.md and [data attribution](https://github.com/ZubinZhou/SpaceWx-Bench/blob/17555cde4d21f714b17f5163b5c08d227d29756e/docs/UPDATE-SOURCES.md). Code is MIT. Observations remain subject to provider terms. Credit NOAA SWPC, NCEI, Iowa State IEM, GOES and mission teams, NASA SPDF, GFZ Helmholtz Centre for Geosciences, Matzka et al. [Kp, CC BY 4.0](https://doi.org/10.5880/Kp.0001), and Giorgini and the NASA/JPL Solar System Dynamics Group [Horizons extracts](https://github.com/ZubinZhou/SpaceWx-Bench/tree/f3c2891e36436b497f40d50d84e717217a907420/companions/horizons-vectors). The transformations are daily aggregation, target matching, grouping by radius and evaluation. No endorsement is implied.
+Retain the embedded Fractions archive, its SOURCES.md and [data attribution](../../docs/UPDATE-SOURCES.md). Code is MIT. Observations remain subject to provider terms. Credit NOAA SWPC, NCEI, Iowa State IEM, GOES and mission teams, NASA SPDF, GFZ Helmholtz Centre for Geosciences, Matzka et al. [Kp, CC BY 4.0](https://doi.org/10.5880/Kp.0001), and Giorgini and the NASA/JPL Solar System Dynamics Group [Horizons extracts](../../companions/horizons-vectors). The transformations are daily aggregation, target matching, grouping by radius and evaluation. No endorsement is implied.

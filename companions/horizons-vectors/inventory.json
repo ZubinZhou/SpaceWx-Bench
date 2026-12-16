@@ -1,0 +1,26 @@
+{
+  "psp_orbits": {
+    "file": "psp_orbits.json",
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27-96%27&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=%27500%4010%27&TIME_TYPE=%27TDB%27&OUT_UNITS=%27KM-S%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27&STEP_SIZE=%276+h%27&STOP_TIME=%272026-01-01+00%3A01%3A09.184%27&START_TIME=%272018-10-01+00%3A01%3A09.184%27",
+    "vector_sha256": "f4189f80871fdfe3a728bdba398fba2652e60dbca3002ba1ea3880fd01ffe9a6",
+    "row_count": 10597,
+    "extract_sha256": "ffd75099d558c6801708a1db41b4909cc32a9ed413f2134c475ebe49e4fcd6de",
+    "bytes": 2077038
+  },
+  "solo_orbits": {
+    "file": "solo_orbits.json",
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27-144%27&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=%27500%4010%27&TIME_TYPE=%27TDB%27&OUT_UNITS=%27KM-S%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27&STEP_SIZE=%276+h%27&STOP_TIME=%272026-01-01+00%3A01%3A09.184%27&START_TIME=%272020-06-01+00%3A01%3A09.184%27",
+    "vector_sha256": "9bf5e4cc070d92ebbbe1aa2e6c530cd9804fc76b70da3707098f35b21d06631b",
+    "row_count": 8161,
+    "extract_sha256": "a26052b5b33c53969178b63c54194ddbaaa09106933ff523ec41e0fdba791a78",
+    "bytes": 1599582
+  },
+  "solo_later_orbits": {
+    "file": "solo_later_orbits.json",
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27-144%27&MAKE_EPHEM=YES&EPHEM_TYPE=VECTORS&CENTER=%27500%4010%27&TIME_TYPE=%27TDB%27&OUT_UNITS=%27KM-S%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27&STEP_SIZE=%276+h%27&START_TIME=%272025-09-01+00%3A01%3A09.184%27&STOP_TIME=%272026-12-01+00%3A01%3A09.184%27",
+    "vector_sha256": "17e21908978431acc339a1e785c16ab337c116ca177998cab493ce2b8979d61e",
+    "row_count": 1825,
+    "extract_sha256": "b56fa7dd9ee12c6096cf1babf1f8e9ad4b10ad12653298086c8f119ed9e08599",
+    "bytes": 357726
+  }
+}

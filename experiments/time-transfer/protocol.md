@@ -2,7 +2,7 @@
 
 ## What was known before this plan
 
-This plan extends [the published study](https://github.com/ZubinZhou/SpaceWx-Bench/tree/42ce138149c2ad7db3d81ae1058887baea291ba8/experiments/coverage-robustness) with separate historical checks. The 00 UTC results for 2023–25 Solar Orbiter and Parker Solar Probe (PSP) and both earlier Helios panels are known. The Solar Orbiter ordering reverses between two fallback rules on 15 additional measured dates. Removing 5 November 2023 keeps the measured contrast in opposite directions but makes one missing-outcome ranking inconclusive. All analyses on those orbits are exploratory.
+This plan extends [the published study](../coverage-robustness) with separate historical checks. The 00 UTC results for 2023–25 Solar Orbiter and Parker Solar Probe (PSP) and both earlier Helios panels are known. The Solar Orbiter ordering reverses between two fallback rules on 15 additional measured dates. Removing 5 November 2023 keeps the measured contrast in opposite directions but makes one missing-outcome ranking inconclusive. All analyses on those orbits are exploratory.
 
 The new Solar Orbiter interval has been selected solely from time coverage and geometry. Its calendar has 92 eligible midnights. The annual product was downloaded for an earlier screen. PVO (Pioneer Venus Orbiter) file identities, hourly clocks and counts of non-fill fields for 1987–91 are known. Neither new panel has been scored for this study. The team has previously handled some of the mission archives. This is a prospective analysis plan for retrospective data, with public targets and no blind-test claim. [Locked inputs, fits and times](lock.json) are part of the plan.
 
