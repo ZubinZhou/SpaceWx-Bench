@@ -13,7 +13,7 @@ Under the wider 125–1,000 km/s measurement acceptance range in the registered 
 
 ## Reproduce offline
 
-Use Python 3.9 or later with the standard library. Use the retained directories from a completed v1.1.0 replay. KIT is the extracted core containing c5/. REPLAY contains c5/base/daily_roster.csv and c5/frozen/chronos2.csv. C5_DATA is the retained c5_downloads directory containing the source mission's annual COHO ASCII files; no network access is used. Run from this directory with a new output path.
+Use Python 3.9 or later with the standard library. Use the retained directories from a completed fixed replay. KIT is the extracted core containing c5/. REPLAY contains c5/base/daily_roster.csv and c5/frozen/chronos2.csv. C5_DATA is the retained c5_downloads directory containing the source mission's annual COHO ASCII files; no network access is used. Run from this directory with a new output path.
 
     python -B analyze.py --kit KIT --replay REPLAY --c5-data C5_DATA --out new-result
 

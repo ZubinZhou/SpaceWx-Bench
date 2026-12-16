@@ -1,6 +1,6 @@
 # Real and simulated gaps in historical forecast coverage
 
-Fixed before the new mask simulations on 12 December 2026. AlphaSolar-Bench v1.1.0 and its published candidate results for the observed mask were already known when this follow-up was designed. All choices below use existing observations, with no fitted model or hyperparameter search.
+Fixed before the new mask simulations on 12 December 2026. AlphaSolar-Bench fixed and its published candidate results for the observed mask were already known when this follow-up was designed. All choices below use existing observations, with no fitted model or hyperparameter search.
 
 ## Scope and estimand
 

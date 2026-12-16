@@ -11,7 +11,7 @@ One run covers three datasets and four targets. D3 names give the training space
 | D3 Solar Orbiter radial speed (km/s) | [psp-to-solo-grid](../benchmark/origins/psp-to-solo-grid.csv) | 24 h | 522 | 419 | 443 | 443 |
 | D3 Parker Solar Probe radial speed (km/s) | [solo-to-psp-grid](../benchmark/origins/solo-to-psp-grid.csv) | 24 h | 818 | 349 | 268 | 268 |
 
-The D1 release also required a measured target. Nine of its 500 complete histories lack one. The D3 rosters include unmeasured targets, with 381 and 224 measured under the old rule. The original release stays separate.
+The D1 release also required a measured target. Nine of its 500 complete histories lack one. The D3 rosters include unmeasured targets, with 381 and 224 measured under the old rule. 
 
 For the complete cross-platform study, including the historical folds, see the [CPU replay](VERIFY.md). The commands below cover only the primary calendars.
 
@@ -24,7 +24,7 @@ PY311 -B reproduce/run_calendar.py replay --run .replay/calendar
 PY311 -B reproduce/check_calendar.py --run .replay/calendar --out .replay/calendar-check.json
 ```
 
-The replay verifies the v1.1.0 core ZIP, reconstructs the calendars, checks the eight study prediction files and scores five policy comparisons. Default downloads use the release manifest and [provider archives](../SOURCES.md). The files include 219 Wind files, 14 COHOWeb annual files, two JPL Horizons vector tables and 16 OMNI2 annual files for 2010–2025. Source revisions or different numerical results can stop verification. Preserve matching inputs.
+The replay verifies the fixed calendar input, reconstructs the calendars, checks the eight study prediction files and scores five policy comparisons. Default downloads use the release manifest and [provider archives](../SOURCES.md). The files include 219 Wind files, 14 COHOWeb annual files, two JPL Horizons vector tables and 16 OMNI2 annual files for 2010–2025. Source revisions or different numerical results can stop verification. Preserve matching inputs.
 
 For an offline replay, point the following placeholders to your exact cached files. The spacecraft folder must include its receipt files. Omit any source option to use that source's downloader.
 
@@ -57,7 +57,7 @@ PY311 -B reproduce/dataset_catalog.py --dataset D3 --calendar .replay/d3 --folds
 | D2 | OMNI2 and the core kit | `--omni OMNI_DIR --kit CORE_ZIP` |
 | D3 | COHOWeb and two Horizons tables | `--spacecraft SPACECRAFT_DIR` with the matching receipts |
 
-The single-dataset default downloads the fixed [GitHub archive](VERIFY.md#2-verify-the-records), extracts only the kit or the two vector tables, and requests only the selected observations from providers. D3 does not require the kit. Local Wind and spacecraft caches default to `RUN/observations` for a single dataset. D2 stores downloaded files in `RUN/dst-grid/source/omni`. All data and predictions stay local.
+The calendar input and the two primary mission vectors are supplied locally. Provider data may still be required for training.
 
 `RUN/summary.csv` gives the reference comparisons. With `--example`, inspect `RUN/folds`, `RUN/fitted/TASK.csv`, `RUN/fitted/scores/TASK.json` and `RUN/example.json` for fits and scores against the strict baselines. For example, rescore the Solar Orbiter submission from the first command with
 

@@ -1,6 +1,6 @@
 # C5 sensitivity to unverified radial wind speeds
 
-This retrospective protocol fixes the analysis before calculating tipping points or conditional bounds. The published verified comparisons and numbers of missing targets are already known. Input versions are fixed to Space Weather Forecast Benchmark v1.1.0 (a97dd4cff3f97086f24f1f705c979948cc85e176), its reconstructed C5 output and the observation files previously recovered for that replay. All calculations are offline. Predictions, orbit memberships, issue counts and availability flags remain frozen.
+This retrospective protocol fixes the analysis before calculating tipping points or conditional bounds. The published verified comparisons and numbers of missing targets are already known. Input versions are fixed to Space Weather Forecast Benchmark fixed (a97dd4cff3f97086f24f1f705c979948cc85e176), its reconstructed C5 output and the observation files previously recovered for that replay. All calculations are offline. Predictions, orbit memberships, issue counts and availability flags remain frozen.
 
 ## Cohorts and score
 

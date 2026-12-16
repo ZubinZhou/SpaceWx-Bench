@@ -4,7 +4,7 @@ Use the [fixed routing protocol](protocol.md). For every public D1 or D2 origin,
 
     PLOT -B fallback.py --kit KIT --run REPLAY --out new_results.json
 
-KIT is the extracted core benchmark, REPLAY is the completed benchmark run and PLOT is the plotting environment's Python. Both the original v1.1.0 reference reconstruction and the fresh online reconstruction gave the same JSON digest, 4bea7ed8bef1d0c50afc7430e5ba6e9a0c7f9e60ba267f424d3e6e0000fa6f02.
+KIT is the extracted core benchmark, REPLAY is the completed benchmark run and PLOT is the plotting environment's Python. Both the original fixed reference reconstruction and the fresh online reconstruction gave the same JSON digest, 4bea7ed8bef1d0c50afc7430e5ba6e9a0c7f9e60ba267f424d3e6e0000fa6f02.
 
 |Dataset|Issued by Surya|Filled by reference|Routed RMSE|Reference RMSE|Paired difference and 95% time-block interval|
 |---|---:|---:|---:|---:|---|

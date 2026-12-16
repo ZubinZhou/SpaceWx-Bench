@@ -15,6 +15,8 @@ The numerical archives are immutable inputs. Use the local files listed below in
 
 ## Study inputs
 
+The [calendar input](kits/calendar-input.zip) and [ephemerides](companions/horizons-vectors) supply fixed splits, scoring assets and spacecraft positions. The [calendar workflow](reproduce/CALENDAR.md) explains which original observations are needed for refits. Use the [locked classifier parameters](companions/refresh/models) when checking published D2 classifiers.
+
 - [SpaceWx-Bench-Access.zip](kits/SpaceWx-Bench-Access.zip)
 - [SpaceWx-Bench-Action.zip](kits/SpaceWx-Bench-Action.zip)
 - [SpaceWx-Bench-Alerts.zip](kits/SpaceWx-Bench-Alerts.zip)

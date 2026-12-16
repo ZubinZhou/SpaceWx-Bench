@@ -34,7 +34,7 @@ For a small example without NumPy go to [the participant interface](CERTIFICATE.
 
 For this optional path use the source and materials checkouts. The [input lock](inputs.json) pins the parent commits and the original compressed and extracted file identities are checked by the parent code. Use the inherited source terms. Do not commit local observation files, reconstructed backups, participant inputs or joined outcomes. The kit alone cannot recreate a withdrawn historical file.
 
-Use the CPython 3.11 wheel lock under `reproduce/wheels/requirements-c2-linux64.lock` or `requirements-c2-win64.lock` in the source checkout for the full scientific stack. Prepare the v1.1.0 split ZIP (SHA-256 `4d4a0ff1c7d8a08c4a4bbb20f7fdbdffdd2ae160ea62df0e364162d94470b9ba`) and the original input cache using the core instructions. `CACHE` needs the `wind` and `spacecraft` directories including receipt files. Check for the 219 original Wind files, 14 annual spacecraft files and two trajectory tables. Updated data editions must fail the lock.
+Use the CPython 3.11 wheel lock under `reproduce/wheels/requirements-c2-linux64.lock` or `requirements-c2-win64.lock` in the source checkout for the full scientific stack. Prepare the fixed split ZIP (SHA-256 `4d4a0ff1c7d8a08c4a4bbb20f7fdbdffdd2ae160ea62df0e364162d94470b9ba`) and the original input cache using the core instructions. `CACHE` needs the `wind` and `spacecraft` directories including receipt files. Check for the 219 original Wind files, 14 annual spacecraft files and two trajectory tables. Updated data editions must fail the lock.
 
 ```sh
 python -IB experiments/fractions/run.py raw-out --reference FULL/companions/fractions/reported --materials FULL --cache CACHE --kit CORE.zip

@@ -6,7 +6,7 @@ Start with the [end-to-end replay](README.md#rebuild-and-test). The following st
 python -B rebuild_d2_inputs.py --manifest public_manifest.zip --omni OMNI_DIRECTORY --reference legacy.npz --out OUTPUT_DIRECTORY
 ```
 
-Use the v1.1.0 R2 public manifest and a reference NPZ rebuilt by the registered D2 replay. Supply the four local `omni2_{year}.dat` versions for 2022–2025. The tool checks the official file hashes recorded in the manifest, verifies the reference arrays, and requires the extracted Dst and episode IDs to agree with the public ledger. The supplied archive files remain with their original providers. [SpaceWx-Bench historical release](https://github.com/ZubinZhou/SpaceWx-Bench/tree/v1.1.0) · [NASA OMNI2 directory](https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/) · [OMNI2 source credits](https://omniweb.gsfc.nasa.gov/html/citing.html)
+Use the fixed R2 public manifest and a reference NPZ rebuilt by the registered D2 replay. Supply the four local `omni2_{year}.dat` versions for 2022–2025. The tool checks the official file hashes recorded in the manifest, verifies the reference arrays, and requires the extracted Dst and episode IDs to agree with the public ledger. The supplied archive files remain with their original providers. [SpaceWx-Bench historical release](https://github.com/ZubinZhou/SpaceWx-Bench/tree/v1.1.0) · [NASA OMNI2 directory](https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/) · [OMNI2 source credits](https://omniweb.gsfc.nasa.gov/html/citing.html)
 
 ## Clocks and source columns
 

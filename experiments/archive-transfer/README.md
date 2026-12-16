@@ -42,6 +42,6 @@ For both D3 directions, AR has lower measured policy RMSE, but the full-calendar
 
 ## Source and checks
 
-The four archive submissions come from `r2/predictions/{c1,c2}/surya_plus_scalar_ridge.csv` and `c5/results/chronos2.csv` in the registered v1.1.0 core kit. The calendar supplies the reference predictions on the original `origins/*.csv` keys. The Wind reference retains unmodified calendar-batch predictions. Three values differ from the original batch by at most 1.78 × 10⁻¹⁵ nT. All paired point estimates match `expected_table.json` within absolute tolerance 10⁻¹⁰. The old table serves only as a check.
+The four archive submissions come from `r2/predictions/{c1,c2}/surya_plus_scalar_ridge.csv` and `c5/results/chronos2.csv` in the registered fixed core kit. The calendar supplies the reference predictions on the original `origins/*.csv` keys. The Wind reference retains unmodified calendar-batch predictions. Three values differ from the original batch by at most 1.78 × 10⁻¹⁵ nT. All paired point estimates match `expected_table.json` within absolute tolerance 10⁻¹⁰. The old table serves only as a check.
 
 Intervals are recomputed with the calendar's resampling units, which can change their endpoints relative to earlier releases. Wind uses 27-day blocks within years, Dst uses 28-day circular blocks within years and each D3 direction resamples complete target orbits. No new forecasts, historical targets or independent tests have been added.

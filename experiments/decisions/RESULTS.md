@@ -2,7 +2,7 @@
 
 [Run the supplement](README.md) · [Design](PLAN.md) · [Task and source guide](START.md)
 
-All dates were previously inspected. The numerical analyses here extend the 31-page article. They are neither a new holdout nor observed service performance.
+All dates were previously inspected. These tests use historical records with simulated delivery.
 
 ## Shared bulletins
 

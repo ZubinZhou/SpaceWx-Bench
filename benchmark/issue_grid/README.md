@@ -6,7 +6,7 @@ Input availability is a property of a submitted method. Here we choose test date
 
 ## Reproduce
 
-Run from the repository root in two environments. `PY39` and `PY311` stand for the Python executables in the respective environments. Use fresh output paths. We verified Windows x64 CPU with Python 3.9.2 and 3.11.14. The original v1.1.0 kit is a ZIP, and the D3 code is part of this source checkout.
+Run from the repository root in two environments. `PY39` and `PY311` stand for the Python executables in the respective environments. Use fresh output paths. We verified Windows x64 CPU with Python 3.9.2 and 3.11.14. The original fixed kit is a ZIP, and the D3 code is part of this source checkout.
 
 ```sh
 PY39 -m pip install -r benchmark/r2/requirements-c1.txt

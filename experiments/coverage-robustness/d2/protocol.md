@@ -2,7 +2,7 @@
 
 ## Design fixed before fitting the Dst-only model
 
-Use the 12 December 2026 15:28:13 UTC archive cutoff and the public v1.1.0 core manifest. This is a retrospective extension on a known grid. The strict and native tree forecasts, the comparison with persistence and an exploratory check using half the latest Dst are already known. All comparisons below are conditional on these existing archives and fitted folds. They do not provide an independent test period.
+Use the 12 December 2026 15:28:13 UTC archive cutoff and the public fixed core manifest. This is a retrospective extension on a known grid. The strict and native tree forecasts, the comparison with persistence and an exploratory check using half the latest Dst are already known. All comparisons below are conditional on these existing archives and fitted folds. They do not provide an independent test period.
 
 Retain all 8,760 three-hour origins from 2023-01-01 00 UTC through 2025-12-30 21 UTC and their targets at +24 h. The primary score is issue-weighted RMSE in nT. Use the existing tree training membership for each issue year, identical target and eligibility clocks, and the 5 December cutoff of the previous year. Fit one Dst-only Ridge per fold with intercept, alpha 1, and 24 hourly Dst inputs starting at t−2 through t−25. Standardize columns using the training fold only, with population standard deviations. Use double precision and no model selection. Reconcile the source, feature, target, membership and forecast-time clocks before reporting. Require every Dst input and target on this grid to be observed. Fail on a missing Dst input rather than quietly changing the issued dates. No model changes based on test scores.
 

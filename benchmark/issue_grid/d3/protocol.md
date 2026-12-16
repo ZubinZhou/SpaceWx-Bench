@@ -1,6 +1,6 @@
 # D3 pre-issuance selection audit v1
 
-A retrospective check of the two daily +24 h spacecraft transfer cohorts. The v1.1.0 source, prior aggregate results and original histories were available when defining this design. Freeze it before computing any expanded scores. Archive versions are fixed at 2026-12-12 15:28:13 UTC. No new observations or labels, forecast tuning, or real-time claims.
+A retrospective check of the two daily +24 h spacecraft transfer cohorts. The fixed source, prior aggregate results and original histories were available when defining this design. Freeze it before computing any expanded scores. Archive versions are fixed at 2026-12-12 15:28:13 UTC. No new observations or labels, forecast tuning, or real-time claims.
 
 ## Eligibility
 

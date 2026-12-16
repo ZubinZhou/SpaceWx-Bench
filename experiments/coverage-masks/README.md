@@ -1,11 +1,11 @@
 # Historical forecast gaps in SpaceWx-Bench
 
-This experiment uses the v1.1.0 kit for D1 (Solar Wind Magnetic Field Forecasting) and D2 (Geomagnetic Index Forecasting). Run the unified source replay first, retaining the reconstructed references, issued forecasts and exact public downloads. The source ZIP and frozen model outputs are documented in the parent release.
+This experiment uses the fixed kit for D1 (Solar Wind Magnetic Field Forecasting) and D2 (Geomagnetic Index Forecasting). Run the unified source replay first, retaining the reconstructed references, issued forecasts and exact public downloads. The source ZIP and frozen model outputs are documented in the parent release.
 
     C1_PYTHON -B compare.py --kit KIT --run REPLAY --source-r2 R2_EXACT --out mask_run
     PLOT_PYTHON -B plot.py --report mask_run/mask_report.json --out mask_effects.pdf
 
-Use the Python 3.9 environment installed with the release's r2/requirements-c1.txt. PLOT_PYTHON uses r2/requirements-figure.txt. KIT points to the unpacked benchmark. REPLAY points to the output of benchmark.py reproduce. R2_EXACT is the root of the exact-source downloads with wind/ and omni/ subdirectories. mask_run must be a new directory. The scoring script validates the kit, reference values, forecast hashes, lag clocks, speed groups and source bytes. It computes 4,000 masks per task and scheme using a fixed generator and verifies registered full and observed-pair scores. Public data and model attribution accompany the v1.1.0 kit. This supplement contains aggregate statistics and source SHA-256 values.
+Use the Python 3.9 environment installed with the release's r2/requirements-c1.txt. PLOT_PYTHON uses r2/requirements-figure.txt. KIT points to the unpacked benchmark. REPLAY points to the output of benchmark.py reproduce. R2_EXACT is the root of the exact-source downloads with wind/ and omni/ subdirectories. mask_run must be a new directory. The scoring script validates the kit, reference values, forecast hashes, lag clocks, speed groups and source bytes. It computes 4,000 masks per task and scheme using a fixed generator and verifies registered full and observed-pair scores. Public data and model attribution accompany the fixed kit. This supplement contains aggregate statistics and source SHA-256 values.
 
 ## Measures
 
