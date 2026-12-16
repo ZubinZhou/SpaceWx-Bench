@@ -2,6 +2,10 @@
 
 [Paper and checks](../reproduce/records/paper/README.md) · [New forecast feeds](records/TOOL.md) · [Selection and time split](records/DESIGN.md) · [All results](records/RESULTS.md) · [Source terms](records/RIGHTS.md)
 
+**Before requesting a worst case.** The ordered-forecast scorer can replay specified missing IDs even when sources interleave. With up to 14 exposed reports it can enumerate the worst set. Above 14 it needs NumPy and each nonzero interaction must span consecutive releases in time order. The limit concerns the whole exposed roster, even if the budget is two. [Check your case](../reproduce/records/leads/SCORER.md)
+
+[Post-hoc D6 check](../reproduce/records/leads/README.md) · [Full sign grid](../reproduce/records/leads/GRID.md) · [GB reference assumptions](../reproduce/records/leads/SCORER.md#which-electricity-service-has-a-backup). Pool all leads before optimizing to evaluate a combined service. Evaluate each lead separately for a horizon-specific decision.
+
 [Which old values can I discard?](../reproduce/records/paper/ARCHIVE.md) Compare an outcome-free retention plan with a scored test for two candidate archives. [Grouped deletion](../reproduce/records/paper/BASELINE.md) gives a simple comparison under disjoint release effects. [Overlapping backups](records/METHOD.md) are tested on five solar panels and one external GB electricity calendar. The [release chronology](records/README.md#what-was-fixed-when) distinguishes the initial design, a failed join, corrected validation and exploratory follow-ups.
 
 Contains BMRS data © Elexon Limited copyright and database right 2026. [BMRS licence](https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/). Retain the credit and link, including in adaptations, and require the same attribution and onward requirement in further sublicences. SpaceWx-Bench, scientific use. SIDC, RWC Belgium, Royal Observatory of Belgium, [archive](https://www.sidc.be/spaceweatherservices/managed/services/applications/archive/), [catalog](https://vo-tap.oma.be/tableinfo/sidc_f107_forecast.epn_core). Preserve source notices in both components.

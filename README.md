@@ -10,16 +10,20 @@ A report can update several forecasts today and serve as tomorrow's backup. **If
 
 ![The smallest losses erasing improvement depend on recovery. For 981 US solar reports the thresholds are 131 versus 113. For 1,461 GB demand reports with a two-day run limit they are 218 versus 129.](reproduce/records/paper/figures/recovery.png)
 
-*Above zero, switching improves mean absolute error for every allowed set of missing reports. Shading marks disagreement. The solar comparison uses a fixed direction rule and the electricity comparison uses days 2 to 12 with no more than two consecutive misses. Adverse dates are chosen after scoring. No panel estimates delivery or outage frequency.* [All results and exceptions](experiments/records/RESULTS.md)
+*Above zero the update lowers mean absolute error for every allowed set of missing reports. Left, the US solar direction rule pools all three leads from each report. Right, the GB reference keeps a protected copy of the earlier forecasts. Only the updating service loses reports, for days 2–12 with at most two consecutive misses. Shading shows where recovery changes the decision. The adverse dates are chosen after scoring. No arrival probability is estimated.* [What if both services lose reports?](reproduce/records/leads/SCORER.md#which-electricity-service-has-a-backup)
+
+**Can the average hide a failure at one lead?** Yes. Allow 98 of 981 recent US solar reports to go missing. Even the worst permanent losses leave a pooled gain of +0.078 sfu. At 45 h the minimum falls from +0.115 sfu with recovery to −0.058 sfu with permanent loss. This was the only such change in 90 post-hoc lead comparisons on complete reports. [Replay the same dates](reproduce/records/leads/README.md) · [See all decisions](reproduce/records/leads/GRID.md) · [Download the separate check, 6.2 MB](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/leads/SpaceWx-Bench-Lead-Audit.zip)
 
 ## Start with your question
 
 | I want to… | Start here |
 |---|---|
 | Find which old values a smaller archive still needs, before using labels | [Planner and examples](reproduce/records/paper/ARCHIVE.md) · [When deleting cases suffices](reproduce/records/paper/BASELINE.md) |
-| Score my own forecasts | [Three CSVs for an ordered forecast feed](experiments/records/TOOL.md) · [Solar submission](experiments/transfer/ADAPTER.md) · [Other tasks](reproduce/UPDATES.md#enter-a-new-forecast) |
+| Score my own forecasts | [What the scorer supports](reproduce/records/leads/SCORER.md) · [Three CSVs](experiments/records/TOOL.md) · [Solar submission](experiments/transfer/ADAPTER.md) · [Other tasks](reproduce/UPDATES.md#enter-a-new-forecast) |
 | Check whether accounting for missing reports helps later choices | [12 later quarters and fixed rules](experiments/records/RESULTS.md) · [Holdout and feedback clocks](experiments/records/DESIGN.md) |
 | Check the paper without retraining models | [Figure and table map](reproduce/records/paper/EVIDENCE.md) · [Smaller numerical study, 6.14 MB](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/96a8e81bdc0a6ae4d51ddf6e6b40171264c2cac8/companions/records/SpaceWx-Bench-Records.zip) · [Cross-platform results](reproduce/records/paper/cold-start.json) |
+
+**Before requesting a worst case.** The ordered-forecast scorer can replay specified missing IDs even when sources interleave. With up to 14 exposed reports it can enumerate the worst set. Above 14 it needs NumPy and each nonzero interaction must span consecutive releases in time order. The limit concerns the whole exposed roster, even if the budget is two. [Check your case](reproduce/records/leads/SCORER.md)
 
 From a main checkout with Python 3.11, the first command below reads the calendar and forecasts only. The second opens verification and compares all 8,192 loss sets for one use. Both run offline with the standard library.
 
@@ -28,7 +32,7 @@ python -IBS reproduce/records/paper/try_archive.py --plan-only
 python -IBS reproduce/records/paper/try_archive.py
 ```
 
-A precomputed score table is enough for some questions. If a missing report also changes a later backup, use the dated versions. In five solar panels the recovery rule changes the exact threshold but leaves all six preset rate decisions unchanged. In the electricity comparison it changes the decision at 10% in three of four individual years. [2023 is an exception](experiments/records/RESULTS.md). The stress tests do not establish a generally superior selection rule.
+A precomputed score table is enough for some questions. In all five solar panels, pooling the three leads gives the same decision under both recovery rules at all six fixed rates. The exact crossing still changes. In the GB comparison above, recovery changes the decision at 10% in three of four individual years. [2023 is an exception](experiments/records/RESULTS.md). These stress tests do not establish a generally superior rule for selecting a model.
 
 [Data rights](experiments/records/RIGHTS.md) · [Source credits](reproduce/records/paper/CREDIT.txt) · [Benchmark scope](#datasets) · [Related benchmarks](#related-benchmarks)
 

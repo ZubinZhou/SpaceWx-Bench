@@ -1,0 +1,106 @@
+{
+  "electricity_records": {
+    "full_days_2_to_13_first": {
+      "P": 17,
+      "T": 216,
+      "shared": 670
+    },
+    "full_days_2_to_13_worst_MW_at_ten_percent": {
+      "P": -372.67970716,
+      "T": 11.90356898,
+      "shared": 34.65316861
+    },
+    "protected_days_2_to_12_on_same_146_days_MW": [
+      19.17814,
+      -4.94154
+    ],
+    "protected_days_2_to_12_run_cap_two_first": {
+      "P": 129,
+      "T": 218
+    }
+  },
+  "grid_sha256": "9ba0f3fa3d59e401ff9e4f6c7d056052e495d8351145d65f02c3348bb24d0a9e",
+  "mode": "quick",
+  "named_sha256": "a12c2ea0e5c0a6493d1675449e9653e7a4843a1cc7c48698f1fb996521a433fd",
+  "parent": "caae96368b06266abff10c6b421e4a7b508e170b20a700dbab0b82d39de03ecb",
+  "scorer": [
+    {
+      "answer": "subsets",
+      "constant": false,
+      "direct_minima_through_two": [
+        3,
+        1,
+        1
+      ],
+      "exposed": 14,
+      "interleaved": true,
+      "named_replays": 106
+    },
+    {
+      "answer": "refused non-contiguous history",
+      "constant": false,
+      "direct_minima_through_two": [
+        1,
+        1,
+        1
+      ],
+      "exposed": 15,
+      "interleaved": true,
+      "named_replays": 121
+    }
+  ],
+  "solar": {
+    "differences": {
+      "calendar/approximation_disagrees": [
+        [
+          "B13",
+          31,
+          5
+        ],
+        [
+          "B13",
+          55,
+          5
+        ],
+        [
+          "N24",
+          69,
+          10
+        ]
+      ],
+      "calendar/decision_changes": [
+        [
+          "N24",
+          45,
+          10
+        ]
+      ],
+      "triples/approximation_disagrees": [
+        [
+          "B13",
+          31,
+          5
+        ],
+        [
+          "B13",
+          55,
+          5
+        ],
+        [
+          "N24",
+          69,
+          10
+        ]
+      ],
+      "triples/decision_changes": [
+        [
+          "N24",
+          45,
+          10
+        ]
+      ]
+    },
+    "independent_path_positions": 1574,
+    "pooled_positions": 35787
+  }
+}

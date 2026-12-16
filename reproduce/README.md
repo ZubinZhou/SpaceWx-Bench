@@ -4,9 +4,13 @@
 
 **Want one result?** From the repository root run `python -IBS reproduce/records/paper/try_archive.py` with CPython 3.11. No network or third-party packages are required. With `--plan-only` the program locates a forecast worth keeping without reading the outcome.
 
+**Does the answer change at 45 h?** The [follow-up by lead](records/leads/README.md) checks five solar panels at six rates. The [6.2 MB download](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/leads/SpaceWx-Bench-Lead-Audit.zip) includes its fixed input. Extract once and run `python -IBS check.py` there. [See all lead decisions](records/leads/GRID.md) or [check the GB backup assumption](records/leads/SCORER.md#which-electricity-service-has-a-backup). The follow-up is separate from the unchanged paper kit.
+
 **Want the paper?** Extract the full kit and run `python -IBS check.py demo --mode quick` there. See [all three modes](records/paper/BUNDLE.md) and [reference receipts](records/paper/cold-start.json) before running the complete studies. Checks from retained evidence and refits have separate coverage. The [6.14 MB study](records/README.md) works without the six-task archive.
 
 **Want to use your model?** Use [ordered histories](../experiments/records/TOOL.md) for fixed alternatives, the [D6 submission protocol](../experiments/transfer/ADAPTER.md) for the five solar panels, or [other task scorers](UPDATES.md#enter-a-new-forecast). Check the [data conditions](../experiments/records/RIGHTS.md).
+
+**Before requesting a worst case.** The ordered-forecast scorer can replay specified missing IDs even when sources interleave. With up to 14 exposed reports it can enumerate the worst set. Above 14 it needs NumPy and each nonzero interaction must span consecutive releases in time order. The limit concerns the whole exposed roster, even if the budget is two. [Check your case](records/leads/SCORER.md)
 
 Contains BMRS data © Elexon Limited copyright and database right 2026. [BMRS licence](https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/). Retain the credit and link, including in adaptations, and require the same attribution and onward requirement in further sublicences. SpaceWx-Bench, scientific use. SIDC, RWC Belgium, Royal Observatory of Belgium, [archive](https://www.sidc.be/spaceweatherservices/managed/services/applications/archive/), [catalog](https://vo-tap.oma.be/tableinfo/sidc_f107_forecast.epn_core). Preserve source notices in both components.
 
