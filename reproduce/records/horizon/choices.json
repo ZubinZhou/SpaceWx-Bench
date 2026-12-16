@@ -1,0 +1,16 @@
+{
+  "choices": {
+    "picks": "84e1c01469fe1c424f8e80a678aff2558c91f035247680d0daf457fe22e4a2aa",
+    "validation": "d16133fd7d4893db4105ff839381e8020165ea029e1bcfb2dfc418e9ad0b99a3"
+  },
+  "code": {
+    "issued.py": "348be85291d35228f21bfa36ce24970c9f4d689119fa6832f5e602badf18328f",
+    "optimize.py": "3a1a531c1c0d91f6370ead15140899e3b4c3268c856719edacf524b4b301c13c",
+    "protocol.py": "ac0d4bfdac052386652a691b98e933ad53a283199f3c945649a6df89f95f9f76",
+    "restore_us.py": "823000891dd85ef34ff4dbbacc69a207c9ed8dec7d26b7c024da906741d39c95",
+    "select_rules.py": "321ef37de8f9633cdf7e14783d793b5bf696248e726a0944ffc47ef8add8696b"
+  },
+  "lock": "267aaf77d1a79b3696568ce7e76a681b2fe7b81f1ccb0652ac570e29a82b296b",
+  "source_list": "e856a6efc43f5f07e8cbb61260a5012a72ae0cc059892e5e798be2db641bccde",
+  "time": "2026-12-16T15:40:47+08:00"
+}
