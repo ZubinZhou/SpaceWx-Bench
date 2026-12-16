@@ -1,5 +1,7 @@
 # Experiment workflows
 
+**Does the update change your decision?** [Try a model](decisions/README.md) · [Six tasks and data access](decisions/START.md) · [What changes and what stays the same](decisions/RESULTS.md) · [Offline kit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/decisions/SpaceWx-Bench-Decisions.zip) · [Platform checks](decisions/platforms.json)
+
 **Does the more accurate service gain more from a wind update?** [Compare seven services](models/README.md) · [Offline analysis](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/models/SpaceWx-Bench-Models.zip) · [Previous review edition](https://github.com/ZubinZhou/SpaceWx-Bench/tree/8597e1b4e1c785131a9b874c7a04da813c2c1fcf/reproduce/records/access/edition)
 
 **D2 tutorial.** [Run the example, score a new model or reconstruct the tables](access/README.md) · [Offline study](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/e96093190d9f6a90f626e4c2c67ab61d6630cc07/companions/access/SpaceWx-Bench-Access.zip) · [Previous paper](../reproduce/records/priorities/README.md)

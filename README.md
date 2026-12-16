@@ -1,5 +1,9 @@
 # SpaceWx-Bench
 
+**Does the update change your decision?** [Try a model](experiments/decisions/README.md) · [Six tasks and data access](experiments/decisions/START.md) · [What changes and what stays the same](experiments/decisions/RESULTS.md) · [Offline kit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/decisions/SpaceWx-Bench-Decisions.zip) · [Platform checks](experiments/decisions/platforms.json)
+
+In the historical Kp exercise, a fixed blend loses on all 12 complete schedules at 24 and 48 hours. A calibrated combination beats a matched classifier on the same schedules. At 72 hours the bulletin covers no targets. Run the example with Python 3.11 and change one function.
+
 **Does the more accurate service gain more from a wind update?** [Compare seven services](experiments/models/README.md) · [Offline analysis](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/models/SpaceWx-Bench-Models.zip) · [Previous review edition](https://github.com/ZubinZhou/SpaceWx-Bench/tree/8597e1b4e1c785131a9b874c7a04da813c2c1fcf/reproduce/records/access/edition)
 
 **When Do Forecast Updates Help?**
