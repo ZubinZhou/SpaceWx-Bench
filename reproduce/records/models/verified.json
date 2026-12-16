@@ -1,0 +1,119 @@
+{
+  "anchors": {
+    "article_sha256": "300b4b1f5c56c658cfe0cbe5fd74a4d6c3d9efe110a8070ff104127f18d45b6c",
+    "crossing_rows": 15,
+    "horizon_tables_supplied": true,
+    "join_tables_supplied": true,
+    "lead_rows": 240,
+    "omission_tests": 139,
+    "original_packages_checked": true,
+    "priorities_and_join_groups": 42,
+    "regenerated_claims_checked": true,
+    "result": "verified",
+    "selected_groups": 139
+  },
+  "edition": {
+    "bytes": 3476828,
+    "pdf": "300b4b1f5c56c658cfe0cbe5fd74a4d6c3d9efe110a8070ff104127f18d45b6c",
+    "sha256": "c1e99675cae1025ed6ab353db42a89da6866187b53f8ffff23e34d9bb55ba007",
+    "source": "2df3da561a23b633e5361d043d1d93ab7b95989c94a10426de8b78e53e706550"
+  },
+  "layout": {
+    "mock": {
+      "captions": {
+        "Figure": {
+          "in_main": 4,
+          "total": 6
+        },
+        "Table": {
+          "in_main": 6,
+          "total": 33
+        }
+      },
+      "font_objects": 30,
+      "headings": {
+        "Acknowledgments": [
+          8
+        ],
+        "Conclusion": [
+          8
+        ],
+        "References": [
+          9
+        ],
+        "Use of Generative AI": [
+          8
+        ]
+      },
+      "internal_destinations": 196,
+      "issues": [],
+      "manual_author_confirmation_required": true,
+      "pages": 31,
+      "possible_placeholder": true,
+      "reference_preview": false,
+      "references": 82,
+      "result": "complete_byline",
+      "sha256": "8e4447f08986df071786c4fb92c526eafe640a44752692eb0c4dc9d66aaf1099",
+      "uri_annotations": 154
+    },
+    "tex": {
+      "captions": {
+        "Figure": {
+          "in_main": 4,
+          "total": 6
+        },
+        "Table": {
+          "in_main": 6,
+          "total": 33
+        }
+      },
+      "font_objects": 30,
+      "headings": {
+        "Acknowledgments": [
+          8
+        ],
+        "Conclusion": [
+          8
+        ],
+        "References": [
+          9
+        ],
+        "Use of Generative AI": [
+          8
+        ]
+      },
+      "internal_destinations": 196,
+      "issues": [],
+      "manual_author_confirmation_required": true,
+      "pages": 31,
+      "possible_placeholder": true,
+      "reference_preview": true,
+      "references": 82,
+      "result": "complete_byline",
+      "sha256": "300b4b1f5c56c658cfe0cbe5fd74a4d6c3d9efe110a8070ff104127f18d45b6c",
+      "uri_annotations": 148
+    }
+  },
+  "models": {
+    "max_error": [
+      4.996376749488718e-05,
+      2.252779113920411e-06,
+      4.76837158203125e-07,
+      8.046627044677734e-07
+    ],
+    "sha256": "bbb2e2ffbbf026306505bb44a80105767625d45496da247d47bfa2c10aea9bb6",
+    "weights": {
+      "1993": "2e00571e891c247c1f1b63e6fe29dad32f03182d707a6def5f5911313af788dd",
+      "1994": "891b87fe8ebfa9b6bc6533342f18628fe47181ddb35711b023899c29b4e089ce",
+      "1995": "e3d648f5244d74cc4063121ab3a5e4ea0e6d05dc0391192b288baea9cdf45c91",
+      "1996": "c470cc903f68fb68ff9f38b48eb6c274e1864070aa2fa6217804c052cc512ac7",
+      "2022": "16af7ee0e9c4be8cec713fc12650e26f609d97154c647b73693e55621a639801",
+      "2023": "35fe713ed36588d431b516ff2c4b822b5e78b15f4bcfba096a9d552ecfbe22cd",
+      "2024": "e74f7533ef0de3c5b2724ecef9f7d6161b2eeeb41b4a75842f503add8089569e",
+      "2025": "50c215f2e1fac7db906561ee01ff0faafe1b921a27ec19409cf445236155ac2d"
+    }
+  },
+  "platform_sha256": "5ebac2e01e5c27ab7f76f6a0958432f262a8286b1e63de196518b95eb081ac4b",
+  "quick_receipt_sha256": "10b7fc99c6d3d0f532b173d1a354430ecd469097507c964e60b568b8097c837e",
+  "scope": "Offline quick checks on the paper and the three unchanged earlier numerical packages. Separate complete replay of Appendix K on Windows and Linux. Training and 96 independent CPU reissues on Linux. Pending author confirmation."
+}

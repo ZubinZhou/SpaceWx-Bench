@@ -1,10 +1,12 @@
 # Experiment workflows
 
-**New D2 study.** [Run the example, score a new model or reconstruct the tables](access/README.md) · [Offline study](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/e96093190d9f6a90f626e4c2c67ab61d6630cc07/companions/access/SpaceWx-Bench-Access.zip) · [Previous paper](../reproduce/records/priorities/README.md)
+**Does the more accurate service gain more from a wind update?** [Compare seven services](models/README.md) · [Offline analysis](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/models/SpaceWx-Bench-Models.zip) · [Previous review edition](https://github.com/ZubinZhou/SpaceWx-Bench/tree/8597e1b4e1c785131a9b874c7a04da813c2c1fcf/reproduce/records/access/edition)
 
-[Paper and checks](../reproduce/records/access/edition/README.md) · [New forecast feeds](records/TOOL.md) · [Selection and time split](records/DESIGN.md) · [All results](records/RESULTS.md) · [Source terms](records/RIGHTS.md)
+**D2 tutorial.** [Run the example, score a new model or reconstruct the tables](access/README.md) · [Offline study](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/e96093190d9f6a90f626e4c2c67ab61d6630cc07/companions/access/SpaceWx-Bench-Access.zip) · [Previous paper](../reproduce/records/priorities/README.md)
 
-**Run the current article.** Extract [the article kit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/access/edition/SpaceWx-Bench-Review.zip). See the [commands and three numerical packages](../reproduce/records/access/edition/README.md), [reference receipts](../reproduce/records/access/edition/verified.json) and [preceding article](../reproduce/records/review/README.md).
+[Paper and checks](../reproduce/records/models/README.md) · [New forecast feeds](records/TOOL.md) · [Selection and time split](records/DESIGN.md) · [All results](records/RESULTS.md) · [Source terms](records/RIGHTS.md)
+
+**Run the current article.** Extract [the article kit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/models/SpaceWx-Bench-Review.zip). See the [commands and three numerical packages](../reproduce/records/models/README.md), [reference receipts](../reproduce/records/models/verified.json) and [preceding article](../reproduce/records/review/README.md).
 
 **Change one assumption.** [Score a new CSV](../reproduce/records/access/SCORING.md) · [Test other lead weights](../reproduce/records/horizon/SCORING.md) · [Remove a report key](../reproduce/records/access/join/README.md) · [See negative results](../reproduce/records/horizon/RESULTS.md)
 
