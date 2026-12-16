@@ -1,20 +1,18 @@
 cff-version: 1.2.0
-message: "Cite the exact SpaceWx-Bench commit or versioned release and the data providers listed in SOURCES.md."
+message: "Cite the exact SpaceWx-Bench commit and the data providers listed in SOURCES.md."
 title: "SpaceWx-Bench"
 type: software
 authors:
   - name: "SpaceWx-Bench contributors"
 repository-code: "https://github.com/ZubinZhou/SpaceWx-Bench"
 license: MIT
-abstract: "SpaceWx-Bench evaluates historical space weather forecasts across issue times, missing data and decision deadlines. It includes near-Earth magnetic fields, geomagnetic activity, local wind speeds across spacecraft, solar flare probabilities, energetic proton events and CME arrival forecasts."
+abstract: "SpaceWx-Bench links the forecasts due in six historical space weather tasks to eligible input versions and backup predictions. It tests how shared report failures, observation coverage, model access to information and warning budgets affect the measured value of forecast updates."
 keywords:
   - space weather
-  - historical forecast evaluation
-  - solar wind
-  - geomagnetic activity
-  - solar energetic particles
-  - coronal mass ejections
   - forecast verification
-  - multi-horizon prediction
-  - solar flares
   - missing data
+  - geomagnetic storms
+  - solar radio flux
+  - solar wind
+  - solar flares
+  - multi-horizon prediction

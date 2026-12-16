@@ -1,5 +1,7 @@
 # License, provenance and attribution
 
+For shared bulletin outages, Kp probability forecasts, D2 state and onset experiments and the accompanying figures, retain the [linked study credits](experiments/linked/CREDIT.md), [paper notice](paper/CREDIT.txt) and [forecast and observation terms](scoring/RIGHTS.md). The numeric model weights support scientific checks. Original observations and individual D2 forecasts are not included in the linked study. Public timing scenarios are retrospective.
+
 For the schedule and forecast update studies, including NOAA bulletins, GFZ observations, IEM archives, Australian dispatches and flare catalogs, see [additional sources, credit and terms](docs/UPDATE-SOURCES.md). The terms below continue to apply to reused data.
 
 The project distributes its evaluation, preprocessing, fitting and acquisition code under the [MIT License](LICENSE). This includes the project's historical AlphaSolar scalar implementations under r2/toolkit in the core archive. Cite the software using [CITATION.cff](CITATION.cff). The project-generated forecasts accompany the scorer as numerical test fixtures. Keep source identifiers, author credits and provider notices when reproducing or reporting results. The software license applies to project software and its documentation. Downloaded observations, geomagnetic indices, third-party dependencies and model checkpoints have their own terms.

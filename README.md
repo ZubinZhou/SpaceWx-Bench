@@ -1,39 +1,52 @@
 # SpaceWx-Bench
 
-**When Do Forecast Updates Help?**
+**When do forecast updates help?**
 
-[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable source](paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Research questions](experiments/alerts/README.md) · [Six tasks](experiments/decisions/START.md) · [Reproduction](REPRODUCE.md)
+[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable source](paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Six tasks](experiments/decisions/START.md) · [Reproduce](REPRODUCE.md) · [Data terms](SOURCES.md)
 
-Would a second observation improve an existing forecast? Can three forecast horizons survive the same missing bulletin? Do extra detections persist at the same false alarm rate? Compare the same scheduled targets, replace one input and retain its fallback. We provide paired scores, issue records, trained weights and offline tools.
+One missing bulletin can change dozens of forecasts. How many missing files would erase the gain from an update? When a model improves after receiving a day of observations, how much does it gain from better access to a value it already had?
 
-## Try a forecast
+SpaceWx-Bench keeps the predictions due, eligible input versions and backup choices together. Compare models on the same schedule. Change a deadline, an observation or a fallback and see which decisions change.
 
-Use CPython 3.11 in the repository root. The example uses the standard library.
+## Try a decision
+
+[Save the interactive outage audit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/main/paper/Outages.html) and open it locally. Change the tolerated number of missing reports or the minimum useful gain. Inspect and export a set of missing files that attains the minimum. No account, network access or installation is needed to use the saved page.
+
+To check the examples on a CPU, download the repository and run this command at its root with CPython 3.11. It uses only the standard library.
 
 ~~~sh
-python -IBS replay.py demo
+python -IBS replay.py linked
 ~~~
 
-Inspect the 36 comparisons in demo/comparison.csv. Change the prediction function using the [model tutorial](experiments/decisions/README.md). For an interactive comparison of user priorities open [Weights.html](paper/Weights.html) locally.
+| Test on a historical Kp probability forecast | Shortcut | Shared replay |
+|---|---:|---:|
+| Lose up to 33 of 664 reports in 2025. Add the effects of isolated losses. | +0.307 | **−1.131** |
+| Lose up to 5 of 544 reports in 2026. Give each lead its own worst set. | −0.044 | **+0.250** |
 
-## Check the results
+Positive means a lower Brier loss for the update, in thousandths. The shared calculation uses one set of missing reports for the 24 and 48 h forecasts and removes missing backups too. The examples use the header clock. See [all clocks and controls](experiments/linked/RESULTS.md) and [when a shortcut works](experiments/linked/METHOD.md).
 
-- [Storm onset and presence](experiments/decisions/results/contrast.csv) and [seven models](experiments/models/results/scores.csv)
-- [Shared missing reports](experiments/decisions/results/choices.csv) and [scoring interface](scoring/SCORING.md)
-- [Warning budgets and spacecraft coverage](experiments/alerts/METHODS.md)
-- [Data permissions](SOURCES.md), [bulletin attribution](docs/UPDATE-SOURCES.md), [paper credits](paper/CREDIT.txt) and checksums
+## Choose an experiment
 
-These are retrospective tests. Delivery is simulated. Some original observations and prediction arrays cannot be redistributed. Public replay of aggregate comparisons and retraining from provider data have different requirements. See the [task guide](experiments/decisions/START.md) before training.
-
-## Datasets
-
-| ID | Task |
+| Goal | Where to start |
 |---|---|
-| D1 | Wind magnetic field magnitude |
-| D2 | Dst, Kp and storm probabilities |
-| D3 | Solar wind speed across Parker Solar Probe and Solar Orbiter |
-| D4 | Geomagnetic forecasts and warnings |
-| D5 | Strong flare probabilities |
-| D6 | Solar radio flux |
+| Recompute the main comparisons | [Download the 28 MB kit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Linked.zip) · [Run it](experiments/linked/README.md) · [Cross-platform checks](paper/platforms.json) |
+| Submit a Kp rule and check the scorer from outside | [Two-function example](examples/kp-client/README.md) · [Fitted model](experiments/linked/example/participant.py) |
+| Bring your own reports or change the cutoff | [New schedule](experiments/linked/README.md) · [Thresholds and replayable files](experiments/thresholds/README.md) |
+| Separate information from model access | [Same observation, two input paths](experiments/linked/ROUTE.md) · [Weights and hourly data requirements](experiments/linked/TRAIN.md) |
+| Count storms once at the same false alarm cost | [Matched warning study](experiments/onsets/README.md) · [Day-level alerts and spacecraft coverage](experiments/alerts/METHODS.md) |
+| Change the importance of lead times | [Open the saved weights page locally](paper/Weights.html) · [Scoring interface](scoring/SCORING.md) |
 
-See [task calendars and access conditions](experiments/decisions/START.md). The observation tasks D1, D2 and D3 use the source identifiers C1, C2 and C5 respectively. The electricity study tests shared fallback decisions separately.
+For a standard-library participant example run `python -IBS replay.py demo`. Compare the 36 rows in `demo/comparison.csv` and use the [participant guide](experiments/decisions/README.md) to change the model.
+
+## Tasks and scope
+
+| ID | Forecast target | Question |
+|---|---|---|
+| D1 | Wind magnetic field magnitude | Did the update cover a gap or improve an existing prediction? |
+| D2 | Dst, Kp and magnetic storm events | Which observations help detect a disturbance or anticipate its onset? |
+| D3 | Solar wind speeds at Parker Solar Probe and Solar Orbiter | Did the new reading or the new fit help? |
+| D4 | Geomagnetic forecasts and warnings | Does timing within a day improve warning quality? |
+| D5 | Large solar flares | How much of a forecast revision should be accepted? |
+| D6 | Solar radio flux | Can several leads withstand the same failures? |
+
+D1, D2 and D3 use source identifiers C1, C2 and C5 respectively. A separate electricity demand study tests shared backup decisions. These are retrospective studies. Actual receipt times are unknown. Restricted observations and some individual forecasts are excluded. [Task calendars and access conditions](experiments/decisions/START.md) distinguish aggregate replay, scoring a submission and refitting. Retain [provider credits](docs/UPDATE-SOURCES.md) and [paper credits](paper/CREDIT.txt).

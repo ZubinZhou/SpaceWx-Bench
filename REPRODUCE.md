@@ -2,6 +2,29 @@
 
 Download the repository, keep its directory layout and run `python -IBS replay.py` with CPython 3.11. The manifest covers all distributed files except itself. Each ZIP is a self-contained numerical study or a named input. Extract studies separately into short, empty paths. Run commands from the extracted root, with a fresh output path each time. The study files and their internal checksums stay together.
 
+## Verify the two main examples
+
+At the repository root, `python -IBS replay.py linked` verifies the manifest, recomputes the Kp examples from archived forecasts, checks the reported study contrasts, tests all 4,824 threshold profiles and inspects two exported decisions. The last steps check a distributed result. To obtain a new minimum directly from the input files use the full numerical procedure below.
+
+For a smaller download, take the [standalone kit](kits/SpaceWx-Bench-Linked.zip), extract once and keep its inner ZIP intact. Its SHA-256 is `b5a3090f3fd6c7857225e55a99d113175a316e1e39ddf470f8eee9579526c42f`. The same commands work from the repository root. Use a fresh CPython 3.11 environment and leave assertions enabled.
+
+~~~sh
+cd experiments/linked
+python -IBS quick.py --files
+python -IBS claims.py
+python -m pip install --require-hashes -r requirements.txt
+python -B run.py output
+cd ../onsets
+python -B replay.py
+python -B check.py
+~~~
+
+The first two commands use the standard library. The full run uses NumPy 2.2.6. The [platform checks](paper/platforms.json) record results from fresh Windows and Linux environments. Verify [30 numerical files](experiments/linked/RESULT-CHECKSUMS) and the [onset intervals](experiments/onsets/summary/bands.csv). The D2 replay starts at aggregate statistics. [Hourly prediction and refit instructions](experiments/linked/TRAIN.md) identify the separate provider inputs needed for each.
+
+The [external reader example](examples/kp-client/README.md), [interactive threshold audit](experiments/thresholds/README.md) and [figure sources](paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) are in the repository outside this small kit. The [linked study](experiments/linked/README.md) explains the two-stage participant API, changing the forecast calendar and replaying arbitrary feasible sets.
+
+## Reproduce the supporting studies
+
 | Study | Procedure |
 |---|---|
 | [Decisions](kits/SpaceWx-Bench-Decisions.zip) | Follow the [participant and full replay commands](experiments/decisions/README.md). The participant uses only the standard library. The full run includes D2 block contrasts and D6 dynamic programming. |
@@ -31,6 +54,7 @@ The [calendar input](kits/calendar-input.zip) and [ephemerides](companions/horiz
 - [SpaceWx-Bench-Inspection.zip](kits/SpaceWx-Bench-Inspection.zip)
 - [SpaceWx-Bench-Joint.zip](kits/SpaceWx-Bench-Joint.zip)
 - [SpaceWx-Bench-Lead-Audit.zip](kits/SpaceWx-Bench-Lead-Audit.zip)
+- [SpaceWx-Bench-Linked.zip](kits/SpaceWx-Bench-Linked.zip)
 - [SpaceWx-Bench-Models.zip](kits/SpaceWx-Bench-Models.zip)
 - [SpaceWx-Bench-Paired.zip](kits/SpaceWx-Bench-Paired.zip)
 - [SpaceWx-Bench-Radio.zip](kits/SpaceWx-Bench-Radio.zip)
