@@ -1,6 +1,12 @@
 # Experiment workflows
 
-**Does the update change your decision?** [Try a model](decisions/README.md) · [Six tasks and data access](decisions/START.md) · [What changes and what stays the same](decisions/RESULTS.md) · [Offline kit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/decisions/SpaceWx-Bench-Decisions.zip) · [Platform checks](decisions/platforms.json)
+**When Do Forecast Updates Help?** · [Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/alerts/SpaceWx-Bench-KDD-2027-preview.pdf) · [Reproduce](alerts/README.md) · [Six tasks](decisions/START.md) · [Try a model](decisions/README.md)
+
+Would a second observation help? Which predictions fail together when one bulletin goes missing? Do extra detections survive the same false alarm budget? SpaceWx-Bench retains the predictions due, available input versions and backups so these changes can be scored on the same targets.
+
+[Compare two storm definitions and shared outages](decisions/RESULTS.md) · [Equal false positive rates and spacecraft coverage](alerts/METHODS.md) · [Checks](alerts/platforms.json)
+
+## Previous release and numerical archives
 
 **Does the more accurate service gain more from a wind update?** [Compare seven services](models/README.md) · [Offline analysis](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/models/SpaceWx-Bench-Models.zip) · [Previous review edition](https://github.com/ZubinZhou/SpaceWx-Bench/tree/8597e1b4e1c785131a9b874c7a04da813c2c1fcf/reproduce/records/access/edition)
 
@@ -8,7 +14,7 @@
 
 [Paper and checks](../reproduce/records/models/README.md) · [New forecast feeds](records/TOOL.md) · [Selection and time split](records/DESIGN.md) · [All results](records/RESULTS.md) · [Source terms](records/RIGHTS.md)
 
-**Run the current article.** Extract [the article kit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/models/SpaceWx-Bench-Review.zip). See the [commands and three numerical packages](../reproduce/records/models/README.md), [reference receipts](../reproduce/records/models/verified.json) and [preceding article](../reproduce/records/review/README.md).
+**Run the prior article.** Extract [the article kit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/models/SpaceWx-Bench-Review.zip). See the [commands and three numerical packages](../reproduce/records/models/README.md), [reference receipts](../reproduce/records/models/verified.json) and [preceding article](../reproduce/records/review/README.md).
 
 **Change one assumption.** [Score a new CSV](../reproduce/records/access/SCORING.md) · [Test other lead weights](../reproduce/records/horizon/SCORING.md) · [Remove a report key](../reproduce/records/access/join/README.md) · [See negative results](../reproduce/records/horizon/RESULTS.md)
 

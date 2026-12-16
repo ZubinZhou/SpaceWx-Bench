@@ -1,14 +1,20 @@
 # Reproduce SpaceWx-Bench
 
-**Does the update change your decision?** [Try a model](../experiments/decisions/README.md) · [Six tasks and data access](../experiments/decisions/START.md) · [What changes and what stays the same](../experiments/decisions/RESULTS.md) · [Offline kit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/decisions/SpaceWx-Bench-Decisions.zip) · [Platform checks](../experiments/decisions/platforms.json)
+**When Do Forecast Updates Help?** · [Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/alerts/SpaceWx-Bench-KDD-2027-preview.pdf) · [Reproduce](../experiments/alerts/README.md) · [Six tasks](../experiments/decisions/START.md) · [Try a model](../experiments/decisions/README.md)
+
+Would a second observation help? Which predictions fail together when one bulletin goes missing? Do extra detections survive the same false alarm budget? SpaceWx-Bench retains the predictions due, available input versions and backups so these changes can be scored on the same targets.
+
+[Compare two storm definitions and shared outages](../experiments/decisions/RESULTS.md) · [Equal false positive rates and spacecraft coverage](../experiments/alerts/METHODS.md) · [Checks](../experiments/alerts/platforms.json)
+
+## Previous release and numerical archives
 
 **Does the more accurate service gain more from a wind update?** [Compare seven services](../experiments/models/README.md) · [Offline analysis](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/models/SpaceWx-Bench-Models.zip) · [Previous review edition](https://github.com/ZubinZhou/SpaceWx-Bench/tree/8597e1b4e1c785131a9b874c7a04da813c2c1fcf/reproduce/records/access/edition)
 
 **D2 tutorial.** [Run the example, score a new model or reconstruct the tables](../experiments/access/README.md) · [Offline study](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/e96093190d9f6a90f626e4c2c67ab61d6630cc07/companions/access/SpaceWx-Bench-Access.zip) · [Previous paper](records/priorities/README.md)
 
-[Current article and checks](records/models/README.md) · [Earlier combined study](records/paper/README.md) · [Downloads and recovery](records/paper/RELEASE-RECORDS-20261216.md) · [29 KB example](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/e7e998e77b0b90da4cd4d987e653edc0d13af6a6/companions/records/paper/SpaceWx-Bench-Example.zip) · [Combined study](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/e7e998e77b0b90da4cd4d987e653edc0d13af6a6/companions/records/paper/SpaceWx-Bench-KDD.zip) · [Earlier figure numbering](records/paper/EVIDENCE.md)
+[31-page article and checks](records/models/README.md) · [Earlier combined study](records/paper/README.md) · [Downloads and recovery](records/paper/RELEASE-RECORDS-20261216.md) · [29 KB example](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/e7e998e77b0b90da4cd4d987e653edc0d13af6a6/companions/records/paper/SpaceWx-Bench-Example.zip) · [Combined study](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/e7e998e77b0b90da4cd4d987e653edc0d13af6a6/companions/records/paper/SpaceWx-Bench-KDD.zip) · [Earlier figure numbering](records/paper/EVIDENCE.md)
 
-**Run the current article.** Extract [the article kit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/models/SpaceWx-Bench-Review.zip). See the [commands and three numerical packages](records/models/README.md), [reference receipts](records/models/verified.json) and [preceding article](records/review/README.md).
+**Run the prior article.** Extract [the article kit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/models/SpaceWx-Bench-Review.zip). See the [commands and three numerical packages](records/models/README.md), [reference receipts](records/models/verified.json) and [preceding article](records/review/README.md).
 
 **Change one assumption.** [Score a new CSV](records/access/SCORING.md) · [Test other lead weights](records/horizon/SCORING.md) · [Remove a report key](records/access/join/README.md) · [See negative results](records/horizon/RESULTS.md)
 

@@ -1,16 +1,10 @@
 # SpaceWx-Bench
 
-**Does the update change your decision?** [Try a model](experiments/decisions/README.md) · [Six tasks and data access](experiments/decisions/START.md) · [What changes and what stays the same](experiments/decisions/RESULTS.md) · [Offline kit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/decisions/SpaceWx-Bench-Decisions.zip) · [Platform checks](experiments/decisions/platforms.json)
+**When Do Forecast Updates Help?** · [Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/alerts/SpaceWx-Bench-KDD-2027-preview.pdf) · [Reproduce](experiments/alerts/README.md) · [Six tasks](experiments/decisions/START.md) · [Try a model](experiments/decisions/README.md)
 
-In the historical Kp exercise, a fixed blend loses on all 12 complete schedules at 24 and 48 hours. A calibrated combination beats a matched classifier on the same schedules. At 72 hours the bulletin covers no targets. Run the example with Python 3.11 and change one function.
+Would a second observation help? Which predictions fail together when one bulletin goes missing? Do extra detections survive the same false alarm budget? SpaceWx-Bench retains the predictions due, available input versions and backups so these changes can be scored on the same targets.
 
-**Does the more accurate service gain more from a wind update?** [Compare seven services](experiments/models/README.md) · [Offline analysis](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/models/SpaceWx-Bench-Models.zip) · [Previous review edition](https://github.com/ZubinZhou/SpaceWx-Bench/tree/8597e1b4e1c785131a9b874c7a04da813c2c1fcf/reproduce/records/access/edition)
-
-**When Do Forecast Updates Help?**
-
-[Paper](https://github.com/ZubinZhou/SpaceWx-Bench/blob/full-materials/companions/records/models/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable source](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/models/SpaceWx-Bench-KDD-2027-Overleaf.zip) · **[Article kit, 3.48 MB](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/models/SpaceWx-Bench-Review.zip)** · [Replication guide](reproduce/records/models/README.md) · [Checks](reproduce/records/models/verified.json)
-
-A daily report supplies three forecasts. Tomorrow, its measurement can also change a model input. **If one report goes missing, which users still benefit from updating?** SpaceWx-Bench links deadlines, inputs, predictions, backups and observations across [six space-weather tasks](#datasets). It also tests the method on British electricity demand.
+[Compare two storm definitions and shared outages](experiments/decisions/RESULTS.md) · [Equal false positive rates and spacecraft coverage](experiments/alerts/METHODS.md) · [Checks](experiments/alerts/platforms.json)
 
 ## Quick start
 
@@ -25,10 +19,10 @@ On **18,475** days, let the new wind update miss its deadline whenever the earli
 | Your goal | First step | What you need |
 |---|---|---|
 | Try the example without Git | [Offline D2 ZIP](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/e96093190d9f6a90f626e4c2c67ab61d6630cc07/companions/access/SpaceWx-Bench-Access.zip) · [Results](experiments/access/RESULTS.md) | Extract it and run the same command |
-| Change the user's lead weights | Open `Weights.html` from the article kit above | A browser, offline |
+| Change the user's lead weights | Open `Weights.html` from the earlier article kit linked below | A browser, offline |
 | Submit forecasts | [CSV adapter](reproduce/records/access/SCORING.md) · [Annual D2 contract](experiments/refresh/entry.md) | The application determines the required keys |
 | Fit a network | [PyTorch tutorial](experiments/access/README.md) · [Source inventory](experiments/access/inventory.py) | Demo on synthetic data, pinned OMNI2 for real fitting |
-| Audit the paper | [Guide](reproduce/records/models/README.md) · [Paper checks](reproduce/records/models/verified.json) · [D2 checks](experiments/access/platforms.json) | Archived differences suffice for the new tables |
+| Audit the paper | [Guide](experiments/alerts/README.md) · [Paper checks](experiments/alerts/platforms.json) · [D2 checks](experiments/access/platforms.json) | Use separate Decisions and Alerts kits |
 | Find a task | [Six calendars](#datasets) · [All experiments](experiments/README.md) | Check the clock, fallback and coverage first |
 
 ## Models and calendars
@@ -66,7 +60,7 @@ Change the short weight from 3 to 2. Both guarantees now hold. [Compute the exac
 
 | I want to… | Start here |
 | --- | --- |
-| Check the paper | [Guide and commands](reproduce/records/models/README.md) · [Windows and Linux receipts](reproduce/records/models/verified.json) · [Source terms](reproduce/records/access/RIGHTS.md) |
+| Check the paper | [Guide and commands](experiments/alerts/README.md) · [Windows and Linux receipts](experiments/alerts/platforms.json) · [Source terms](reproduce/records/access/RIGHTS.md) |
 | Score my predictions | [Independent CSV example](reproduce/records/access/SCORING.md) · [Ordered backups](experiments/records/TOOL.md) · [Other tasks](reproduce/UPDATES.md#enter-a-new-forecast) |
 | Change the user or the loss budget | [Exact solver](reproduce/records/horizon/SCORING.md) · [Assumptions](reproduce/records/horizon/METHODS.md) · [By lead](reproduce/records/leads/GRID.md) |
 | Decide which inputs to keep | [Outcome-free planning](reproduce/records/paper/ARCHIVE.md) · [When deletion suffices](reproduce/records/paper/BASELINE.md) |
@@ -329,6 +323,6 @@ Flare comparisons already use common samples and handle missed forecasts. SpaceW
 
 ## Citation and data terms
 
-For the current paper give the commit of the [replication guide](reproduce/records/models/README.md) and the [SHA-256 of the article kit](reproduce/records/models/verified.json). The earlier [records edition](reproduce/records/paper/RELEASE-RECORDS-20261216.md) includes the original six-task results. See the [term-by-term source notes](experiments/records/RIGHTS.md). Earlier editions remain under their own terms.
+For the current paper give the commit of the [replication guide](experiments/alerts/README.md) and the [published archive hashes](experiments/alerts/platforms.json). The earlier [records edition](reproduce/records/paper/RELEASE-RECORDS-20261216.md) includes the original six-task results. See the [term-by-term source notes](experiments/records/RIGHTS.md). Earlier editions remain under their own terms.
 
 Project code is MIT licensed. Use the [combined credits and data conditions](reproduce/transfer/history/kit/SOURCES.md), [earlier US study credits](experiments/action/SOURCES.md) and [additional source terms](docs/UPDATE-SOURCES.md). Keep project and source URLs for [SIDC, RWC Belgium, Royal Observatory of Belgium](https://www.sidc.be/spaceweatherservices/managed/services/applications/archive/) and the [ROB forecast table](https://vo-tap.oma.be/tableinfo/sidc_f107_forecast.epn_core). Record the exact source commit, calendar or original roster, and fallback used. Cite the benchmark and the providers whose observations or checkpoints you use. [License](LICENSE) · [Citation](CITATION.cff) · [Provider terms and credits](SOURCES.md)
