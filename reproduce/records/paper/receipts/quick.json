@@ -1,0 +1,19 @@
+{
+  "article": "10eb78067ecc4f5d7c13a76f9b4068e66c7f440c908f10d7c938536c04bd3682",
+  "claim_groups": 40,
+  "claims": "c14f25ee61cf8e6b85d1e1c42881e03554ceae6ee509a3faf569b9ae385cfa89",
+  "components": {
+    "Six-tasks.zip": "746a70b1bce20f80b62b84c641da57ec2917f293c7d65a9de127915c9ca45ec4",
+    "SpaceWx-Bench-Records.zip": "caae96368b06266abff10c6b421e4a7b508e170b20a700dbab0b82d39de03ecb"
+  },
+  "earlier": null,
+  "edition": "records-1",
+  "manifest": "60b4e631c013e4000e283e5769f22e3ee5aad1ce0353f5209bf222424ea8e3dc",
+  "mode": "quick",
+  "omission_tests": 40,
+  "quick": "6b4f424f5abf7ddd2b3bdafece54375a11e3ea097729923cf8c9ae1c8d9ae7bf",
+  "records_replay": null,
+  "source": "0d4fce3b8f41278392da37a79b92754785d70b0582f57e8a09f185cc8aa0db9f",
+  "status": "verified",
+  "trace": "f4f0e7b26747267196b53fcc0c75e07d5ab4ec4c78a124425c88edae3caca5ec"
+}

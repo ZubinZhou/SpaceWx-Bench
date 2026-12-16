@@ -1,0 +1,19 @@
+{
+  "article": "10eb78067ecc4f5d7c13a76f9b4068e66c7f440c908f10d7c938536c04bd3682",
+  "claim_groups": 63,
+  "claims": "07f5e494f9031767adacf8ded18a99935f6d4e25965d7a6552fd6004bc959935",
+  "components": {
+    "Six-tasks.zip": "746a70b1bce20f80b62b84c641da57ec2917f293c7d65a9de127915c9ca45ec4",
+    "SpaceWx-Bench-Records.zip": "caae96368b06266abff10c6b421e4a7b508e170b20a700dbab0b82d39de03ecb"
+  },
+  "earlier": "155a865060ef1b55667eb1fb8cac46ccee5bae404c0fa50f8d926af717c906f5",
+  "edition": "records-1",
+  "manifest": "60b4e631c013e4000e283e5769f22e3ee5aad1ce0353f5209bf222424ea8e3dc",
+  "mode": "replay",
+  "omission_tests": 63,
+  "quick": "6b4f424f5abf7ddd2b3bdafece54375a11e3ea097729923cf8c9ae1c8d9ae7bf",
+  "records_replay": "dd6d1a4d1f69bd616feb8112d529f61397f38296cd5d8ba2961d2d11c67052bb",
+  "source": "0d4fce3b8f41278392da37a79b92754785d70b0582f57e8a09f185cc8aa0db9f",
+  "status": "verified",
+  "trace": "64db2109ff725b3df5ea19c30f4f9397c2d7c2d4eae0b52aff15c7c182fa350f"
+}

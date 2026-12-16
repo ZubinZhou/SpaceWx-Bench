@@ -1,0 +1,109 @@
+{
+  "controls": {
+    "bookmark": [
+      "main sections 1 to 9"
+    ],
+    "content-page": [
+      "main results, disclosure, credit or rapid reproduction",
+      "missing result 1,462",
+      "missing result 31,300",
+      "missing result 1,461",
+      "missing result \u2212198",
+      "missing result +82",
+      "missing result \u2212175.92",
+      "Figure captions",
+      "Table captions",
+      "internal destinations"
+    ],
+    "drop-disclosure": [
+      "Use of Generative AI"
+    ],
+    "drop-figure": [
+      "Figure captions"
+    ],
+    "drop-reference": [
+      "numbered references 1 to 73"
+    ],
+    "drop-reproduction": [
+      "reproduction links"
+    ],
+    "first-page": [
+      "main results, disclosure, credit or rapid reproduction",
+      "missing result 19.18",
+      "missing result 4.94",
+      "missing result 1,462",
+      "Figure captions",
+      "internal destinations"
+    ],
+    "insert-empty-start": [
+      "blank pages or unresolved text",
+      "letter page size",
+      "Conclusion",
+      "Use of Generative AI",
+      "Acknowledgments",
+      "References",
+      "main results, disclosure, credit or rapid reproduction",
+      "missing result 147,800",
+      "missing result 1,462",
+      "main sections 1 to 9"
+    ],
+    "last-page": [
+      "reproduction links",
+      "internal destinations",
+      "replay commands"
+    ],
+    "numerical-claim": [
+      "missing result 147,800"
+    ],
+    "paper-size": [
+      "letter page size"
+    ],
+    "url-scheme": [
+      "link scheme"
+    ],
+    "wrong-title": [
+      "edition"
+    ]
+  },
+  "reference": "10eb78067ecc4f5d7c13a76f9b4068e66c7f440c908f10d7c938536c04bd3682",
+  "scope": "Synthetic names used only for pagination. No author identities, approval or submission.",
+  "unpublished_byline_test": {
+    "captions": {
+      "Figure": {
+        "in_main": 3,
+        "total": 3
+      },
+      "Table": {
+        "in_main": 6,
+        "total": 22
+      }
+    },
+    "font_objects": 21,
+    "headings": {
+      "Acknowledgments": [
+        8
+      ],
+      "Conclusion": [
+        8
+      ],
+      "References": [
+        9
+      ],
+      "Use of Generative AI": [
+        8
+      ]
+    },
+    "internal_destinations": 139,
+    "issues": [],
+    "manual_author_confirmation_required": true,
+    "pages": 22,
+    "possible_placeholder": true,
+    "reference_preview": false,
+    "references": 73,
+    "result": "complete_byline",
+    "sha256": "59803be3f2f8a192bddb8011472427b73c53170f6d92be68a30f44b7a998dff6",
+    "uri_annotations": 137,
+    "version": "1.26.5"
+  },
+  "version": "1.26.5"
+}

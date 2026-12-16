@@ -1,0 +1,92 @@
+{
+  "single": {
+    "additional_values": [
+      [
+        "peak",
+        "2022-04-08T23:00:00Z",
+        "2022-04-05",
+        31580
+      ]
+    ],
+    "changed_by_exact_size": [
+      0,
+      0,
+      1,
+      10,
+      45,
+      120,
+      210,
+      252,
+      210,
+      120,
+      45,
+      10,
+      1,
+      0
+    ],
+    "envelope": {
+      "budgets": 14,
+      "curve_sha256": [
+        "072c3033512d412bff84019990e06e93fae0353b690144c83726c99ae9478f34",
+        "072c3033512d412bff84019990e06e93fae0353b690144c83726c99ae9478f34"
+      ],
+      "different_budgets": [],
+      "first_nonpositive": [
+        0,
+        0
+      ],
+      "max_delta_total": 0,
+      "mean_delta_per_use_on_changed_budgets": null,
+      "mean_delta_per_use_over_all_budgets": 0.0,
+      "nominal_gains": [
+        -198,
+        -198
+      ],
+      "verified": 1
+    },
+    "exposed_by": [
+      "2022-04-07",
+      "2022-04-06"
+    ],
+    "named_cases": 8192,
+    "named_changes": 1024,
+    "named_gain_MW": [
+      82,
+      -198
+    ],
+    "verification_opened": true
+  },
+  "sparse": {
+    "common_singles": 1461,
+    "envelope": {
+      "budgets": 1462,
+      "curve_sha256": [
+        "d29cc97f200469ffb52f2483cffac07ebbcb3e73fdc5bf7d1d2e649b1e2dbe24",
+        "d29cc97f200469ffb52f2483cffac07ebbcb3e73fdc5bf7d1d2e649b1e2dbe24"
+      ],
+      "different_budgets": [],
+      "first_nonpositive": [
+        20,
+        20
+      ],
+      "max_delta_total": 0,
+      "mean_delta_per_use_on_changed_budgets": null,
+      "mean_delta_per_use_over_all_budgets": 0.0,
+      "nominal_gains": [
+        276624,
+        276624
+      ],
+      "verified": 4371
+    },
+    "named_mean_delta_MW": 0.06405856783344772,
+    "named_total_gains": [
+      271639,
+      271359
+    ],
+    "pins": [
+      "0a891000ef9975e932dff4be9ea25f55de2005fe85f07e06a1a97d36205cf7bf",
+      "45e19c491311db70988783f4dc48ba8ed7e140ad739a2eaddffbb2ba2ccb6b58"
+    ],
+    "uses": 4383
+  }
+}

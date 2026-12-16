@@ -1,0 +1,437 @@
+{
+  "april": {
+    "alternate_pin": "979b5027bd51328225d4c077d8421f2580f054e239495a89ff44c90db2806547",
+    "missing": {
+      "additional_keys": 1,
+      "budget": 2,
+      "can_restore_values": false,
+      "example": {
+        "lost": [
+          "2022-04-07",
+          "2022-04-06"
+        ],
+        "missing_value": [
+          "peak",
+          "2022-04-08T23:00:00Z",
+          "2022-04-05"
+        ],
+        "use": "2022-04-07-2"
+      },
+      "exposed_keys": 13,
+      "needed_keys": 3,
+      "releases": 13,
+      "saved_depth": 2,
+      "saved_keys": 2,
+      "uses": 1
+    },
+    "observed_pin": "a0a3baf766c1f69a912519f6e4b220f1ef6a220ca6c3d3f6d2f1e0db679fca72",
+    "one_loss": {
+      "budget": 1,
+      "different_terms": 0,
+      "same_gains": true,
+      "verified": 1,
+      "witness": null
+    },
+    "peak": 31714,
+    "prior_loss": 216,
+    "two_losses": {
+      "budget": 2,
+      "different_terms": 1,
+      "same_gains": false,
+      "verified": 1,
+      "witness": {
+        "first_total_gain": 82,
+        "lost": [
+          "2022-04-07",
+          "2022-04-06"
+        ],
+        "second_total_gain": -198
+      }
+    }
+  },
+  "deletion": {
+    "calendar_splits": 18,
+    "coincident_first_counts": 0,
+    "note": "Overlapping schedules. N is fixed under loss, changes under deletion. Each crossing leaves a nonempty deletion sample.",
+    "numerators": 14628,
+    "records": [
+      {
+        "grouped_deletion": 216,
+        "panel": "GB12",
+        "permanent": 17,
+        "releases": 1461,
+        "remaining_sum": -2606,
+        "scope": "main",
+        "scored": 17484,
+        "scores_left_at_crossing": 14897,
+        "temporary": 216
+      },
+      {
+        "grouped_deletion": 58,
+        "panel": "GB12",
+        "permanent": 8,
+        "releases": 365,
+        "remaining_sum": -2468,
+        "scope": "2022",
+        "scored": 4356,
+        "scores_left_at_crossing": 3661,
+        "temporary": 58
+      },
+      {
+        "grouped_deletion": 63,
+        "panel": "GB12",
+        "permanent": 7,
+        "releases": 365,
+        "remaining_sum": -1546,
+        "scope": "2023",
+        "scored": 4356,
+        "scores_left_at_crossing": 3605,
+        "temporary": 63
+      },
+      {
+        "grouped_deletion": 52,
+        "panel": "GB12",
+        "permanent": 7,
+        "releases": 366,
+        "remaining_sum": -60,
+        "scope": "2024",
+        "scored": 4392,
+        "scores_left_at_crossing": 3768,
+        "temporary": 52
+      },
+      {
+        "grouped_deletion": 46,
+        "panel": "GB12",
+        "permanent": 8,
+        "releases": 365,
+        "remaining_sum": -2800,
+        "scope": "2025",
+        "scored": 4380,
+        "scores_left_at_crossing": 3828,
+        "temporary": 46
+      },
+      {
+        "grouped_deletion": 159,
+        "panel": "GB12",
+        "permanent": 13,
+        "releases": 1096,
+        "remaining_sum": -2498,
+        "scope": "omit2022",
+        "scored": 13128,
+        "scores_left_at_crossing": 11224,
+        "temporary": 159
+      },
+      {
+        "grouped_deletion": 154,
+        "panel": "GB12",
+        "permanent": 15,
+        "releases": 1096,
+        "remaining_sum": -2002,
+        "scope": "omit2023",
+        "scored": 13128,
+        "scores_left_at_crossing": 11281,
+        "temporary": 154
+      },
+      {
+        "grouped_deletion": 164,
+        "panel": "GB12",
+        "permanent": 14,
+        "releases": 1095,
+        "remaining_sum": -2220,
+        "scope": "omit2024",
+        "scored": 13092,
+        "scores_left_at_crossing": 11129,
+        "temporary": 164
+      },
+      {
+        "grouped_deletion": 172,
+        "panel": "GB12",
+        "permanent": 14,
+        "releases": 1096,
+        "remaining_sum": -1998,
+        "scope": "omit2025",
+        "scored": 13104,
+        "scores_left_at_crossing": 11045,
+        "temporary": 172
+      },
+      {
+        "grouped_deletion": 137,
+        "panel": "GB3",
+        "permanent": 20,
+        "releases": 1461,
+        "remaining_sum": -938,
+        "scope": "main",
+        "scored": 4371,
+        "scores_left_at_crossing": 3961,
+        "temporary": 137
+      },
+      {
+        "grouped_deletion": 50,
+        "panel": "GB3",
+        "permanent": 11,
+        "releases": 365,
+        "remaining_sum": -222,
+        "scope": "2022",
+        "scored": 1089,
+        "scores_left_at_crossing": 939,
+        "temporary": 50
+      },
+      {
+        "grouped_deletion": 29,
+        "panel": "GB3",
+        "permanent": 6,
+        "releases": 365,
+        "remaining_sum": -202,
+        "scope": "2023",
+        "scored": 1089,
+        "scores_left_at_crossing": 1003,
+        "temporary": 29
+      },
+      {
+        "grouped_deletion": 23,
+        "panel": "GB3",
+        "permanent": 6,
+        "releases": 366,
+        "remaining_sum": -1328,
+        "scope": "2024",
+        "scored": 1098,
+        "scores_left_at_crossing": 1029,
+        "temporary": 23
+      },
+      {
+        "grouped_deletion": 39,
+        "panel": "GB3",
+        "permanent": 9,
+        "releases": 365,
+        "remaining_sum": -1198,
+        "scope": "2025",
+        "scored": 1095,
+        "scores_left_at_crossing": 978,
+        "temporary": 39
+      },
+      {
+        "grouped_deletion": 87,
+        "panel": "GB3",
+        "permanent": 13,
+        "releases": 1096,
+        "remaining_sum": -350,
+        "scope": "omit2022",
+        "scored": 3282,
+        "scores_left_at_crossing": 3022,
+        "temporary": 87
+      },
+      {
+        "grouped_deletion": 108,
+        "panel": "GB3",
+        "permanent": 19,
+        "releases": 1096,
+        "remaining_sum": -728,
+        "scope": "omit2023",
+        "scored": 3282,
+        "scores_left_at_crossing": 2958,
+        "temporary": 108
+      },
+      {
+        "grouped_deletion": 117,
+        "panel": "GB3",
+        "permanent": 17,
+        "releases": 1095,
+        "remaining_sum": -560,
+        "scope": "omit2024",
+        "scored": 3273,
+        "scores_left_at_crossing": 2923,
+        "temporary": 117
+      },
+      {
+        "grouped_deletion": 99,
+        "panel": "GB3",
+        "permanent": 16,
+        "releases": 1096,
+        "remaining_sum": -490,
+        "scope": "omit2025",
+        "scored": 3276,
+        "scores_left_at_crossing": 2980,
+        "temporary": 99
+      }
+    ],
+    "singletons": 14610
+  },
+  "envelopes": {
+    "single": {
+      "additional_values": [
+        [
+          "peak",
+          "2022-04-08T23:00:00Z",
+          "2022-04-05",
+          31580
+        ]
+      ],
+      "changed_by_exact_size": [
+        0,
+        0,
+        1,
+        10,
+        45,
+        120,
+        210,
+        252,
+        210,
+        120,
+        45,
+        10,
+        1,
+        0
+      ],
+      "envelope": {
+        "budgets": 14,
+        "curve_sha256": [
+          "072c3033512d412bff84019990e06e93fae0353b690144c83726c99ae9478f34",
+          "072c3033512d412bff84019990e06e93fae0353b690144c83726c99ae9478f34"
+        ],
+        "different_budgets": [],
+        "first_nonpositive": [
+          0,
+          0
+        ],
+        "max_delta_total": 0,
+        "mean_delta_per_use_on_changed_budgets": null,
+        "mean_delta_per_use_over_all_budgets": 0.0,
+        "nominal_gains": [
+          -198,
+          -198
+        ],
+        "verified": 1
+      },
+      "exposed_by": [
+        "2022-04-07",
+        "2022-04-06"
+      ],
+      "named_cases": 8192,
+      "named_changes": 1024,
+      "named_gain_MW": [
+        82,
+        -198
+      ],
+      "verification_opened": true
+    },
+    "sparse": {
+      "common_singles": 1461,
+      "envelope": {
+        "budgets": 1462,
+        "curve_sha256": [
+          "d29cc97f200469ffb52f2483cffac07ebbcb3e73fdc5bf7d1d2e649b1e2dbe24",
+          "d29cc97f200469ffb52f2483cffac07ebbcb3e73fdc5bf7d1d2e649b1e2dbe24"
+        ],
+        "different_budgets": [],
+        "first_nonpositive": [
+          20,
+          20
+        ],
+        "max_delta_total": 0,
+        "mean_delta_per_use_on_changed_budgets": null,
+        "mean_delta_per_use_over_all_budgets": 0.0,
+        "nominal_gains": [
+          276624,
+          276624
+        ],
+        "verified": 4371
+      },
+      "named_mean_delta_MW": 0.06405856783344772,
+      "named_total_gains": [
+        271639,
+        271359
+      ],
+      "pins": [
+        "0a891000ef9975e932dff4be9ea25f55de2005fe85f07e06a1a97d36205cf7bf",
+        "45e19c491311db70988783f4dc48ba8ed7e140ad739a2eaddffbb2ba2ccb6b58"
+      ],
+      "uses": 4383
+    }
+  },
+  "fixtures": {
+    "cancellation": true,
+    "comparisons": 324,
+    "different": 307,
+    "equal": 17,
+    "negative_controls": 6
+  },
+  "projection": {
+    "dense": {
+      "additional_keys": 0,
+      "budget": 1461,
+      "can_restore_values": true,
+      "example": null,
+      "exposed_keys": 18992,
+      "needed_keys": 18992,
+      "releases": 1461,
+      "saved_depth": 2,
+      "saved_keys": 18992,
+      "uses": 17532
+    },
+    "sparse": {
+      "additional_keys": 10204,
+      "budget": 1461,
+      "can_restore_values": false,
+      "example": {
+        "lost": [
+          "2022-01-03",
+          "2022-01-02"
+        ],
+        "missing_value": [
+          "peak",
+          "2022-01-05T00:00:00Z",
+          "2022-01-01"
+        ],
+        "use": "2022-01-03-2"
+      },
+      "exposed_keys": 18967,
+      "needed_keys": 18967,
+      "releases": 1461,
+      "saved_depth": 2,
+      "saved_keys": 8763,
+      "uses": 4383
+    },
+    "sparse_comparison": {
+      "budget": 2,
+      "different_terms": 1,
+      "same_gains": false,
+      "verified": 4371,
+      "witness": {
+        "first_total_gain": 271639,
+        "lost": [
+          "2022-04-07",
+          "2022-04-06"
+        ],
+        "second_total_gain": 271359
+      }
+    },
+    "sparse_two": {
+      "additional_keys": 2918,
+      "budget": 2,
+      "can_restore_values": false,
+      "example": {
+        "lost": [
+          "2022-01-03",
+          "2022-01-02"
+        ],
+        "missing_value": [
+          "peak",
+          "2022-01-05T00:00:00Z",
+          "2022-01-01"
+        ],
+        "use": "2022-01-03-2"
+      },
+      "exposed_keys": 18967,
+      "needed_keys": 11681,
+      "releases": 1461,
+      "saved_depth": 2,
+      "saved_keys": 8763,
+      "uses": 4383
+    }
+  },
+  "sql": {
+    "earlier_predictions": 17532,
+    "schedules": 18,
+    "singletons": 14610
+  }
+}

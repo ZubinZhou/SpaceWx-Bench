@@ -1,0 +1,28 @@
+# From a figure to the forecast records
+
+Start in the [current bundle](README.md). Paths below are relative to the output of `python -IBS check.py out`. The `records` folder is also available in quick mode. Its `tables.zip` contains the reported data under the paths below. In numerical mode, look under `results` for newly computed files with the same names. The data dictionary in `records/FILES.md` gives units, keys, periods and the distinction between a gain and a cost. A protected service still has its old report when the replacement service loses it.
+
+| Question in the current paper | Where to inspect | Important control |
+|---|---|---|
+| Can a stored pair suffice? Figure 1 and Table 7 | `example/trace.json`, `primary/completions.csv`, `primary/fields.csv`, [planner and comparison](ARCHIVE.md) | A whole calendar can contain a needed value under another date. Reconstruction is for the stated rule, budget and roster. |
+| Is a loss identifiable from a date or a rate? Table 2 | `mechanisms/solar.csv`, `solar_grid.csv` and `solar_sets.csv` in the same directory. Compare `six/Transfer-tables.zip` under `tables/` | References stay fixed. These panels share targets. A different first crossing need not change any of the six rate decisions. |
+| How much can recovery matter? Figure 2, Tables 3 and 8 | `primary/stress.csv`, `grid.csv`, `curves.csv`, `sets.csv` and `coefficients.csv` | The minimum is taken separately for each curve. Shared damage to the comparator is a different contrast. |
+| Does it survive a change of calendar or reserve? Tables 4, 9 and 10 | `example/trace.json`, `mechanisms/mechanisms.csv`, `mechanisms/path.csv`, `years/partitions.csv` and `years/same_loss.csv` | For the +2 to +12 test compare `T_here2` and `P_here2` on the same lost dates. The choice of dates uses outcomes. Read all year splits and `checks/unknown_peaks.csv`. |
+| Does choosing under stress help? Tables 5, 11 and 12 | `frozen/training.csv`, `frozen/choices.csv`, `primary/selection.csv`, `quarters.csv`, `sensitivity.csv` and `mechanisms/annual_choice.csv` | Validation uses earlier information. Test costs include all fixed policies. Paired shocks differ from comparing two separate worst costs. |
+| Why keep missing validation cases? Table 6, Figure 3, Tables 17 and 18 | `baseline/us-kit/Action-tables.zip` under `results/`, especially `d2-years.csv` and `d2-periods.csv`. See the inherited evidence in `baseline/us-kit/EVIDENCE.md` | A changed choice is not evidence that one validation rule has lower future error. |
+| Which solar service, which release, which observation? Tables 13 to 16 | `six/EVIDENCE.md`, `six/CLOCKS.md`, `six/HISTORY.md`, `baseline/clocks` and `baseline/us-kit/Action-tables.zip` | An archive timestamp cannot establish when a subscriber received the report. The prediction and direction comparisons have different references. |
+| Where are the other tasks? Tables 1 and 19 to 22 | `baseline/us-kit/EVIDENCE.md` and the retained studies it indexes | D1, D3, D4 and D5 have their own schedules, input contracts and metrics. GB electricity is an external test of the evaluator. |
+
+**A simpler baseline.** [Case deletion](BASELINE.md) uses a changing denominator. [The calculation](deletion.py) rebuilds the numerator from the published series and checks all 14,628 budget positions on 18 overlapping schedules. [The SQL check](deletion_sql.py) uses a different representation, ordering the generic releases at each cutoff and recomputing the threshold from the remaining cases in numerical mode. Read [the results](deletion.json) and the appendix on grouped deletion.
+
+**One entry versus all hidden entries.** The first [comparison](EXAMPLE.md) changes only the 5 April value in Table 4. It preserves both the first crossing and the whole worst-case curve. The separate `primary/completions.csv` comparisons fill every hidden entry by two rules and need not preserve the curve. Reference results for the one-entry example are in [worked.json](worked.json). Audit and quick mode recompute the small example and use the retained sparse calculation. Replay recomputes both.
+
+For the original selection order, coverage correction and follow-up boundary see `records/SCOPE.md`, `DESIGN.md`, `CORRECTIONS.md`, `FOLLOWUP.md` and `TIME.md`. The comparison with hypothetical losses is conditional on the recorded forecasts, the supplied reference, the admissible loss sets and the verification values. It makes no claim about the frequency of such losses.
+
+## What is checked automatically?
+
+* [The driver](check.py) verifies hashes, then runs the recorded rapid tests and [a two-release example](trace.py). It records the two dates in `example/trace.json` and the digests in `complete.json`. In audit and replay it also requires the previous edition's receipt.
+* [The table functions](evidence.py) format numerical rows from the retained files. [The paper checks](claims.py) compare selected groups of rows and statements with the typesetting source. In the two full modes they also check inherited tables and recompute contrasts from the underlying records. `claims.json` lists the exact text checked. Each group has a deletion test. These are regression tests, not a semantic review of every sentence.
+* Replaying also recomputes both sets of numerical studies within their respective boundaries. `results/checks/audit.json` gives the independent arithmetic checks on the new study. The planner can be run before verification. Its input hash records identity and cannot establish that a historical value was actually available then.
+
+Retain the [notices](CREDIT.txt) and both component licences. Source attribution and conditions follow the records when they are reused.
