@@ -1,0 +1,28 @@
+{
+  "end": "2026-12-16T02:29:08+00:00",
+  "inputs": "ce9a7f6f2ee2e04e58b7984f8de457c12869fda5239d87229d8205db1c02a9dc",
+  "invalid_earlier_test": "a4be508303cda814927af7ad43e66268710ce3acf01003c559d19fc51f1a271c",
+  "outputs": {
+    "CREDIT.txt": "437d4d708d217b95df4a4462179d1d85898cb2c1794140649f314030ab6789e4",
+    "choices.csv": "1f06b6e2ea132ab804b043bf6d32c0d6587da873847e48570e5f932fd1ed1c80",
+    "training.csv": "a94d72b166ddd9da7145ac2350e0cf1ec0ade2ac2c06452f225fd01b23c6094c"
+  },
+  "source": {
+    "check_algorithm.py": "4cda7b17cf464dfec7159b4110784abad9111d9c90f08f1cf849f0962138dfa8",
+    "choose.py": "3c6295bf94512132baebe26a2157417933dbd95ecbea8015c99dbda2e9dd73f9",
+    "ledger.py": "0c57e654e07aca26ae3b8502f0fc9669925134a79beb863ea0cbf2cdd7d31d91",
+    "outages.py": "467333ed2e36585e80e4b971c20c9fe838a893c5b46ab9b589eaa4e4e64db5c2",
+    "test_choices.py": "9f400aebe1e6e0b4c8f320f78118164dfd46fae1c8fab79f53b70fc98f413fc8"
+  },
+  "start": "2026-12-16T02:29:03+00:00",
+  "tests": {
+    "all_subsets": 15234,
+    "arrangements": 36,
+    "labelled_pair": [
+      2,
+      9
+    ],
+    "optimized_cases": 120,
+    "subsets_3": 8
+  }
+}

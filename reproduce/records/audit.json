@@ -1,0 +1,93 @@
+{
+  "asof": {
+    "latest_withheld": 19680,
+    "overlapping_validation_uses": 121908,
+    "quarter_cutoffs": 12,
+    "uses_reissued": 20520
+  },
+  "example": {
+    "fixture": "b1f58b9e7da04f3b628bbca5bfd4c0297d24553c12442f2ad76452b61b2c6fff",
+    "invalid_submissions": [
+      "at_target",
+      "budget",
+      "calendar",
+      "clock",
+      "damaged",
+      "decimal",
+      "duplicate_cutoff",
+      "empty",
+      "feedback",
+      "issue",
+      "key",
+      "labels",
+      "late_reference",
+      "late_reserve",
+      "mask",
+      "negative_lead",
+      "no_utc",
+      "status",
+      "tied",
+      "unknown"
+    ],
+    "observed": [
+      5,
+      2,
+      -2
+    ],
+    "truncated": [
+      5,
+      2,
+      1
+    ]
+  },
+  "external_schema": {
+    "budgets": 1462,
+    "pin": "85efe59406fb714a52ce2c3e64e1df5fef583fab5b0a54b7fbe1e3725891c8e9",
+    "scheduled": 17532,
+    "verified": 17484
+  },
+  "historical": {
+    "complete": 1776,
+    "forecasts": 21320,
+    "periods": 85485,
+    "releases": 1640,
+    "scheduled": {
+      "2021": 2988,
+      "2022": 4380,
+      "2023": 4380,
+      "2024": 4392,
+      "2025": 4380
+    }
+  },
+  "independent": {
+    "annual_test_rows": 198,
+    "common_sets": 18,
+    "decision_sets": 1638,
+    "frozen_choices": 288,
+    "increments": 615524,
+    "metadata_entries": 166336,
+    "quarter_test_rows": 792,
+    "recovery_paths": 8,
+    "sign_patterns": 4096,
+    "solar_budgets": 35787,
+    "solar_curves": 10,
+    "solar_increments": 178885,
+    "solar_sets": 100,
+    "stress_curves": 76,
+    "stress_entries": 68176,
+    "stress_sets": 605,
+    "time_rows": 567,
+    "validation_costs": 2016
+  },
+  "synthetic": {
+    "all_subsets": 15234,
+    "arrangements": 36,
+    "labelled_pair": [
+      2,
+      9
+    ],
+    "optimized_cases": 120,
+    "quadratic_subsets": 12282,
+    "subsets_3": 8
+  }
+}
