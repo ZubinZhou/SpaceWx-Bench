@@ -1,0 +1,406 @@
+{
+  "grids": {
+    "decompositions": 100,
+    "exact boundary masks": 532,
+    "illustration cells": 2976,
+    "integer budgets": 4624496,
+    "objective curves": 1876,
+    "omissions in boundary masks": 49887,
+    "rate cells": 2712,
+    "time bands": 30,
+    "unscored use bounds": 416
+  },
+  "policies": {
+    "candidate validations": 2520,
+    "lead contrasts": 64512,
+    "scored paths": 8256,
+    "sealed selections": 3480
+  },
+  "regions": {
+    "certified vertices": 646,
+    "complete weight regions": 120,
+    "full simplex": 36,
+    "independent support values": 852,
+    "no strict solution": 68,
+    "replayed half spaces": 633,
+    "some weights": 16
+  },
+  "small": {
+    "counterexample": [
+      {
+        "curves": [
+          [
+            5,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            -1,
+            -2,
+            -2
+          ],
+          [
+            4,
+            1,
+            -1,
+            -1
+          ]
+        ],
+        "half": {
+          "budget": 1,
+          "center": [
+            "1/2",
+            "1/2"
+          ],
+          "center_worst": {
+            "exact": "1/6",
+            "integer_lead_totals": [
+              0,
+              1
+            ],
+            "missing": [
+              "2000-01-02"
+            ],
+            "score": "0.166666667"
+          },
+          "critical": [
+            1
+          ],
+          "individual": {
+            "1": {
+              "boundary": {
+                "final_share": "5/6",
+                "final_weights": [
+                  "5/6",
+                  "1/6"
+                ],
+                "redistributed": "2/3",
+                "witness": {
+                  "exact": "0",
+                  "integer_lead_totals": [
+                    -1,
+                    5
+                  ],
+                  "missing": [
+                    "2000-01-03"
+                  ],
+                  "score": "0.000000000"
+                }
+              },
+              "strict": false,
+              "worst": {
+                "exact": "-1/3",
+                "integer_lead_totals": [
+                  -1,
+                  5
+                ],
+                "missing": [
+                  "2000-01-03"
+                ],
+                "score": "-0.333333333"
+              }
+            },
+            "2": {
+              "strict": true,
+              "worst": {
+                "exact": "1/3",
+                "integer_lead_totals": [
+                  0,
+                  1
+                ],
+                "missing": [
+                  "2000-01-02"
+                ],
+                "score": "0.333333333"
+              }
+            }
+          },
+          "leads": [
+            1,
+            2
+          ],
+          "minimum_required": "0",
+          "redistribution": "2/3",
+          "reports": 3,
+          "scale": 1,
+          "status": "mixed",
+          "strict": true,
+          "verified": [
+            3,
+            3
+          ]
+        },
+        "three_quarters": {
+          "budget": 1,
+          "center": [
+            "3/4",
+            "1/4"
+          ],
+          "center_worst": {
+            "exact": "1/12",
+            "integer_lead_totals": [
+              0,
+              1
+            ],
+            "missing": [
+              "2000-01-02"
+            ],
+            "score": "0.083333333"
+          },
+          "critical": [
+            1
+          ],
+          "individual": {
+            "1": {
+              "boundary": {
+                "final_share": "5/6",
+                "final_weights": [
+                  "5/6",
+                  "1/6"
+                ],
+                "redistributed": "1/3",
+                "witness": {
+                  "exact": "0",
+                  "integer_lead_totals": [
+                    -1,
+                    5
+                  ],
+                  "missing": [
+                    "2000-01-03"
+                  ],
+                  "score": "0.000000000"
+                }
+              },
+              "strict": false,
+              "worst": {
+                "exact": "-1/3",
+                "integer_lead_totals": [
+                  -1,
+                  5
+                ],
+                "missing": [
+                  "2000-01-03"
+                ],
+                "score": "-0.333333333"
+              }
+            },
+            "2": {
+              "strict": true,
+              "worst": {
+                "exact": "1/3",
+                "integer_lead_totals": [
+                  0,
+                  1
+                ],
+                "missing": [
+                  "2000-01-02"
+                ],
+                "score": "0.333333333"
+              }
+            }
+          },
+          "leads": [
+            1,
+            2
+          ],
+          "minimum_required": "0",
+          "redistribution": "1/3",
+          "reports": 3,
+          "scale": 1,
+          "status": "mixed",
+          "strict": true,
+          "verified": [
+            3,
+            3
+          ]
+        }
+      },
+      {
+        "curves": [
+          [
+            5,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            -1,
+            -2,
+            -2
+          ],
+          [
+            4,
+            1,
+            -1,
+            -1
+          ]
+        ],
+        "half": {
+          "budget": 1,
+          "center": [
+            "1/2",
+            "1/2"
+          ],
+          "center_worst": {
+            "exact": "1/6",
+            "integer_lead_totals": [
+              -1,
+              2
+            ],
+            "missing": [
+              "2000-01-02"
+            ],
+            "score": "0.166666667"
+          },
+          "critical": [
+            1
+          ],
+          "individual": {
+            "1": {
+              "boundary": {
+                "final_share": "2/3",
+                "final_weights": [
+                  "2/3",
+                  "1/3"
+                ],
+                "redistributed": "1/3",
+                "witness": {
+                  "exact": "0",
+                  "integer_lead_totals": [
+                    -1,
+                    2
+                  ],
+                  "missing": [
+                    "2000-01-02"
+                  ],
+                  "score": "0.000000000"
+                }
+              },
+              "strict": false,
+              "worst": {
+                "exact": "-1/3",
+                "integer_lead_totals": [
+                  -1,
+                  2
+                ],
+                "missing": [
+                  "2000-01-02"
+                ],
+                "score": "-0.333333333"
+              }
+            },
+            "2": {
+              "strict": true,
+              "worst": {
+                "exact": "1/3",
+                "integer_lead_totals": [
+                  3,
+                  1
+                ],
+                "missing": [
+                  "2000-01-03"
+                ],
+                "score": "0.333333333"
+              }
+            }
+          },
+          "leads": [
+            1,
+            2
+          ],
+          "minimum_required": "0",
+          "redistribution": "1/3",
+          "reports": 3,
+          "scale": 1,
+          "status": "mixed",
+          "strict": true,
+          "verified": [
+            3,
+            3
+          ]
+        },
+        "three_quarters": {
+          "budget": 1,
+          "center": [
+            "3/4",
+            "1/4"
+          ],
+          "center_worst": {
+            "exact": "-1/12",
+            "integer_lead_totals": [
+              -1,
+              2
+            ],
+            "missing": [
+              "2000-01-02"
+            ],
+            "score": "-0.083333333"
+          },
+          "individual": {
+            "1": {
+              "strict": false,
+              "worst": {
+                "exact": "-1/3",
+                "integer_lead_totals": [
+                  -1,
+                  2
+                ],
+                "missing": [
+                  "2000-01-02"
+                ],
+                "score": "-0.333333333"
+              }
+            },
+            "2": {
+              "strict": true,
+              "worst": {
+                "exact": "1/3",
+                "integer_lead_totals": [
+                  3,
+                  1
+                ],
+                "missing": [
+                  "2000-01-03"
+                ],
+                "score": "0.333333333"
+              }
+            }
+          },
+          "leads": [
+            1,
+            2
+          ],
+          "minimum_required": "0",
+          "redistribution": "0",
+          "reports": 3,
+          "scale": 1,
+          "status": "fails",
+          "strict": false,
+          "verified": [
+            3,
+            3
+          ]
+        }
+      }
+    ],
+    "tests": {
+      "GB feedback shifts": 12,
+      "US feedback shifts": 28,
+      "arbitrary weight queries": 336,
+      "exact US cutoff tests": 20,
+      "exhaustive objectives": 2688,
+      "exhaustive radii": 436,
+      "exhaustive region queries": 1176,
+      "explicit masks": 7384,
+      "external calendar points": 2949,
+      "external exposure rows": 3003,
+      "rejected embargo violations": 12,
+      "rejected forecast edits": 3,
+      "rejected ledger edits": 4,
+      "rejected weight edits": 3
+    }
+  }
+}

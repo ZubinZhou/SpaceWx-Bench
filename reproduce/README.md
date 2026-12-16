@@ -1,10 +1,12 @@
 # Reproduce SpaceWx-Bench
 
-[Current article and checks](records/priorities/README.md) · [Earlier combined study](records/paper/README.md) · [Downloads and recovery](records/paper/RELEASE-RECORDS-20261216.md) · [29 KB example](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/e7e998e77b0b90da4cd4d987e653edc0d13af6a6/companions/records/paper/SpaceWx-Bench-Example.zip) · [Combined study](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/e7e998e77b0b90da4cd4d987e653edc0d13af6a6/companions/records/paper/SpaceWx-Bench-KDD.zip) · [Earlier figure numbering](records/paper/EVIDENCE.md)
+**New D2 study.** [Run the example, score a new model or reconstruct the tables](../experiments/access/README.md) · [Offline study](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/e96093190d9f6a90f626e4c2c67ab61d6630cc07/companions/access/SpaceWx-Bench-Access.zip) · [Previous paper](records/priorities/README.md)
 
-**Run the current article.** Extract [the article kit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/priorities/SpaceWx-Bench-Priorities.zip). See the [commands and three numerical packages](records/priorities/README.md), [reference receipts](records/priorities/verified.json) and [preceding article](records/review/README.md).
+[Current article and checks](records/access/README.md) · [Earlier combined study](records/paper/README.md) · [Downloads and recovery](records/paper/RELEASE-RECORDS-20261216.md) · [29 KB example](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/e7e998e77b0b90da4cd4d987e653edc0d13af6a6/companions/records/paper/SpaceWx-Bench-Example.zip) · [Combined study](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/e7e998e77b0b90da4cd4d987e653edc0d13af6a6/companions/records/paper/SpaceWx-Bench-KDD.zip) · [Earlier figure numbering](records/paper/EVIDENCE.md)
 
-**Change one assumption.** [Score a new CSV](records/priorities/SCORING.md) · [Test other lead weights](records/horizon/SCORING.md) · [Remove a report key](records/priorities/join/README.md) · [See negative results](records/horizon/RESULTS.md)
+**Run the current article.** Extract [the article kit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/access/SpaceWx-Bench-Review.zip). See the [commands and three numerical packages](records/access/README.md), [reference receipts](records/access/verified.json) and [preceding article](records/review/README.md).
+
+**Change one assumption.** [Score a new CSV](records/access/SCORING.md) · [Test other lead weights](records/horizon/SCORING.md) · [Remove a report key](records/access/join/README.md) · [See negative results](records/horizon/RESULTS.md)
 
 **Want one result?** From the repository root run `python -IBS reproduce/records/paper/try_archive.py` with CPython 3.11. No network or third-party packages are required. With `--plan-only` the program locates a forecast worth keeping without reading the outcome.
 

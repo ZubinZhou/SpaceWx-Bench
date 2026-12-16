@@ -1,0 +1,76 @@
+{
+  "mock": {
+    "captions": {
+      "Figure": {
+        "in_main": 4,
+        "total": 6
+      },
+      "Table": {
+        "in_main": 6,
+        "total": 32
+      }
+    },
+    "font_objects": 30,
+    "headings": {
+      "Acknowledgments": [
+        8
+      ],
+      "Conclusion": [
+        8
+      ],
+      "References": [
+        9
+      ],
+      "Use of Generative AI": [
+        8
+      ]
+    },
+    "internal_destinations": 188,
+    "issues": [],
+    "manual_author_confirmation_required": true,
+    "pages": 30,
+    "possible_placeholder": true,
+    "reference_preview": false,
+    "references": 81,
+    "result": "complete_byline",
+    "sha256": "b0c8adca268f5c702af1505ef9f3fd45d4a1d068dbb3e7244488cb794506c3cb",
+    "uri_annotations": 151
+  },
+  "tex": {
+    "captions": {
+      "Figure": {
+        "in_main": 4,
+        "total": 6
+      },
+      "Table": {
+        "in_main": 6,
+        "total": 32
+      }
+    },
+    "font_objects": 30,
+    "headings": {
+      "Acknowledgments": [
+        8
+      ],
+      "Conclusion": [
+        8
+      ],
+      "References": [
+        9
+      ],
+      "Use of Generative AI": [
+        8
+      ]
+    },
+    "internal_destinations": 188,
+    "issues": [],
+    "manual_author_confirmation_required": true,
+    "pages": 30,
+    "possible_placeholder": true,
+    "reference_preview": true,
+    "references": 81,
+    "result": "complete_byline",
+    "sha256": "a8d951d8be84edf33ebd6b98b45abb852a0d88038525e6fe17ba4ce10f26d403",
+    "uri_annotations": 145
+  }
+}

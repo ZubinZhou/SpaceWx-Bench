@@ -1,0 +1,136 @@
+{
+  "access_study": {
+    "description": "New offline numerical environments. Existing PyTorch environments on CPU. Three-seed refit and separate tutorial network on Linux only. Versions are Python, NumPy and threadpoolctl or PyTorch.",
+    "linux": {
+      "ai": "3.10.19 1.26.4 2.4.1",
+      "machine": "x86_64",
+      "os": "Linux",
+      "other": {
+        "nesting_violations": 1368,
+        "rows": 2904,
+        "scores": "7eebaa4a38852b70d48d5e08224d44d5d2f5965f5f89ea60f8d3938a2e8665c2",
+        "submission": "2849af069b405fea83191b70392ea89ddb3eb41af9b8cb890926057ff79ceb35",
+        "view": "h48_24W",
+        "year": 2024
+      },
+      "outputs": {
+        "bands.csv": "563bf68c796077be8ba0810364b3a07f07f10456937cc77e5e9e0a6077fd60a5",
+        "coverage.csv": "7787351ba36a16dd9d8e1abcfc8b6e262c9c470559811bc4e5a5d930210f8e4f",
+        "mechanisms.csv": "e1eb3849c207e1fa829f0ba2e7d4051ac377cbfc3c818870447e7165fc85c2f3",
+        "nesting.csv": "bf7c7c76d814985e701d3e2603802b7f318ff705e323373853c7cc59770a88d1",
+        "paired.csv": "2ac49fa88b9f2543f83e6f1541841d200704ac750ac274dc768322d28ed2c40e",
+        "scores.csv": "aebf9a4415fcb475c5fb3686f69bff2948e9c9237442c928af6ab825dfc79e98"
+      },
+      "quick": "6bcaa8ce9c71e2f6d89717731088680e99e2f988cc1399b8760d185887139538",
+      "release": "2c77ca48693e30fc16c169112d1a9e4aa5fe5cea2d611cbfccf46f73ec58e246",
+      "repeat": "3b5e5785c6ef0e9250ee54921ad1787d499db814926cb79fb2dbfc722cc851b2",
+      "test": "PASS | 51 annual embargoes | 3 scalar shapes | alternate network | 5 invalid inputs",
+      "versions": "3.11.14 2.2.6 3.6.0"
+    },
+    "windows": {
+      "ai": "3.11.14 2.4.2 2.12.0.dev20260307+cu128",
+      "machine": "AMD64",
+      "os": "Windows",
+      "other": null,
+      "outputs": {
+        "bands.csv": "563bf68c796077be8ba0810364b3a07f07f10456937cc77e5e9e0a6077fd60a5",
+        "coverage.csv": "7787351ba36a16dd9d8e1abcfc8b6e262c9c470559811bc4e5a5d930210f8e4f",
+        "mechanisms.csv": "e1eb3849c207e1fa829f0ba2e7d4051ac377cbfc3c818870447e7165fc85c2f3",
+        "nesting.csv": "bf7c7c76d814985e701d3e2603802b7f318ff705e323373853c7cc59770a88d1",
+        "paired.csv": "2ac49fa88b9f2543f83e6f1541841d200704ac750ac274dc768322d28ed2c40e",
+        "scores.csv": "aebf9a4415fcb475c5fb3686f69bff2948e9c9237442c928af6ab825dfc79e98"
+      },
+      "quick": "6bcaa8ce9c71e2f6d89717731088680e99e2f988cc1399b8760d185887139538",
+      "release": "2c77ca48693e30fc16c169112d1a9e4aa5fe5cea2d611cbfccf46f73ec58e246",
+      "repeat": null,
+      "test": "PASS | 51 annual embargoes | 3 scalar shapes | alternate network | 5 invalid inputs",
+      "versions": "3.11.14 2.2.6 3.6.0"
+    }
+  },
+  "additional_article_check": {
+    "article_sha256": "a8d951d8be84edf33ebd6b98b45abb852a0d88038525e6fe17ba4ce10f26d403",
+    "crossing_rows": 15,
+    "horizon_tables_supplied": true,
+    "join_tables_supplied": true,
+    "lead_rows": 240,
+    "omission_tests": 125,
+    "original_packages_checked": true,
+    "priorities_and_join_groups": 42,
+    "regenerated_claims_checked": true,
+    "result": "verified",
+    "selected_groups": 125
+  },
+  "edition": {
+    "bytes": 3368560,
+    "files": 43,
+    "name": "SpaceWx-Bench-Review.zip",
+    "pdf": "a8d951d8be84edf33ebd6b98b45abb852a0d88038525e6fe17ba4ce10f26d403",
+    "sha256": "48f0433a3018f886a8aca26dd62f5ad7bd8fdf1def19ed49028380bffb3d4c04",
+    "source": "918ef22a5b198e3c5212dc600d787da943a1bddf57904ec337d5032b659509a5"
+  },
+  "mode": "New offline quick replay on Windows and Linux. Current article anchors also checked against prior full-run tables and claims. The original three numerical studies are unchanged. Their full training was not repeated for this edition.",
+  "prior_full_record": "https://github.com/ZubinZhou/SpaceWx-Bench/blob/1f673d533b00c0afee4a0b57e073744fff589947/reproduce/records/priorities/verified.json",
+  "quick_components": {
+    "article": {
+      "article_sha256": "a8d951d8be84edf33ebd6b98b45abb852a0d88038525e6fe17ba4ce10f26d403",
+      "crossing_rows": 15,
+      "horizon_tables_supplied": true,
+      "join_tables_supplied": true,
+      "lead_rows": 240,
+      "omission_tests": 125,
+      "original_packages_checked": true,
+      "priorities_and_join_groups": 42,
+      "regenerated_claims_checked": false,
+      "result": "verified",
+      "selected_groups": 125
+    },
+    "attestation": null,
+    "earlier": "012a2438b2781f85a1e02169b4f06768499ad7b5697272a9136f5e731c103b9e",
+    "joins": {
+      "bounds.csv": "b535943f1f83c63235eb2d182095978389e721fc192d753df0ba85d077975ad8",
+      "grid.csv": "665e19f139efdd93a1a6803e6d70a438190cd52f2872ded84bd0134b3d6f6e70",
+      "moves.csv": "b01240c1b7e71c02e535da3e94b5326e196e3c4a8e07d3f366c23fb3a680f7fc",
+      "ranges.csv": "9343517aa8ccc10dc96a0d8ce7dcc461e5f9a02aa9caf3d0b6278d7e10c8048b"
+    },
+    "leads": "485ac9cea9d536622cd5b58786f2524376360564e91d3b1ed6474975ef1810db",
+    "mode": "quick",
+    "packages": {
+      "SpaceWx-Bench-Horizons.zip": "124f04dc6562bafea60a5c5d8a050b111df64ba8e9645095b84e8595dcb42e58",
+      "SpaceWx-Bench-KDD.zip": "943e9a9ffc233b24418c0df87a64d71c79881d98de459e96fc78821de385d1c2",
+      "SpaceWx-Bench-Lead-Audit.zip": "be4d425ed8aacc529d130a7d94385eaba373608fc2f116c67017357b813b87ff"
+    },
+    "participant": "230810ee51ab346dbad33474645e4410b10a7ca984b4905ec3cd947d282afd84",
+    "tables": {
+      "GB/leads.csv": "7e31dbbf657108678fcbe66ae846082259e50785cb8c1010926fa412116942eb",
+      "GB/test.csv": "5b9d6819c65437b96f41416457a5b54c4903226445a43d708b46d902b6f1a3d9",
+      "US/leads.csv": "6d01e819c7e0c82c383f414f819160554c76cae72b24db0f845ae3fe7e899b08",
+      "US/test.csv": "6ccfa4f49e5aec7af86c89d1b1902ab42a0791f42f792bc7a3d4d52696d39e79",
+      "chronology/bands.csv": "a3f353c76c2467a1261a37b5d43b36092b51984687df31f6eb97c7afa86aa53e",
+      "chronology/crossings.csv": "6a06fb8f7b8777288683bfe3e349e9f0360bf75f3b84da62a52d1df5f079f981",
+      "chronology/grid.csv": "08e56fc265e9ff239942bd25c1cab5729b407e69adfb61bf8d4ff050832b8255",
+      "chronology/use.csv": "61e02fb339892c3a8246ebc6da3b40e70d41fef84f90ecc5d423192f34aec6e9",
+      "chronology/witnesses.csv": "81382cc8fe17529f5637e8dbdad2892603633b9d89f05ffe9355603b49d55d22",
+      "chronology/years.csv": "0e085da23ca34c326994d8d0a16a940b6f08466b04b5ee423fd04ec45ebc4f69",
+      "demand/crossings.csv": "288fa0f3d5d8832c625b0f85c47e25b3e1e0e8639faab84745be3dc15c21bf0e",
+      "demand/grid.csv": "c6dcff8dce29d26a2c9798e0ffda352f495690e7d6dc0eb43021cb4a200b0067",
+      "demand/mechanism.csv": "1b5bbadc1ed8474a9d26cc034d66325dac2fdbd24976fdb541ad0c42c4da8d5e",
+      "demand/peaks.csv": "87e3958b94cb40a77bf7f10cafe8f243b65d4cfd5104ab43296bf5aac4fc1537",
+      "demand/witnesses.csv": "4b5c29cd961cea20f2ca9ceb176d8e3087eb28d008399e47bd9715916acc541a",
+      "fitted/crossings.csv": "9808d0765d1d25c06e69f5ab2987484e5a6214b6994073c108e08978c9957196",
+      "fitted/grid.csv": "aa6dbdb52a882a301555fb33e5c38311473c1cd1ca6ee77ae067b4c14cfb4368",
+      "fitted/mechanism.csv": "b72e9f2d73e63e3ffc6f0eb718ee3c61d67f1adf056fa5564d54fc32cfe31f87",
+      "fitted/witnesses.csv": "a188180c8ae9d44e22b3a3eeb6d2fc7afddc2c2831dd8812409e072b89e85f85",
+      "guide/regions.json": "3b19e9fb5eb3f70aaa7adb695becdd315a904a98de15e9ec52e4856f49e2ba08",
+      "plans/picks.csv": "84e1c01469fe1c424f8e80a678aff2558c91f035247680d0daf457fe22e4a2aa",
+      "plans/plans.json": "5d894981ab8c6d1501590916dfcc4eed1219f48ff0c33b81024c3735951529e6",
+      "plans/validation.csv": "d16133fd7d4893db4105ff839381e8020165ea029e1bcfb2dfc418e9ad0b99a3",
+      "solar/allocation.csv": "7f47e6ce4e251169209d7951692da7e823782f8dbba58108715096870acd1ed0",
+      "solar/crossings.csv": "ee1afd3f3ec3dc62307f93d51383db529dafef01880d0fa3c60f49ab2f20476a",
+      "solar/grid.csv": "9ca1476a37899b99a8c4debecf36defd5f5d48a9a0b89f51ceca7243579eb056",
+      "solar/mechanism.csv": "ffa67e915bafeb9987b3983f9f283cca58368f639a1115ba7ca54860be151586",
+      "solar/witnesses.csv": "a27b97d0cf494452de10b23f0137261a3440fcef37acd4d15401fcedc0424eea"
+    },
+    "weights": "9c0028de179cf27926e0fe4b7ad844107f4cf8922d80380300b2555f315690bb"
+  },
+  "quick_receipt_sha256": "775543a35073951bbac0678adaf4878c8a21df2505d070edbae4d7ba5ba0d748"
+}

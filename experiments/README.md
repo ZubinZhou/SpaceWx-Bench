@@ -1,10 +1,12 @@
 # Experiment workflows
 
-[Paper and checks](../reproduce/records/priorities/README.md) · [New forecast feeds](records/TOOL.md) · [Selection and time split](records/DESIGN.md) · [All results](records/RESULTS.md) · [Source terms](records/RIGHTS.md)
+**New D2 study.** [Run the example, score a new model or reconstruct the tables](access/README.md) · [Offline study](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/e96093190d9f6a90f626e4c2c67ab61d6630cc07/companions/access/SpaceWx-Bench-Access.zip) · [Previous paper](../reproduce/records/priorities/README.md)
 
-**Run the current article.** Extract [the article kit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/priorities/SpaceWx-Bench-Priorities.zip). See the [commands and three numerical packages](../reproduce/records/priorities/README.md), [reference receipts](../reproduce/records/priorities/verified.json) and [preceding article](../reproduce/records/review/README.md).
+[Paper and checks](../reproduce/records/access/README.md) · [New forecast feeds](records/TOOL.md) · [Selection and time split](records/DESIGN.md) · [All results](records/RESULTS.md) · [Source terms](records/RIGHTS.md)
 
-**Change one assumption.** [Score a new CSV](../reproduce/records/priorities/SCORING.md) · [Test other lead weights](../reproduce/records/horizon/SCORING.md) · [Remove a report key](../reproduce/records/priorities/join/README.md) · [See negative results](../reproduce/records/horizon/RESULTS.md)
+**Run the current article.** Extract [the article kit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/access/SpaceWx-Bench-Review.zip). See the [commands and three numerical packages](../reproduce/records/access/README.md), [reference receipts](../reproduce/records/access/verified.json) and [preceding article](../reproduce/records/review/README.md).
+
+**Change one assumption.** [Score a new CSV](../reproduce/records/access/SCORING.md) · [Test other lead weights](../reproduce/records/horizon/SCORING.md) · [Remove a report key](../reproduce/records/access/join/README.md) · [See negative results](../reproduce/records/horizon/RESULTS.md)
 
 **Before requesting a worst case.** The ordered-forecast scorer can replay specified missing IDs even when sources interleave. With up to 14 exposed reports it can enumerate the worst set. Above 14 it needs NumPy and each nonzero interaction must span consecutive releases in time order. The limit concerns the whole exposed roster, even if the budget is two. [Check your case](../reproduce/records/leads/SCORER.md)
 
