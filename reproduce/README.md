@@ -1,6 +1,18 @@
 # Reproduce SpaceWx-Bench
 
-[Current article](transfer/history/README.md) · [Offline ZIP](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/3567f774dd4a34c60488a0eaa439f5de2f04418f/companions/transfer/history/paper/SpaceWx-Bench-KDD.zip) · [Fixed inputs and receipts](transfer/history/RELEASE-HISTORY-20261216.md) · [Coverage and clocks](transfer/history/kit/CLOCKS.md) · [Add your own model](../experiments/transfer/ADAPTER.md)
+[Current article](records/paper/README.md) · [Downloads and recovery](records/paper/RELEASE-RECORDS-20261216.md) · [29 KB example](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/e7e998e77b0b90da4cd4d987e653edc0d13af6a6/companions/records/paper/SpaceWx-Bench-Example.zip) · [Full kit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/e7e998e77b0b90da4cd4d987e653edc0d13af6a6/companions/records/paper/SpaceWx-Bench-KDD.zip) · [Trace the figures](records/paper/EVIDENCE.md)
+
+**Want one result?** From the repository root run `python -IBS reproduce/records/paper/try_archive.py` with CPython 3.11. No network or third-party packages are required. With `--plan-only` the program locates a forecast worth keeping without reading the outcome.
+
+**Want the paper?** Extract the full kit and run `python -IBS check.py demo --mode quick` there. See [all three modes](records/paper/BUNDLE.md) and [reference receipts](records/paper/cold-start.json) before running the complete studies. Checks from retained evidence and refits have separate coverage. The [6.14 MB study](records/README.md) works without the six-task archive.
+
+**Want to use your model?** Use [ordered histories](../experiments/records/TOOL.md) for fixed alternatives, the [D6 submission protocol](../experiments/transfer/ADAPTER.md) for the five solar panels, or [other task scorers](UPDATES.md#enter-a-new-forecast). Check the [data conditions](../experiments/records/RIGHTS.md).
+
+Contains BMRS data © Elexon Limited copyright and database right 2026. [BMRS licence](https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/). Retain the credit and link, including in adaptations, and require the same attribution and onward requirement in further sublicences. SpaceWx-Bench, scientific use. SIDC, RWC Belgium, Royal Observatory of Belgium, [archive](https://www.sidc.be/spaceweatherservices/managed/services/applications/archive/), [catalog](https://vo-tap.oma.be/tableinfo/sidc_f107_forecast.epn_core). Preserve source notices in both components.
+
+## Earlier six-task edition with alternative histories
+
+[Previous article](transfer/history/README.md) · [Offline ZIP](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/3567f774dd4a34c60488a0eaa439f5de2f04418f/companions/transfer/history/paper/SpaceWx-Bench-KDD.zip) · [Fixed inputs and receipts](transfer/history/RELEASE-HISTORY-20261216.md) · [Coverage and clocks](transfer/history/kit/CLOCKS.md) · [Add your own model](../experiments/transfer/ADAPTER.md)
 
 Run `python -IBS check.py out` in the extracted complete ZIP with CPython 3.11. See the [audit and numerical replay guide](transfer/history/kit/README.md), [evidence map](transfer/history/kit/EVIDENCE.md) and [source terms](transfer/history/kit/SOURCES.md).
 

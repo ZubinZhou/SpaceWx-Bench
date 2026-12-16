@@ -1,6 +1,14 @@
 # Experiment workflows
 
-[Current paper and replay](../reproduce/transfer/history/README.md) · [How late reports enter history](../reproduce/transfer/history/kit/HISTORY.md) · [Transfer across archives](transfer/README.md) · [All comparisons](transfer/RESULTS.md) · [Time and version assumptions](transfer/METHODS.md) · [Submit predictions](transfer/ADAPTER.md)
+[Paper and checks](../reproduce/records/paper/README.md) · [New forecast feeds](records/TOOL.md) · [Selection and time split](records/DESIGN.md) · [All results](records/RESULTS.md) · [Source terms](records/RIGHTS.md)
+
+[Which old values can I discard?](../reproduce/records/paper/ARCHIVE.md) Compare an outcome-free retention plan with a scored test for two candidate archives. [Grouped deletion](../reproduce/records/paper/BASELINE.md) gives a simple comparison under disjoint release effects. [Overlapping backups](records/METHOD.md) are tested on five solar panels and one external GB electricity calendar. The [release chronology](records/README.md#what-was-fixed-when) distinguishes the initial design, a failed join, corrected validation and exploratory follow-ups.
+
+Contains BMRS data © Elexon Limited copyright and database right 2026. [BMRS licence](https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/). Retain the credit and link, including in adaptations, and require the same attribution and onward requirement in further sublicences. SpaceWx-Bench, scientific use. SIDC, RWC Belgium, Royal Observatory of Belgium, [archive](https://www.sidc.be/spaceweatherservices/managed/services/applications/archive/), [catalog](https://vo-tap.oma.be/tableinfo/sidc_f107_forecast.epn_core). Preserve source notices in both components.
+
+## Earlier six-task edition with alternative histories
+
+[Earlier paper and replay](../reproduce/transfer/history/README.md) · [How late reports enter history](../reproduce/transfer/history/kit/HISTORY.md) · [Transfer across archives](transfer/README.md) · [All comparisons](transfer/RESULTS.md) · [Time and version assumptions](transfer/METHODS.md) · [Submit predictions](transfer/ADAPTER.md)
 
 Use the [standing schedule and source rules](transfer/DESIGN.md) and [clock diagnostic](../reproduce/transfer/history/kit/CLOCKS.md) to distinguish issuance, archived versions and subscriber delivery.
 
