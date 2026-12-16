@@ -2,9 +2,9 @@
 
 **New D2 study.** [Run the example, score a new model or reconstruct the tables](access/README.md) · [Offline study](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/e96093190d9f6a90f626e4c2c67ab61d6630cc07/companions/access/SpaceWx-Bench-Access.zip) · [Previous paper](../reproduce/records/priorities/README.md)
 
-[Paper and checks](../reproduce/records/access/README.md) · [New forecast feeds](records/TOOL.md) · [Selection and time split](records/DESIGN.md) · [All results](records/RESULTS.md) · [Source terms](records/RIGHTS.md)
+[Paper and checks](../reproduce/records/access/edition/README.md) · [New forecast feeds](records/TOOL.md) · [Selection and time split](records/DESIGN.md) · [All results](records/RESULTS.md) · [Source terms](records/RIGHTS.md)
 
-**Run the current article.** Extract [the article kit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/access/SpaceWx-Bench-Review.zip). See the [commands and three numerical packages](../reproduce/records/access/README.md), [reference receipts](../reproduce/records/access/verified.json) and [preceding article](../reproduce/records/review/README.md).
+**Run the current article.** Extract [the article kit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/full-materials/companions/records/access/edition/SpaceWx-Bench-Review.zip). See the [commands and three numerical packages](../reproduce/records/access/edition/README.md), [reference receipts](../reproduce/records/access/edition/verified.json) and [preceding article](../reproduce/records/review/README.md).
 
 **Change one assumption.** [Score a new CSV](../reproduce/records/access/SCORING.md) · [Test other lead weights](../reproduce/records/horizon/SCORING.md) · [Remove a report key](../reproduce/records/access/join/README.md) · [See negative results](../reproduce/records/horizon/RESULTS.md)
 
