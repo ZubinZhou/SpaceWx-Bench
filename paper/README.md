@@ -1,5 +1,7 @@
 # SpaceWx-Bench: Forecast Reliability Under Shared Outages
 
+**Archive check.** Of two 2025 event pairs restored by a common file in the printed-time simulation, one survives training-copy screening. The 7 November example remains. [Controlled D5 replay](../experiments/controls/days.json) · [Methods](../experiments/controls/README.md)
+
 [Manuscript](SpaceWx-Bench-KDD-2027-preview.pdf) · [LaTeX source](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Reproduction kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Choice.zip) · [Offline replay](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/paper/Choice.html) · [Credits](CREDIT.txt)
 
 **Start with a shared interruption.** Run `python experiments/cost/profiles.py KP --out storms` and open `storms/index.html`. Compare the same files under two objectives. On a 2026 list Linear detects 11 events against nine for Base, yet misses all four events peaking at Kp seven or higher. Base detects two. [Use your forecasts](../experiments/cost/README.md#compare-your-forecasts) or [reproduce the paper](../REPRODUCE.md).

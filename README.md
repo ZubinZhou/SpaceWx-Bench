@@ -4,6 +4,8 @@ Evaluate space-weather forecasts on a fixed schedule. Each source file has one a
 
 [**Starter ZIP**](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Start.zip) · [Task cards](docs/DATASETS.md) · [13 train/validation/test splits](experiments/development/manifest.csv) · [Notebooks](experiments/support/examples/notebooks/README.md) · [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Reproduce](REPRODUCE.md)
 
+For new bulletin models, use [controlled training inputs](experiments/controls/README.md) to screen two archive dates and isolate the clock flag. [Dst history controls](experiments/episodes/replication/README.md) test whether reusing a known value outperforms adding 23 readings.
+
 ## Get a score offline
 
 Extract the starter, or clone this repository. In the folder containing `spacewx/`, run this flare example with Python 3.11. It needs only the standard library and a fresh output folder.

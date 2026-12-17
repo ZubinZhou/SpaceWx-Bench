@@ -15,11 +15,11 @@
     ]
   },
   "README.md": {
-    "sha256": "dba9a698d3c1490a4a3d33d9e2583f0921fa9cbd57f580ec72634238874161e8",
+    "sha256": "ab3bfe0392295d95a90830959fb5f17789e8892762c9b5d309379430ec49e086",
     "edits": [
       [
-        1094,
-        1842,
+        1375,
+        2123,
         "| [D1](examples/notebooks/D1.ipynb) · [D2](examples/notebooks/D2.ipynb) · [D3](examples/notebooks/D3.ipynb) | Wind magnetic field, Dst, cross-spacecraft wind speed | [Matching local editions](docs/DATASETS.md#verify-local-editions) for formal scores. [Practice offline](START.md#local-scalar-training). |\n| [D4](examples/notebooks/D4.ipynb) · [D5](examples/notebooks/D5.ipynb) · [D6](examples/notebooks/D6.ipynb) | Three-hour Kp, X1+ flare peak day, F10.7 radio flux | Derived records included |\n| [KP](examples/notebooks/KP.ipynb) | Combine a D2 classifier and D4 bulletins | Combiner inputs included |\n"
       ],
       [

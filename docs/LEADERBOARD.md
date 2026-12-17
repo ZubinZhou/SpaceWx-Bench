@@ -1,5 +1,7 @@
 # Reference scores for model development
 
+**For new comparisons**, use the [screened, constant-clock splits](../experiments/controls/README.md) and [68 scores](../experiments/controls/scores.csv). The printed-time reference below retains two bulletins whose archive dates postdate the training freeze. The main Kp study applies a separate filter.
+
 For complete rankings and warnings in the current paper, see [the choice study](../experiments/choice/README.md) and [calendar differences](DATASETS.md#which-kp-calendar-should-i-use). These development scores use a separate fitting contract.
 
 [Shared outage study](../experiments/stressnet/README.md) · [All paired ranges](../experiments/stressnet/results/ranges.csv) · [Joint counts](../experiments/stressnet/results/joint.csv)
