@@ -14,33 +14,20 @@ import re
 
 import pymupdf as pdf
 
-REF = "e1c64a00e0e99bc4a651491918e0890ba0bd96d6bb7a449d83eef17291e6db08"
-TITLE = "SpaceWx-Bench: When Do Forecast Updates Help?"
+REF = "0059f444cb0afb341b8baf0a25c520265ab672059e0e8734cacb5e85f30699ca"
+TITLE = "SpaceWx-Bench: Stable Rankings Can Hide Missed Warnings"
 KEYS = (
-    "/tree/main/experiments/pairs",
-    "/blob/main/START.md",
-    "/tree/main/experiments/checks",
-    "/blob/main/experiments/checks/DESIGN.md",
     "https://github.com/zubin-zhou/SpaceWx-Bench",
-    "/blob/main/REPRODUCE.md",
-    "/blob/main/experiments/decisions/START.md",
-    "/blob/main/experiments/linked/DESIGN.md",
-    "/blob/main/experiments/linked/TRAIN.md",
-    "/blob/main/experiments/transfer/ADAPTER.md",
-    "/blob/main/kits/SpaceWx-Bench-Linked.zip",
-    "/blob/main/kits/SpaceWx-Bench-Horizons.zip",
-    "/blob/main/kits/SpaceWx-Bench-Increments.zip",
-    "/blob/main/kits/SpaceWx-Bench-Lead-Audit.zip",
-    "/blob/main/kits/SpaceWx-Bench-Records.zip",
-    "/blob/main/kits/SpaceWx-Bench-Value.zip",
-    "/blob/main/paper/Outages.html",
-    "/tree/main/experiments/access",
-    "/tree/main/experiments/alerts",
-    "/tree/main/experiments/linked",
-    "/tree/main/experiments/models",
-    "/tree/main/experiments/onsets",
-    "/tree/main/experiments/records",
-    "/tree/main/experiments/thresholds",
+    "/tree/main/experiments/choice",
+    "/blob/main/experiments/choice/CREDIT.md",
+    "/blob/main/experiments/choice/DESIGN.md",
+    "/blob/main/experiments/choice/EXTENSIONS.md",
+    "/blob/main/experiments/choice/OPERATING.md",
+    "/blob/main/kits/SpaceWx-Bench-Choice.zip",
+    "/blob/main/paper/Protocols.pdf",
+    "/blob/main/SOURCES.md",
+    "/blob/main/docs/DATASETS.md",
+    "/tree/main/experiments/stressnet/orders",
 )
 
 
@@ -91,40 +78,35 @@ def inspect(document, digest):
     body = " ".join(" ".join(pages[:8]).split())
     body = re.sub(r"(?<=[a-z])-\s+(?=[a-z])", "", body)
     for text in (
-        "Abstract", "783 of 804", "Delivery scenarios are simulated.",
-        "Belgian", "Brier", "5,021", "58,161", "149,960", "147,800", "85,905",
-        "11,592", "11,588", "1,004", "Outages.html", "python -IBS quick.py",
-        "4,824", "31,608", "43,416", "Codex",
+        "Abstract", "Actual delivery remains unknown.", "28 to 21", "22 to 16",
+        "5%","Brier", "16,995", "144,153", "13,873", "27,873,721",
+        "Kp", "Linear", "Hinge", "Residual", "Trees", "MLP", "Base",
+        "python replay.py", "python compare.py", "Codex",
         "Elexon Limited copyright and database right 2026",
     ):
         need(text in body, "main content " + text)
-    # Anchors test typesetting and sign preservation. The underlying numerical
-    # identities are checked separately by the replay and the decision audits.
-    copies = {
-        "1.473": 1, "+0.307": 1, "+0.197": 1, "−0.330": 1, "+0.396": 1, "−0.060": 1, "−1.131": 2, "+0.049": 1, "−0.043": 1,
-        "−0.044": 1, "+0.250": 1, "+0.136": 1, "+0.084": 1, "1,086": 1,
-        "+0.078": 1, "−0.135": 1, "2,067": 1, "2,296": 1, "1.59": 1,
-        "1.72": 1, "3.87": 1, "3.80": 1, "55.23%": 1, "75.02%": 1,
-        "0.810": 1, "7.161": 1, "0.008": 1, "96.7%": 1, "5.865": 1,
-        "0.195": 1, "5.064": 1, "6.060": 1, "88.5%": 1, "89.6%": 1,
-        "10.40": 1, "3.25": 1, "8.01": 1, "2.58": 1, "2.92": 1,
-        "13.11": 1, "0.87": 1, "4.29": 1, "0.91": 1, "0.23": 1,
-        "9.93": 1, "15.49": 1, "4.05": 1, "6.56": 1, "−0.05": 1,
-        "−0.01": 1, "0.228": 1, "31.93": 1, "33.70": 1, "5.30": 1,
-    }
-    signed = body.replace("-", "−")
-    for number, minimum in copies.items():
+    # Loose typesetting anchors. Use the replay for numerical checks.
+    numbers_main = (
+        "94,797,086", "45,189,129", "94,652,933", "45,175,256", "51,393,020",
+        "19,308,038", "52.3346", "52.3462", "35.9873", "36.0027",
+        "0.0116", "0.0154", "34,874", "218,791", "432,293", "−0.407", "−0.283", "0.771",
+        "0.515", "1,230", "1,155", "993", "930", "147", "150", "1,920",
+        "1,771", "0.487", "1.630", "0.826", "0.900", "0.696",
+    )
+    for number in numbers_main:
         pattern = r"(?<![0-9])" + re.escape(number) + r"(?![0-9])"
-        need(len(re.findall(pattern, signed)) >= minimum, "missing result " + number)
+        need(re.search(pattern, body.replace("-", "−")), "missing result " + number)
     level1 = [(t, p) for level, t, p in document.get_toc() if level == 1]
     main = [int(t.split()[0]) for t, p in level1 if p <= 8 and re.match(r"\d+ ", t)]
-    need(main == list(range(1, 9)), "main sections 1 to 8")
+    need(main == list(range(1, 10)), "main sections 1 to 9")
     appendices = [t[0] for t, p in level1 if re.match(r"[A-P] ", t)]
-    need(appendices == list("ABCDEFGHIJKLMNOP"), "appendix order A to P")
+    need(appendices == list("ABCDEF"), "appendix order A to F")
+    need(headings["References"] == [9], "references must start after main text")
+    need([p for t, p in level1 if t.startswith("A ")] == [10], "appendix start")
     numbers = Counter(int(x) for s in pages for x in re.findall(r"^\[(\d+)\]", s, re.M))
-    need(numbers == Counter(range(1, 87)), "numbered references 1 to 86")
+    need(numbers == Counter(range(1, 38)), "numbered references 1 to 37")
     captions = {}
-    for label, total, inside in (("Figure", 9, 3), ("Table", 48, 5)):
+    for label, total, inside in (("Figure", 5, 5), ("Table", 13, 4)):
         entries = [
             (int(x), i)
             for i, s in enumerate(pages, 1)
@@ -164,15 +146,11 @@ def inspect(document, digest):
         all(
             cmd in full
             for cmd in (
-                "python -IBS quick.py --files",
-                "python -IBS claims.py",
-                "python -B run.py output",
-                "python -B replay.py",
-                "python -B check.py",
-                "python -IBS check.py demo --mode quick",
-                "python -IB check.py rerun --mode replay",
-                "python -IB check.py --full",
-                "python -IB check.py --replay new-run",
+                "python check.py",
+                "python replay.py --case unchanged --out audit",
+                "python compare.py --case third-run",
+                "python reproduce.py --out rerun --jobs 3",
+                "python entrant.py score --predictions p.csv --out mine",
             )
         ),
         "replay commands",

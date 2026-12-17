@@ -111,8 +111,12 @@ def unpack_selected(archive, staged, revision, selection):
 
 
 def prepare(out, revision=REVISION, archive=None, subset=None):
-    local = {k: (REGISTRY.parent / "companions/horizons-vectors" / Path(k).name, v) for k,v in VECTORS.items()}
-    local["release.zip"] = (REGISTRY.parent / "kits/calendar-input.zip", json.loads(REGISTRY.read_bytes())["core"]["sha256"])
+    # The compact layout places the registry inside reproduce/, while the
+    # starter, installed package and portable export have a shared parent.
+    support = Path(__file__).resolve().parents[1]
+    root = support.parents[1] if support.name == "support" and support.parent.name == "experiments" else support
+    local = {k: (support / "companions/horizons-vectors" / Path(k).name, v) for k,v in VECTORS.items()}
+    local["release.zip"] = (root / "kits/calendar-input.zip", json.loads(REGISTRY.read_bytes())["core"]["sha256"])
     if subset and set(subset) <= set(local) and archive is None and revision == REVISION:
         for key in sorted(subset):
             src, expected = local[key]

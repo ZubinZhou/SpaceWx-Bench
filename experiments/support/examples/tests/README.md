@@ -14,7 +14,7 @@ Choose a deeper check by what changed. The following run in the starter and full
 |---|---|
 | API and scoring | `python -m spacewx.selftest` |
 | Development splits | `python -m spacewx.test_splits` |
-| Paper model comparison | `python -m spacewx.paired.test` |
+| Task protocols, paired comparison | `python -m spacewx.paired.test` |
 | Neural scores and weights | `python experiments/neural/check.py` |
 | Outage endpoints and joint counts | `python experiments/stressnet/check.py` |
 | Candidate orders | `python experiments/stressnet/orders/run_orders.py --out order-check` |

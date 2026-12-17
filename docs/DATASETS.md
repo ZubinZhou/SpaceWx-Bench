@@ -38,6 +38,30 @@ practice = sample("D2")
 assert practice.train.x.shape == (64, 120) and practice.test.y is None
 ~~~
 
+## Which Kp calendar should I use?
+
+| Purpose | Entry point | Test decisions |
+|---|---|---|
+| Develop a combiner with the other tasks | [KP split](../experiments/development/manifest.csv) | 4,840 at 24 h and 4,824 at 48 h |
+| Compete on the matched paper grid | [CSV interface](../experiments/choice/README.md#add-one-service-with-a-csv) | 4,824 at each lead, exactly the same bins |
+| Check the updated fit | [Fixed vs rolling](../experiments/choice/README.md#select-a-model-before-evaluation) | 1,920 per lead from 3 February to 30 September 2026 |
+
+KP uses archived native probabilities. On 2 February 2025 and 2 January 2026 only the shorter lead belongs to the development test. On the common test and validation bins the selected inputs agree. Training differs by eight extra 24 h targets and 15 retained bulletin choices after applying the new archive lock. Eight of those 15 have no replacement. See the [row counts and version crosswalk](../experiments/development/crosswalk.csv) and [matched ridge check](../experiments/development/matched.csv). Do not compare a pooled model that learns how to handle missing bulletins directly with a service using the shared Base fallback.
+
+In the paper study, training uses only the latest eligible version on covered calls. The new entry predicts all 29,868 eligible options in validation and test, including backups. The evaluator applies the same missing files to both leads and every service. Its query CSV omits labels. As with the development test views, outcomes can be reconstructed from public sources. This is an open historical benchmark.
+
+## Verify local editions
+
+D1–D3 require local data for formal scores. From the repository root run the read-only inventory. The command does not contact providers. Omit the source to list requirements, or replace PATH with the directory used by the task's preparation command.
+
+~~~sh
+python experiments/development/check_inputs.py D1
+python experiments/development/check_inputs.py D2 --source PATH --json
+python experiments/development/check_inputs.py D3 --source PATH --json
+~~~
+
+D1 checks 219 Wind files, D2 checks 16 OMNI2 files, and D3 checks 14 COHO inputs plus two trajectory files and their provenance. Inspect missing files, changed digests and mismatched receipts separately. A Wind prefix match alone requires a separate copy of the original length verified against its digest. Keep newer editions separate. Passing the identity check is only a preparation step. See [local training](../START.md#local-scalar-training) and [access terms](../SOURCES.md).
+
 ## Use a model
 
 ~~~python

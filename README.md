@@ -1,8 +1,8 @@
 # SpaceWx-Bench
 
-**Evaluate space-weather forecasts on the same schedule, with the same information available to every model.** Six tasks cover solar wind, geomagnetic activity, flares and solar radio flux. A linked Kp experiment tests what happens when multiple forecasts depend on the same bulletin.
+**Evaluate space-weather forecasts on the same schedule, with the same information available to every model.** Six tasks cover solar wind, geomagnetic activity, flares and solar radio flux. In the Kp study, a bulletin can supply several forecasts and serve as a backup. Losing it removes every use across models and lead times.
 
-[**Download the starter**](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Start.zip) · [Task cards & splits](docs/DATASETS.md) · [Notebooks](experiments/support/examples/notebooks/README.md) · [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Reproduction guide](REPRODUCE.md)
+[**Download the starter**](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Start.zip) · [Task cards & splits](docs/DATASETS.md) · [Notebooks](experiments/support/examples/notebooks/README.md) · [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Replay a warning](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/paper/Choice.html) · [Reproduction guide](REPRODUCE.md)
 
 ## Get a score offline
 
@@ -13,6 +13,20 @@ python -m spacewx demo D5 --out trial
 ~~~
 
 Open **trial/scores/scores.csv**. Its 32 rows separate periods, timing rules, forecast cycles and label sources. Lower Brier loss is better. The 4,840 forecast decisions concern 605 target days. Repeated updates for the same day share a target.
+
+## Can every rank stay fixed and warnings disappear?
+
+Yes, in two historical replays. Removing **two bulletin files in 2025** reduced Linear's timely detections from 26 to 24 of 64 events. Removing **four in 2026** reduced them from 15 to 13 of 40. Every rank stayed fixed within each of five rosters. Every false alarm by the validation choice, Linear, stayed on the same target at each lead. These are simulated interruptions. Actual delivery is unknown.
+
+[Download the offline explorer](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/paper/Choice.html) and open it in a browser. Or extract the **[choice kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Choice.zip)** and run from its root or this checkout. The starter covers the development tasks separately.
+
+~~~sh
+python -m pip install numpy==2.2.6
+python experiments/development/ridge/witness.py
+python experiments/choice/replay.py --panel fixed-year25 --lost 175 535 --out warning
+~~~
+
+Inspect `warning/events.csv` and `warning/services.csv`. [Compare all models](experiments/choice/README.md) · [Enter your own CSV](experiments/choice/README.md#add-one-service-with-a-csv) · [Check the minimum losses](experiments/development/ridge/README.md) · [Find the evidence for each figure](paper/README.md)
 
 ## Choose a task
 
@@ -26,7 +40,7 @@ Open **trial/scores/scores.csv**. Its 32 rows separate periods, timing rules, fo
 | [D6](experiments/support/examples/notebooks/D6.ipynb) | Observed F10.7 radio flux | 21, 45 and 69 h | Included |
 | [KP](experiments/support/examples/notebooks/KP.ipynb) | D2 classifier plus D4 bulletin | 24 and 48 h | Included for the combiner |
 
-D1–D3 have [offline practice examples and preparation instructions](START.md#local-scalar-training). Official scores for new forecasts require matching local editions. [Research protocols](experiments/decisions/START.md) cover additional horizons and event targets.
+D1–D3 have [offline practice examples and preparation instructions](START.md#local-scalar-training). Formal scores for new forecasts require matching local editions. [Check files and editions](docs/DATASETS.md#verify-local-editions). [Research protocols](experiments/decisions/START.md) cover additional horizons and event targets.
 
 ## Fit a model or test a ranking
 
@@ -43,7 +57,7 @@ python experiments/stressnet/replay.py --period 2026 --out outage
 |---|---|
 | Understand the training, validation and test split | [13 folds](experiments/development/manifest.csv) · [Export arrays or fit a model](docs/DATASETS.md#use-a-model) |
 | Compare predictions | [Reference scores](docs/LEADERBOARD.md) · [Neural models, seeds and CPU costs](experiments/neural/README.md) |
-| Replay the paper's first figure | [Common-list comparisons](experiments/pairs/README.md) · [Submit your own rule](experiments/support/examples/notebooks/Paired.ipynb) |
+| Replay the technical guide's paired comparison | [Common-list comparisons](experiments/pairs/README.md) · [Submit your own rule](experiments/support/examples/notebooks/Paired.ipynb) |
 | Check a shared outage | [Seed results and lost reports](experiments/stressnet/README.md) · [Vary candidate order](experiments/stressnet/orders/README.md) |
 | Trace a published result | [Study index](experiments/README.md) · [Paper checks](REPRODUCE.md) · [Editable source](paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) |
 
@@ -62,4 +76,4 @@ The [task cards](docs/DATASETS.md#task-cards) use D1, D2 and D3 for source ident
 - [experiments/](experiments/README.md) contains study scripts and result tables. [reproduce/](experiments/support/reproduce/README.md) contains archive and paper checks.
 - [examples/tests/](experiments/support/examples/tests/README.md) checks the starter and the research extensions. [Contributing](.github/CONTRIBUTING.md) describes what to include with a model or correction.
 
-Historical test periods have been examined. Real delivery logs are unavailable. Keep restricted observations, derived arrays and individual forecasts local. Report scores by task and protocol. See [data terms](SOURCES.md), [provider credits](docs/UPDATE-SOURCES.md), [paper credits](paper/CREDIT.txt), [citation](CITATION.cff) and the [code licence](LICENSE).
+Historical test periods have been examined. Real delivery logs are unavailable. Keep restricted observations and any outputs subject to provider restrictions local. Report scores by task and protocol. See [data terms](SOURCES.md), [provider credits](docs/UPDATE-SOURCES.md), [paper credits](paper/CREDIT.txt), [citation](CITATION.cff) and the [code licence](LICENSE).

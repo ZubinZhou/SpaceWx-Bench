@@ -24,7 +24,19 @@ python -m spacewx.selftest
 
 Compare **trial/scores/scores.csv** and **second/scores/scores.csv** by period, clock, cycle and label source. Lower Brier loss is better. Both use 4,840 test decisions, including repeated forecasts for the same day. The first uses the latest value with a training-rate fallback. The second fits a smoothed event rate per value bin using dated training examples. These four commands need no packages, account, model download or accelerator. For a guided example open [D5.ipynb](experiments/support/examples/notebooks/D5.ipynb) with a Python kernel in this folder.
 
-**Reproduce the paper offline.** [Compare models on the same missing reports](#compare-models-on-the-same-missing-reports) with NumPy. The additional [paired notebook](experiments/support/examples/notebooks/Paired.ipynb) accepts a forecast for every possible surviving report.
+**Reproduce the paired example in the technical guide.** [Compare models on the same missing reports](#compare-models-on-the-same-missing-reports) with NumPy. The additional [paired notebook](experiments/support/examples/notebooks/Paired.ipynb) accepts a forecast for every possible surviving report.
+
+## Replay the current paper
+
+Use a full checkout or [extract the complete choice kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Choice.zip). This study has its own calendar, forecast bank and participant interface. From that root with NumPy 2.2.6, try the following examples. For a no-install view, download the [interactive page](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/paper/Choice.html) and open it locally.
+
+~~~sh
+python experiments/development/ridge/witness.py
+python experiments/choice/replay.py --panel fixed-year26 --case unchanged --out retained
+python experiments/choice/compare.py --case third-run
+~~~
+
+The first command checks both shortest examples with the same false alerts and all ranks preserved. The second keeps the 2026 leader first but drops six timely detections. The third compares an updated fit to alerting at a numerical bulletin value of Kp 5. These are three distinct tests. To try your own model, supply probabilities for every candidate bulletin in [the CSV interface](experiments/choice/README.md#add-one-service-with-a-csv). [Paper, tables and code](paper/README.md)
 
 ## Choose a task
 
@@ -118,6 +130,10 @@ data.evaluate(predictions, "evaluation-kp")
 
 Use `for train, cases in data.folds()` to inspect a fold. For bulletin tasks training rows and test cases use mapping keys. Test cases omit verification labels. In KP, D4 and D5 train with dated 2023–24 examples only, with the February 2025 embargo. Ignore unavailable training labels. Keep clock, cycle and lead explicit. Each forecast may read only that decision's row. D4 and D5 use cycles 0–3 in chronological order, fields value_0 through value_3 and ready times. Compare the GFZ and DGD Kp labels separately, and the science and edited flare proxies separately. The two clocks are printed eligibility and a five-minute archival allowance. All timestamps use UTC. Test labels are public and historical. A digest cannot prove blind submission or genuine delivery.
 
+### Check a local edition
+
+From the full checkout, run `python experiments/development/check_inputs.py D1` to list the expected files. Add `--source PATH --json` to inspect a local source folder. Use D2 or D3 to check their editions. This does not download, alter, or truncate source files. See [how to read the report](docs/DATASETS.md#verify-local-editions).
+
 ## Local scalar training
 
 Install the locked CPU environment in a fresh Python 3.11 virtual environment. On Windows x86-64 use `reproduce/wheels/requirements-c2-win64.lock`. On Linux x86-64 use the following.
@@ -152,7 +168,7 @@ python -m spacewx.paired.test
 
 Read **summary.csv** first. Positive favors the first model. A positive minimum means it wins for every allowed list on this archive. A negative minimum with a positive maximum means the order can reverse. **report.json** identifies both missing lists, the fallback, sample sizes, integer scale and forecast hash. Each **min.csv** or **max.csv** trace gives the selected option and both forecasts for every scheduled use. Divide the sum of gain_units by the denominator. **replay** checks the sealed forecasts and traces and solves both endpoints again. File hashes detect changes relative to the saved report. They do not prevent use of future information by a submitter.
 
-**paper** tests the 2025 header example, 24 and 48 h with equal weight. The joint model gains 2.182 over raw native, 1.424 over calibration on all training rows and 1.473 over calibration on the same covered training rows, in Brier points times 1,000. Against the last comparator the minima are +0.597, −0.232 and −1.131 at one, two and unrestricted runs of up to 33 losses in total. The first unrestricted nonpositive result is at ten. Against tuned the two-run minimum is +0.197. Against boost it is +0.168. Neither comparison stays positive with unrestricted runs. These are outcome-informed historical stresses. Actual delivery probabilities are unknown.
+**paper** tests [Figure 1 and Table 5 in the task protocols](paper/Protocols.pdf), the 2025 header example, 24 and 48 h with equal weight. The joint model gains 2.182 over raw native, 1.424 over calibration on all training rows and 1.473 over calibration on the same covered training rows, in Brier points times 1,000. Against the last comparator the minima are +0.597, −0.232 and −1.131 at one, two and unrestricted runs of up to 33 losses in total. The first unrestricted nonpositive result is at ten. Against tuned the two-run minimum is +0.197. Against boost it is +0.168. Neither comparison stays positive with unrestricted runs. These are outcome-informed historical stresses. Actual delivery probabilities are unknown.
 
 ### Submit forecasts in a CSV
 
@@ -173,9 +189,9 @@ Edit only **prediction** in template.csv. Keys and row order must match. The tem
 | Limits | --cap sets the total number of distinct lost versions (0–100). Default is floor of 5%. --segments accepts 1, 2 (default), 3, 4 or free. Count runs in eligible order. |
 | Further checks | [Full comparison study](https://github.com/zubin-zhou/SpaceWx-Bench/tree/main/experiments/pairs) includes alternative clocks, strong episodes, conditional bands and fixed historical scoring cases. |
 
-### Which command matches the paper?
+### Which command matches the paired study?
 
-The following teaching example **stress KP** uses the raw classifier as its reference and terminal prediction. Its default equal mixture gives −1.271 at full supply in 2025 and the alternative fitted mixture gives +1.030. Use **paper** for the published joint and matched comparison or **compare** to change one component.
+The following teaching example **stress KP** uses the raw classifier as its reference and terminal prediction. Its default equal mixture gives −1.271 at full supply in 2025 and the alternative fitted mixture gives +1.030. Use **paper** for the original joint and matched comparison or **compare** to change one component.
 
 ## When can the same missing reports change three rankings?
 

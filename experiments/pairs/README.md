@@ -1,8 +1,10 @@
 # Comparing models on one shared list of missing reports
 
-[Quick start](../../START.md) · [Paired notebook](../support/examples/notebooks/Paired.ipynb) · [Paper](../../paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Study design](DESIGN.md) · [Source terms](../../SOURCES.md)
+[Quick start](../../START.md) · [Paired notebook](../support/examples/notebooks/Paired.ipynb) · [Task protocols](../../paper/Protocols.pdf) · [Study design](DESIGN.md) · [Source terms](../../SOURCES.md)
 
 ## Reproduce Figure 1 and Table 5
+
+Numbering follows the [technical guide](../../paper/Protocols.pdf). For the current full-roster paper see the [choice study](../choice/README.md).
 
 At the extracted starter root with CPython 3.11 and NumPy 2.2.6 run
 

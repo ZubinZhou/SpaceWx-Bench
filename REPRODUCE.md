@@ -2,6 +2,42 @@
 
 [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Study index](experiments/README.md) · [Checks by component](experiments/support/examples/tests/README.md) · [Source terms](SOURCES.md)
 
+## Current paper · all services on the same files
+
+[Find a table or figure](paper/README.md) · [Get the choice kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Choice.zip) · [Add a model](experiments/choice/README.md#add-one-service-with-a-csv)
+
+Extract the whole choice kit or use this checkout. In the following commands use 64-bit Python 3.11, NumPy 2.2.6 and unused output names. The first block runs offline without training or compilation.
+
+~~~sh
+python experiments/choice/check.py
+python experiments/choice/replay.py --panel fixed-year25 --lost 175 535 --out retained25
+python experiments/choice/replay.py --panel fixed-year26 --lost 100 101 264 265 --out retained26
+python experiments/development/ridge/witness.py
+python experiments/choice/compare.py --case third-run
+~~~
+
+The two lists keep every Brier rank and every false target of the validation choice. **witness.py** checks this at each lead and for five rosters, including the two ridge controls. **compare.py** addresses a separate numerical-rule comparison with new cutoffs. To inspect the same lists visually, download [Choice.html](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/paper/Choice.html).
+
+### Check minimality and the full search
+
+Use a C++17 compiler on a little-endian machine. Run from the same root. The search reads fixed forecast bytes. Three workers are optional.
+
+~~~sh
+python experiments/choice/reproduce.py --small --out smoke
+python experiments/choice/reproduce.py --out primary --jobs 3
+python experiments/development/ridge/verify.py --out entries --jobs 3
+python experiments/development/ridge/order.py --out orders --jobs 3
+python experiments/development/ridge/short.py --out shortest
+python experiments/development/crosswalk.py --out dates.csv
+python experiments/development/matched.py --out aligned.csv
+~~~
+
+The primary run reproduced 56 scientific files byte-for-byte on Windows and Linux with NumPy 2.2.6. It took about 1,082 and 629 seconds respectively, excluding a fresh fit. Twelve additional outputs from the roster, direct and date checks matched across the two systems. See [results and fitting instructions](experiments/choice/README.md#regenerate-the-study), [extra roster checks](experiments/development/ridge/README.md) and [fit sensitivity](experiments/choice/results/platform.csv). A refit on a different software stack can change near-tie counts. No claim of independent external replication is made.
+
+## Development and task protocols
+
+Table and appendix references below use the [technical guide](paper/Protocols.pdf), with its own numbering and [source](paper/Protocols.zip). The starter and the `spacewx paper` subcommand retain the earlier paired study.
+
 Run from a clean root with CPython 3.11. For the NumPy examples use 2.2.6. In the starter, use **python tests/check_starter.py** for the first row. The starter includes the development and outage examples. Use the full repository for the appendix scripts and supporting studies.
 
 | Result to verify | Command | Evidence |
@@ -16,7 +52,7 @@ Run from a clean root with CPython 3.11. For the NumPy examples use 2.2.6. In th
 | Paired bounds | `python experiments/stressnet/check.py` | [Endpoint lists](experiments/stressnet/README.md) |
 | Candidate order | `python experiments/stressnet/orders/run_orders.py --out order-check` | [Menu comparison](experiments/stressnet/orders/README.md) |
 
-The original paper retains its own training pools. The development splits, neural fits and candidate-order comparisons are follow-up analyses on historical schedules. Use the full checkout to rebuild the auxiliary D6 history with `python experiments/development/history.py rebuilt.zip`.
+The paired study retains its original training pools. The development splits, neural fits and candidate-order comparisons are follow-up analyses on historical schedules. Use the full checkout to rebuild the auxiliary D6 history with `python experiments/development/history.py rebuilt.zip`.
 
 ## Portable workspace
 

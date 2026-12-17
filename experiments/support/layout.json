@@ -15,66 +15,66 @@
     ]
   },
   "README.md": {
-    "sha256": "06d70eaf1807d77139eaf6134de84a8d743f725dcb9f597986ac1de3c61723d7",
+    "sha256": "b3bfb6f4a71b25ddfb50bc781931cc816bfc6204446c686f9b967d804b53bf06",
     "edits": [
       [
-        4605,
-        5154,
+        6151,
+        6700,
         "- [examples/notebooks/](examples/notebooks/README.md) and [examples/](examples/README.md) show how to train or submit a forecast.\n- [experiments/](experiments/README.md) contains study scripts and result tables. [reproduce/](reproduce/README.md) contains archive and paper checks.\n- [examples/tests/](examples/tests/README.md) checks the starter and the research extensions. [Contributing](.github/CONTRIBUTING.md) describes what to include with a model or correction.\n"
       ],
       [
-        4240,
-        4512,
+        5786,
+        6058,
         ""
       ],
       [
-        3098,
-        3270,
-        "| Replay the paper's first figure | [Common-list comparisons](experiments/pairs/README.md) · [Submit your own rule](examples/notebooks/Paired.ipynb) |\n"
+        4629,
+        4816,
+        "| Replay the technical guide's paired comparison | [Common-list comparisons](experiments/pairs/README.md) · [Submit your own rule](examples/notebooks/Paired.ipynb) |\n"
       ],
       [
-        1231,
-        2121,
+        2696,
+        3586,
         "| [D1](examples/notebooks/D1.ipynb) | Wind magnetic field magnitude | 72 h, four annual folds | Local Wind files |\n| [D2](examples/notebooks/D2.ipynb) | Geomagnetic Dst | 24 h, three annual folds | Local OMNI2 files |\n| [D3](examples/notebooks/D3.ipynb) | Radial solar wind speed | 24 h, two spacecraft directions | Local COHO and trajectory files |\n| [D4](examples/notebooks/D4.ipynb) | Kp ≥ 5 in a three-hour bin | Four update cycles | Included |\n| [D5](examples/notebooks/D5.ipynb) | X1+ flare peak day | Four update cycles | Included |\n| [D6](examples/notebooks/D6.ipynb) | Observed F10.7 radio flux | 21, 45 and 69 h | Included |\n| [KP](examples/notebooks/KP.ipynb) | D2 classifier plus D4 bulletin | 24 and 48 h | Included for the combiner |\n"
       ],
       [
-        303,
-        617,
-        "[**Download the starter**](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Start.zip) · [Task cards & splits](docs/DATASETS.md) · [Notebooks](examples/notebooks/README.md) · [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Reproduction guide](REPRODUCE.md)\n"
+        346,
+        765,
+        "[**Download the starter**](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Start.zip) · [Task cards & splits](docs/DATASETS.md) · [Notebooks](examples/notebooks/README.md) · [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Replay a warning](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/paper/Choice.html) · [Reproduction guide](REPRODUCE.md)\n"
       ]
     ]
   },
   "REPRODUCE.md": {
-    "sha256": "d73563a610047640d40a1defb1441e8404d3e6832fa7c45b04d11065b2fe2367",
+    "sha256": "4da27deb0753395634e58012d1b377c472c185b187f78a5780d4a660f4b92677",
     "edits": [
       [
-        7358,
-        7786,
+        10091,
+        10519,
         "The [calendar input](kits/calendar-input.zip) and [ephemerides](companions/horizons-vectors) supply fixed splits, scoring assets and spacecraft positions. The [calendar workflow](reproduce/CALENDAR.md) explains which original observations are needed for refits. Use the [locked classifier parameters](companions/refresh/models) when checking published D2 classifiers.\n"
       ],
       [
-        6665,
-        6917,
+        9398,
+        9650,
         "| [Records](kits/SpaceWx-Bench-Records.zip) and [Horizons](kits/SpaceWx-Bench-Horizons.zip) | Use the included README and check scripts for linked uses, UK electricity demand and user weights. [Scoring guide](scoring/SCORING.md). |\n"
       ],
       [
-        6276,
-        6490,
+        9009,
+        9223,
         "| [Models](kits/SpaceWx-Bench-Models.zip) | Use the study environment and run experiments/models/replay.py then experiments/models/audit.py. [Weights](weights) are grouped by evaluation year. |\n"
       ],
       [
-        5364,
-        5778,
+        8097,
+        8511,
         "The [external reader example](examples/kp-client/README.md), [interactive threshold audit](experiments/thresholds/README.md) and [figure sources](paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) are in the repository outside this small kit. The [linked study](experiments/linked/README.md) explains the two-stage participant API, changing the forecast calendar and replaying arbitrary feasible sets.\n"
       ],
       [
-        2045,
-        2664,
+        4778,
+        5397,
         ""
       ],
       [
-        555,
-        662,
+        3285,
+        3392,
         "| First D5 score | `python examples/tests/check_starter.py` | [Task guide](START.md) |\n"
       ],
       [
@@ -85,57 +85,57 @@
     ]
   },
   "SOURCES.md": {
-    "sha256": "f18f6b37c96637a48744d7c01b0b342edd25148277c7bec14d0b81831bc3435b",
+    "sha256": "e8c01df2e61735b4e0a0ae7c2f3f689ee7d308911b19776b558982c659816e79",
     "edits": [
       [
-        10044,
-        10234,
+        10757,
+        10947,
         "The [companion replay](reproduce/STUDIES.md) checks metadata and derived error tables against registered digests. Cite the original products in addition to the software.\n"
       ],
       [
-        9704,
-        9991,
+        10417,
+        10704,
         "The 2026 Wind and Solar Orbiter COHO annual records cover part of a year. See the [snapshot rules and test](reproduce/VERIFY.md#if-an-annual-file-grows). A later append can leave the locked bytes intact. We cannot reconstruct a revised measurement from its checksum.\n"
       ],
       [
-        9160,
-        9703,
+        9873,
+        10416,
         "Three preserved [JPL Horizons vector tables](companions/horizons-vectors) make the historical geometry reproducible when live service metadata or responses change. These are the exact data lines, with minimal wrappers for parsing. Credit NASA/JPL Solar System Dynamics and the Horizons service. See [JPL use policy](https://ssd.jpl.nasa.gov/faq.html) and the [Horizons manual](https://ssd.jpl.nasa.gov/horizons/manual.html). Use does not imply endorsement. The government data terms are distinct from the software license.\n"
       ],
       [
-        39,
-        514,
+        752,
+        1227,
         "For shared bulletin outages, Kp probability forecasts, D2 state and onset experiments and the accompanying figures, retain the [linked study credits](experiments/linked/CREDIT.md), [paper notice](paper/CREDIT.txt) and [forecast and observation terms](scoring/RIGHTS.md). The numeric model weights support scientific checks. Original observations and individual D2 forecasts are not included in the linked study. Public timing scenarios are retrospective.\n"
       ]
     ]
   },
   "START.md": {
-    "sha256": "a1b62ae124cfb432ccdd7fd2ea72ac3ba66a73e94e9817e037c91df246f727ae",
+    "sha256": "3371b2c560edabbc9b0544525a8d94792b9aa3a9065bef7232f30575b468fdfd",
     "edits": [
       [
-        12811,
-        13044,
+        14362,
+        14595,
         "With CPython 3.11 and NumPy 2.2.6, run from the extracted folder. All the inputs for these commands are included. No accelerator or network is needed. [Walk through a submission](examples/notebooks/Paired.ipynb).\n"
       ],
       [
-        5393,
-        5592,
+        6582,
+        6781,
         "[Task cards and split rules](docs/DATASETS.md) · [Notebook](examples/notebooks/Develop.ipynb) · [Reference scores](docs/LEADERBOARD.md) · [Contribute](.github/CONTRIBUTING.md)\n"
       ],
       [
-        5060,
-        5355,
+        6249,
+        6544,
         "Open a notebook from examples/notebooks/ or the repository root. See the [notebook guide](examples/notebooks/README.md). For D1–D3 follow the local **prepare** step below. The other four work with just a Python kernel. The CLI does not require Jupyter.\n"
       ],
       [
-        4663,
-        5059,
+        5852,
+        6248,
         "[D1](examples/notebooks/D1.ipynb) · [D2](examples/notebooks/D2.ipynb) · [D3](examples/notebooks/D3.ipynb) · [D4](examples/notebooks/D4.ipynb) · [D5](examples/notebooks/D5.ipynb) · [D6](examples/notebooks/D6.ipynb) · [KP](examples/notebooks/KP.ipynb)\n"
       ],
       [
         2024,
-        2301,
-        "**Reproduce the paper offline.** [Compare models on the same missing reports](#compare-models-on-the-same-missing-reports) with NumPy. The additional [paired notebook](examples/notebooks/Paired.ipynb) accepts a forecast for every possible surviving report.\n"
+        2325,
+        "**Reproduce the paired example in the technical guide.** [Compare models on the same missing reports](#compare-models-on-the-same-missing-reports) with NumPy. The additional [paired notebook](examples/notebooks/Paired.ipynb) accepts a forecast for every possible surviving report.\n"
       ],
       [
         1459,
@@ -205,7 +205,7 @@
     ]
   },
   "docs/DATASETS.md": {
-    "sha256": "f2938bf6df4c8d36116fe63f51026549ddb7f59a0421f3fdeb2de4654229fca4",
+    "sha256": "af028317efa66e45827ae2f193e6c6eab40eea4d11954456274f4b71c4da997c",
     "edits": [
       [
         237,
@@ -515,11 +515,11 @@
     ]
   },
   "examples/tests/README.md": {
-    "sha256": "5586a439c34fb2d9cb10f8013629f2e5d64f8d703d364470bf51cf8251b7c8d0",
+    "sha256": "c3cfffa9564954a794349b7927cc47f93dcef142dc450acda1505bbe170f5cd6",
     "edits": [
       [
-        882,
-        1135,
+        893,
+        1146,
         "Use a fresh directory for the last command and compare its three tables with [the published results](../../experiments/stressnet/orders/README.md). For changes involving original observations follow the [contribution guide](../../.github/CONTRIBUTING.md).\n"
       ],
       [
@@ -545,7 +545,7 @@
     ]
   },
   "experiments/README.md": {
-    "sha256": "0f677c957c914f4838ae76054b24d54ff0e163a826b7f5fc06d5a000e740c401",
+    "sha256": "87510821d7ef4e8ee5070b7a0b5fff345b9cd7b8f640b1dde9efd21c0077257d",
     "edits": [
       [
         29,
@@ -685,11 +685,11 @@
     ]
   },
   "experiments/development/README.md": {
-    "sha256": "847d56550f31ce51c09618fb0e0f9616b1ddf7456a90ad41440031353d77787d",
+    "sha256": "57e6ecb89921de77cb97d8e7e50200deb12a8b084c301fb3a9b61c9f7fce9d80",
     "edits": [
       [
-        28,
-        188,
+        467,
+        627,
         "[Task cards](../../docs/DATASETS.md) · [All 13 folds](manifest.csv) · [Reference scores](reference.csv) · [Model example](../../examples/fit/README.md)\n"
       ]
     ]
@@ -830,12 +830,12 @@
     ]
   },
   "experiments/pairs/README.md": {
-    "sha256": "10f322b4ad6b9fab453197ab02975da9982bf5514e1d4deffe8105652f202ffd",
+    "sha256": "4d6b32a9f3c5ede4dfca8d3677b83a37e24fae79bc0823dba3cd938aeb5a389b",
     "edits": [
       [
         58,
-        277,
-        "[Quick start](../../START.md) · [Paired notebook](../../examples/notebooks/Paired.ipynb) · [Paper](../../paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Study design](DESIGN.md) · [Source terms](../../SOURCES.md)\n"
+        265,
+        "[Quick start](../../START.md) · [Paired notebook](../../examples/notebooks/Paired.ipynb) · [Task protocols](../../paper/Protocols.pdf) · [Study design](DESIGN.md) · [Source terms](../../SOURCES.md)\n"
       ]
     ]
   },

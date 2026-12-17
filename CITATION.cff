@@ -7,7 +7,7 @@ authors:
   - name: "SpaceWx-Bench contributors"
 repository-code: "https://github.com/zubin-zhou/SpaceWx-Bench"
 license: MIT
-abstract: "SpaceWx-Bench links the forecasts due in six historical space weather tasks to eligible input versions and backup predictions. It tests how shared report failures, observation coverage, model access to information and warning budgets affect the measured value of forecast updates."
+abstract: "SpaceWx-Bench links the forecasts due in six historical space weather tasks to eligible input versions and backup predictions. It tests which services can win under shared bulletin failures, which timely warnings survive and how validation choices transfer between periods."
 keywords:
   - space weather
   - forecast verification
