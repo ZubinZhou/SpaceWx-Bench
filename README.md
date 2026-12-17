@@ -1,6 +1,6 @@
 # SpaceWx-Bench
 
-[**Download the starter kit (5.9 MB)**](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Start.zip) · [Choose a task](START.md) · [Example notebook](D5.ipynb) · [Check Appendix O](experiments/checks/README.md)
+[**Download the starter kit (7.3 MB)**](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Start.zip) · [Choose a task](START.md) · [Example notebook](D5.ipynb) · [Check Appendix O](experiments/checks/README.md)
 
 Unzip, open a terminal in the extracted folder and run this with CPython 3.11.
 
@@ -9,6 +9,17 @@ python -m spacewx demo D5 --out trial
 ~~~
 
 Inspect **trial/scores/scores.csv** for X1+ flare-day probabilities, by clock, cycle and verification source. Replace D5 with D4, D6 or KP and choose a fresh output directory to try another offline task. Submit a CSV or write a Python function. D1–D3 additionally need the locked CPU environment and matching source observations. [See what is included](START.md#choose-a-task).
+
+## Would both models keep their ranking if they lost the same reports?
+
+With NumPy 2.2.6 installed, reproduce the first figure and check the two endpoint lists offline.
+
+~~~sh
+python -m spacewx paper --out paper-test
+python -m spacewx replay paper-test
+~~~
+
+Inspect **paper-test/summary.csv**. In 2025 the joint forecast beats a fitted mixture on every allowed list of up to 33 Kp bulletins missing in at most two runs. With no run limit the order can reverse. Both statements concern a historical archive. [Compare your own model](Paired.ipynb) · [All pairs and tests](experiments/pairs/README.md) · [Input and submission guide](START.md)
 
 **When do forecast updates help?**
 

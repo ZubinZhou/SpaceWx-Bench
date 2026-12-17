@@ -56,13 +56,9 @@ def stress(ds, out, fit=baseline, cap=33, segments=2, year="2025"):
             ids = []
             preds = []
             for opt in options:
-                check(
-                    max(opt["printed_utc"], opt["slot_utc"]) <= r["issue_utc"], "Future bulletin"
-                )
+                check(max(opt["printed_utc"], opt["slot_utc"]) <= r["issue_utc"], "Future bulletin")
                 key = opt["report"]
-                check(
-                    slots.setdefault(key, opt["slot_utc"]) == opt["slot_utc"], "Version mismatch"
-                )
+                check(slots.setdefault(key, opt["slot_utc"]) == opt["slot_utc"], "Version mismatch")
                 ids.append(key)
                 preds.append(
                     number(
@@ -71,9 +67,7 @@ def stress(ds, out, fit=baseline, cap=33, segments=2, year="2025"):
                             view(
                                 dict(
                                     r,
-                                    **{
-                                        k: opt[k] for k in ("slot_utc", "printed_utc", "kp_thirds")
-                                    },
+                                    **{k: opt[k] for k in ("slot_utc", "printed_utc", "kp_thirds")},
                                 )
                             )
                         ),
@@ -146,6 +140,12 @@ def stress(ds, out, fit=baseline, cap=33, segments=2, year="2025"):
     den = scale * weights * len(counts) // (1 if solar else 1000)
     result = dict(
         task=task,
+        example="teaching",
+        fit=fit.__name__,
+        candidate=model.__name__,
+        reference="persistence" if solar else "native",
+        terminal="common, zero difference" if solar else "native",
+        clock="triples" if solar else "header",
         period="N24 triples" if solar else year,
         versions=len(order),
         uses=dict(counts),

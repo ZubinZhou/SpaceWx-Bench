@@ -14,9 +14,10 @@ import re
 
 import pymupdf as pdf
 
-REF = "a1d6ffb953417fce505534c0729451805f1ac826f1dd7ed4488ca74e431770e6"
+REF = "e1c64a00e0e99bc4a651491918e0890ba0bd96d6bb7a449d83eef17291e6db08"
 TITLE = "SpaceWx-Bench: When Do Forecast Updates Help?"
 KEYS = (
+    "/tree/main/experiments/pairs",
     "/blob/main/START.md",
     "/tree/main/experiments/checks",
     "/blob/main/experiments/checks/DESIGN.md",
@@ -100,7 +101,7 @@ def inspect(document, digest):
     # Anchors test typesetting and sign preservation. The underlying numerical
     # identities are checked separately by the replay and the decision audits.
     copies = {
-        "1.473": 1, "+0.307": 2, "−1.131": 2, "+0.049": 1, "−0.043": 1,
+        "1.473": 1, "+0.307": 1, "+0.197": 1, "−0.330": 1, "+0.396": 1, "−0.060": 1, "−1.131": 2, "+0.049": 1, "−0.043": 1,
         "−0.044": 1, "+0.250": 1, "+0.136": 1, "+0.084": 1, "1,086": 1,
         "+0.078": 1, "−0.135": 1, "2,067": 1, "2,296": 1, "1.59": 1,
         "1.72": 1, "3.87": 1, "3.80": 1, "55.23%": 1, "75.02%": 1,
@@ -118,12 +119,12 @@ def inspect(document, digest):
     level1 = [(t, p) for level, t, p in document.get_toc() if level == 1]
     main = [int(t.split()[0]) for t, p in level1 if p <= 8 and re.match(r"\d+ ", t)]
     need(main == list(range(1, 9)), "main sections 1 to 8")
-    appendices = [t[0] for t, p in level1 if re.match(r"[A-O] ", t)]
-    need(appendices == list("ABCDEFGHIJKLMNO"), "appendix order A to O")
+    appendices = [t[0] for t, p in level1 if re.match(r"[A-P] ", t)]
+    need(appendices == list("ABCDEFGHIJKLMNOP"), "appendix order A to P")
     numbers = Counter(int(x) for s in pages for x in re.findall(r"^\[(\d+)\]", s, re.M))
     need(numbers == Counter(range(1, 87)), "numbered references 1 to 86")
     captions = {}
-    for label, total, inside in (("Figure", 8, 3), ("Table", 44, 4)):
+    for label, total, inside in (("Figure", 9, 3), ("Table", 48, 5)):
         entries = [
             (int(x), i)
             for i, s in enumerate(pages, 1)

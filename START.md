@@ -13,6 +13,8 @@ python -m spacewx.selftest
 
 Compare **trial/scores/scores.csv** and **second/scores/scores.csv** by period, clock, cycle and label source. Lower Brier loss is better. Both use 4,840 test decisions, including repeated forecasts for the same day. The first uses the latest value with a training-rate fallback. The second fits a smoothed event rate per value bin using dated training examples. These four commands need no packages, account, model download or accelerator. For a guided example open [D5.ipynb](D5.ipynb) with a Python kernel in this folder.
 
+**Reproduce the paper offline.** [Compare models on the same missing reports](#compare-models-on-the-same-missing-reports) with NumPy. The additional [paired notebook](Paired.ipynb) accepts a forecast for every possible surviving report.
+
 ## Guided notebooks
 
 [D1](D1.ipynb) · [D2](D2.ipynb) · [D3](D3.ipynb) · [D4](D4.ipynb) · [D5](D5.ipynb) · [D6](D6.ipynb) · [KP](KP.ipynb)
@@ -32,6 +34,10 @@ Run notebooks with the extracted root as working directory. For D1–D3 follow t
 | KP | D2 + D4, combine a classifier with a bulletin | 11,672 training and 9,664 test rows, 24 and 48 h, header clock | Ready offline |
 
 Each row describes a supported experiment. For the other clocks, targets, longer historical series, solar images, storm classifiers and exact paper grids see the [research protocols](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/experiments/decisions/START.md). The KP example changes the prediction combiner. Fitting the underlying D2 classifier requires original inputs. No score pools tasks.
+
+### If an upstream edition changes
+
+Use the exact edition specified in the source manifests and follow [source-specific terms](SOURCES.md). D1–D3 keep observations local. If a provider replaces Wind, OMNI2, COHO or ephemeris files, use a verified local copy or the [published comparisons](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/REPRODUCE.md). A published summary cannot grade a new prediction. For an immediately trainable example use the KP training split or the D4/D5 alternative. For a continuous target try D6. These are different tasks and must retain their own labels. D4–D6 and KP include the eligible historical views and held-out verification needed for the listed examples.
 
 ## Try your own model
 
@@ -88,7 +94,46 @@ The default scalar example fits a regularized linear model. `--model alternative
 
 D3 **orbit** separately compares against a 72 h forecast with a 400 km/s terminal fallback. The 24 h candidate replaces it on issued rows. Without a submission the published strict comparison runs. Orbit weights sum to one on the full calendar. Verified-only estimates reweight within observed orbits. The sensitivity interval assumes 125–1,000 km/s for unmeasured targets. The published reading-only diagnostic holds the fitted map constant on 349 and 193 paired cases and is independent of the submitted model. Never train on coverage or verification outputs.
 
-## When a release goes missing
+## Compare models on the same missing reports
+
+With CPython 3.11 and NumPy 2.2.6, run from the extracted folder. All the inputs for these commands are included. No accelerator or network is needed. [Walk through a submission](Paired.ipynb).
+
+~~~sh
+python -m spacewx paper --out paper-test
+python -m spacewx replay paper-test
+python -m spacewx compare KP --first joint --second boost --year 2026 --segments free --out trees
+python -m spacewx compare D6 --first trend --second midpoint --out radio
+python -m spacewx.paired.test
+~~~
+
+Read **summary.csv** first. Positive favors the first model. A positive minimum means it wins for every allowed list on this archive. A negative minimum with a positive maximum means the order can reverse. **report.json** identifies both missing lists, the fallback, sample sizes, integer scale and forecast hash. Each **min.csv** or **max.csv** trace gives the selected option and both forecasts for every scheduled use. Divide the sum of gain_units by the denominator. **replay** checks the sealed forecasts and traces and solves both endpoints again. File hashes detect changes relative to the saved report. They do not prevent use of future information by a submitter.
+
+**paper** tests the 2025 header example, 24 and 48 h with equal weight. The joint model gains 2.182 over raw native, 1.424 over calibration on all training rows and 1.473 over calibration on the same covered training rows, in Brier points times 1,000. Against the last comparator the minima are +0.597, −0.232 and −1.131 at one, two and unrestricted runs of up to 33 losses in total. The first unrestricted nonpositive result is at ten. Against tuned the two-run minimum is +0.197. Against boost it is +0.168. Neither comparison stays positive with unrestricted runs. These are outcome-informed historical stresses. Actual delivery probabilities are unknown.
+
+### Submit forecasts in a CSV
+
+~~~sh
+python -m spacewx options KP --year 2025 --clock header --out inputs
+python -m spacewx compare KP --submission inputs/template.csv --second joint --out mine
+python -m spacewx options D6 --out states
+python -m spacewx compare D6 --submission states/template.csv --second trend --out my-radio
+~~~
+
+Edit only **prediction** in template.csv. Keys and row order must match. The template runs as supplied and implements the equal mixture or midpoint. Use only the corresponding **features.csv** row and, on KP, the historical **train.csv** for fitting. Keep the same year and clock in both commands. Do not inspect future states, other origins, verification files or use the number of later releases as a feature. A missing KP bulletin in training is a blank, a zero Kp is valid. Kp values are in thirds. Predict a probability for Kp ≥ 5 in [0,1]. D6 takes nonnegative sfu and has no training split here. Its paired states preserve or remove the previous reading. The evaluator supplies terminal outputs, including rows with no option. Never submit a single forecast per target when several states are possible.
+
+| Choice | Meaning |
+|---|---|
+| KP models | joint logistic model, tuned least-squares mixture, half equal mixture, boost shallow trees, cal full calibration, matched covered-sample calibration, native raw probabilities |
+| KP access | header, modified or wmo. Keep the latest eligible survivor. When none survives use cal. The native comparator stays raw throughout. Both mixtures here use cal at exhaustion. |
+| D6 models | trend, midpoint, persistence or bulletin. Score the 981 complete release days at 21, 45 and 69 h with equal weights. Suppress a lost historic input on later uses. Both models use 100 sfu if the current release is lost. |
+| Limits | --cap sets the total number of distinct lost versions (0–100). Default is floor of 5%. --segments accepts 1, 2 (default), 3, 4 or free. Count runs in eligible order. |
+| Further checks | [Full comparison study](https://github.com/zubin-zhou/SpaceWx-Bench/tree/main/experiments/pairs) includes alternative clocks, strong episodes, conditional bands and fixed historical scoring cases. |
+
+### Which command matches the paper?
+
+The following teaching example **stress KP** uses the raw classifier as its reference and terminal prediction. Its default equal mixture gives −1.271 at full supply in 2025 and the alternative fitted mixture gives +1.030. Use **paper** for the published joint and matched comparison or **compare** to change one component.
+
+## Teaching example with a fixed reference
 
 Install NumPy from the CPU lock above or use NumPy 2.2.6. A pure model must give the same answer for the same input. A function that updates its state across calls or reads unrelated rows violates this experiment.
 

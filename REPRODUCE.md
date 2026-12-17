@@ -1,6 +1,8 @@
 # Reproduce SpaceWx-Bench
 
-[Evaluate a model](START.md) · [Seven notebooks and the CLI](kits/SpaceWx-Start.zip) · [Exact versus greedy tests, delay scenarios and the Dst control](experiments/checks/README.md)
+[Evaluate a model](START.md) · [Eight notebooks and the CLI](kits/SpaceWx-Start.zip) · [Exact versus greedy tests, delay scenarios and the Dst control](experiments/checks/README.md)
+
+For Figure 1, Table 5 and Appendix P see the [common-list study](experiments/pairs/README.md). Run **python -B experiments/pairs/verify.py** with CPython 3.11 and NumPy 2.2.6. For the smaller starter run **python -m spacewx paper --out study** then **python -m spacewx replay study**.
 
 For Appendix O use the intact repository, CPython 3.11 and NumPy 2.2.6. Run **python -B experiments/checks/verify.py**. For an initial score without additional libraries run **python -m spacewx demo D5 --out trial**.
 
