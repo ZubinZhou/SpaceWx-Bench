@@ -2,9 +2,10 @@ cff-version: 1.2.0
 message: "Cite the exact SpaceWx-Bench commit and the data providers listed in SOURCES.md."
 title: "SpaceWx-Bench"
 type: software
+version: "2026.12.17"
 authors:
   - name: "SpaceWx-Bench contributors"
-repository-code: "https://github.com/ZubinZhou/SpaceWx-Bench"
+repository-code: "https://github.com/zubin-zhou/SpaceWx-Bench"
 license: MIT
 abstract: "SpaceWx-Bench links the forecasts due in six historical space weather tasks to eligible input versions and backup predictions. It tests how shared report failures, observation coverage, model access to information and warning budgets affect the measured value of forecast updates."
 keywords:

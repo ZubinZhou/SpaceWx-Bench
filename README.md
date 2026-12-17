@@ -1,8 +1,28 @@
 # SpaceWx-Bench
 
-[**Download the starter kit (7.3 MB)**](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Start.zip) · [Choose a task](START.md) · [Example notebook](D5.ipynb) · [Check Appendix O](experiments/checks/README.md)
+[**Download the starter kit**](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Start.zip) · [Choose a task](START.md) · [Example notebook](D5.ipynb) · [Check Appendix O](experiments/checks/README.md)
 
-Unzip, open a terminal in the extracted folder and run this with CPython 3.11.
+Unzip the starter kit and open a terminal in the extracted folder.
+
+## Train a model on historical data
+
+[Task cards and split rules](DATASETS.md) · [Notebook](Develop.ipynb) · [Reference scores](LEADERBOARD.md) · [Contribute](CONTRIBUTING.md)
+
+D4, D5, D6 and the linked KP task include training, validation and test inputs. D1–D3 offer artificial practice windows offline and use pinned local observations for scoring. Use CPython 3.11 with NumPy 2.2.6 for the reference examples.
+
+~~~sh
+python -m spacewx splits D5
+python -m spacewx develop D5 --out first-fit
+python -m spacewx export-splits D5 --format npz --out arrays-d5
+~~~
+
+For D5 expect **2,832 train / 2,544 validation / 4,840 test**. Inspect first-fit/selection.json and first-fit/scores/scores.csv. Test exports omit verification labels. Read [how to fit your own model](DATASETS.md#use-a-model) before comparing results.
+
+To work outside this folder, install from the extracted root with **python -m pip install .** or download the [wheel](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/spacewx_bench-2026.12.17-py3-none-any.whl) and run **python -m pip install spacewx_bench-2026.12.17-py3-none-any.whl**. The wheel needs NumPy. PyArrow and PyTorch are optional for Parquet and DataLoader respectively. For a standard-library demonstration see below.
+
+## Run the standard-library example
+
+Run this with CPython 3.11.
 
 ~~~sh
 python -m spacewx demo D5 --out trial

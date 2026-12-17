@@ -2,6 +2,22 @@
 
 Run from the extracted folder containing this file with **64-bit CPython 3.11**. Keep output directories outside the code if you plan to share it. Each command writes to a new path. Choose a new output name to repeat it. If your environment calls Python `python3`, substitute that command throughout.
 
+## Train a model on historical data
+
+[Task cards and split rules](DATASETS.md) · [Notebook](Develop.ipynb) · [Reference scores](LEADERBOARD.md) · [Contribute](CONTRIBUTING.md)
+
+D4, D5, D6 and the linked KP task include training, validation and test inputs. D1–D3 offer artificial practice windows offline and use pinned local observations for scoring. Use CPython 3.11 with NumPy 2.2.6 for the reference examples.
+
+~~~sh
+python -m spacewx splits D5
+python -m spacewx develop D5 --out first-fit
+python -m spacewx export-splits D5 --format npz --out arrays-d5
+~~~
+
+For D5 expect **2,832 train / 2,544 validation / 4,840 test**. Inspect first-fit/selection.json and first-fit/scores/scores.csv. Test exports omit verification labels. Read [how to fit your own model](DATASETS.md#use-a-model) before comparing results.
+
+To work outside this folder, install from the extracted root with **python -m pip install .** or download the [wheel](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/spacewx_bench-2026.12.17-py3-none-any.whl) and run **python -m pip install spacewx_bench-2026.12.17-py3-none-any.whl**. The wheel needs NumPy. PyArrow and PyTorch are optional for Parquet and DataLoader respectively. For a standard-library demonstration see below.
+
 ## Get a score offline
 
 ```sh
@@ -23,6 +39,8 @@ Run notebooks with the extracted root as working directory. For D1–D3 follow t
 
 ## Choose a task
 
+The table below describes the original demo and export commands. The separate development workflow above splits those historical pools and supplies extra D6 history.
+
 | Code | First available problem | Training and evaluation | Files you supply |
 |---|---|---|---|
 | D1 | Wind field magnitude, 72 h | 4 annual folds, 692 origins, 671 measured. Scalar inputs, nT | 219 pinned Wind files or use prepare |
@@ -30,7 +48,7 @@ Run notebooks with the extracted root as working directory. For D1–D3 follow t
 | D3 | Cross-mission radial speed, 24 h | 2 directions, train on source orbits. 419/522 Solar Orbiter and 349/818 Parker targets verified, km/s | 14 COHO files and two trajectory tables with receipts, or use prepare |
 | D4 | Probability of Kp ≥ 5 in a three-hour bin | 46,784 training and 38,720 test rows | Ready offline |
 | D5 | Probability of an X1+ peak that day | 5,848 training and 4,840 test rows | Ready offline |
-| D6 | US 23 UTC observed F10.7 forecast at 21, 45, 69 h | Fixed rules on 3,012 uses. No training split. MAE in sfu | Ready offline |
+| D6 | US 23 UTC observed F10.7 forecast at 21, 45, 69 h | Fixed rules on 3,012 uses. Uses a fixed rule. MAE in sfu | Ready offline |
 | KP | D2 + D4, combine a classifier with a bulletin | 11,672 training and 9,664 test rows, 24 and 48 h, header clock | Ready offline |
 
 Each row describes a supported experiment. For the other clocks, targets, longer historical series, solar images, storm classifiers and exact paper grids see the [research protocols](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/experiments/decisions/START.md). The KP example changes the prediction combiner. Fitting the underlying D2 classifier requires original inputs. No score pools tasks.
@@ -41,7 +59,7 @@ Use the exact edition specified in the source manifests and follow [source-speci
 
 ## Try your own model
 
-Choose **CSV** or **Python**. Both use the same schedules. Replace D5 below with D4, KP or D6. Only D6 lacks a training file.
+Choose **CSV** or **Python**. Both use the same schedules. Replace D5 below with D4, KP or D6. For D6 training examples use **export-splits** instead of the fixed-rule **export**.
 
 ```sh
 python -m spacewx export D5 --out inputs
@@ -58,14 +76,17 @@ Python example with a new rule for KP. The native probability is a frozen predic
 ```python
 from spacewx import load_dataset
 
+
 def fit(train):
     def one(row):
         p = float(row["native"])
         if row["kp_thirds"] == "":
             return p
         flag = int(row["kp_thirds"]) >= 15
-        return 0.75*p + 0.25*flag
+        return 0.75 * p + 0.25 * flag
+
     return one
+
 
 data = load_dataset("KP")
 predictions = data.predict(fit, "mine-kp")

@@ -1,6 +1,7 @@
 """Fit by fold, issue without labels, then score on the complete schedule."""
 
 import csv
+from functools import cached_property
 import hashlib
 import io
 import json
@@ -16,7 +17,7 @@ from pathlib import Path
 from types import MappingProxyType
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
+ROOT = HERE / "_runtime" if (HERE / "_runtime").is_dir() else HERE.parent
 PINS = json.loads((HERE / "data/pins.json").read_bytes())
 TASKS = {
     "KP": "D2+D4 Kp >= 5, header clock, 24/48 h",
@@ -80,7 +81,7 @@ def verify_protocol(task):
 
 def prepare(task, folder, source=None):
     """Reconstruct a single scalar task. Provider files stay local."""
-    check(task in SCALAR, "D4–D6 are already prepared. Use demo or export.")
+    check(task in SCALAR, "D4–D6 and KP are already prepared. Use demo or export.")
     verify_protocol(task)
     folder = Path(folder).resolve()
     check(
@@ -144,6 +145,33 @@ class Dataset:
     task: str
     calendar: object = None
 
+    def splits(self):
+        """Yield isolated development partitions for each evaluation fold."""
+        from .development import splits
+
+        return splits(self)
+
+    def split(self, fold=None):
+        from .development import choose
+
+        return choose(self, fold)
+
+    @property
+    def train(self):
+        return self._single.train
+
+    @property
+    def val(self):
+        return self._single.val
+
+    @property
+    def test(self):
+        return self._single.test
+
+    @cached_property
+    def _single(self):
+        return self.split()
+
     def folds(self):
         if self.task in SCALAR:
             sys.path.insert(0, str(ROOT / "benchmark"))
@@ -169,7 +197,7 @@ class Dataset:
 
 def load_dataset(task, calendar=None):
     task = task.upper()
-    check(task in TASKS, "Choose D1 through D6")
+    check(task in TASKS, "Choose D1 through D6 or KP")
     if task in SCALAR:
         verify_protocol(task)
         check(

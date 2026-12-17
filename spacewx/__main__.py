@@ -17,13 +17,17 @@ from .core import (
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] in ("splits", "develop", "export-splits"):
+        from .development import main as dev_main
+
+        return dev_main()
     if len(sys.argv) > 1 and sys.argv[1] in ("paper", "compare", "options", "replay"):
         from .paired.cli import main as paired_main
 
         return paired_main()
     p = argparse.ArgumentParser(
         description="SpaceWx-Bench · six historical forecasting tasks",
-        epilog="Also try paper, compare, options or replay with --help.",
+        epilog="Also try splits, develop, export-splits, paper, compare, options or replay with --help.",
     )
     p.add_argument(
         "command", choices=["list", "stress", "prepare", "demo", "export", "score", "orbit"]
