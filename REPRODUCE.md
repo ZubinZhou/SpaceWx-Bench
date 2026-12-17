@@ -2,6 +2,17 @@
 
 Download the repository, keep its directory layout and run `python -IBS replay.py` with CPython 3.11. The manifest covers all distributed files except itself. Each ZIP is a self-contained numerical study or a named input. Extract studies separately into short, empty paths. Run commands from the extracted root, with a fresh output path each time. The study files and their internal checksums stay together.
 
+## Score a forecast or reproduce the interruption and alert studies
+
+For your own data use the [small kit](kits/Forecast-Runs.zip) and [field guide](experiments/episodes/GUIDE.md). For the historical checks download the [standalone archive](kits/SpaceWx-Bench-Episodes.zip) and extract it. From its root or this repository run the following commands in a Python 3.11 environment.
+
+~~~sh
+python -m pip install --require-hashes -r experiments/episodes/requirements.txt
+python experiments/episodes/reproduce.py replay
+~~~
+
+See the [study guide](experiments/episodes/README.md) for the two CSV conversions, 18 checked files, stress assumptions, and additional data required to retrain the storm models. The checks include a negative finding on transferring policy selection. The simulation cannot establish actual receipt timing.
+
 ## Verify the two main examples
 
 At the repository root, `python -IBS replay.py linked` verifies the manifest, recomputes the Kp examples from archived forecasts, checks the reported study contrasts, tests all 4,824 threshold profiles and inspects two exported decisions. The last steps check a distributed result. To obtain a new minimum directly from the input files use the full numerical procedure below.

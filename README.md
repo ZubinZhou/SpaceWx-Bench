@@ -8,6 +8,14 @@ One missing bulletin can change dozens of forecasts. How many missing files woul
 
 SpaceWx-Bench keeps the predictions due, eligible input versions and backup choices together. Compare models on the same schedule. Change a deadline, an observation or a fallback and see which decisions change.
 
+## Bring your own forecasts
+
+[Download the 28 KB tool](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/main/kits/Forecast-Runs.zip) · [Three CSV files](experiments/episodes/GUIDE.md) · [Notebook](experiments/episodes/Start_here.ipynb)
+
+Do 33 missing reports matter more in one interruption or two? In a 2025 geomagnetic comparison, one run leaves a gain of 0.597 Brier points per thousand. Two runs can turn that gain into a loss of 0.232. The same evaluator also handles daily electricity demand. The tool writes a local HTML report with coverage, lead scores and a worst-case list of missing releases.
+
+[Reproduce the study](experiments/episodes/README.md) · [When a shortcut suffices](experiments/episodes/OUTAGES.md) · [Why better scores may not mean earlier warnings](experiments/episodes/STORMS.md)
+
 ## Try a decision
 
 [Save the interactive outage audit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/main/paper/Outages.html) and open it locally. Change the tolerated number of missing reports or the minimum useful gain. Inspect and export a set of missing files that attains the minimum. No account, network access or installation is needed to use the saved page.
