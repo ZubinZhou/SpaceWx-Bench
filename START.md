@@ -2,6 +2,16 @@
 
 Run from the extracted folder containing this file with **64-bit CPython 3.11**. Keep output directories outside the code if you plan to share it. Each command writes to a new path. Choose a new output name to repeat it. If your environment calls Python `python3`, substitute that command throughout.
 
+## When can the same missing reports change three rankings?
+
+[Shared outage study](experiments/stressnet/README.md) · [All paired ranges](experiments/stressnet/results/ranges.csv) · [Joint counts](experiments/stressnet/results/joint.csv)
+
+From the starter root with Python 3.11 and NumPy 2.2.6 replay a list of 21 missing NOAA reports. Inspect **joint-demo/summary.csv** for the three seed-specific contrasts and their mean. The ranking switches under the mean losses on all three tasks. This example takes two runs in eligible file order but three if gaps break a run. The result depends on candidate selection and fallback.
+
+~~~sh
+python experiments/stressnet/replay.py --period 2026 --out joint-demo
+~~~
+
 ## Run a pretrained neural model
 
 [Neural models, costs and paired comparisons](experiments/neural/README.md) · [Scores](experiments/neural/results/scores.csv) · [Validation and training costs](experiments/neural/results/cost.csv)

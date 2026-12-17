@@ -1,5 +1,7 @@
 # Reference scores for model development
 
+[Shared outage study](experiments/stressnet/README.md) · [All paired ranges](experiments/stressnet/results/ranges.csv) · [Joint counts](experiments/stressnet/results/joint.csv)
+
 [Neural models, costs and paired comparisons](experiments/neural/README.md) · [Scores](experiments/neural/results/scores.csv) · [Validation and training costs](experiments/neural/results/cost.csv)
 
 [All 150 scores](experiments/development/reference.csv) · [Validation choices](experiments/development/manifest.csv) · [Task definitions](DATASETS.md)
