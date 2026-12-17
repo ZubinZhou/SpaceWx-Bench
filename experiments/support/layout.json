@@ -15,7 +15,7 @@
     ]
   },
   "README.md": {
-    "sha256": "43f6ee69878084afa5867e0bc8eeb779035526c0bae79291445dfdf915f61e00",
+    "sha256": "1cca99f9ebaab5789d2ac310d49c208ca092833e3ac66588f4e9e96bcd3c373a",
     "edits": [
       [
         1094,
@@ -30,41 +30,41 @@
     ]
   },
   "REPRODUCE.md": {
-    "sha256": "eb80f49d02afd5e3e46d319df59b19538bdb574a2e35e651d85a936681a43ed8",
+    "sha256": "e86203c145cab27c9abe75fd6bcc463cc0b8103ac0de51939b49b51d09f8157c",
     "edits": [
       [
-        11878,
-        12306,
+        12062,
+        12490,
         "The [calendar input](kits/calendar-input.zip) and [ephemerides](companions/horizons-vectors) supply fixed splits, scoring assets and spacecraft positions. The [calendar workflow](reproduce/CALENDAR.md) explains which original observations are needed for refits. Use the [locked classifier parameters](companions/refresh/models) when checking published D2 classifiers.\n"
       ],
       [
-        11185,
-        11437,
+        11369,
+        11621,
         "| [Records](kits/SpaceWx-Bench-Records.zip) and [Horizons](kits/SpaceWx-Bench-Horizons.zip) | Use the included README and check scripts for linked uses, UK electricity demand and user weights. [Scoring guide](scoring/SCORING.md). |\n"
       ],
       [
-        10796,
-        11010,
+        10980,
+        11194,
         "| [Models](kits/SpaceWx-Bench-Models.zip) | Use the study environment and run experiments/models/replay.py then experiments/models/audit.py. [Weights](weights) are grouped by evaluation year. |\n"
       ],
       [
-        9884,
-        10298,
+        10068,
+        10482,
         "The [external reader example](examples/kp-client/README.md), [interactive threshold audit](experiments/thresholds/README.md) and [figure sources](paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) are in the repository outside this small kit. The [linked study](experiments/linked/README.md) explains the two-stage participant API, changing the forecast calendar and replaying arbitrary feasible sets.\n"
       ],
       [
-        6565,
-        7184,
+        6749,
+        7368,
         ""
       ],
       [
-        5072,
-        5179,
+        5256,
+        5363,
         "| First D5 score | `python examples/tests/check_starter.py` | [Task guide](START.md) |\n"
       ],
       [
-        27,
-        218,
+        211,
+        402,
         "[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Study index](experiments/README.md) · [Checks by component](examples/tests/README.md) · [Source terms](SOURCES.md)\n"
       ]
     ]
@@ -95,11 +95,11 @@
     ]
   },
   "START.md": {
-    "sha256": "8db107f0843956c1a969bc7f9e11ddb5f17109de917269026cfc6369826d6c32",
+    "sha256": "d2ccb6f8dcea13b2d3bccd1e20fa0c5593a52abfc88d4e9f47fc95775f8e9739",
     "edits": [
       [
-        14674,
-        14907,
+        15260,
+        15493,
         "With CPython 3.11 and NumPy 2.2.6, run from the extracted folder. All the inputs for these commands are included. No accelerator or network is needed. [Walk through a submission](examples/notebooks/Paired.ipynb).\n"
       ],
       [
@@ -190,11 +190,11 @@
     ]
   },
   "docs/DATASETS.md": {
-    "sha256": "819eda440b2cf6af0b50b8226917e1ac060592cf1ebb26e6615e58a9e838d0ea",
+    "sha256": "152c87b23a5c299ce646d49e657768e5776669f377a6e5dc312490d799590816",
     "edits": [
       [
-        237,
-        478,
+        424,
+        665,
         "[Setup](../START.md) · [Runnable example](../examples/notebooks/Develop.ipynb) · [All 13 folds](../experiments/development/manifest.csv) · [Reference scores](LEADERBOARD.md) · [Contribute](../.github/CONTRIBUTING.md)\n"
       ]
     ]
@@ -530,11 +530,11 @@
     ]
   },
   "experiments/README.md": {
-    "sha256": "f5b61a16ccafc029f39e7d0b454ba61d5a1f0347898f3e7e3060c908281e8203",
+    "sha256": "2c0c25bdaca9f073b9d5822ceb44a119dd2d3d070099b6467e187779c3cdf8b9",
     "edits": [
       [
-        29,
-        181,
+        201,
+        353,
         "[First score](../START.md) · [Reproduce a figure](../REPRODUCE.md) · [Python package](../spacewx/README.md) · [Examples](../examples/README.md)\n"
       ]
     ]

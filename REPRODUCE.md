@@ -1,5 +1,7 @@
 # Reproduce SpaceWx-Bench
 
+[Public Kp and D5 comparison](experiments/fair/README.md) keeps the same outages for every entry. Conditional Kp audits can change the eligible set when the protected roster changes.
+
 [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Study index](experiments/README.md) · [Checks by component](experiments/support/examples/tests/README.md) · [Source terms](SOURCES.md)
 
 ## Current paper · all services on the same files

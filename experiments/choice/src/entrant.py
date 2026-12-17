@@ -193,6 +193,15 @@ def audit(a):
     joint.command(a, issue, prepare, example, schedule)
 
 
+def fair(a):
+    import sys
+
+    sys.path.insert(0, str(HERE.parent / "fair"))
+    from comparison import public
+
+    public(a, issue, schedule)
+
+
 def options(parser):
     parser.add_argument(
         "--service",
@@ -239,7 +248,26 @@ if __name__ == "__main__":
         "--lost", type=int, nargs="*", help="Replay these file indices without compiling"
     )
     j.add_argument("--cxx")
-    for verb in ["prepare", "score", "joint"]:
+    t = sub.add_parser(
+        "fair", help="Compare on fixed lists without any ranking or false-alert filter"
+    )
+    t.set_defaults(fn=fair)
+    t.add_argument("--out", type=Path, required=True)
+    t.add_argument(
+        "--rate",
+        choices=[1, 5, 10],
+        default=5,
+        type=int,
+        help="Validation false-positive percentage per lead",
+    )
+    choices = ["linear", "hinge", "tree", "mlp", "residual", "fallback"]
+    left = t.add_mutually_exclusive_group()
+    left.add_argument("--predictions", type=Path, help="First CSV instead of --service")
+    left.add_argument("--service", choices=choices, default="residual")
+    right = t.add_mutually_exclusive_group()
+    right.add_argument("--against", type=Path, help="Second CSV instead of --compare")
+    right.add_argument("--compare", choices=choices, default="linear")
+    for verb in ["prepare", "score", "joint", "fair"]:
         sub.choices[verb].add_argument(
             "--policy",
             choices=["fixed", "rolling"],

@@ -1,5 +1,7 @@
 # Which warnings can disappear together?
 
+[Public Kp and D5 comparison](../fair/README.md) keeps the same outages for every entry. Conditional Kp audits can change the eligible set when the protected roster changes.
+
 Linear was chosen on the intact 2024 validation period. Across each test period, an interruption removes a file from **every use**, including every backup chain. This check keeps the full order of five model rosters and studies Linear's timely detections and false alerts. All settings use the same two historical test panels. These are post hoc tests of archived forecasts.
 
 ## Read a joint report

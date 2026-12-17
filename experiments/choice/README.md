@@ -51,6 +51,10 @@ Use the [initial design](DESIGN.md), [later decision checks](EXTENSIONS.md), [co
 
 ## Add one service with a CSV
 
+For **comparable public scores**, run `python entrant.py fair --predictions p.csv --out scores` after preparing predictions. Add `--against other.csv` for another local service. No compiler is needed. Open scores/index.html. The [same submission steps](../fair/README.md) work for flare days with a separate input calendar.
+
+Use the conditional checks below when the research question requires preserving ranks. The added service can change which lists preserve them.
+
 Work in `experiments/choice` in the full checkout or extracted kit. Use Python 3.11 and NumPy 2.2.6. Each output directory must be new. The fixed and rolling schedules are separate tasks.
 
 **Try it without compiling.** This trains a small frequency model on the supplied training rows and replays a list. Open `sample-view/index.html` offline and switch between English and Chinese.

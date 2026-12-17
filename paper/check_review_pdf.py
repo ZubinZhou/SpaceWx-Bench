@@ -14,11 +14,12 @@ import re
 
 import pymupdf as pdf
 
-REF = "b38814cfc1e9da8990026f6c0db0feafa5686f0dec8d0407fe105c327f639966"
+REF = "f1865159bf4aaf8fcfa248e81775da4dce5267955a7334c7a2f7a26103cd9506"
 TITLE = "SpaceWx-Bench: Stable Rankings Can Hide Missed Warnings"
 KEYS = (
     "https://github.com/zubin-zhou/SpaceWx-Bench",
     "/tree/main/experiments/choice",
+    "/tree/main/experiments/fair",
     "/blob/main/experiments/choice/CREDIT.md",
     "/blob/main/experiments/choice/DESIGN.md",
     "/blob/main/experiments/choice/EXTENSIONS.md",
@@ -78,8 +79,8 @@ def inspect(document, digest):
     body = " ".join(" ".join(pages[:headings["References"][0]-1]).split())
     body = re.sub(r"(?<=[a-z])-\s+(?=[a-z])", "", body)
     for text in (
-        "Abstract", "Actual delivery remains unknown.", "28 to 21", "22 to 16", "1,143", "1,171,062", "9,046,048",
-        "5%","Brier", "107,077", "108,598", "9,120", "27,873,721",
+        "Abstract", "Actual delivery remains unknown.", "Brier (Linear)", "D5", "28 to 21", "22 to 16", "1,143", "1,171,062", "9,046,048",
+        "5%","Brier", "218,134", "294,312", "107,077", "108,598", "9,120", "27,873,721",
         "Kp", "Linear", "Hinge", "Residual", "Trees", "MLP", "Base",
         "python check.py", "24 settings", "Codex",
         "Elexon Limited copyright and database right 2026",
@@ -105,7 +106,7 @@ def inspect(document, digest):
     numbers = Counter(int(x) for s in pages for x in re.findall(r"^\[(\d+)\]", s, re.M))
     need(numbers == Counter(range(1, 39)), "numbered references 1 to 38")
     captions = {}
-    for label, total, inside in (("Figure", 3, 3), ("Table", 6, 5)):
+    for label, total, inside in (("Figure", 4, 4), ("Table", 8, 7)):
         entries = [
             (int(x), i)
             for i, s in enumerate(pages, 1)
@@ -151,6 +152,7 @@ def inspect(document, digest):
                 "python reproduce.py --out rerun --jobs 3",
                 "python entrant.py score --predictions p.csv --out mine",
                 "python entrant.py joint --predictions p.csv --out w",
+                "python experiments/fair/rebuild.py --out study",
             )
         ),
         "replay commands",

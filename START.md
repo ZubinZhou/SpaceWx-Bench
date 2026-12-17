@@ -136,7 +136,13 @@ Use `for train, cases in data.folds()` to inspect a fold. For bulletin tasks tra
 
 From the full checkout, run `python experiments/development/check_inputs.py D1` to list the expected files. Add `--source PATH --json` to inspect a local source folder. Use D2 or D3 to check their editions. This does not download, alter, or truncate source files. See [how to read the report](docs/DATASETS.md#verify-local-editions).
 
+## Compare warnings without compiling
+
+[Fixed public comparison](experiments/fair/README.md) accepts your probabilities for Kp or daily flare peaks. [Conditional replay](experiments/boundary/README.md) instead preserves selected model orders.
+
 ## Local scalar training
+
+Plan all three downloads locally with `python experiments/development/input_plan.py`. This lists the preparation commands and makes no network requests. Add any of `--d1 PATH --d2 PATH --d3 PATH` to verify existing folders and `--json` for missing editions, SHA-256 and receipts. A changed provider version can prevent exact reconstruction.
 
 Install the locked CPU environment in a fresh Python 3.11 virtual environment. On Windows x86-64 use `reproduce/wheels/requirements-c2-win64.lock`. On Linux x86-64 use the following.
 

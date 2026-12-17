@@ -20,10 +20,13 @@ The [explorer](explorer/README.md) uses the primary event rule. The [boundary ch
 | Section 6 · additional candidates and clocks | [Rosters](../experiments/development/ridge/results/summary.csv), [intact choices](../experiments/choice/results/transfer.csv) and [archive gaps](../experiments/choice/results/archives.csv) |
 | Table 5 · absolute detections after updating | [Intact counts](../experiments/choice/results/control_models.csv) · [remaining detections](../experiments/boundary/tables/comparison.csv) · [local constraints](../experiments/boundary/tables/local.json) |
 | Figure 3 · four policies on the same seven missing files | [Shared lists](../experiments/boundary/tables/paired.json) under policies, cases, no_new_ids · [rebuild](../experiments/boundary/README.md#rebuild-the-cross-model-and-update-study) |
-| Sections 6–7 · comparison and cost | [Direct rule](../experiments/choice/OPERATING.md) · [Brier screening](../experiments/boundary/tables/screen.csv) · [timings](../experiments/boundary/tables/timing.csv) |
-| Appendices A–C and Table 6 | [Coverage](../experiments/choice/bank/coverage.csv), [scan costs](../experiments/choice/results/scan_cost.csv), [refit sensitivity](../experiments/choice/results/platform.csv) and [entrant interface](../experiments/choice/README.md#add-one-service-with-a-csv) |
+| Sections 6–7 · conditional comparison and cost | [Direct rule](../experiments/choice/OPERATING.md) · [Brier screening](../experiments/boundary/tables/screen.csv) · [timings](../experiments/boundary/tables/timing.csv) |
+| Table 6 · public comparison | [Scorer](../experiments/fair/README.md) · [frozen choices](../experiments/fair/tables/decision/selection.json) · [scores](../experiments/fair/tables/decision/scores.csv) · [paired differences](../experiments/fair/tables/decision/contrasts.csv) |
+| Section 7 · diagnostics | [Group exclusions](../experiments/fair/tables/cross/leave_group.csv) · [threshold drift](../experiments/fair/tables/drift/availability.csv) · [screening](../experiments/fair/tables/short/screen.csv) |
+| Table 7 and Figure 4 · Kp and flare days | [D5 forecasts](../experiments/fair/tables/cross/scores.csv) · [counts](../experiments/fair/tables/cross/frequency.csv) · [2025 restoration](../experiments/fair/tables/cross/shared-2025.json) · [2026 counterexample](../experiments/fair/tables/cross/shared-2026.json) |
+| Appendices A–C and Table 8 | [Coverage](../experiments/choice/bank/coverage.csv), [scan costs](../experiments/choice/results/scan_cost.csv), [refit sensitivity](../experiments/choice/results/platform.csv) and [entrant interface](../experiments/choice/README.md#add-one-service-with-a-csv) |
 
-The preview has seven content pages, references on page 8 and appendices on pages 9–11. Author details await confirmation. [Layout report](layout.json) · [Layout checker](check_review_pdf.py)
+The preview has eight content pages, references on page 9 and appendices on pages 10–12. Author details await confirmation. [Layout report](layout.json) · [Layout checker](check_review_pdf.py)
 
 ## Additional protocols
 

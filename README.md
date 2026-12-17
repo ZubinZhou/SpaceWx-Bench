@@ -24,7 +24,18 @@ Open **trial/scores/scores.csv**. Lower Brier loss is better. The 4,840 forecast
 
 [Train or submit a model](docs/DATASETS.md#use-a-model) · [Reference scores](docs/LEADERBOARD.md) · [Neural baselines and costs](experiments/neural/README.md) · [Python API](spacewx/README.md)
 
-## Check a model under shared bulletin loss
+## Compare two models on the same missing files
+
+From the checkout or [comparison kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Choice.zip) with Python 3.11 and NumPy 2.2.6, run either command. Open index.html in the output folder. No compiler is needed.
+
+~~~sh
+python experiments/choice/entrant.py fair --out kp
+python experiments/fair/flare.py fair --out days
+~~~
+
+[Submit one or two CSV files](experiments/fair/README.md#submit-one-or-two-models) · [Validation choices](experiments/fair/tables/decision/contrasts.csv) · [Flare results](experiments/fair/tables/cross/scores.csv). The public calendar stays fixed for every submission. Results are historical stress tests.
+
+## Audit a model with rankings held fixed
 
 Download the [joint evaluation kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Choice.zip) or use this checkout. With Python 3.11 and NumPy 2.2.6, try an example on two missing files.
 
