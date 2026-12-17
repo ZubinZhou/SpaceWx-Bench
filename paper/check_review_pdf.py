@@ -14,7 +14,7 @@ import re
 
 import pymupdf as pdf
 
-REF = "0059f444cb0afb341b8baf0a25c520265ab672059e0e8734cacb5e85f30699ca"
+REF = "e1f7ee7cee827e1128e61d78f3a1c837631a13ed8a70591ca61ae4b9651e53bf"
 TITLE = "SpaceWx-Bench: Stable Rankings Can Hide Missed Warnings"
 KEYS = (
     "https://github.com/zubin-zhou/SpaceWx-Bench",
@@ -27,7 +27,7 @@ KEYS = (
     "/blob/main/paper/Protocols.pdf",
     "/blob/main/SOURCES.md",
     "/blob/main/docs/DATASETS.md",
-    "/tree/main/experiments/stressnet/orders",
+    "/tree/main/experiments/boundary",
 )
 
 
@@ -75,38 +75,37 @@ def inspect(document, digest):
         ]
         headings[name] = hits
         need(len(hits) == 1 and hits[0] <= (9 if name == "References" else 8), name)
-    body = " ".join(" ".join(pages[:8]).split())
+    body = " ".join(" ".join(pages[:headings["References"][0]-1]).split())
     body = re.sub(r"(?<=[a-z])-\s+(?=[a-z])", "", body)
     for text in (
         "Abstract", "Actual delivery remains unknown.", "28 to 21", "22 to 16",
-        "5%","Brier", "16,995", "144,153", "13,873", "27,873,721",
+        "5%","Brier", "107,077", "108,598", "9,120", "27,873,721",
         "Kp", "Linear", "Hinge", "Residual", "Trees", "MLP", "Base",
-        "python replay.py", "python compare.py", "Codex",
+        "python check.py", "24 settings", "Codex",
         "Elexon Limited copyright and database right 2026",
     ):
         need(text in body, "main content " + text)
     # Loose typesetting anchors. Use the replay for numerical checks.
     numbers_main = (
-        "94,797,086", "45,189,129", "94,652,933", "45,175,256", "51,393,020",
-        "19,308,038", "52.3346", "52.3462", "35.9873", "36.0027",
-        "0.0116", "0.0154", "34,874", "218,791", "432,293", "−0.407", "−0.283", "0.771",
-        "0.515", "1,230", "1,155", "993", "930", "147", "150", "1,920",
-        "1,771", "0.487", "1.630", "0.826", "0.900", "0.696",
+        "94,797,086", "45,189,129", "3,038,019", "2,435,987", "1,089,423",
+        "0.128", "0.036", "0.270", "0.039", "0.134", "0.232", "1,521",
+        "−0.407", "0.771", "−0.283", "0.515", "1,242", "1,227", "837",
+        "819", "1,920", "396", "948", "423", "26", "24", "15", "13",
     )
     for number in numbers_main:
         pattern = r"(?<![0-9])" + re.escape(number) + r"(?![0-9])"
         need(re.search(pattern, body.replace("-", "−")), "missing result " + number)
     level1 = [(t, p) for level, t, p in document.get_toc() if level == 1]
     main = [int(t.split()[0]) for t, p in level1 if p <= 8 and re.match(r"\d+ ", t)]
-    need(main == list(range(1, 10)), "main sections 1 to 9")
+    need(main == list(range(1, 9)), "main sections 1 to 8")
     appendices = [t[0] for t, p in level1 if re.match(r"[A-P] ", t)]
-    need(appendices == list("ABCDEF"), "appendix order A to F")
-    need(headings["References"] == [9], "references must start after main text")
-    need([p for t, p in level1 if t.startswith("A ")] == [10], "appendix start")
+    need(appendices == list("ABC"), "appendix order A to C")
+    need(headings["References"] in ([8], [9]), "references must start after main text")
+    need([p for t, p in level1 if t.startswith("A ")] == [headings["References"][0] + 1], "appendix start")
     numbers = Counter(int(x) for s in pages for x in re.findall(r"^\[(\d+)\]", s, re.M))
-    need(numbers == Counter(range(1, 38)), "numbered references 1 to 37")
+    need(numbers == Counter(range(1, 39)), "numbered references 1 to 38")
     captions = {}
-    for label, total, inside in (("Figure", 5, 5), ("Table", 13, 4)):
+    for label, total, inside in (("Figure", 3, 3), ("Table", 6, 5)):
         entries = [
             (int(x), i)
             for i, s in enumerate(pages, 1)
@@ -116,9 +115,9 @@ def inspect(document, digest):
             Counter(x for x, i in entries) == Counter(range(1, total + 1)),
             label + " captions",
         )
-        need(all((i <= 8) == (x <= inside) for x, i in entries), label + " positions")
+        need(all((i < headings["References"][0]) == (x <= inside) for x, i in entries), label + " positions")
         captions[label] = dict(
-            total=len(entries), in_main=sum(i <= 8 for x, i in entries)
+            total=len(entries), in_main=sum(i < headings["References"][0] for x, i in entries)
         )
     names = document.resolve_names()
     links = [link for page in document for link in page.get_links()]
@@ -146,8 +145,8 @@ def inspect(document, digest):
         all(
             cmd in full
             for cmd in (
-                "python check.py",
-                "python replay.py --case unchanged --out audit",
+                "python experiments/boundary/check.py --full",
+                "python replay.py --panel fixed-year25 --lost 175 535",
                 "python compare.py --case third-run",
                 "python reproduce.py --out rerun --jobs 3",
                 "python entrant.py score --predictions p.csv --out mine",

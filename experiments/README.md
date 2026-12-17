@@ -2,7 +2,7 @@
 
 [First score](../START.md) · [Reproduce a figure](../REPRODUCE.md) · [Python package](../spacewx/README.md) · [Examples](support/examples/README.md)
 
-For the current paper start with **choice**, then **development/ridge** for the five rosters. The **pairs** study supports the separate [task protocols](../paper/Protocols.pdf). For comparisons on explicit train, validation and test partitions start with **development**, then **neural**. **stressnet** evaluates selected models on the same missing files. Its [order study](stressnet/orders/README.md) changes which candidates enter validation first.
+For the paper, start with **boundary** for event identities and matched controls, **choice** for selecting a service or **development/ridge** for the five rosters. The **pairs** study supports the separate [task protocols](../paper/Protocols.pdf). For comparisons on explicit train, validation and test partitions start with **development**, then **neural**. **stressnet** evaluates selected models on the same missing files. Its [order study](stressnet/orders/README.md) changes which candidates enter validation first.
 
 The table links to each study's entry document. Run commands from the working directory given there. Some studies store data or scripts in separate archives. Keep task-specific source terms and original cutoffs.
 
@@ -10,6 +10,7 @@ The table links to each study's entry document. Run commands from the working di
 
 | Directory | Study |
 |---|---|
+| [boundary](boundary/README.md) | Joint warning bounds, same-size score controls and fallback checks |
 | [choice](choice/README.md) | Winner, protected files, warnings and transfer under common interruptions |
 | [development/ridge](development/ridge/README.md) | Five rosters, matched controls and per-lead false-alert checks |
 | [development](development/README.md) | Dated train, validation and test folds |

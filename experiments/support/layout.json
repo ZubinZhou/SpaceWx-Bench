@@ -15,66 +15,51 @@
     ]
   },
   "README.md": {
-    "sha256": "037df36e8293f329317487ead057d7d4ffdcb762c7e54e0d4e3e20d47120a506",
+    "sha256": "1ca56668df0c01f80e6294ed3a805bf0d2b995a2abac596e3dc34060d1412483",
     "edits": [
       [
-        6518,
-        7067,
-        "- [examples/notebooks/](examples/notebooks/README.md) and [examples/](examples/README.md) show how to train or submit a forecast.\n- [experiments/](experiments/README.md) contains study scripts and result tables. [reproduce/](reproduce/README.md) contains archive and paper checks.\n- [examples/tests/](examples/tests/README.md) checks the starter and the research extensions. [Contributing](.github/CONTRIBUTING.md) describes what to include with a model or correction.\n"
+        1094,
+        1842,
+        "| [D1](examples/notebooks/D1.ipynb) · [D2](examples/notebooks/D2.ipynb) · [D3](examples/notebooks/D3.ipynb) | Wind magnetic field, Dst, cross-spacecraft wind speed | [Matching local editions](docs/DATASETS.md#verify-local-editions) for formal scores. [Practice offline](START.md#local-scalar-training). |\n| [D4](examples/notebooks/D4.ipynb) · [D5](examples/notebooks/D5.ipynb) · [D6](examples/notebooks/D6.ipynb) | Three-hour Kp, X1+ flare peak day, F10.7 radio flux | Derived records included |\n| [KP](examples/notebooks/KP.ipynb) | Combine a D2 classifier and D4 bulletins | Combiner inputs included |\n"
       ],
       [
-        6153,
-        6425,
-        ""
-      ],
-      [
-        4996,
-        5183,
-        "| Replay the technical guide's paired comparison | [Common-list comparisons](experiments/pairs/README.md) · [Submit your own rule](examples/notebooks/Paired.ipynb) |\n"
-      ],
-      [
-        3063,
-        3953,
-        "| [D1](examples/notebooks/D1.ipynb) | Wind magnetic field magnitude | 72 h, four annual folds | Local Wind files |\n| [D2](examples/notebooks/D2.ipynb) | Geomagnetic Dst | 24 h, three annual folds | Local OMNI2 files |\n| [D3](examples/notebooks/D3.ipynb) | Radial solar wind speed | 24 h, two spacecraft directions | Local COHO and trajectory files |\n| [D4](examples/notebooks/D4.ipynb) | Kp ≥ 5 in a three-hour bin | Four update cycles | Included |\n| [D5](examples/notebooks/D5.ipynb) | X1+ flare peak day | Four update cycles | Included |\n| [D6](examples/notebooks/D6.ipynb) | Observed F10.7 radio flux | 21, 45 and 69 h | Included |\n| [KP](examples/notebooks/KP.ipynb) | D2 classifier plus D4 bulletin | 24 and 48 h | Included for the combiner |\n"
-      ],
-      [
-        346,
-        765,
-        "[**Download the starter**](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Start.zip) · [Task cards & splits](docs/DATASETS.md) · [Notebooks](examples/notebooks/README.md) · [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Replay a warning](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/paper/Choice.html) · [Reproduction guide](REPRODUCE.md)\n"
+        227,
+        589,
+        "[**Starter ZIP**](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Start.zip) · [Task cards](docs/DATASETS.md) · [13 train/validation/test splits](experiments/development/manifest.csv) · [Notebooks](examples/notebooks/README.md) · [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Reproduce](REPRODUCE.md)\n"
       ]
     ]
   },
   "REPRODUCE.md": {
-    "sha256": "53d07d885f673608464a7bbeb4dfc408a462f11b7770b59ed7788005ac9fe2ba",
+    "sha256": "d89d220255f4422c701e59620c8474071ed0a1b0b20169b25b994324a1734d27",
     "edits": [
       [
-        10494,
-        10922,
+        11203,
+        11631,
         "The [calendar input](kits/calendar-input.zip) and [ephemerides](companions/horizons-vectors) supply fixed splits, scoring assets and spacecraft positions. The [calendar workflow](reproduce/CALENDAR.md) explains which original observations are needed for refits. Use the [locked classifier parameters](companions/refresh/models) when checking published D2 classifiers.\n"
       ],
       [
-        9801,
-        10053,
+        10510,
+        10762,
         "| [Records](kits/SpaceWx-Bench-Records.zip) and [Horizons](kits/SpaceWx-Bench-Horizons.zip) | Use the included README and check scripts for linked uses, UK electricity demand and user weights. [Scoring guide](scoring/SCORING.md). |\n"
       ],
       [
-        9412,
-        9626,
+        10121,
+        10335,
         "| [Models](kits/SpaceWx-Bench-Models.zip) | Use the study environment and run experiments/models/replay.py then experiments/models/audit.py. [Weights](weights) are grouped by evaluation year. |\n"
       ],
       [
-        8500,
-        8914,
+        9209,
+        9623,
         "The [external reader example](examples/kp-client/README.md), [interactive threshold audit](experiments/thresholds/README.md) and [figure sources](paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) are in the repository outside this small kit. The [linked study](experiments/linked/README.md) explains the two-stage participant API, changing the forecast calendar and replaying arbitrary feasible sets.\n"
       ],
       [
-        5181,
-        5800,
+        5890,
+        6509,
         ""
       ],
       [
-        3688,
-        3795,
+        4397,
+        4504,
         "| First D5 score | `python examples/tests/check_starter.py` | [Task guide](START.md) |\n"
       ],
       [
@@ -545,7 +530,7 @@
     ]
   },
   "experiments/README.md": {
-    "sha256": "87510821d7ef4e8ee5070b7a0b5fff345b9cd7b8f640b1dde9efd21c0077257d",
+    "sha256": "e9e0f6425006b4ea32cce7ef7bcfb29ac016bfb75755147840b704ea0922d537",
     "edits": [
       [
         29,

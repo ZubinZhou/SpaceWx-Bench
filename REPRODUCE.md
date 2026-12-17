@@ -6,6 +6,13 @@
 
 [Find a table or figure](paper/README.md) · [Get the choice kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Choice.zip) · [Add a model](experiments/choice/README.md#add-one-service-with-a-csv)
 
+**Main paper, Figure 2 and Tables 2–3.** Use the full checkout or extract the choice kit. From its root use Python 3.11 and NumPy 2.2.6. The first command directly replays all examples, including the score and backup controls. The second repeats the entire two-run search with a C++17 compiler. Use new output filenames. See the [boundary guide](experiments/boundary/README.md) to interpret [the reference output](experiments/boundary/results.json).
+
+~~~sh
+python experiments/boundary/check.py --out events.json
+python experiments/boundary/check.py --full --out scan.json
+~~~
+
 **Shortest check.** Run `python -IBS paper/explorer/audit.py` in this checkout, or extract the [small warning kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Warnings.zip) and run `python audit.py`. Both use the standard library. See [what is verified](paper/explorer/README.md). The steps below also cover longer outages, model entry and the complete analysis.
 
 Extract the whole choice kit or use this checkout. In the following commands use 64-bit Python 3.11, NumPy 2.2.6 and unused output names. The first block runs offline without training or compilation.
@@ -34,7 +41,7 @@ python experiments/development/crosswalk.py --out dates.csv
 python experiments/development/matched.py --out aligned.csv
 ~~~
 
-The primary run reproduced 56 scientific files byte-for-byte on Windows and Linux with NumPy 2.2.6. It took about 1,082 and 629 seconds respectively, excluding a fresh fit. Twelve additional outputs from the roster, direct and date checks matched across the two systems. See [results and fitting instructions](experiments/choice/README.md#regenerate-the-study), [extra roster checks](experiments/development/ridge/README.md) and [fit sensitivity](experiments/choice/results/platform.csv). A refit on a different software stack can change near-tie counts. No claim of independent external replication is made.
+The original six-service run reproduced 56 scientific files byte-for-byte on Windows and Linux with NumPy 2.2.6. It took about 1,082 and 629 seconds respectively, excluding a fresh fit. Twelve additional outputs from the roster, direct and date checks matched across the two systems. See [results and fitting instructions](experiments/choice/README.md#regenerate-the-study), [extra roster checks](experiments/development/ridge/README.md) and [fit sensitivity](experiments/choice/results/platform.csv). A refit on a different software stack can change near-tie counts. The boundary analysis is a separate follow-up on these same data. Cross-platform counts above apply to the original programs. We have no independent external replication.
 
 ## Development and task protocols
 

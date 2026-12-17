@@ -1,35 +1,35 @@
 {
-  "sha256": "0059f444cb0afb341b8baf0a25c520265ab672059e0e8734cacb5e85f30699ca",
+  "sha256": "e1f7ee7cee827e1128e61d78f3a1c837631a13ed8a70591ca61ae4b9651e53bf",
   "reference_preview": true,
-  "pages": 18,
+  "pages": 11,
   "headings": {
     "Conclusion": [
-      8
+      7
     ],
     "Use of Generative AI": [
-      8
+      7
     ],
     "Acknowledgments": [
-      8
+      7
     ],
     "References": [
-      9
+      8
     ]
   },
   "captions": {
     "Figure": {
-      "total": 5,
-      "in_main": 5
+      "total": 3,
+      "in_main": 3
     },
     "Table": {
-      "total": 13,
-      "in_main": 4
+      "total": 6,
+      "in_main": 5
     }
   },
-  "references": 37,
-  "font_objects": 29,
-  "internal_destinations": 75,
-  "uri_annotations": 77,
+  "references": 38,
+  "font_objects": 23,
+  "internal_destinations": 65,
+  "uri_annotations": 72,
   "issues": [],
   "possible_placeholder": true,
   "result": "complete_byline",
