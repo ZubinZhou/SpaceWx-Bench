@@ -1,7 +1,7 @@
-include RUNTIME.sha256 START.md
+include reproduce/RUNTIME.sha256 START.md
 recursive-include spacewx/data *.zip *.json
 recursive-include spacewx/paired/data *.zip *.json
-include ARTIFACTS.json
+include reproduce/ARTIFACTS.json
 include LICENSE
 include SOURCES.md
 include benchmark/README.md

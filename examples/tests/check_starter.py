@@ -6,13 +6,13 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def main():
     notebooks = ["D1", "D2", "D3", "D4", "D5", "D6", "KP", "Develop", "Paired"]
     for name in notebooks:
-        path = ROOT / "notebooks" / (name + ".ipynb")
+        path = ROOT / "examples/notebooks" / (name + ".ipynb")
         notebook = json.loads(path.read_bytes())
         for cell in notebook["cells"]:
             if cell["cell_type"] == "code":

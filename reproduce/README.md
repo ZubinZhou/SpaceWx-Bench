@@ -8,6 +8,6 @@ Start with the [paper-to-command guide](../REPRODUCE.md). Run commands at the re
 | How do I recreate the dated samples? | [Calendar](CALENDAR.md) · [Update tasks](UPDATES.md) |
 | How do I run outside the original environment? | [Portability](PORTABLE.md) · [Wheel locks](wheel_locks.py) |
 | How are the paper examples checked? | [Appendix O](../experiments/checks/README.md) · [Figure 1 and Appendix P](../experiments/pairs/README.md) |
-| How do I verify model comparisons? | [Starter checks](../tests/README.md) · [Full study index](../experiments/README.md) |
+| How do I verify model comparisons? | [Starter checks](../examples/tests/README.md) · [Full study index](../experiments/README.md) |
 
 Files named *-hashes.json bind a check to specific inputs. Keep paths and archive contents intact.

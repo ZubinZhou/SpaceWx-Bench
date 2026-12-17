@@ -151,7 +151,7 @@ def replay(args):
             raise ValueError(f"--{name} is unrelated to {dataset}")
     run.mkdir(parents=True, exist_ok=False)
     cache = args.cache or (run/"observations" if dataset else Path(".replay/observations"))
-    kit = json.loads((root/"ARTIFACTS.json").read_bytes())["core"]["file"]
+    kit = json.loads((root/"reproduce/ARTIFACTS.json").read_bytes())["core"]["file"]
     if dataset != "D3":
         with TemporaryDirectory(dir=run) as tmp:
             source = args.kit

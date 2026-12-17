@@ -1,8 +1,8 @@
 # Train, validate and test
 
-[Neural models, costs and paired comparisons](experiments/neural/README.md) · [Scores](experiments/neural/results/scores.csv) · [Validation and training costs](experiments/neural/results/cost.csv)
+[Neural models, costs and paired comparisons](../experiments/neural/README.md) · [Scores](../experiments/neural/results/scores.csv) · [Validation and training costs](../experiments/neural/results/cost.csv)
 
-[Setup](START.md) · [Runnable example](notebooks/Develop.ipynb) · [All 13 folds](experiments/development/manifest.csv) · [Reference scores](LEADERBOARD.md) · [Contribute](CONTRIBUTING.md)
+[Setup](../START.md) · [Runnable example](../examples/notebooks/Develop.ipynb) · [All 13 folds](../experiments/development/manifest.csv) · [Reference scores](LEADERBOARD.md) · [Contribute](../.github/CONTRIBUTING.md)
 
 Use CPython 3.11 and NumPy 2.2.6 for the reference run. In a fresh folder try the **real D5 example**. It fits three models, chooses one by validation Brier loss and scores one fixed test schedule. Each output directory must be new.
 
@@ -16,7 +16,7 @@ Read trial/selection.json for all candidate losses and the selected model, trial
 
 ## Task cards
 
-All times are UTC. Counts are **forecast decisions**, including unverified test cases. The [manifest](experiments/development/manifest.csv) lists unique targets separately. Start is the earliest decision, end the last forecast target. Select a row by task and fold. All folds retain their existing test calendar.
+All times are UTC. Counts are **forecast decisions**, including unverified test cases. The [manifest](../experiments/development/manifest.csv) lists unique targets separately. Start is the earliest decision, end the last forecast target. Select a row by task and fold. All folds retain their existing test calendar.
 
 | Task | Prediction and features | Train / validation / test | Evaluation |
 |---|---|---|---|
@@ -30,7 +30,7 @@ All times are UTC. Counts are **forecast decisions**, including unverified test 
 
 **Available offline** after setup are D4, D5, D6 and KP. KP reuses upstream forecasts. It is a downstream blending task. D4 and D5 have a nominal header clock and a five-minute archival allowance. Only values available at that decision can be used. Repeated updates for the same target stay together.
 
-**D1–D3** require [pinned inputs and local preparation](START.md#local-scalar-training) for real scores. Wind needs 219 files, OMNI2 needs 16 original annual files and D3 needs 14 COHO files plus both trajectories and receipts. Exact versions may disappear. Respect [source terms](SOURCES.md). Keep local arrays and individual predictions private. You can test shapes and batching first with artificial data in arbitrary units. This fixture has no forecast score.
+**D1–D3** require [pinned inputs and local preparation](../START.md#local-scalar-training) for real scores. Wind needs 219 files, OMNI2 needs 16 original annual files and D3 needs 14 COHO files plus both trajectories and receipts. Exact versions may disappear. Respect [source terms](../SOURCES.md). Keep local arrays and individual predictions private. You can test shapes and batching first with artificial data in arbitrary units. This fixture has no forecast score.
 
 ~~~python
 from spacewx import sample
@@ -90,6 +90,6 @@ python -m spacewx develop D3 --calendar local/D3 --out transfer
 * D1 and D2 hold out the prior issue year from each original training pool, subject to its gaps and outer freeze. Inner training targets plus two hours must precede both December 5 of the year before validation and the first validation window. A past test year may become history in a later annual forecast. Never randomly pool folds.
 * D3 reserves the last 20% of available source orbits rounded up. Earlier training targets plus two hours precede the first validation window. The destination spacecraft is for testing. The reverse direction has just one source orbit in each development partition. Do not infer population precision from row counts.
 * D4, D5 and KP use 2023 targets with labels available before 2024-02-01. Validation decisions start no earlier than that freeze, with targets from February 4 through December 2024. Validation labels must predate the first February 2025 test decision. KP checks every historical event against the matching GFZ record in D4. D5 excludes 192 unknown, 8 late and 272 gap rows. Never turn unknown labels into negatives.
-* D6 uses 2015–2020 targets with a 2021-02-01 label freeze, validation targets from 2021-02-04 through 2022-12-29 and test targets from 2024-01-01. The extra development data use dated verification copies and historical US releases with simulated eligibility. See [radio sources](experiments/records/solar/SOURCES.md). The full repository can reconstruct them with **python experiments/development/history.py rebuilt.zip**.
+* D6 uses 2015–2020 targets with a 2021-02-01 label freeze, validation targets from 2021-02-04 through 2022-12-29 and test targets from 2024-01-01. The extra development data use dated verification copies and historical US releases with simulated eligibility. See [radio sources](../experiments/records/solar/SOURCES.md). The full repository can reconstruct them with **python experiments/development/history.py rebuilt.zip**.
 
 The example fits scaling, imputation and coefficients on train. It selects separately per fold by weighted squared error, Brier or MAE. Ties follow candidate order. It does not refit. It writes all forecasts before scoring. The prediction function receives no labels. Historical verification is accessible to the local scorer, so this is a reproducible retrospective exercise. There is no blind server or evidence of actual message arrival. The development interface is separate from the paper's **folds**, **demo**, **export** and common-report experiments. Their original fitting pools and fixed D6 rules are unchanged.

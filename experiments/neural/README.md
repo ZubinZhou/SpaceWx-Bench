@@ -1,6 +1,6 @@
 # Neural and classical forecasts on the same calendar
 
-[Design fixed before training](DESIGN.md) · [Task cards](../../DATASETS.md) · [All scores](results/scores.csv) · [All costs](results/cost.csv) · [Selected models](results/choices.csv) · [Sensitivity](results/sensitivity.csv)
+[Design fixed before training](DESIGN.md) · [Task cards](../../docs/DATASETS.md) · [All scores](results/scores.csv) · [All costs](results/cost.csv) · [Selected models](results/choices.csv) · [Sensitivity](results/sensitivity.csv)
 
 **A practical starting point.** Keep ridge for Dst until a costlier alternative shows a clearer benefit. For flare days, try a small MLP alongside the bulletin and ridge baselines. For F10.7 check each lead against both persistence and ridge. The selected neural models did not consistently beat the simpler approaches.
 
@@ -113,6 +113,6 @@ Linux, Xeon Gold 6530, one computational thread per fit, shared host with up to 
 
 Search seconds sum wall durations across folds and eligible models. Neural per-seed time is the three-seed mean. Total search was 72.82 s classic and 303.07 s neural across seeds. The summed process CPU time was 372.64 s. These sums are not elapsed job duration. Include transforms, training, validation and copying winners. Exclude imports, warm-up, loading, checkpoint serialization, test scoring and bootstrap. Prediction times divide summed warm medians of five full-matrix calls by the number of decisions, including repeated seeds in both terms. They reflect batch throughput. They do not measure single-request latency. State bytes reflect uncompressed numeric NPZ or a serialized tree estimate, not peak RAM. Optimizer checkpoints are not included.
 
-[Cost and validation records](results/cost.csv) · [Official score checks](results/verified.csv) · [Network replay](results/replay.csv) · [Contribution guide](../../CONTRIBUTING.md)
+[Cost and validation records](results/cost.csv) · [Official score checks](results/verified.csv) · [Network replay](results/replay.csv) · [Contribution guide](../../.github/CONTRIBUTING.md)
 
 Training produced 167 model/seed/fold records including fixed controls. All 105 selected neural states reproduced the saved test vectors exactly in the fitting environment. Both chosen policies were rechecked for every seed with the original scorers (300 comparisons) and both existing controls were checked in every panel (150 comparisons). For other individual families the shared metric implementation is used. Detailed per-row results remain local. The paper experiments use their original model settings.

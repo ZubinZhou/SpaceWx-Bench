@@ -13,7 +13,7 @@ from http.client import IncompleteRead
 from zipfile import ZipFile
 
 
-REGISTRY = Path(__file__).resolve().parents[1] / "ARTIFACTS.json"
+REGISTRY = Path(__file__).resolve().parents[1] / "reproduce/ARTIFACTS.json"
 PUBLIC_PREFIX = "https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench"
 
 
@@ -88,7 +88,7 @@ def main():
     parser.add_argument("--extract", type=Path, help="Extract verified files into this new directory")
     args = parser.parse_args()
     if not args.source:
-        args.source = REGISTRY.parent/"kits/calendar-input.zip"
+        args.source = REGISTRY.parent.parent/"kits/calendar-input.zip"
     if args.source and digest(args.source) != items[args.artifact]["sha256"]:
         parser.error("Unexpected SHA-256 for --source")
     archive = fetch(items[args.artifact], args.directory.resolve(), args.source)

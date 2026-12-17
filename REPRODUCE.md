@@ -1,16 +1,16 @@
 # Reproduce SpaceWx-Bench
 
-[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Study index](experiments/README.md) · [Checks by component](tests/README.md) · [Source terms](SOURCES.md)
+[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Study index](experiments/README.md) · [Checks by component](examples/tests/README.md) · [Source terms](SOURCES.md)
 
-Run from a clean root with CPython 3.11. For the NumPy examples use 2.2.6. The starter includes the development and outage examples. Use the full repository for the appendix scripts and supporting studies.
+Run from a clean root with CPython 3.11. For the NumPy examples use 2.2.6. In the starter, use **python tests/check_starter.py** for the first row. The starter includes the development and outage examples. Use the full repository for the appendix scripts and supporting studies.
 
 | Result to verify | Command | Evidence |
 |---|---|---|
-| First D5 score | `python tests/check_starter.py` | [Task guide](START.md) |
+| First D5 score | `python examples/tests/check_starter.py` | [Task guide](START.md) |
 | Figure 1 and Table 5 | `python -m spacewx paper --out study` then `python -m spacewx replay study` | [Shared reports](experiments/pairs/README.md) |
 | Appendix O, full checkout | `python -B experiments/checks/verify.py` | [Inputs and checks](experiments/checks/README.md) |
 | Appendix P, full checkout | `python -B experiments/pairs/verify.py` | [All pairs](experiments/pairs/results/ranges.csv) |
-| Training and validation | `python experiments/development/board.py --offline --out board` | [Splits](DATASETS.md) · [Scores](LEADERBOARD.md) |
+| Training and validation | `python experiments/development/board.py --offline --out board` | [Splits](docs/DATASETS.md) · [Scores](docs/LEADERBOARD.md) |
 | Neural comparison | `python experiments/neural/check.py` | [Models and costs](experiments/neural/README.md) |
 | Three shared reversals | `python experiments/stressnet/replay.py --period 2026 --out joint-demo` | [Seed contrasts](experiments/stressnet/results/summary.csv) |
 | Paired bounds | `python experiments/stressnet/check.py` | [Endpoint lists](experiments/stressnet/README.md) |

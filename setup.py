@@ -9,7 +9,7 @@ from setuptools.command.build_py import build_py
 class Runtime(build_py):
     def run(self):
         super().run()
-        for line in Path("RUNTIME.sha256").read_text(encoding="utf8").splitlines():
+        for line in Path("reproduce/RUNTIME.sha256").read_text(encoding="utf8").splitlines():
             expected, name = line.split("  ", 1)
             path = Path(name)
             if (

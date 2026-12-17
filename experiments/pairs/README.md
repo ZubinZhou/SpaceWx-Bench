@@ -1,6 +1,6 @@
 # Comparing models on one shared list of missing reports
 
-[Quick start](../../START.md) · [Paired notebook](../../notebooks/Paired.ipynb) · [Paper](../../paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Study design](DESIGN.md) · [Source terms](../../SOURCES.md)
+[Quick start](../../START.md) · [Paired notebook](../../examples/notebooks/Paired.ipynb) · [Paper](../../paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Study design](DESIGN.md) · [Source terms](../../SOURCES.md)
 
 ## Reproduce Figure 1 and Table 5
 
