@@ -2,7 +2,7 @@
 
 [First score](../START.md) · [Reproduce a figure](../REPRODUCE.md) · [Python package](../spacewx/README.md) · [Examples](support/examples/README.md)
 
-For the paper, start with **boundary** for event identities and matched controls, **choice** for selecting a service or **development/ridge** for the five rosters. The **pairs** study supports the separate [task protocols](../paper/Protocols.pdf). For comparisons on explicit train, validation and test partitions start with **development**, then **neural**. **stressnet** evaluates selected models on the same missing files. Its [order study](stressnet/orders/README.md) changes which candidates enter validation first.
+For the paper, start with [boundary](boundary/README.md) for shared losses across services and policies, [choice](choice/README.md#add-one-service-with-a-csv) for entering a service or **development/ridge** for the five rosters. The **pairs** study supports the separate [task protocols](../paper/Protocols.pdf). For comparisons on explicit train, validation and test partitions start with **development**, then **neural**. **stressnet** evaluates selected models on the same missing files. Its [order study](stressnet/orders/README.md) changes which candidates enter validation first.
 
 The table links to each study's entry document. Run commands from the working directory given there. Some studies store data or scripts in separate archives. Keep task-specific source terms and original cutoffs.
 

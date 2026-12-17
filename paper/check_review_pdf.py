@@ -14,7 +14,7 @@ import re
 
 import pymupdf as pdf
 
-REF = "e1f7ee7cee827e1128e61d78f3a1c837631a13ed8a70591ca61ae4b9651e53bf"
+REF = "b38814cfc1e9da8990026f6c0db0feafa5686f0dec8d0407fe105c327f639966"
 TITLE = "SpaceWx-Bench: Stable Rankings Can Hide Missed Warnings"
 KEYS = (
     "https://github.com/zubin-zhou/SpaceWx-Bench",
@@ -78,7 +78,7 @@ def inspect(document, digest):
     body = " ".join(" ".join(pages[:headings["References"][0]-1]).split())
     body = re.sub(r"(?<=[a-z])-\s+(?=[a-z])", "", body)
     for text in (
-        "Abstract", "Actual delivery remains unknown.", "28 to 21", "22 to 16",
+        "Abstract", "Actual delivery remains unknown.", "28 to 21", "22 to 16", "1,143", "1,171,062", "9,046,048",
         "5%","Brier", "107,077", "108,598", "9,120", "27,873,721",
         "Kp", "Linear", "Hinge", "Residual", "Trees", "MLP", "Base",
         "python check.py", "24 settings", "Codex",
@@ -150,6 +150,7 @@ def inspect(document, digest):
                 "python compare.py --case third-run",
                 "python reproduce.py --out rerun --jobs 3",
                 "python entrant.py score --predictions p.csv --out mine",
+                "python entrant.py joint --predictions p.csv --out w",
             )
         ),
         "replay commands",

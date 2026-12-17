@@ -24,17 +24,25 @@ Open **trial/scores/scores.csv**. Lower Brier loss is better. The 4,840 forecast
 
 [Train or submit a model](docs/DATASETS.md#use-a-model) · [Reference scores](docs/LEADERBOARD.md) · [Neural baselines and costs](experiments/neural/README.md) · [Python API](spacewx/README.md)
 
+## Check a model under shared bulletin loss
+
+Download the [joint evaluation kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Choice.zip) or use this checkout. With Python 3.11 and NumPy 2.2.6, try an example on two missing files.
+
+~~~sh
+python experiments/choice/entrant.py joint --demo --panel fixed-year25 --lost 175 535 --out view
+~~~
+
+Open **view/index.html** offline in English or Chinese. For exact bounds, use a C++17 compiler and replace the panel and file options with `--compare linear`. Use a new output folder. [Submit your own probabilities](experiments/choice/README.md#add-one-service-with-a-csv) · [Read the report](experiments/boundary/README.md#read-a-joint-report) · [Open a case without Python](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/paper/Choice.html)
+
 ## Which warnings disappear?
 
-The Kp study keeps the service selected on validation, every model rank within five rosters, and every false alert of the selected service at each lead. Two searches remove the same number of bulletins.
+The Kp study selects Linear on validation. Each comparison holds five roster orders and Linear's false alerts fixed at both leads.
 
-| Timely detections by Linear | Intact | Maximize Brier loss | Maximize missed events |
+| Timely detections | Intact | Worst Brier loss | Most missed events |
 |---|---:|---:|---:|
 | 2025 · two files missing | 26 of 64 | 26 | 24 |
 | 2026 · four files missing | 15 of 40 | 15 | 13 |
 
-A timely warning must be issued at least 12 hours before onset and target any positive interval of the event. Require the first interval instead and neither period can lose two detections with false alerts fixed, even at the full two-run budget. These are historical simulations. Actual receipt is unknown.
-
-[Open a case offline](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/paper/Choice.html) · [Check both minima with Python alone](paper/explorer/README.md) · [Test the four event rules](experiments/boundary/README.md) · [Enter your own Kp probabilities](experiments/choice/README.md#add-one-service-with-a-csv)
+A warning must precede onset by at least 12 hours and target a positive bin. Requiring the first bin rules out both two-event losses. On common 2026 dates, updating both fit and cutoffs reduces the worst additional loss from two to zero, while intact detections fall from 14 to eight. [Compare policies on one list](experiments/boundary/tables/paired.json). All results are retrospective. Actual delivery is unknown.
 
 The [paper guide](paper/README.md) maps figures to data. The [study index](experiments/README.md) covers other comparisons. Keep restricted inputs local and follow [source terms](SOURCES.md). [Citation](CITATION.cff) · [Code licence](LICENSE) · [Contributing](.github/CONTRIBUTING.md)

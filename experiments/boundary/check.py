@@ -1,4 +1,5 @@
 """Replay the paper examples or regenerate the joint boundary (C++17)."""
+
 import argparse
 from collections import Counter
 import csv
@@ -25,6 +26,7 @@ def compile_scan(folder):
         cmd = ["cl", "/nologo", "/EHsc", "/O2", "/std:c++17", "scan.cpp"]
     else:
         cmd = ["c++", "-std=c++17", "-O3", "scan.cpp", "-o", exe.name]
+    shutil.copyfile(HERE / "calendar.hpp", folder / "calendar.hpp")
     shutil.copyfile(HERE / "scan.cpp", folder / "scan.cpp")
     subprocess.run(cmd, cwd=folder, check=True)
     return exe
@@ -38,7 +40,7 @@ def search(panel, bank, exe):
         if key == "case":
             name = fields.pop(0)
             a, b, c, d, *vec = map(int, fields)
-            cases[name] = dict(files=[*range(a, b+1), *range(c, d+1)], vector=vec)
+            cases[name] = dict(files=[*range(a, b + 1), *range(c, d + 1)], vector=vec)
         elif key == "group":
             groups[fields[0]] = int(fields[1])
         else:
@@ -47,19 +49,25 @@ def search(panel, bank, exe):
     pairs = [int(k) for k in groups if int(k).bit_count() >= 2]
     assert all(k.bit_count() == 2 for k in pairs)
     result["groups"] = groups
-    result["joint24"] = dict(no_add=sum(groups.values()),
-                             two_shared=sum(groups[str(k)] for k in pairs),
-                             pairs=len(pairs), distinct=int(np.bitwise_or.reduce(pairs)).bit_count())
+    result["joint24"] = dict(
+        no_add=sum(groups.values()),
+        two_shared=sum(groups[str(k)] for k in pairs),
+        pairs=len(pairs),
+        distinct=int(np.bitwise_or.reduce(pairs)).bit_count(),
+    )
     return result
 
 
 def paired():
     with (CHOICE / "results/event_detail.csv").open(encoding="utf8") as f:
-        rows = {(r["panel"], r["onset"]): r["timely"] for r in csv.DictReader(f)
-                if r["model"] == "linear" and r["rule"] == "primary"}
+        rows = {
+            (r["panel"], r["onset"]): r["timely"]
+            for r in csv.DictReader(f)
+            if r["model"] == "linear" and r["rule"] == "primary"
+        }
     fixed = {t for p, t in rows if p == "fixed-later"}
     assert fixed == {t for p, t in rows if p == "rolling-later"} and len(fixed) == 33
-    return dict(Counter(rows["fixed-later", t]+rows["rolling-later", t] for t in fixed))
+    return dict(Counter(rows["fixed-later", t] + rows["rolling-later", t] for t in fixed))
 
 
 def main():
@@ -72,8 +80,12 @@ def main():
     for rel, sha in json.loads((HERE / "inputs.json").read_bytes()).items():
         if hashlib.sha256((ROOT / rel).read_bytes()).hexdigest() != sha:
             raise ValueError("input bytes differ: " + rel)
-    data = json.loads((ROOT / "paper/Choice.html").read_text(encoding="utf8")
-                      .split("const bank=")[1].split(";", 1)[0])
+    data = json.loads(
+        (ROOT / "paper/Choice.html")
+        .read_text(encoding="utf8")
+        .split("const bank=")[1]
+        .split(";", 1)[0]
+    )
     expected = json.loads((HERE / "results.json").read_bytes())
     report = {"paired": paired()}
     assert report["paired"] == {"00": 19, "11": 8, "10": 6}
@@ -89,12 +101,28 @@ def main():
             report[year] = result
             for label in ("matched", "original", "joint", "score"):
                 row = result["cases"][label]
-                print("20" + year, label, "files", row["files"], "net", row["net"][:4],
-                      "changed", row["changed"][0], "added", row["added"][0],
-                      "Brier x1000 change", row["delta_brier_x1000"])
-            print("Original list, timely counts by fallback",
-                  {k:v["hits"] for k, v in result["fallback"]["original"].items()
-                   if k != "affected"})
+                print(
+                    "20" + year,
+                    label,
+                    "files",
+                    row["files"],
+                    "net",
+                    row["net"][:4],
+                    "changed",
+                    row["changed"][0],
+                    "added",
+                    row["added"][0],
+                    "Brier x1000 change",
+                    row["delta_brier_x1000"],
+                )
+            print(
+                "Original list, timely counts by fallback",
+                {
+                    k: v["hits"]
+                    for k, v in result["fallback"]["original"].items()
+                    if k != "affected"
+                },
+            )
             if args.full:
                 print("All 24 settings", result["joint24"])
     if args.out:

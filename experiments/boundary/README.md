@@ -2,6 +2,52 @@
 
 Linear was chosen on the intact 2024 validation period. Across each test period, an interruption removes a file from **every use**, including every backup chain. This check keeps the full order of five model rosters and studies Linear's timely detections and false alerts. All settings use the same two historical test panels. These are post hoc tests of archived forecasts.
 
+## Read a joint report
+
+Use the [same entrant command](../choice/README.md#add-one-service-with-a-csv) for built-in services, a demo or a local CSV. From the extracted root with Python 3.11, NumPy 2.2.6 and C++17, try
+
+~~~sh
+python experiments/choice/entrant.py joint --demo --compare linear --out audit
+~~~
+
+Open **audit/index.html**. No server or network is needed. The summary CSV contains absolute and remaining counts as well as losses. In each panel:
+
+| File | Contents |
+|---|---|
+| cases.csv | Each witness, Brier score, intact and remaining detections, merged and lead-specific burden totals |
+| events.csv | Lost and newly detected UTC event IDs for each case and all 24 settings. Empty columns mean no such event. |
+| fallback.csv | Each displaced decision, probability before and after, threshold and first surviving slot. A backup ID of −1 denotes Base. |
+| false.csv | Changed negative targets by lead, under the original thresholds |
+| by_size.csv | Feasible lengths, maximum primary loss and full range of losses at tied score maxima |
+| report.json | All bounds, exact counts, examples, rule order and eligible group identities. Indices under group_masks refer to eligible, least significant bit first. |
+| comparison.json | Optional two-service check on identical missing lists. first_minus_last bounds the remaining count of the first service minus that of the second. |
+
+Read **intact** before comparing minima. Fewer opportunities to lose warnings may reflect fewer original detections. Fixed false positions preserve the alert at every negative bin at each lead. No additions allows removals. These two optima can use different lists. A missing shortest case or a null minimum means the target is unattainable under the stated conditions. A feasible zero is a computed bound.
+
+For each suffix 0–5 the cases fixed, no_new and min_change refer to continuous-any, continuous-first, quiet-day-any, quiet-day-first, the minimum over all four and the minimum over 24 settings. The last uses the maximum changed count across the three threshold multipliers. Cases named shared additionally require two lost group IDs in common. The by-size score control uses exact lengths. Each example has been separately replayed from forecast choices.
+
+## Rebuild the cross-model and update study
+
+~~~sh
+python experiments/boundary/study.py --out study
+python experiments/boundary/test_joint.py
+~~~
+
+The first command checks the following tables against frozen references, except for timings. The second round-trips Linear and MLP through CSV, checks a constant submission against direct singletons and checks rolling validation. This is a local test. Baseline forecasts were not refit.
+
+| Evidence | Question |
+|---|---|
+| [Service, archive and policy bounds](tables/comparison.csv) · [witness lists](tables/examples.json) | How many detections remain for one service when its false alerts are fixed or can only disappear? |
+| [Same-list results](tables/paired.json) | What can happen together to all five bulletin users, both endpoint policies, or all four policies? |
+| [Local constraints](tables/local.json) | For each updated intact hit, does any assignment remove it without changing even the neighboring negative decisions? |
+| [Fixed-length screening](tables/screen.csv) · [time in microseconds](tables/timing.csv) | What does a finite Brier shortlist recover compared with direct maximization? |
+
+In paired.json, **ranks** protects all relevant rankings, **fixed** also fixes every compared service's negative alerts, and **no_new** permits removals for all. **max_common** is the largest minimum net loss under one list. **shared_two** counts lists with at least two net losses per service and at least two lost event IDs in common. These are continuous events and nominal cutoffs. The four policies use a common calendar and keep each fitted map's own six-service order. File IDs are panel-specific.
+
+For each service, screening uses exactly two files in 2025 and four in 2026. Both algorithms check the same rank and false-position constraints. Screening retains score keys and uses a partial selection with ties broken by run endpoints. It then evaluates net losses only in that prefix. Direct search reads the cached event deltas on all feasible lists. Times are medians of seven passes on one Windows CPU worker, excluding compilation, table construction and the separate complete diagnostic sort. They describe this implementation. Repetitions and small clock variations do not affect the scientific tables.
+
+These checks use the same previously inspected archives. Five models share inputs and most events. Many feasible lists may affect very few distinct episodes. Counts give no interruption probabilities.
+
 ## Replay or prove a bound
 
 From the checkout or extracted Choice kit root, use Python 3.11 and NumPy 2.2.6. The first command uses only the published forecasts. The second also compiles a C++17 program in a temporary directory and enumerates the entire budget. On Windows use a Visual Studio developer shell. On Linux use a compiler named c++. Keep assertions enabled. The optional output path must be new.
@@ -20,7 +66,7 @@ Both commands check the [input digests](inputs.json). Preserve original file byt
 | joint | 153, 154, 500–503 | 38, 39, 210, 211 | All ranks, at least two net misses under all four rules. Minimize changed false positions then file count. Both examples only remove false alerts. |
 | score | See JSON, including score_2 | See JSON | Maximize Brier loss at the full budget under the original rank and false-alert constraints. All maximizers are retained. |
 
-Indices are zero-based in the eligible calendar. The full budgets are 33 and 27 files in at most two runs, with consecutive slots exactly 12 hours apart. The empty list is allowed. A gap between adjacent IDs starts a new run. The search fixes the released rosters. Use the separate [entrant workflow](../choice/README.md#add-one-service-with-a-csv) for a new probability file.
+Indices are zero-based in the eligible calendar. The full budgets are 33 and 27 files in at most two runs, with consecutive slots exactly 12 hours apart. The empty list is allowed. A gap between adjacent IDs starts a new run. This reference command fixes the released rosters. Use the separate [entrant workflow](../choice/README.md#add-one-service-with-a-csv) for a new probability file.
 
 ## Read the results
 

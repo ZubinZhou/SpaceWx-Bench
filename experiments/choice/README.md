@@ -51,17 +51,48 @@ Use the [initial design](DESIGN.md), [later decision checks](EXTENSIONS.md), [co
 
 ## Add one service with a CSV
 
-```sh
-python entrant.py prepare --out data_for_model
-python entrant.py example --data data_for_model --out my.csv
-python entrant.py score --predictions my.csv --out mine --nominal
-python entrant.py score --predictions my.csv --out mine_exact
-```
+Work in `experiments/choice` in the full checkout or extracted kit. Use Python 3.11 and NumPy 2.2.6. Each output directory must be new. The fixed and rolling schedules are separate tasks.
 
-1. Fit on `train.csv` only. The label is Kp ≥ 5. Fit separately by lead on latest-covered rows. Use the pointwise predictors `native` (probability) and `bulletin_kp` (Kp units). The reference example uses only the second predictor and shrinks lead-specific frequencies with ten pseudo-observations.
-2. Predict all 29,868 rows in `queries.csv`, including every older option. The `split` column, times and opaque IDs identify calls. Do not use them as extra predictors or pool information across queries. Validation and test labels are withheld from this table but publicly recoverable elsewhere.
-3. Supply exactly `id,p` as a UTF-8 CSV. Order is free. Each query needs one finite probability in [0,1]. No terminal rows are requested. The evaluator supplies Base, verifies the whole submission, records a digest and freezes validation choices before test scoring. `--nominal` skips compilation. The final command requires a C++17 compiler and compares all seven services.
-4. Compare `validation.json`, `nominal.csv` and, for enumeration, `front.csv`. Report your input features, fitting dates, hyperparameters, cost, seeds and degree of prior exposure. The local interface cannot verify the history of an external fit.
+**Try it without compiling.** This trains a small frequency model on the supplied training rows and replays a list. Open `sample-view/index.html` offline and switch between English and Chinese.
+
+~~~sh
+python entrant.py joint --demo --panel fixed-year25 --lost 175 535 --out sample-view
+~~~
+
+**Bring a model.** Prepare the data, write one CSV and run the scorer. Replace the example command with your own fitting and inference code. Start a Visual Studio developer terminal on Windows or provide `c++` on Linux for full searches.
+
+~~~sh
+python entrant.py prepare --out data
+python entrant.py example --data data --out p.csv
+python entrant.py score --predictions p.csv --joint --compare linear --out mine
+~~~
+
+Open **mine/joint/index.html**. For just the warning analysis run `python entrant.py joint --predictions p.csv --compare linear --out warnings`. For just the intact ranking use `score --nominal` instead of `score --joint --compare linear`. The default score command still produces the seven-service ranking study.
+
+| Step | Contract |
+|---|---|
+| Fit | Use train.csv only. Fit separately by lead on the latest covered calls. Use native probability and bulletin Kp as the only predictors. IDs, split and times are keys. The example shrinks Kp-specific frequencies toward that lead's training prevalence with ten pseudo-observations. |
+| Predict | Predict queries.csv pointwise, including all older options. Write exactly `id,p` with one finite probability in [0,1] for every ID. UTF-8, any order. Missing, unknown or repeated IDs fail. The scorer supplies Base on each exhausted chain. |
+| Validate | The evaluator reads the submission once and sets lead-specific cutoffs from intact validation negatives. `validation.json` stores the digest, thresholds and intact choice before joint search. Test labels are publicly recoverable. Report fitting dates, features, tuning, seeds, compute and prior exposure. The evaluator cannot verify training provenance. |
+| Inspect | View absolute detections alongside net losses. Read the [joint report guide](../boundary/README.md#read-a-joint-report). The event example for a fixed roster need not survive adding a new model. |
+
+| Policy | Fit | Validate | Tests | Option rows |
+|---|---|---|---|---:|
+| fixed | 2023 | 2024 | fixed-year25, fixed-year26 | 29,868 |
+| rolling | 2023–24 | 2025 | rolling-later (Feb–Sep 2026) | 20,441 |
+
+For the update, repeat preparation and scoring with `--policy rolling` on both commands. Refit with the new train.csv. The example reads the requested data directory. The two ID spaces are distinct. Do not reuse a prediction file across policies.
+
+~~~sh
+python entrant.py prepare --policy rolling --out later
+python entrant.py example --data later --out new.csv
+python entrant.py joint --policy rolling --predictions new.csv --compare linear --out updated
+~~~
+
+- **Service.** By default the joint analysis measures the supplied entry, or Linear without a submission. Use `--service selected` for the lowest intact validation Brier loss among the core and submitted services. In an exact tie the first in the listed order is selected. `--service mlp` and other named services are also available.
+- **Rosters.** The entry joins each protected order. Fixed uses the five paper rosters. Rolling uses the six core services plus any entry. Set `--roster core` to use only the core and any entry on either schedule. Brier ties in integer units must remain tied. The frequency example duplicates an existing control in two rosters.
+- **Interruption.** The default is up to two strict runs. Set `--runs 1` for one. Use `joint --panel PANEL --lost ID ...` with your CSV to check a particular list, even if it changes rank. Do not combine manual replay and `--compare`. Command-line IDs refer to that panel's eligible calendar.
+- **Paired test.** `--compare linear` tests simultaneous outcomes under one shared list for both services, including bounds on the difference in timely counts. This is a different question from comparing independently optimized lists. Use a second service distinct from the first.
 
 ## Regenerate the study
 

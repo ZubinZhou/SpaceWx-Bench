@@ -22,8 +22,12 @@ BANK = HERE / "bank"
 PANELS = ["fixed-valid24", "fixed-year25", "fixed-year26"]
 
 
-def trainrows():
-    tr = view("fixed", "train")
+def schedule(policy):
+    return PANELS if policy == "fixed" else ["rolling-year25", "rolling-later"]
+
+
+def trainrows(policy="fixed"):
+    tr = view(policy, "train")
     y = historical_labels(tr) >= 15
     for i, origin in enumerate(tr.issue):
         if tr.ids[i, 0] < 0:
@@ -45,15 +49,15 @@ def query_id(name, d, i, j):
     return hashlib.sha256(raw.encode()).hexdigest()[:24]
 
 
-def queries():
-    for name in PANELS:
+def queries(policy="fixed"):
+    for name in schedule(policy):
         d = panel(BANK, name)
-        data = view("fixed", name.split("-")[1])
+        data = view(policy, name.split("-")[1])
         need(np.array_equal(data.ids, d.ids) and np.array_equal(data.files, d.files), "calendar")
         for i, j in zip(*np.nonzero(d.ids >= 0)):
             yield dict(
                 id=query_id(name, d, i, j),
-                split="validation" if name == PANELS[0] else "test",
+                split="validation" if name == schedule(policy)[0] else "test",
                 issue_utc=d.issue[i],
                 target_utc=d.target[i],
                 lead_h=d.lead[i],
@@ -64,8 +68,9 @@ def queries():
 
 def prepare(a):
     a.out.mkdir(parents=True, exist_ok=False)
-    write(a.out / "train.csv", trainrows())
-    rows = list(queries())
+    policy = getattr(a, "policy", "fixed")
+    write(a.out / "train.csv", trainrows(policy))
+    rows = list(queries(policy))
     need(len(rows) == len({r["id"] for r in rows}), "ID collision")
     write(a.out / "queries.csv", rows)
     print("Validation and test rows, including older reports:", len(rows))
@@ -89,7 +94,7 @@ def example(a):
     write(a.out, (dict(id=r["id"], p=estimate(r)) for r in read(a.data / "queries.csv")))
 
 
-def issue(path):
+def issue(path, policy="fixed"):
     # Read once. Construct and validate every forecast before opening any target.
     payload = path.read_bytes()
     values = {}
@@ -105,7 +110,7 @@ def issue(path):
         need(math.isfinite(p) and 0 <= p <= 1, "Invalid probability: " + key)
         values[key] = p
     output = []
-    for name in PANELS:
+    for name in schedule(policy):
         d = panel(BANK, name)
         extra = d.p[:, :, -1].copy()
         for i, j in zip(*np.nonzero(d.ids >= 0)):
@@ -122,9 +127,13 @@ def issue(path):
 
 def score(a):
     need(not a.out.exists(), "Use a fresh output folder")
-    panels, digest = issue(a.predictions)
+    policy = getattr(a, "policy", "fixed")
+    panels, digest = issue(a.predictions, policy)
     a.out.mkdir(parents=True)
-    save(a.out / "input.json", dict(sha256=digest, bank=sha(BANK / "pins.json"), panels=PANELS))
+    save(
+        a.out / "input.json",
+        dict(sha256=digest, bank=sha(BANK / "pins.json"), panels=schedule(policy)),
+    )
     exact = None
     if not a.nominal:
         (a.out / "bin").mkdir()
@@ -172,6 +181,37 @@ def score(a):
     write(a.out / "nominal.csv", nominal)
     if exact:
         write(a.out / "front.csv", choices)
+    if getattr(a, "joint", False):
+        import joint
+
+        joint.run(a, panels, digest, a.out / "joint")
+
+
+def audit(a):
+    import joint
+
+    joint.command(a, issue, prepare, example, schedule)
+
+
+def options(parser):
+    parser.add_argument(
+        "--service",
+        choices=["entry", "linear", "hinge", "tree", "mlp", "residual", "fallback", "selected"],
+        help="Whose warning losses to test",
+    )
+    parser.add_argument(
+        "--compare",
+        choices=["entry", "linear", "hinge", "tree", "mlp", "residual", "fallback"],
+        help="Also optimize one common list with this second service",
+    )
+    parser.add_argument(
+        "--roster",
+        choices=["auto", "core", "paper"],
+        default="auto",
+        help="auto: five rosters on fixed dates, original six on rolling dates. "
+        "Your entry joins every requested roster.",
+    )
+    parser.add_argument("--runs", type=int, choices=[1, 2], default=2)
 
 
 if __name__ == "__main__":
@@ -185,7 +225,38 @@ if __name__ == "__main__":
     q.add_argument("--predictions", type=Path, required=True)
     q.add_argument("--nominal", action="store_true", help="Skip enumeration and compilation")
     q.add_argument("--cxx")
+    q.add_argument("--joint", action="store_true", help="Also compute joint warning bounds")
+    options(q)
+    j = sub.add_parser("joint", help="Exact warning bounds or direct replay on one shared list")
+    j.set_defaults(fn=audit)
+    options(j)
+    data = j.add_mutually_exclusive_group()
+    data.add_argument("--predictions", type=Path, help="Your id,p CSV")
+    data.add_argument("--demo", action="store_true", help="Generate and test a frequency model")
+    j.add_argument("--out", type=Path, required=True)
+    j.add_argument("--panel", help="Test panel for replay, e.g. fixed-year25")
+    j.add_argument(
+        "--lost", type=int, nargs="*", help="Replay these file indices without compiling"
+    )
+    j.add_argument("--cxx")
+    for verb in ["prepare", "score", "joint"]:
+        sub.choices[verb].add_argument(
+            "--policy",
+            choices=["fixed", "rolling"],
+            default="fixed",
+            help="Use a separate prepare/fit/submit cycle per policy",
+        )
     args = p.parse_args()
+    if args.command == "score" and args.joint and args.nominal:
+        p.error("Choose --joint or --nominal")
+    if getattr(args, "policy", None) == "rolling" and getattr(args, "roster", None) == "paper":
+        p.error("The rolling panel has the core roster only")
+    if (
+        args.command == "score"
+        and not args.joint
+        and (args.service or args.compare or args.roster != "auto" or args.runs != 2)
+    ):
+        p.error("Use --joint with --service, --roster or --runs")
     try:
         args.fn(args)
     except (ValueError, OSError, csv.Error) as e:

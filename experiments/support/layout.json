@@ -15,7 +15,7 @@
     ]
   },
   "README.md": {
-    "sha256": "1ca56668df0c01f80e6294ed3a805bf0d2b995a2abac596e3dc34060d1412483",
+    "sha256": "43f6ee69878084afa5867e0bc8eeb779035526c0bae79291445dfdf915f61e00",
     "edits": [
       [
         1094,
@@ -30,36 +30,36 @@
     ]
   },
   "REPRODUCE.md": {
-    "sha256": "d89d220255f4422c701e59620c8474071ed0a1b0b20169b25b994324a1734d27",
+    "sha256": "eb80f49d02afd5e3e46d319df59b19538bdb574a2e35e651d85a936681a43ed8",
     "edits": [
       [
-        11203,
-        11631,
+        11878,
+        12306,
         "The [calendar input](kits/calendar-input.zip) and [ephemerides](companions/horizons-vectors) supply fixed splits, scoring assets and spacecraft positions. The [calendar workflow](reproduce/CALENDAR.md) explains which original observations are needed for refits. Use the [locked classifier parameters](companions/refresh/models) when checking published D2 classifiers.\n"
       ],
       [
-        10510,
-        10762,
+        11185,
+        11437,
         "| [Records](kits/SpaceWx-Bench-Records.zip) and [Horizons](kits/SpaceWx-Bench-Horizons.zip) | Use the included README and check scripts for linked uses, UK electricity demand and user weights. [Scoring guide](scoring/SCORING.md). |\n"
       ],
       [
-        10121,
-        10335,
+        10796,
+        11010,
         "| [Models](kits/SpaceWx-Bench-Models.zip) | Use the study environment and run experiments/models/replay.py then experiments/models/audit.py. [Weights](weights) are grouped by evaluation year. |\n"
       ],
       [
-        9209,
-        9623,
+        9884,
+        10298,
         "The [external reader example](examples/kp-client/README.md), [interactive threshold audit](experiments/thresholds/README.md) and [figure sources](paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) are in the repository outside this small kit. The [linked study](experiments/linked/README.md) explains the two-stage participant API, changing the forecast calendar and replaying arbitrary feasible sets.\n"
       ],
       [
-        5890,
-        6509,
+        6565,
+        7184,
         ""
       ],
       [
-        4397,
-        4504,
+        5072,
+        5179,
         "| First D5 score | `python examples/tests/check_starter.py` | [Task guide](START.md) |\n"
       ],
       [
@@ -95,26 +95,26 @@
     ]
   },
   "START.md": {
-    "sha256": "3371b2c560edabbc9b0544525a8d94792b9aa3a9065bef7232f30575b468fdfd",
+    "sha256": "8db107f0843956c1a969bc7f9e11ddb5f17109de917269026cfc6369826d6c32",
     "edits": [
       [
-        14362,
-        14595,
+        14674,
+        14907,
         "With CPython 3.11 and NumPy 2.2.6, run from the extracted folder. All the inputs for these commands are included. No accelerator or network is needed. [Walk through a submission](examples/notebooks/Paired.ipynb).\n"
       ],
       [
-        6582,
-        6781,
+        6894,
+        7093,
         "[Task cards and split rules](docs/DATASETS.md) · [Notebook](examples/notebooks/Develop.ipynb) · [Reference scores](docs/LEADERBOARD.md) · [Contribute](.github/CONTRIBUTING.md)\n"
       ],
       [
-        6249,
-        6544,
+        6561,
+        6856,
         "Open a notebook from examples/notebooks/ or the repository root. See the [notebook guide](examples/notebooks/README.md). For D1–D3 follow the local **prepare** step below. The other four work with just a Python kernel. The CLI does not require Jupyter.\n"
       ],
       [
-        5852,
-        6248,
+        6164,
+        6560,
         "[D1](examples/notebooks/D1.ipynb) · [D2](examples/notebooks/D2.ipynb) · [D3](examples/notebooks/D3.ipynb) · [D4](examples/notebooks/D4.ipynb) · [D5](examples/notebooks/D5.ipynb) · [D6](examples/notebooks/D6.ipynb) · [KP](examples/notebooks/KP.ipynb)\n"
       ],
       [
@@ -190,7 +190,7 @@
     ]
   },
   "docs/DATASETS.md": {
-    "sha256": "af028317efa66e45827ae2f193e6c6eab40eea4d11954456274f4b71c4da997c",
+    "sha256": "819eda440b2cf6af0b50b8226917e1ac060592cf1ebb26e6615e58a9e838d0ea",
     "edits": [
       [
         237,
@@ -530,7 +530,7 @@
     ]
   },
   "experiments/README.md": {
-    "sha256": "e9e0f6425006b4ea32cce7ef7bcfb29ac016bfb75755147840b704ea0922d537",
+    "sha256": "f5b61a16ccafc029f39e7d0b454ba61d5a1f0347898f3e7e3060c908281e8203",
     "edits": [
       [
         29,

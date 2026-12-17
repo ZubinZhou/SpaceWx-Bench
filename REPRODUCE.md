@@ -13,6 +13,16 @@ python experiments/boundary/check.py --out events.json
 python experiments/boundary/check.py --full --out scan.json
 ~~~
 
+**Across models, shared interruptions and policy updates.** Rebuild [the comparison, screening and paired tables](experiments/boundary/README.md#rebuild-the-cross-model-and-update-study). The CSV test also checks that submitting existing probabilities recovers their warning bounds. All three commands require C++17. No provider files are needed.
+
+~~~sh
+python experiments/boundary/study.py --out study
+python experiments/boundary/test_joint.py
+python experiments/choice/entrant.py joint --demo --compare linear --out inspect
+~~~
+
+Open inspect/index.html locally. For a compiler-free first look, see the [CSV guide](experiments/choice/README.md#add-one-service-with-a-csv).
+
 **Shortest check.** Run `python -IBS paper/explorer/audit.py` in this checkout, or extract the [small warning kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Warnings.zip) and run `python audit.py`. Both use the standard library. See [what is verified](paper/explorer/README.md). The steps below also cover longer outages, model entry and the complete analysis.
 
 Extract the whole choice kit or use this checkout. In the following commands use 64-bit Python 3.11, NumPy 2.2.6 and unused output names. The first block runs offline without training or compilation.
