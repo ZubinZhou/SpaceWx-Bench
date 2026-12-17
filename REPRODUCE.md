@@ -6,6 +6,8 @@
 
 [Find a table or figure](paper/README.md) · [Get the choice kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Choice.zip) · [Add a model](experiments/choice/README.md#add-one-service-with-a-csv)
 
+**Shortest check.** Run `python -IBS paper/explorer/audit.py` in this checkout, or extract the [small warning kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Warnings.zip) and run `python audit.py`. Both use the standard library. See [what is verified](paper/explorer/README.md). The steps below also cover longer outages, model entry and the complete analysis.
+
 Extract the whole choice kit or use this checkout. In the following commands use 64-bit Python 3.11, NumPy 2.2.6 and unused output names. The first block runs offline without training or compilation.
 
 ~~~sh

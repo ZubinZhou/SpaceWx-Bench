@@ -18,6 +18,8 @@ Open **trial/scores/scores.csv**. Its 32 rows separate periods, timing rules, fo
 
 Yes, in two historical replays. Removing **two bulletin files in 2025** reduced Linear's timely detections from 26 to 24 of 64 events. Removing **four in 2026** reduced them from 15 to 13 of 40. Every rank stayed fixed within each of five rosters. Every false alarm by the validation choice, Linear, stayed on the same target at each lead. These are simulated interruptions. Actual delivery is unknown.
 
+**Check the two minimum lengths with Python alone.** Extract the [small warning kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Warnings.zip) and run `python audit.py`. Its [separate implementation](paper/explorer/README.md) checks 1,089,423 nonempty lists at or below the two minimum lengths using only the standard library.
+
 [Download the offline explorer](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/paper/Choice.html) and open it in a browser. Or extract the **[choice kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Choice.zip)** and run from its root or this checkout. The starter covers the development tasks separately.
 
 ~~~sh

@@ -4,6 +4,8 @@
 
 Two missing bulletin files in 2025 and four in 2026 can each erase two timely detections by Linear, the validation choice. Every Brier rank stays fixed within each of five rosters. Linear makes the same false alerts at each lead, down to the individual three-hour target. These examples use historical data and simulated losses. We lack records of actual receipt or operator action.
 
+**Verify the two minima offline.** In the [small warning kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Warnings.zip), run `python audit.py`. It checks both minima and their uniqueness using only the Python standard library. In the checkout use `python -IBS paper/explorer/audit.py`.
+
 Download **Choice.html** and open it locally, or extract the whole kit. See [how to build the page](explorer/README.md). From `experiments/development/ridge` run `python witness.py` for the two cases. See [replication steps and dependencies](../REPRODUCE.md). The preview has eight content pages, references on page 9, and Appendices A–F on pages 10–18. Author information awaits confirmation. The [layout report](layout.json) and [layout checker](check_review_pdf.py) cover the preview.
 
 ## Locate the evidence
