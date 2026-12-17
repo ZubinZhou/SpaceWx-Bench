@@ -1,5 +1,15 @@
 # SpaceWx-Bench
 
+[**Download the starter kit (5.9 MB)**](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Start.zip) · [Choose a task](START.md) · [Example notebook](D5.ipynb) · [Check Appendix O](experiments/checks/README.md)
+
+Unzip, open a terminal in the extracted folder and run this with CPython 3.11.
+
+~~~sh
+python -m spacewx demo D5 --out trial
+~~~
+
+Inspect **trial/scores/scores.csv** for X1+ flare-day probabilities, by clock, cycle and verification source. Replace D5 with D4, D6 or KP and choose a fresh output directory to try another offline task. Submit a CSV or write a Python function. D1–D3 additionally need the locked CPU environment and matching source observations. [See what is included](START.md#choose-a-task).
+
 **When do forecast updates help?**
 
 [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Editable source](paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Six tasks](experiments/decisions/START.md) · [Reproduce](REPRODUCE.md) · [Data terms](SOURCES.md)
@@ -10,7 +20,7 @@ SpaceWx-Bench keeps the predictions due, eligible input versions and backup choi
 
 ## Bring your own forecasts
 
-[Download the 28 KB tool](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/main/kits/Forecast-Runs.zip) · [Three CSV files](experiments/episodes/GUIDE.md) · [Notebook](experiments/episodes/Start_here.ipynb)
+[Download the 28 KB tool](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/Forecast-Runs.zip) · [Three CSV files](experiments/episodes/GUIDE.md) · [Notebook](experiments/episodes/Start_here.ipynb)
 
 Do 33 missing reports matter more in one interruption or two? In a 2025 geomagnetic comparison, one run leaves a gain of 0.597 Brier points per thousand. Two runs can turn that gain into a loss of 0.232. The same evaluator also handles daily electricity demand. The tool writes a local HTML report with coverage, lead scores and a worst-case list of missing releases.
 
@@ -18,7 +28,7 @@ Do 33 missing reports matter more in one interruption or two? In a 2025 geomagne
 
 ## Try a decision
 
-[Save the interactive outage audit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/main/paper/Outages.html) and open it locally. Change the tolerated number of missing reports or the minimum useful gain. Inspect and export a set of missing files that attains the minimum. No account, network access or installation is needed to use the saved page.
+[Save the interactive outage audit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/paper/Outages.html) and open it locally. Change the tolerated number of missing reports or the minimum useful gain. Inspect and export a set of missing files that attains the minimum. No account, network access or installation is needed to use the saved page.
 
 To check the examples on a CPU, download the repository and run this command at its root with CPython 3.11. It uses only the standard library.
 
@@ -37,7 +47,7 @@ Positive means a lower Brier loss for the update, in thousandths. The shared cal
 
 | Goal | Where to start |
 |---|---|
-| Recompute the main comparisons | [Download the 28 MB kit](https://raw.githubusercontent.com/ZubinZhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Linked.zip) · [Run it](experiments/linked/README.md) · [Cross-platform checks](paper/platforms.json) |
+| Recompute the main comparisons | [Download the 28 MB kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Linked.zip) · [Run it](experiments/linked/README.md) · [Cross-platform checks](paper/platforms.json) |
 | Submit a Kp rule and check the scorer from outside | [Two-function example](examples/kp-client/README.md) · [Fitted model](experiments/linked/example/participant.py) |
 | Bring your own reports or change the cutoff | [New schedule](experiments/linked/README.md) · [Thresholds and replayable files](experiments/thresholds/README.md) |
 | Separate information from model access | [Same observation, two input paths](experiments/linked/ROUTE.md) · [Weights and hourly data requirements](experiments/linked/TRAIN.md) |

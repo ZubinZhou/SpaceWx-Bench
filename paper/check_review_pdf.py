@@ -14,10 +14,13 @@ import re
 
 import pymupdf as pdf
 
-REF = "f4f6b4cc148cf2a2d6e8586022ce7478999e9b436d88d3d5800babf93c02e3bd"
+REF = "a1d6ffb953417fce505534c0729451805f1ac826f1dd7ed4488ca74e431770e6"
 TITLE = "SpaceWx-Bench: When Do Forecast Updates Help?"
 KEYS = (
-    "https://github.com/ZubinZhou/SpaceWx-Bench",
+    "/blob/main/START.md",
+    "/tree/main/experiments/checks",
+    "/blob/main/experiments/checks/DESIGN.md",
+    "https://github.com/zubin-zhou/SpaceWx-Bench",
     "/blob/main/REPRODUCE.md",
     "/blob/main/experiments/decisions/START.md",
     "/blob/main/experiments/linked/DESIGN.md",
@@ -115,12 +118,12 @@ def inspect(document, digest):
     level1 = [(t, p) for level, t, p in document.get_toc() if level == 1]
     main = [int(t.split()[0]) for t, p in level1 if p <= 8 and re.match(r"\d+ ", t)]
     need(main == list(range(1, 9)), "main sections 1 to 8")
-    appendices = [t[0] for t, p in level1 if re.match(r"[A-N] ", t)]
-    need(appendices == list("ABCDEFGHIJKLMN"), "appendix order A to N")
+    appendices = [t[0] for t, p in level1 if re.match(r"[A-O] ", t)]
+    need(appendices == list("ABCDEFGHIJKLMNO"), "appendix order A to O")
     numbers = Counter(int(x) for s in pages for x in re.findall(r"^\[(\d+)\]", s, re.M))
     need(numbers == Counter(range(1, 87)), "numbered references 1 to 86")
     captions = {}
-    for label, total, inside in (("Figure", 8, 3), ("Table", 41, 4)):
+    for label, total, inside in (("Figure", 8, 3), ("Table", 44, 4)):
         entries = [
             (int(x), i)
             for i, s in enumerate(pages, 1)

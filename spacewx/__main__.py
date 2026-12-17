@@ -1,0 +1,95 @@
+"""SpaceWx-Bench command line."""
+
+import argparse
+import sys
+from pathlib import Path
+
+from .core import (
+    SCALAR,
+    TASKS,
+    baseline,
+    check,
+    export,
+    load_dataset,
+    prepare,
+    verify_protocol,
+)
+
+
+def main():
+    p = argparse.ArgumentParser(description="SpaceWx-Bench · six historical forecasting tasks")
+    p.add_argument(
+        "command", choices=["list", "stress", "prepare", "demo", "export", "score", "orbit"]
+    )
+    p.add_argument("task", nargs="?", choices=TASKS)
+    p.add_argument("--calendar", type=Path, help="Existing local calendar for D1–D3")
+    p.add_argument(
+        "--source", type=Path, help="Pinned Wind, OMNI2 or spacecraft folder for prepare"
+    )
+    p.add_argument("--out", type=Path, help="Fresh output directory")
+    p.add_argument("--submission", type=Path, help="Folder of prediction CSV files for score")
+    p.add_argument(
+        "--lose",
+        action="append",
+        default=[],
+        help="D6 demo only. Repeat a report hash to remove multiple releases.",
+    )
+    p.add_argument("--cap", type=int, default=33)
+    p.add_argument("--segments", type=int, default=2)
+    p.add_argument("--year", choices=["2025", "2026"], default="2025", help="KP stress only")
+    p.add_argument("--model", choices=["baseline", "alternative", "torch"], default="baseline")
+    a = p.parse_args()
+    from .models import alternative, torch_fit
+
+    if a.model == "torch" and a.task not in SCALAR:
+        p.error("Torch example requires D1, D2 or D3")
+    fit = dict(baseline=baseline, alternative=alternative, torch=torch_fit)[a.model]
+    if a.command == "list":
+        for k, v in TASKS.items():
+            if k in SCALAR:
+                verify_protocol(k)
+            print(k, "prepare locally" if k in SCALAR else "ready offline", v)
+        return
+    if not a.task or not a.out:
+        p.error("Specify task and --out DIR")
+    if a.out.exists():
+        p.error("Use a new output directory")
+    if a.lose and (a.command != "demo" or a.task != "D6"):
+        p.error("--lose is for demo D6")
+    if a.source and a.command != "prepare":
+        p.error("--source is for prepare")
+    if a.submission and a.command not in ("score", "orbit"):
+        p.error("Use score or orbit")
+    if a.command == "prepare":
+        prepare(a.task, a.out, a.source)
+        print("Ready. Use --calendar", a.out)
+        return
+    ds = load_dataset(a.task, a.calendar)
+    if a.command == "stress":
+        from .robust import stress
+
+        report = stress(ds, a.out, fit=fit, cap=a.cap, segments=a.segments, year=a.year)
+        print("Nominal", report["nominal"], "minimum", report["minimum"], report["unit"])
+    if a.command == "export":
+        export(ds, a.out)
+    if a.command == "demo":
+        folder = ds.predict(fit, a.out / "predictions", lost=a.lose)
+        ds.evaluate(folder, a.out / "scores")
+    if a.command == "score":
+        check(a.submission, "Specify --submission DIR")
+        ds.evaluate(a.submission, a.out)
+    if a.command == "orbit":
+        check(a.task == "D3", "orbit requires D3")
+        from .orbit import audit
+
+        if a.submission:
+            ds.evaluate(a.submission, a.out / "scores")
+        audit(ds.calendar, a.submission, a.out)
+    print("Wrote", a.out)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, OSError, ImportError) as e:
+        sys.exit(str(e))

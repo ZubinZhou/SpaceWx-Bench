@@ -1,7 +1,7 @@
 {
-  "sha256": "f4f6b4cc148cf2a2d6e8586022ce7478999e9b436d88d3d5800babf93c02e3bd",
+  "sha256": "a1d6ffb953417fce505534c0729451805f1ac826f1dd7ed4488ca74e431770e6",
   "reference_preview": true,
-  "pages": 40,
+  "pages": 42,
   "headings": {
     "Conclusion": [
       8
@@ -22,14 +22,14 @@
       "in_main": 3
     },
     "Table": {
-      "total": 41,
+      "total": 44,
       "in_main": 4
     }
   },
   "references": 86,
   "font_objects": 35,
-  "internal_destinations": 227,
-  "uri_annotations": 164,
+  "internal_destinations": 230,
+  "uri_annotations": 169,
   "issues": [],
   "possible_placeholder": true,
   "result": "complete_byline",

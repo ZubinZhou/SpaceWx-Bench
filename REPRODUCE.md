@@ -1,5 +1,9 @@
 # Reproduce SpaceWx-Bench
 
+[Evaluate a model](START.md) · [Seven notebooks and the CLI](kits/SpaceWx-Start.zip) · [Exact versus greedy tests, delay scenarios and the Dst control](experiments/checks/README.md)
+
+For Appendix O use the intact repository, CPython 3.11 and NumPy 2.2.6. Run **python -B experiments/checks/verify.py**. For an initial score without additional libraries run **python -m spacewx demo D5 --out trial**.
+
 Download the repository, keep its directory layout and run `python -IBS replay.py` with CPython 3.11. The manifest covers all distributed files except itself. Each ZIP is a self-contained numerical study or a named input. Extract studies separately into short, empty paths. Run commands from the extracted root, with a fresh output path each time. The study files and their internal checksums stay together.
 
 ## Score a forecast or reproduce the interruption and alert studies
