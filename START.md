@@ -1,16 +1,72 @@
 # SpaceWx-Bench | Start here
 
-Run from the extracted folder containing this file with **64-bit CPython 3.11**. Keep output directories outside the code if you plan to share it. Each command writes to a new path. Choose a new output name to repeat it. If your environment calls Python `python3`, substitute that command throughout.
+Use the folder containing **spacewx/**. Start with D5 for a complete offline example, including verification. Each command that creates results expects an unused output path.
 
-## When can the same missing reports change three rankings?
+| I want to | Start here | Requirements |
+|---|---|---|
+| Get a score | [First demonstration](#get-a-score-offline) · [Choose a task](#choose-a-task) | Python 3.11 |
+| Work interactively | [Nine notebooks](notebooks/README.md) | Jupyter kernel |
+| Train and select a model | [Splits and exports](DATASETS.md) · [Reference scores](LEADERBOARD.md) | NumPy for D4, D5, D6 and KP |
+| Bring predictions | [CSV or Python](#try-your-own-model) · [D1–D3 setup](#local-scalar-training) | Additional local files for D1–D3 |
+| Run a saved network | [Predict without training](experiments/neural/README.md) | NumPy |
+| Test common outages | [Paired scorer](#compare-models-on-the-same-missing-reports) · [Neural study](experiments/stressnet/README.md) · [Candidate order](experiments/stressnet/orders/README.md) | NumPy |
 
-[Shared outage study](experiments/stressnet/README.md) · [All paired ranges](experiments/stressnet/results/ranges.csv) · [Joint counts](experiments/stressnet/results/joint.csv)
+For numerical checks use NumPy 2.2.6. The wheel installs the Python package. Use the extracted starter or a checkout for notebooks, experiment scripts and [checks](tests/README.md).
 
-From the starter root with Python 3.11 and NumPy 2.2.6 replay a list of 21 missing NOAA reports. Inspect **joint-demo/summary.csv** for the three seed-specific contrasts and their mean. The ranking switches under the mean losses on all three tasks. This example takes two runs in eligible file order but three if gaps break a run. The result depends on candidate selection and fallback.
+## Get a score offline
+
+```sh
+python -m spacewx list
+python -m spacewx demo D5 --out trial
+python -m spacewx demo D5 --model alternative --out second
+python -m spacewx.selftest
+```
+
+Compare **trial/scores/scores.csv** and **second/scores/scores.csv** by period, clock, cycle and label source. Lower Brier loss is better. Both use 4,840 test decisions, including repeated forecasts for the same day. The first uses the latest value with a training-rate fallback. The second fits a smoothed event rate per value bin using dated training examples. These four commands need no packages, account, model download or accelerator. For a guided example open [D5.ipynb](notebooks/D5.ipynb) with a Python kernel in this folder.
+
+**Reproduce the paper offline.** [Compare models on the same missing reports](#compare-models-on-the-same-missing-reports) with NumPy. The additional [paired notebook](notebooks/Paired.ipynb) accepts a forecast for every possible surviving report.
+
+## Choose a task
+
+The table below describes the original demo and export commands. The separate [development workflow](DATASETS.md) splits those historical pools and supplies extra D6 history.
+
+| Code | First available problem | Training and evaluation | Files you supply |
+|---|---|---|---|
+| D1 | Wind field magnitude, 72 h | 4 annual folds, 692 origins, 671 measured. Scalar inputs, nT | 219 pinned Wind files or use prepare |
+| D2 | Dst, 24 h | 3 annual folds, 8,760 measured targets, nT | 16 exact annual OMNI2 files, 2010–25, or use prepare |
+| D3 | Cross-mission radial speed, 24 h | 2 directions, train on source orbits. 419/522 Solar Orbiter and 349/818 Parker targets verified, km/s | 14 COHO files and two trajectory tables with receipts, or use prepare |
+| D4 | Probability of Kp ≥ 5 in a three-hour bin | 46,784 training and 38,720 test rows | Ready offline |
+| D5 | Probability of an X1+ peak that day | 5,848 training and 4,840 test rows | Ready offline |
+| D6 | US 23 UTC observed F10.7 forecast at 21, 45, 69 h | Fixed rules on 3,012 uses. MAE in sfu | Ready offline |
+| KP | D2 + D4, combine a classifier with a bulletin | 11,672 training and 9,664 test rows, 24 and 48 h, header clock | Ready offline |
+
+Each row describes a supported experiment. For the other clocks, targets, longer historical series, solar images, storm classifiers and exact paper grids see the [research protocols](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/experiments/decisions/START.md). The KP example changes the prediction combiner. Fitting the underlying D2 classifier requires original inputs. No score pools tasks.
+
+### If an upstream edition changes
+
+Use the exact edition specified in the source manifests and follow [source-specific terms](SOURCES.md). D1–D3 keep observations local. If a provider replaces Wind, OMNI2, COHO or ephemeris files, use a verified local copy or the [published comparisons](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/REPRODUCE.md). A published summary cannot grade a new prediction. For an immediately trainable example use the KP training split or the D4/D5 alternative. For a continuous target try D6. These are different tasks and must retain their own labels. D4–D6 and KP include the eligible historical views and held-out verification needed for the listed examples.
+
+## Guided notebooks
+
+[D1](notebooks/D1.ipynb) · [D2](notebooks/D2.ipynb) · [D3](notebooks/D3.ipynb) · [D4](notebooks/D4.ipynb) · [D5](notebooks/D5.ipynb) · [D6](notebooks/D6.ipynb) · [KP](notebooks/KP.ipynb)
+
+Open a notebook from notebooks/ or the extracted root. See the [notebook guide](notebooks/README.md). For D1–D3 follow the local **prepare** step below. The other four work with just a Python kernel. The CLI does not require Jupyter.
+
+## Train a model on historical data
+
+[Task cards and split rules](DATASETS.md) · [Notebook](notebooks/Develop.ipynb) · [Reference scores](LEADERBOARD.md) · [Contribute](CONTRIBUTING.md)
+
+D4, D5, D6 and the linked KP task include training, validation and test inputs. D1–D3 offer artificial practice windows offline and use pinned local observations for scoring. Use CPython 3.11 with NumPy 2.2.6 for the reference examples.
 
 ~~~sh
-python experiments/stressnet/replay.py --period 2026 --out joint-demo
+python -m spacewx splits D5
+python -m spacewx develop D5 --out first-fit
+python -m spacewx export-splits D5 --format npz --out arrays-d5
 ~~~
+
+For D5 expect **2,832 train / 2,544 validation / 4,840 test**. Inspect first-fit/selection.json and first-fit/scores/scores.csv. Test exports omit verification labels. Read [how to fit your own model](DATASETS.md#use-a-model) before comparing results.
+
+To work outside this folder, install from the extracted root with **python -m pip install .** or download the [wheel](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/spacewx_bench-2026.12.17-py3-none-any.whl) and run **python -m pip install spacewx_bench-2026.12.17-py3-none-any.whl**. The wheel needs NumPy. PyArrow and PyTorch are optional for Parquet and DataLoader respectively. The [standard-library demo](#get-a-score-offline) runs directly from source.
 
 ## Run a pretrained neural model
 
@@ -23,61 +79,6 @@ python experiments/neural/predict.py D5 --out first-neural
 ~~~
 
 The example uses one validation-selected seed-specific checkpoint. The study reports all three seeds separately and their mean loss. For D1–D3 use local inputs and retrain. The original paper results keep their original training protocols.
-
-## Train a model on historical data
-
-[Task cards and split rules](DATASETS.md) · [Notebook](Develop.ipynb) · [Reference scores](LEADERBOARD.md) · [Contribute](CONTRIBUTING.md)
-
-D4, D5, D6 and the linked KP task include training, validation and test inputs. D1–D3 offer artificial practice windows offline and use pinned local observations for scoring. Use CPython 3.11 with NumPy 2.2.6 for the reference examples.
-
-~~~sh
-python -m spacewx splits D5
-python -m spacewx develop D5 --out first-fit
-python -m spacewx export-splits D5 --format npz --out arrays-d5
-~~~
-
-For D5 expect **2,832 train / 2,544 validation / 4,840 test**. Inspect first-fit/selection.json and first-fit/scores/scores.csv. Test exports omit verification labels. Read [how to fit your own model](DATASETS.md#use-a-model) before comparing results.
-
-To work outside this folder, install from the extracted root with **python -m pip install .** or download the [wheel](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/spacewx_bench-2026.12.17-py3-none-any.whl) and run **python -m pip install spacewx_bench-2026.12.17-py3-none-any.whl**. The wheel needs NumPy. PyArrow and PyTorch are optional for Parquet and DataLoader respectively. For a standard-library demonstration see below.
-
-## Get a score offline
-
-```sh
-python -m spacewx list
-python -m spacewx demo D5 --out trial
-python -m spacewx demo D5 --model alternative --out second
-python -m spacewx.selftest
-```
-
-Compare **trial/scores/scores.csv** and **second/scores/scores.csv** by period, clock, cycle and label source. Lower Brier loss is better. Both use 4,840 test decisions, including repeated forecasts for the same day. The first uses the latest value with a training-rate fallback. The second fits a smoothed event rate per value bin using dated training examples. These four commands need no packages, account, model download or accelerator. For a guided example open [D5.ipynb](D5.ipynb) with a Python kernel in this folder.
-
-**Reproduce the paper offline.** [Compare models on the same missing reports](#compare-models-on-the-same-missing-reports) with NumPy. The additional [paired notebook](Paired.ipynb) accepts a forecast for every possible surviving report.
-
-## Guided notebooks
-
-[D1](D1.ipynb) · [D2](D2.ipynb) · [D3](D3.ipynb) · [D4](D4.ipynb) · [D5](D5.ipynb) · [D6](D6.ipynb) · [KP](KP.ipynb)
-
-Run notebooks with the extracted root as working directory. For D1–D3 follow the local **prepare** step below. The other four work with just a Python kernel. The CLI does not require Jupyter.
-
-## Choose a task
-
-The table below describes the original demo and export commands. The separate development workflow above splits those historical pools and supplies extra D6 history.
-
-| Code | First available problem | Training and evaluation | Files you supply |
-|---|---|---|---|
-| D1 | Wind field magnitude, 72 h | 4 annual folds, 692 origins, 671 measured. Scalar inputs, nT | 219 pinned Wind files or use prepare |
-| D2 | Dst, 24 h | 3 annual folds, 8,760 measured targets, nT | 16 exact annual OMNI2 files, 2010–25, or use prepare |
-| D3 | Cross-mission radial speed, 24 h | 2 directions, train on source orbits. 419/522 Solar Orbiter and 349/818 Parker targets verified, km/s | 14 COHO files and two trajectory tables with receipts, or use prepare |
-| D4 | Probability of Kp ≥ 5 in a three-hour bin | 46,784 training and 38,720 test rows | Ready offline |
-| D5 | Probability of an X1+ peak that day | 5,848 training and 4,840 test rows | Ready offline |
-| D6 | US 23 UTC observed F10.7 forecast at 21, 45, 69 h | Fixed rules on 3,012 uses. Uses a fixed rule. MAE in sfu | Ready offline |
-| KP | D2 + D4, combine a classifier with a bulletin | 11,672 training and 9,664 test rows, 24 and 48 h, header clock | Ready offline |
-
-Each row describes a supported experiment. For the other clocks, targets, longer historical series, solar images, storm classifiers and exact paper grids see the [research protocols](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/experiments/decisions/START.md). The KP example changes the prediction combiner. Fitting the underlying D2 classifier requires original inputs. No score pools tasks.
-
-### If an upstream edition changes
-
-Use the exact edition specified in the source manifests and follow [source-specific terms](SOURCES.md). D1–D3 keep observations local. If a provider replaces Wind, OMNI2, COHO or ephemeris files, use a verified local copy or the [published comparisons](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/REPRODUCE.md). A published summary cannot grade a new prediction. For an immediately trainable example use the KP training split or the D4/D5 alternative. For a continuous target try D6. These are different tasks and must retain their own labels. D4–D6 and KP include the eligible historical views and held-out verification needed for the listed examples.
 
 ## Try your own model
 
@@ -139,7 +140,7 @@ D3 **orbit** separately compares against a 72 h forecast with a 400 km/s termina
 
 ## Compare models on the same missing reports
 
-With CPython 3.11 and NumPy 2.2.6, run from the extracted folder. All the inputs for these commands are included. No accelerator or network is needed. [Walk through a submission](Paired.ipynb).
+With CPython 3.11 and NumPy 2.2.6, run from the extracted folder. All the inputs for these commands are included. No accelerator or network is needed. [Walk through a submission](notebooks/Paired.ipynb).
 
 ~~~sh
 python -m spacewx paper --out paper-test
@@ -176,6 +177,16 @@ Edit only **prediction** in template.csv. Keys and row order must match. The tem
 
 The following teaching example **stress KP** uses the raw classifier as its reference and terminal prediction. Its default equal mixture gives −1.271 at full supply in 2025 and the alternative fitted mixture gives +1.030. Use **paper** for the published joint and matched comparison or **compare** to change one component.
 
+## When can the same missing reports change three rankings?
+
+[Shared outage study](experiments/stressnet/README.md) · [All paired ranges](experiments/stressnet/results/ranges.csv) · [Joint counts](experiments/stressnet/results/joint.csv)
+
+From the starter root with Python 3.11 and NumPy 2.2.6 replay a list of 21 missing NOAA reports. Inspect **joint-demo/summary.csv** for the three seed-specific contrasts and their mean. The ranking switches under the mean losses on all three tasks. This example takes two runs in eligible file order but three if gaps break a run. The result depends on candidate selection and fallback.
+
+~~~sh
+python experiments/stressnet/replay.py --period 2026 --out joint-demo
+~~~
+
 ## Teaching example with a fixed reference
 
 Install NumPy from the CPU lock above or use NumPy 2.2.6. A pure model must give the same answer for the same input. A function that updates its state across calls or reads unrelated rows violates this experiment.
@@ -189,6 +200,10 @@ python -m spacewx.selftest --stress
 To test your own predictor, call `from spacewx.robust import stress`, then `stress(data, "my-risk", fit=fit, cap=33, segments=2)`. It seals alternatives before joining verification. See issued.json, report.json and trace.csv. The minimum uses a common list of at most cap releases in at most segments runs, ordered by eligible release slot. Reported gain is reference loss minus candidate loss. KP uses native as a fixed reference, re-evaluates your function for each ordered surviving bulletin, and requires the native prediction when none survives. The calibrated matched reference in the paper is a different comparison. KP rounds Brier differences to 1e−11 before equal lead weighting and multiplies the reduction by 1,000.
 
 D6 stress covers 981 complete active release days, not all 1,004 days. Losing today's release produces zero paired gain. Losing the required older release removes its trend input before rerunning the predictor. Compare with current-value persistence. MAE differences are rounded to 1e−7 sfu. The default two-run minimum at cap 98 is about 0.650 sfu. To inspect an individual loss on the full calendar use `demo D6 --lose HASH` with a report ID from test.csv. In this illustration both services fall back to 100 sfu if the selected current release is lost. A missing earlier value clears the prior field. The 100 sfu reserve is an example, not an operational estimate.
+
+## Datasets
+
+The [task cards](DATASETS.md#task-cards) use D1, D2 and D3 for source identifiers C1, C2 and C5. SEP and CME have separate event protocols. See [source records](SOURCES.md) before redistributing inputs.
 
 ## Reuse and credit
 

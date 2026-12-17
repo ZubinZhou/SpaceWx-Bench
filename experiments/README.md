@@ -1,0 +1,85 @@
+# Research code by question
+
+[First score](../START.md) · [Reproduce a figure](../REPRODUCE.md) · [Python package](../spacewx/README.md) · [Examples](../examples/README.md)
+
+For the paper's model comparison, start with **pairs**. For comparisons on explicit train, validation and test partitions start with **development**, then **neural**. **stressnet** evaluates selected models on the same missing files. Its [order study](stressnet/orders/README.md) changes which candidates enter validation first.
+
+The table links to each study's entry document. Run commands from the working directory given there. Some studies store data or scripts in separate archives. Keep task-specific source terms and original cutoffs.
+
+## Start with a model or a paper result
+
+| Directory | Study |
+|---|---|
+| [development](development/README.md) | Dated train, validation and test folds |
+| [neural](neural/README.md) | Neural and classical baselines with CPU costs |
+| [stressnet](stressnet/README.md) | Shared outages and model selection |
+| [pairs](pairs/README.md) | Comparing models on one shared list of missing reports |
+| [checks](checks/README.md) | Checks for Appendix O |
+| [decisions](decisions/README.md) | Task protocols, scoring and participant examples |
+| [access](access/README.md) | From one missed update to a scored PyTorch forecast |
+
+## Common reports, delivery and fallback
+
+| Directory | Study |
+|---|---|
+| [linked](linked/README.md) | Does a forecast update still help if a bulletin goes missing? |
+| [episodes](episodes/README.md) | How much does it matter *which* updates go missing? |
+| [joint](joint/README.md) | Can one delivery history overturn several results? |
+| [thresholds](thresholds/README.md) | Where can a forecast decision change? |
+| [arrival](arrival/README.md) | What remains of an update when different files can arrive late? |
+| [action](action/README.md) | Does the service still improve if a bulletin is late? |
+| [audit](audit/README.md) | Can one late report change all the scores? |
+| [kp](kp/availability.md) | Bulletin availability and fallback |
+| [vintages](vintages/README.md) | Which copy was eligible? |
+| [time-transfer](time-transfer/README.md) | Can a ranking survive a change of service? |
+| [transfer](transfer/README.md) | Does a forecast update survive a change of archive? |
+| [archive-transfer](archive-transfer/README.md) | Transferring archived forecasts to the calendar |
+| [records](records/README.md) | SpaceWx-Bench · What must a forecast archive keep? |
+| [review-intervals](review-intervals/README.md) | Which single measurement could decide first place? |
+| [scalar-fallback](scalar-fallback/README.md) | Scoring all issues with a scalar fallback |
+
+## Geomagnetic observables and alerts
+
+| Directory | Study |
+|---|---|
+| [refresh](refresh/README.md) | D2 · Which observation should a forecaster update? |
+| [models](models/README.md) | D2 · Is the more accurate forecast worth more as an update? |
+| [onsets](onsets/README.md) | Are more onsets detected early at the same false alert burden? |
+| [alerts](alerts/README.md) | Day-level warning costs and spacecraft coverage |
+| [entry](entry/protocol.md) | Distinct events behind repeated positive windows |
+| [dst-history](dst-history/README.md) | Dst at +24 hours across two periods |
+| [magnet](magnet/README.md) | Independent MagNet coverage replay |
+| [ap](ap/README.md) | Next-day Ap forecasts |
+| [replication](replication/README.md) | Combine an issued Kp bulletin with model probabilities |
+| [increment](increment/README.md) | Measuring conditional forecast value |
+
+## Solar wind, coverage and transfer
+
+| Directory | Study |
+|---|---|
+| [wind-history](wind-history/README.md) | Wind at +72 hours across two periods |
+| [c5-input-gaps](c5-input-gaps/README.md) | D3 input gaps |
+| [c5-missing-truth](c5-missing-truth/README.md) | D3 missing verification |
+| [calendar-selection](calendar-selection/README.md) | What changes when input requirements exclude forecast dates? |
+| [training-coverage](training-coverage/README.md) | Can training on incomplete inputs help on those dates? |
+| [coverage-masks](coverage-masks/README.md) | Historical forecast gaps in SpaceWx-Bench |
+| [coverage-robustness](coverage-robustness/README.md) | How sensitive is a forecast ranking to the fallback? |
+| [streams](streams/diagnostics.md) | Diagnosing the matched solar wind comparison |
+| [direction](direction/README.md) | What did continued updating buy? |
+
+## Products, timing and forecast revisions
+
+| Directory | Study |
+|---|---|
+| [radio](radio/README.md) | D6 · Observed 10.7 cm radio flux |
+| [flare](flare/curation.md) | Catalog conventions for D5 |
+| [outlook](outlook/README.md) | Three full days before the UTC day begins |
+| [fractions](fractions/README.md) | How much of a forecast update should count? |
+| [learning](learning/protocol.md) | Does the revision history add information beyond the latest forecast? |
+| [inspection](inspection/README.md) | What would you check first? |
+| [decade](decade/curation.md) | Historical DAYTDF selection |
+| [dispatch](dispatch/curation.md) | Resolving calendar and archive questions |
+| [evening](evening/curation.md) | Two WMO headings and one unexpected omission |
+| [seven](seven/curation.md) | Matching a later issue and its targets |
+| [continuity](continuity/audit.md) | Offline statistics for checking coverage |
+| [epochs](epochs/blend.md) | Does the old prediction help in a mixture? |

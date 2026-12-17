@@ -1,16 +1,24 @@
 # Reproduce SpaceWx-Bench
 
-[Shared outage study](experiments/stressnet/README.md) · [All paired ranges](experiments/stressnet/results/ranges.csv) · [Joint counts](experiments/stressnet/results/joint.csv)
+[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Study index](experiments/README.md) · [Checks by component](tests/README.md) · [Source terms](SOURCES.md)
 
-[Neural models, costs and paired comparisons](experiments/neural/README.md) · [Scores](experiments/neural/results/scores.csv) · [Validation and training costs](experiments/neural/results/cost.csv)
+Run from a clean root with CPython 3.11. For the NumPy examples use 2.2.6. The starter includes the development and outage examples. Use the full repository for the appendix scripts and supporting studies.
 
-[Evaluate a model](START.md) · [Nine notebooks and the CLI](kits/SpaceWx-Start.zip) · [Exact versus greedy tests, delay scenarios and the Dst control](experiments/checks/README.md)
+| Result to verify | Command | Evidence |
+|---|---|---|
+| First D5 score | `python tests/check_starter.py` | [Task guide](START.md) |
+| Figure 1 and Table 5 | `python -m spacewx paper --out study` then `python -m spacewx replay study` | [Shared reports](experiments/pairs/README.md) |
+| Appendix O, full checkout | `python -B experiments/checks/verify.py` | [Inputs and checks](experiments/checks/README.md) |
+| Appendix P, full checkout | `python -B experiments/pairs/verify.py` | [All pairs](experiments/pairs/results/ranges.csv) |
+| Training and validation | `python experiments/development/board.py --offline --out board` | [Splits](DATASETS.md) · [Scores](LEADERBOARD.md) |
+| Neural comparison | `python experiments/neural/check.py` | [Models and costs](experiments/neural/README.md) |
+| Three shared reversals | `python experiments/stressnet/replay.py --period 2026 --out joint-demo` | [Seed contrasts](experiments/stressnet/results/summary.csv) |
+| Paired bounds | `python experiments/stressnet/check.py` | [Endpoint lists](experiments/stressnet/README.md) |
+| Candidate order | `python experiments/stressnet/orders/run_orders.py --out order-check` | [Menu comparison](experiments/stressnet/orders/README.md) |
 
-For the additional [development protocol](DATASETS.md), follow the [reference comparison](LEADERBOARD.md). The training and validation splits let users try new models on the same frozen test schedules. The paper keeps its original training pools. Rebuild the auxiliary D6 history in the full checkout with **python experiments/development/history.py rebuilt.zip**.
+The original paper retains its own training pools. The development splits, neural fits and candidate-order comparisons are follow-up analyses on historical schedules. Use the full checkout to rebuild the auxiliary D6 history with `python experiments/development/history.py rebuilt.zip`.
 
-For Figure 1, Table 5 and Appendix P see the [common-list study](experiments/pairs/README.md). Run **python -B experiments/pairs/verify.py** with CPython 3.11 and NumPy 2.2.6. For the smaller starter run **python -m spacewx paper --out study** then **python -m spacewx replay study**.
-
-For Appendix O use the intact repository, CPython 3.11 and NumPy 2.2.6. Run **python -B experiments/checks/verify.py**. For an initial score without additional libraries run **python -m spacewx demo D5 --out trial**.
+## Full verification
 
 Download the repository, keep its directory layout and run `python -IBS replay.py` with CPython 3.11. The manifest covers all distributed files except itself. Each ZIP is a self-contained numerical study or a named input. Extract studies separately into short, empty paths. Run commands from the extracted root, with a fresh output path each time. The study files and their internal checksums stay together.
 

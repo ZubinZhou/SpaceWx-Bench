@@ -58,7 +58,11 @@ Choose using the full eligible validation period, the later half of distinct tar
 
 Counts show where a reversal is possible under the 5% two-run cap. The seven panels share observations. Equal candidate counts do not equalize computation. In D5 both years nominally favor neural at two candidates under full validation, then favor ridge at four and six. The extra [individual worst-loss checks](results/guarantees.csv) compare stress against full validation for both groups, three budgets and seven panels. Worst loss improves 16 times, worsens 10 times and is unchanged 16 times. A difference of individual worst losses is not a common-list comparison.
 
-### Outage mechanisms
+#### Does the default candidate sequence drive these counts?
+
+[Change the candidate order](orders/README.md) to check all 1,296 nested paths. On D5 in the 2026 period, expanding the full-validation search from two to four candidates moves the nominal lead from neural to classical in 360 paths and the other way in 72. Under worst-loss validation the counts are 144 and 336. The budget and the order of the added candidates both matter.
+
+## Outage mechanisms
 
 KP falls back to native probability when every option fails. Otherwise use the latest eligible survivor, including older reports. D4/D5 clear every affected value and regenerate both value and missingness inputs, using the training event rate if all inputs are absent. D6 applies the same 100 sfu emergency forecast to both groups on a missing release, and removes its later use as a prior. Immediate recovery is a sensitivity. Only eligible files can fail. Earlier dependencies outside the roster stay fixed. The two bulletin periods use the established issue or target conventions of each task.
 
