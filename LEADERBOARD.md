@@ -1,8 +1,10 @@
 # Reference scores for model development
 
+[Neural models, costs and paired comparisons](experiments/neural/README.md) · [Scores](experiments/neural/results/scores.csv) · [Validation and training costs](experiments/neural/results/cost.csv)
+
 [All 150 scores](experiments/development/reference.csv) · [Validation choices](experiments/development/manifest.csv) · [Task definitions](DATASETS.md)
 
-Two built-in baselines issued on every scheduled row. Lower loss is better. These are internal reproducibility checks, with no third-party entries. Each line compares the same decisions and verified targets. The table shows both mission directions, the first test period at the last update for each bulletin task and the shortest lead for each multi-lead task. All clocks, labels, leads and periods remain in the CSV. Never average across tasks.
+The table below covers two introductory baselines. See the neural comparison above for additional architectures, paired intervals and timing. Both introductory baselines issued on every scheduled row. Lower loss is better. These are internal reproducibility checks, with no third-party entries. Each line compares the same decisions and verified targets. The table shows both mission directions, the first test period at the last update for each bulletin task and the shortest lead for each multi-lead task. All clocks, labels, leads and periods remain in the CSV. Never average across tasks.
 
 | Task and panel | Verified / due | Loss | Train mean | Selected ridge |
 |---|---:|---|---:|---:|

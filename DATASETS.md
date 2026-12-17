@@ -1,5 +1,7 @@
 # Train, validate and test
 
+[Neural models, costs and paired comparisons](experiments/neural/README.md) · [Scores](experiments/neural/results/scores.csv) · [Validation and training costs](experiments/neural/results/cost.csv)
+
 [Setup](START.md) · [Runnable example](Develop.ipynb) · [All 13 folds](experiments/development/manifest.csv) · [Reference scores](LEADERBOARD.md) · [Contribute](CONTRIBUTING.md)
 
 Use CPython 3.11 and NumPy 2.2.6 for the reference run. In a fresh folder try the **real D5 example**. It fits three models, chooses one by validation Brier loss and scores one fixed test schedule. Each output directory must be new.

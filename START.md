@@ -2,6 +2,18 @@
 
 Run from the extracted folder containing this file with **64-bit CPython 3.11**. Keep output directories outside the code if you plan to share it. Each command writes to a new path. Choose a new output name to repeat it. If your environment calls Python `python3`, substitute that command throughout.
 
+## Run a pretrained neural model
+
+[Neural models, costs and paired comparisons](experiments/neural/README.md) · [Scores](experiments/neural/results/scores.csv) · [Validation and training costs](experiments/neural/results/cost.csv)
+
+From the extracted root with Python 3.11 and NumPy, run the following. No PyTorch installation or new data is needed for the four packaged tasks. Try D4, D5, D6 or KP and choose a new output directory each time.
+
+~~~sh
+python experiments/neural/predict.py D5 --out first-neural
+~~~
+
+The example uses one validation-selected seed-specific checkpoint. The study reports all three seeds separately and their mean loss. For D1–D3 use local inputs and retrain. The original paper results keep their original training protocols.
+
 ## Train a model on historical data
 
 [Task cards and split rules](DATASETS.md) · [Notebook](Develop.ipynb) · [Reference scores](LEADERBOARD.md) · [Contribute](CONTRIBUTING.md)

@@ -1,5 +1,7 @@
 # Reproduce SpaceWx-Bench
 
+[Neural models, costs and paired comparisons](experiments/neural/README.md) · [Scores](experiments/neural/results/scores.csv) · [Validation and training costs](experiments/neural/results/cost.csv)
+
 [Evaluate a model](START.md) · [Nine notebooks and the CLI](kits/SpaceWx-Start.zip) · [Exact versus greedy tests, delay scenarios and the Dst control](experiments/checks/README.md)
 
 For the additional [development protocol](DATASETS.md), follow the [reference comparison](LEADERBOARD.md). The training and validation splits let users try new models on the same frozen test schedules. The paper keeps its original training pools. Rebuild the auxiliary D6 history in the full checkout with **python experiments/development/history.py rebuilt.zip**.
