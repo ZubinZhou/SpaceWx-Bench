@@ -2,7 +2,7 @@
 
 ## Status and eligibility
 
-The original [D1 results](../../benchmark/issue_grid/protocol.md) and [policy comparisons](../coverage-robustness/protocol.md) are known, along with the recently computed D2 and D3 results. This extension concerns the fixed Wind scalar task. We know the file clocks, schemas and versions and have compared two magnetic series to check leap-year alignment. The 2007–09 fits, gap counts and scores under this design have not been examined. This is an analysis plan for retrospective data. It has public outcomes and cannot certify real-time receipt. Keep the original work unchanged.
+The original [D1 results](../support/benchmark/issue_grid/protocol.md) and [policy comparisons](../coverage-robustness/protocol.md) are known, along with the recently computed D2 and D3 results. This extension concerns the fixed Wind scalar task. We know the file clocks, schemas and versions and have compared two magnetic series to check leap-year alignment. The 2007–09 fits, gap counts and scores under this design have not been examined. This is an analysis plan for retrospective data. It has public outcomes and cannot certify real-time receipt. Keep the original work unchanged.
 
 Use only years after [Wind's move to the vicinity of L1 in 2004](https://wind.nasa.gov/docs/Wind_PDMP.pdf#page=6). Use the [locked annual and monthly archives](lock.json) with versions predating 2026-12-12 15:28:13 UTC. The earlier Wind files are separate from all original D1 fits and tests. Calendar overlap and possible shared instruments with historical D2 preclude treating tasks as statistically independent.
 

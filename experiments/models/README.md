@@ -20,7 +20,7 @@ These commands need no observations, model weights, accelerator or training fram
 
 ## Try a trained predictor
 
-Use a separate PyTorch environment with NumPy and threadpoolctl. Download one annual weight ZIP for [1993](../../weights/1993.zip), [1994](../../weights/1994.zip), [1995](../../weights/1995.zip), [1996](../../weights/1996.zip), [2022](../../weights/2022.zip), [2023](../../weights/2023.zip), [2024](../../weights/2024.zip) or [2025](../../weights/2025.zip). Each contains just 12 numeric parameter sets. The reader checks the archive and each member against [training scales and hashes](data/weights.json) and [fit records](data/fits.json). No pickle loading.
+Use a separate PyTorch environment with NumPy and threadpoolctl. Download one annual weight ZIP for [1993](../support/weights/1993.zip), [1994](../support/weights/1994.zip), [1995](../support/weights/1995.zip), [1996](../support/weights/1996.zip), [2022](../support/weights/2022.zip), [2023](../support/weights/2023.zip), [2024](../support/weights/2024.zip) or [2025](../support/weights/2025.zip). Each contains just 12 numeric parameter sets. The reader checks the archive and each member against [training scales and hashes](data/weights.json) and [fit records](data/fits.json). No pickle loading.
 
 ~~~sh
 python -B experiments/models/test_model.py

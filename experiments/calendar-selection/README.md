@@ -2,7 +2,7 @@
 
 An input gate can remove dates before a forecast is even requested. This analysis separates two questions. How hard were those dates for one fixed reference? How much does changing the issuance rule affect a service that must return a prediction? The same dates and paired sampling draws support both questions. Error units and the original evaluation weights are preserved for each task.
 
-[Study protocol](protocol.md) · [D1 and D3 calendars](../../benchmark/issue_grid/README.md) · [D2 calendar](../../benchmark/dst_grid/README.md)
+[Study protocol](protocol.md) · [D1 and D3 calendars](../support/benchmark/issue_grid/README.md) · [D2 calendar](../support/benchmark/dst_grid/README.md)
 
 ## Reproduce
 

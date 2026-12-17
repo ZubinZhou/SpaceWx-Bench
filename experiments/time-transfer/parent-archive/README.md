@@ -18,7 +18,7 @@ For PSP we read 18,916 records in the target hours with data. None had `general_
 
 ## Run
 
-Start in the [Python 3.11 replay environment](../../../reproduce/VERIFY.md). Add the optional CDF reader. If you ran the paper command, skip the D3 line and substitute `.replay/audit` for `.replay/d3`.
+Start in the [Python 3.11 replay environment](../../support/reproduce/VERIFY.md). Add the optional CDF reader. If you ran the paper command, skip the D3 line and substitute `.replay/audit` for `.replay/d3`.
 
 ```sh
 python -m pip install --no-deps cdflib==1.3.6

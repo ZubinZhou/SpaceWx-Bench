@@ -8,7 +8,7 @@ We fixed 40 targets for which a single recovered reading could potentially settl
 
 ## Reproduce the stopping condition
 
-Use the [CPU environment](../../../reproduce/VERIFY.md) with `cdflib==1.3.6`. Obtain the small study directory from the numerical study kits. The following command assumes that checkout is beside the code, named `materials`.
+Use the [CPU environment](../../support/reproduce/VERIFY.md) with `cdflib==1.3.6`. Obtain the small study directory from the numerical study kits. The following command assumes that checkout is beside the code, named `materials`.
 
 ```sh
 python -B experiments/review-intervals/support/replay.py --study ../materials/companions/time-transfer/review-intervals/support --cache .replay/pas --out .replay/halt.json --run .replay/audit

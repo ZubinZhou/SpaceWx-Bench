@@ -11,4 +11,4 @@ From the parent folder run `python -m spacewx list`. See the [CLI guide](../STAR
 | Fixed reference | [Stress example](robust.py) | Teaching example with a different fallback and comparison |
 | Checks | [Core](selftest.py) · [Splits](test_splits.py) · [Paired](paired/test.py) | Regression tests invoked from the root |
 
-Use [the training example](../examples/fit/README.md) to add a predictor without changing task data. The neural and shared-outage experiments are standalone scripts outside the installable API.
+Use [the training example](../experiments/support/examples/fit/README.md) to add a predictor without changing task data. The neural and shared-outage experiments are standalone scripts outside the installable API.

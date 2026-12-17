@@ -1,6 +1,6 @@
 # Dated development splits
 
-[Task cards](../../docs/DATASETS.md) · [All 13 folds](manifest.csv) · [Reference scores](reference.csv) · [Model example](../../examples/fit/README.md)
+[Task cards](../../docs/DATASETS.md) · [All 13 folds](manifest.csv) · [Reference scores](reference.csv) · [Model example](../support/examples/fit/README.md)
 
 From the starter or repository root use Python 3.11 with NumPy 2.2.6.
 

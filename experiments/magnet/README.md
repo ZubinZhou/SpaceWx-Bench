@@ -2,7 +2,7 @@
 
 The registered external check uses `train_a` observations through 1999 and the official `test_a` block after the June 2001 fit cutoff. On 25,266 eligible and verifiable issues, the strict-input method issued on 20,526. The paired comparison, full-roster fallback and reference coverage shift are reported separately. The observation timestamp is the clock proxy for archived solar-wind inputs. [Protocol](protocol.md) · [Verified source and version evidence](RTSW-provenance.md) · [Registered result](scores.json)
 
-For the current Python 3.11 environment see [complementary experiments](../../reproduce/STUDIES.md). Use `--only magnet` for the two public downloads, local refit, primary and sensitivity score checks. No calendar run is needed in this mode.
+For the current Python 3.11 environment see [complementary experiments](../support/reproduce/STUDIES.md). Use `--only magnet` for the two public downloads, local refit, primary and sensitivity score checks. No calendar run is needed in this mode.
 
 For the original workflow use Python 3.10, install the pinned direct requirements and download `public.zip` and `private.zip` from the MagNet V1 record into the ignored `.replay/magnet` directory. Leave the original archive names intact. `prepare_panel.py` checks both published MD5 values, the pinned training-label member and the registration documents. [MagNet V1 archives](https://zenodo.org/records/8197443) · [MagNet article](https://doi.org/10.1029/2023SW003514)
 

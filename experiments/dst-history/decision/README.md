@@ -34,7 +34,7 @@ A [controlled delivery study](delivery/README.md) keeps the forecast values, bac
 
 ## Inspect and reproduce
 
-Follow the [extended CPU replay](../../../reproduce/VERIFY.md). The following files are in `.replay/audit/decision`. The public outputs also allow checking the pooled contrast without downloading observations.
+Follow the [extended CPU replay](../../support/reproduce/VERIFY.md). The following files are in `.replay/audit/decision`. The public outputs also allow checking the pooled contrast without downloading observations.
 
 | Output | Contents |
 | --- | --- |

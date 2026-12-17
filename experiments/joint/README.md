@@ -15,7 +15,7 @@ python -IBS replay.py timing
 
 The example has two leads. Either sign can be flipped by delaying one report. Reversing both is impossible. The second command checks 32 real scenarios and writes six results plus a receipt. Open `timing/joint.csv`. The `radio_3542_reverse_all10` row must contain 209 under `max_separate` and 230 under `minimum`. A blank minimum with status `impossible` means a proof rules out every schedule. For a witness, look up the same key in `certificates.json`.
 
-To work from the source checkout instead, obtain the [matching numerical archives](../../companions) and run `python -IBS archive.py MAIN MATERIALS inputs.zip` in this directory first. Replace MAIN and MATERIALS with the two checkout roots. The exact paths, revisions and hashes are in [inputs.json](inputs.json) and [design.md](design.md). Repackaging checks all 15 input members. The one-download route needs neither checkout.
+To work from the source checkout instead, obtain the [matching numerical archives](../support/companions) and run `python -IBS archive.py MAIN MATERIALS inputs.zip` in this directory first. Replace MAIN and MATERIALS with the two checkout roots. The exact paths, revisions and hashes are in [inputs.json](inputs.json) and [design.md](design.md). Repackaging checks all 15 input members. The one-download route needs neither checkout.
 
 ## Reproduce all follow-up tables
 

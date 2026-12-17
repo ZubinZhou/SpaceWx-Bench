@@ -6,12 +6,12 @@ import math
 import statistics
 from collections import Counter, defaultdict
 
-from .core import PINS, ROOT, check, sha, write
+from .core import PINS, SUPPORT, check, sha, write
 
 
 def audit(folder, submission=None, dest=None):
     dest = dest or folder / "paper"
-    reg = ROOT / "companions/updates/forecasts/registered"
+    reg = SUPPORT / "companions/updates/forecasts/registered"
     check(
         sha(reg / "seal.json") == PINS["seal"]
         and sha(reg / "predictions.csv") == PINS["registered"],

@@ -1,6 +1,6 @@
 # Dst at +24 hours across two periods
 
-[Fixed design](protocol.md) · [Source versions and fit settings](lock.json) · [Storm timing diagnostic](timing-design.md) · [Rebuild](../../reproduce/VERIFY.md) · Public tables
+[Fixed design](protocol.md) · [Source versions and fit settings](lock.json) · [Storm timing diagnostic](timing-design.md) · [Rebuild](../support/reproduce/VERIFY.md) · Public tables
 
 For the separate test of how validation choices affect **future quarters**, including 1976–84, see [the decision study](decision/README.md).
 

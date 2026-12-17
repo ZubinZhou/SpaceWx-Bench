@@ -10,7 +10,7 @@ Use the Python 3.11 calendar environment and a new output directory. Run at the 
 python -B experiments/archive-transfer/transfer.py --kit .replay/calendar/artifacts/AlphaSolar-Bench-v1.1.0.zip --run .replay/calendar --out .replay/archive-transfer
 ```
 
-`--kit` also accepts the extracted `.replay/calendar/kit` directory. The code verifies the input files, matches both UTC timestamps, and passes partial CSVs to [the calendar scorer](../../benchmark/compare.py). An independent calculation with Python's standard library checks the denominators and point estimates. `transfer.csv` and `transfer.json` contain aggregates only.
+`--kit` also accepts the extracted `.replay/calendar/kit` directory. The code verifies the input files, matches both UTC timestamps, and passes partial CSVs to [the calendar scorer](../support/benchmark/compare.py). An independent calculation with Python's standard library checks the denominators and point estimates. `transfer.csv` and `transfer.json` contain aggregates only.
 
 ## What was attempted?
 

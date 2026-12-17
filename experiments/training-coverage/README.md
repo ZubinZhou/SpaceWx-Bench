@@ -4,7 +4,7 @@ The calendar experiment keeps the original fit fixed. Here we also change the tr
 
 ## Reproduce
 
-Use the [Python 3.11 environment and CPU replay](../../reproduce/VERIFY.md). To add this study to an earlier 67-table run, start with an unused `RUN/training` directory. The first command below requires no new observations. The second fetches any missing score references. Use `--cache` with the first command if the observation cache is separate.
+Use the [Python 3.11 environment and CPU replay](../support/reproduce/VERIFY.md). To add this study to an earlier 67-table run, start with an unused `RUN/training` directory. The first command below requires no new observations. The second fetches any missing score references. Use `--cache` with the first command if the observation cache is separate.
 
 ```sh
 python -B experiments/training-coverage/run.py --run .replay/audit

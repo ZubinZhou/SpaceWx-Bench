@@ -101,11 +101,11 @@ write(
         ],
     ),
 )
-reg = repository / "companions/updates/forecasts/registered"
+reg = repository / "experiments/support/companions/updates/forecasts/registered"
 cards["registered"] = sha(reg / "predictions.csv")
 cards["seal"] = sha(reg / "seal.json")
 for k, v in {"D1": "issue_grid", "D2": "dst_grid", "D3": "issue_grid/d3"}.items():
-    cards[k + "_protocol"] = sha(repository / "benchmark" / v / "protocol.md")
+    cards[k + "_protocol"] = sha(repository / "experiments/support/benchmark" / v / "protocol.md")
 with (
     zipfile.ZipFile(repository / "kits/calendar-input.zip") as z,
     zipfile.ZipFile(io.BytesIO(z.read("r2/public_manifest.zip"))) as zz,

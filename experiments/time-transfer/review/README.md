@@ -2,7 +2,7 @@
 
 Suppose a curator can recover one exact speed from an archive. The forecasts are already fixed. Can we choose a time without seeing the observation? Does that help identify the best service?
 
-[Design recorded before selecting hours](../review-design.md) · Aggregate results · [Use your forecasts](../../../reproduce/CALENDAR.md#prioritize-missing-verifications)
+[Design recorded before selecting hours](../review-design.md) · Aggregate results · [Use your forecasts](../../support/reproduce/CALENDAR.md#prioritize-missing-verifications)
 
 A [follow-up study](../../review-intervals/README.md) uses observed errors outside each window to target winner decisions directly. It tests the same D3 outages, transfers the method to D1 and D2 and checks structural impossibility on genuine gaps.
 
@@ -12,7 +12,7 @@ With two completed predictions `a` and `b` for a single target of weight `w`, th
 
 * Sum the reductions at each target. With three entries and no repeated times this ranking reduces to the issue weight times the sum of both forecast ranges.
 * With equal review costs and independent intervals across physical targets, the best K distinct targets are the K largest contributions. Resolve numerical ties by target time. If one measurement appears in several rows, group those rows before measuring its effect. For MSE combine signed coefficients. For MAE check the group at each forecast knot.
-* [The implementation](../../../benchmark/review_priority.py) uses completed forecasts, fixed weights, target IDs, bounds for MSE and a missingness mask. It needs no observed errors. This simplifies planning. It gives **no guarantee** that any review will change the winner.
+* [The implementation](../../support/benchmark/review_priority.py) uses completed forecasts, fixed weights, target IDs, bounds for MSE and a missingness mask. It needs no observed errors. This simplifies planning. It gives **no guarantee** that any review will change the winner.
 
 The question differs from estimating test risk with active sampling or selecting a classifier on a label budget. See [Kossen et al.](https://proceedings.mlr.press/v139/kossen21a.html) and [Okanovic et al.](https://proceedings.mlr.press/v258/okanovic25a.html). We measure deterministic ranges on a fixed schedule without a probabilistic model for unobserved labels.
 
@@ -44,7 +44,7 @@ This is a different endpoint. The [earlier two-service study](../recovery-design
 
 ## Reproduction
 
-The [paper workflow](../../../reproduce/VERIFY.md) includes this analysis. To add it to an earlier, completed CPU replay with a fresh review directory, run from the repository root in the same environment.
+The [paper workflow](../../support/reproduce/VERIFY.md) includes this analysis. To add it to an earlier, completed CPU replay with a fresh review directory, run from the repository root in the same environment.
 
 ```sh
 python -B experiments/time-transfer/review/run.py --run .replay/audit

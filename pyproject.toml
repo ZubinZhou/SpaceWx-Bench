@@ -1,6 +1,7 @@
 [build-system]
 requires = ["setuptools>=68", "wheel"]
-build-backend = "setuptools.build_meta"
+build-backend = "backend"
+backend-path = ["experiments/support"]
 
 [project]
 name = "spacewx-bench"

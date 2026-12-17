@@ -5,13 +5,13 @@ Use the folder containing **spacewx/**. Start with D5 for a complete offline exa
 | I want to | Start here | Requirements |
 |---|---|---|
 | Get a score | [First demonstration](#get-a-score-offline) · [Choose a task](#choose-a-task) | Python 3.11 |
-| Work interactively | [Nine notebooks](examples/notebooks/README.md) | Jupyter kernel |
+| Work interactively | [Nine notebooks](experiments/support/examples/notebooks/README.md) | Jupyter kernel |
 | Train and select a model | [Splits and exports](docs/DATASETS.md) · [Reference scores](docs/LEADERBOARD.md) | NumPy for D4, D5, D6 and KP |
 | Bring predictions | [CSV or Python](#try-your-own-model) · [D1–D3 setup](#local-scalar-training) | Additional local files for D1–D3 |
 | Run a saved network | [Predict without training](experiments/neural/README.md) | NumPy |
 | Test common outages | [Paired scorer](#compare-models-on-the-same-missing-reports) · [Neural study](experiments/stressnet/README.md) · [Candidate order](experiments/stressnet/orders/README.md) | NumPy |
 
-For numerical checks use NumPy 2.2.6. The wheel installs the Python package. Use the extracted starter or a checkout for notebooks, experiment scripts and [checks](examples/tests/README.md).
+For numerical checks use NumPy 2.2.6. The wheel installs the Python package. Use the extracted starter or a checkout for notebooks, experiment scripts and [checks](experiments/support/examples/tests/README.md).
 
 ## Get a score offline
 
@@ -22,9 +22,9 @@ python -m spacewx demo D5 --model alternative --out second
 python -m spacewx.selftest
 ```
 
-Compare **trial/scores/scores.csv** and **second/scores/scores.csv** by period, clock, cycle and label source. Lower Brier loss is better. Both use 4,840 test decisions, including repeated forecasts for the same day. The first uses the latest value with a training-rate fallback. The second fits a smoothed event rate per value bin using dated training examples. These four commands need no packages, account, model download or accelerator. For a guided example open [D5.ipynb](examples/notebooks/D5.ipynb) with a Python kernel in this folder.
+Compare **trial/scores/scores.csv** and **second/scores/scores.csv** by period, clock, cycle and label source. Lower Brier loss is better. Both use 4,840 test decisions, including repeated forecasts for the same day. The first uses the latest value with a training-rate fallback. The second fits a smoothed event rate per value bin using dated training examples. These four commands need no packages, account, model download or accelerator. For a guided example open [D5.ipynb](experiments/support/examples/notebooks/D5.ipynb) with a Python kernel in this folder.
 
-**Reproduce the paper offline.** [Compare models on the same missing reports](#compare-models-on-the-same-missing-reports) with NumPy. The additional [paired notebook](examples/notebooks/Paired.ipynb) accepts a forecast for every possible surviving report.
+**Reproduce the paper offline.** [Compare models on the same missing reports](#compare-models-on-the-same-missing-reports) with NumPy. The additional [paired notebook](experiments/support/examples/notebooks/Paired.ipynb) accepts a forecast for every possible surviving report.
 
 ## Choose a task
 
@@ -48,13 +48,13 @@ Use the exact edition specified in the source manifests and follow [source-speci
 
 ## Guided notebooks
 
-[D1](examples/notebooks/D1.ipynb) · [D2](examples/notebooks/D2.ipynb) · [D3](examples/notebooks/D3.ipynb) · [D4](examples/notebooks/D4.ipynb) · [D5](examples/notebooks/D5.ipynb) · [D6](examples/notebooks/D6.ipynb) · [KP](examples/notebooks/KP.ipynb)
+[D1](experiments/support/examples/notebooks/D1.ipynb) · [D2](experiments/support/examples/notebooks/D2.ipynb) · [D3](experiments/support/examples/notebooks/D3.ipynb) · [D4](experiments/support/examples/notebooks/D4.ipynb) · [D5](experiments/support/examples/notebooks/D5.ipynb) · [D6](experiments/support/examples/notebooks/D6.ipynb) · [KP](experiments/support/examples/notebooks/KP.ipynb)
 
-Open a notebook from examples/notebooks/ or the repository root. See the [notebook guide](examples/notebooks/README.md). For D1–D3 follow the local **prepare** step below. The other four work with just a Python kernel. The CLI does not require Jupyter.
+Open a notebook from experiments/support/examples/notebooks/ or the repository root. See the [notebook guide](experiments/support/examples/notebooks/README.md). For D1–D3 follow the local **prepare** step below. The other four work with just a Python kernel. The CLI does not require Jupyter.
 
 ## Train a model on historical data
 
-[Task cards and split rules](docs/DATASETS.md) · [Notebook](examples/notebooks/Develop.ipynb) · [Reference scores](docs/LEADERBOARD.md) · [Contribute](.github/CONTRIBUTING.md)
+[Task cards and split rules](docs/DATASETS.md) · [Notebook](experiments/support/examples/notebooks/Develop.ipynb) · [Reference scores](docs/LEADERBOARD.md) · [Contribute](.github/CONTRIBUTING.md)
 
 D4, D5, D6 and the linked KP task include training, validation and test inputs. D1–D3 offer artificial practice windows offline and use pinned local observations for scoring. Use CPython 3.11 with NumPy 2.2.6 for the reference examples.
 
@@ -140,7 +140,7 @@ D3 **orbit** separately compares against a 72 h forecast with a 400 km/s termina
 
 ## Compare models on the same missing reports
 
-With CPython 3.11 and NumPy 2.2.6, run from the extracted folder. All the inputs for these commands are included. No accelerator or network is needed. [Walk through a submission](examples/notebooks/Paired.ipynb).
+With CPython 3.11 and NumPy 2.2.6, run from the extracted folder. All the inputs for these commands are included. No accelerator or network is needed. [Walk through a submission](experiments/support/examples/notebooks/Paired.ipynb).
 
 ~~~sh
 python -m spacewx paper --out paper-test

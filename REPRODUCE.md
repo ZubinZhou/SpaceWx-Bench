@@ -1,12 +1,12 @@
 # Reproduce SpaceWx-Bench
 
-[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Study index](experiments/README.md) · [Checks by component](examples/tests/README.md) · [Source terms](SOURCES.md)
+[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Study index](experiments/README.md) · [Checks by component](experiments/support/examples/tests/README.md) · [Source terms](SOURCES.md)
 
 Run from a clean root with CPython 3.11. For the NumPy examples use 2.2.6. In the starter, use **python tests/check_starter.py** for the first row. The starter includes the development and outage examples. Use the full repository for the appendix scripts and supporting studies.
 
 | Result to verify | Command | Evidence |
 |---|---|---|
-| First D5 score | `python examples/tests/check_starter.py` | [Task guide](START.md) |
+| First D5 score | `python experiments/support/examples/tests/check_starter.py` | [Task guide](START.md) |
 | Figure 1 and Table 5 | `python -m spacewx paper --out study` then `python -m spacewx replay study` | [Shared reports](experiments/pairs/README.md) |
 | Appendix O, full checkout | `python -B experiments/checks/verify.py` | [Inputs and checks](experiments/checks/README.md) |
 | Appendix P, full checkout | `python -B experiments/pairs/verify.py` | [All pairs](experiments/pairs/results/ranges.csv) |
@@ -17,6 +17,18 @@ Run from a clean root with CPython 3.11. For the NumPy examples use 2.2.6. In th
 | Candidate order | `python experiments/stressnet/orders/run_orders.py --out order-check` | [Menu comparison](experiments/stressnet/orders/README.md) |
 
 The original paper retains its own training pools. The development splits, neural fits and candidate-order comparisons are follow-up analyses on historical schedules. Use the full checkout to rebuild the auxiliary D6 history with `python experiments/development/history.py rebuilt.zip`.
+
+## Portable workspace
+
+For scripts that expect benchmark/, companions/, examples/, reproduce/, scoring/ and weights/ directly under the working directory, export a new folder. This works offline with CPython 3.11 and the complete checkout. It preserves the pinned inputs and the original relative paths. The lightweight starter has its own layout and is unchanged.
+
+~~~sh
+python -IBS replay.py export ../spacewx-work
+cd ../spacewx-work
+python -IBS replay.py
+~~~
+
+Run the supporting archive workflows below from that exported folder. The main CLI, paper checks and neural comparisons also run directly in the checkout.
 
 ## Full verification
 
@@ -52,7 +64,7 @@ python -B check.py
 
 The first two commands use the standard library. The full run uses NumPy 2.2.6. The [platform checks](paper/platforms.json) record results from fresh Windows and Linux environments. Verify [30 numerical files](experiments/linked/RESULT-CHECKSUMS) and the [onset intervals](experiments/onsets/summary/bands.csv). The D2 replay starts at aggregate statistics. [Hourly prediction and refit instructions](experiments/linked/TRAIN.md) identify the separate provider inputs needed for each.
 
-The [external reader example](examples/kp-client/README.md), [interactive threshold audit](experiments/thresholds/README.md) and [figure sources](paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) are in the repository outside this small kit. The [linked study](experiments/linked/README.md) explains the two-stage participant API, changing the forecast calendar and replaying arbitrary feasible sets.
+The [external reader example](experiments/support/examples/kp-client/README.md), [interactive threshold audit](experiments/thresholds/README.md) and [figure sources](paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) are in the repository outside this small kit. The [linked study](experiments/linked/README.md) explains the two-stage participant API, changing the forecast calendar and replaying arbitrary feasible sets.
 
 ## Reproduce the supporting studies
 
@@ -60,16 +72,16 @@ The [external reader example](examples/kp-client/README.md), [interactive thresh
 |---|---|
 | [Decisions](kits/SpaceWx-Bench-Decisions.zip) | Follow the [participant and full replay commands](experiments/decisions/README.md). The participant uses only the standard library. The full run includes D2 block contrasts and D6 dynamic programming. |
 | [Alerts](kits/SpaceWx-Bench-Alerts.zip) | Follow [METHODS](experiments/alerts/METHODS.md) to install the locked dependencies and run the matched warning and orbit checks. |
-| [Models](kits/SpaceWx-Bench-Models.zip) | Use the study environment and run experiments/models/replay.py then experiments/models/audit.py. [Weights](weights) are grouped by evaluation year. |
+| [Models](kits/SpaceWx-Bench-Models.zip) | Use the study environment and run experiments/models/replay.py then experiments/models/audit.py. [Weights](experiments/support/weights) are grouped by evaluation year. |
 | [Access](kits/SpaceWx-Bench-Access.zip) | Run python -IBS experiments/access/start.py for a real-data example. [Training and model adapter](experiments/access/README.md). |
-| [Records](kits/SpaceWx-Bench-Records.zip) and [Horizons](kits/SpaceWx-Bench-Horizons.zip) | Use the included README and check scripts for linked uses, UK electricity demand and user weights. [Scoring guide](scoring/SCORING.md). |
+| [Records](kits/SpaceWx-Bench-Records.zip) and [Horizons](kits/SpaceWx-Bench-Horizons.zip) | Use the included README and check scripts for linked uses, UK electricity demand and user weights. [Scoring guide](experiments/support/scoring/SCORING.md). |
 | [Fractions](kits/SpaceWx-Bench-Fractions.zip) | Six-task input and update decomposition. D3 replay starts at the published orbit cells. Rebuilding the cells also requires restricted inputs. |
 
 The numerical archives are immutable inputs. Use the local files listed below in place of download instructions inside them. Keep all bundled notices. See [task-specific sources and limitations](experiments/decisions/START.md).
 
 ## Study inputs
 
-The [calendar input](kits/calendar-input.zip) and [ephemerides](companions/horizons-vectors) supply fixed splits, scoring assets and spacecraft positions. The [calendar workflow](reproduce/CALENDAR.md) explains which original observations are needed for refits. Use the [locked classifier parameters](companions/refresh/models) when checking published D2 classifiers.
+The [calendar input](kits/calendar-input.zip) and [ephemerides](experiments/support/companions/horizons-vectors) supply fixed splits, scoring assets and spacecraft positions. The [calendar workflow](experiments/support/reproduce/CALENDAR.md) explains which original observations are needed for refits. Use the [locked classifier parameters](experiments/support/companions/refresh/models) when checking published D2 classifiers.
 
 - [SpaceWx-Bench-Access.zip](kits/SpaceWx-Bench-Access.zip)
 - [SpaceWx-Bench-Action.zip](kits/SpaceWx-Bench-Action.zip)

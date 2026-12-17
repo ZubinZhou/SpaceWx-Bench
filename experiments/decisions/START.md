@@ -2,20 +2,20 @@
 
 For the first model run [download the starter kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Start.zip) and see the [task guide](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/START.md). Use **python -m spacewx demo D5 --out trial** in the extracted starter folder. The detailed study below retains its own commands.
 
-[Run the offline model](README.md) · [Paper and replication](../../REPRODUCE.md) · [Task keys and clocks](../../benchmark/update-tasks.json)
+[Run the offline model](README.md) · [Paper and replication](../../REPRODUCE.md) · [Task keys and clocks](../support/benchmark/update-tasks.json)
 
 Pick a question before downloading observations. A new submission needs the correct calendar and fields. Historical recomputation can use frozen losses. Refitting a learner can require provider files of an exact vintage. The rows below identify representative routes, not a single interchangeable split.
 
 | Task and quantity | Replay an existing comparison | Supply a forecast | Rebuild or refit |
 |---|---|---|---|
-| D1 · magnetic field magnitude, nT | [Wind history](../wind-history/README.md) | [Scalar CSV](../../reproduce/CALENDAR.md#submit-a-forecast) | [Fold training](../../examples/fit/README.md) on the corresponding Wind dates. Images require separate provenance. |
+| D1 · magnetic field magnitude, nT | [Wind history](../wind-history/README.md) | [Scalar CSV](../support/reproduce/CALENDAR.md#submit-a-forecast) | [Fold training](../support/examples/fit/README.md) on the corresponding Wind dates. Images require separate provenance. |
 | D2 · storm probabilities, Dst and Kp | [Paired event losses](RESULTS.md#two-definitions-of-a-storm) | [Annual input views](../refresh/README.md) or [Kp with D4](README.md) | Version constraints and [seven services](../models/README.md). Original hourly OMNI2 required. |
-| D3 · spacecraft wind speed, km/s | [Mission transfer](../time-transfer/README.md) | [Both directions](../access/README.md) | [Scalar folds](../../examples/fit/README.md). Retain coverage masks and destination-specific verification. |
-| D4 · three-hour Kp and daily maxima | [Bulletin clocks](../kp/protocol.md) | [D4 submission](../../reproduce/bulletins.py) or [D2+D4](README.md) | [Report versions](../kp/availability.md). Issued products require reconstruction, not model fitting. |
-| D5 · X1+ proxy probabilities | [Flare protocol](../flare/protocol.md) | [D5 submission](../../reproduce/bulletins.py) | [Curation](../flare/curation.md). Retain ambiguous event labels. No provider refit. |
+| D3 · spacecraft wind speed, km/s | [Mission transfer](../time-transfer/README.md) | [Both directions](../access/README.md) | [Scalar folds](../support/examples/fit/README.md). Retain coverage masks and destination-specific verification. |
+| D4 · three-hour Kp and daily maxima | [Bulletin clocks](../kp/protocol.md) | [D4 submission](../support/reproduce/bulletins.py) or [D2+D4](README.md) | [Report versions](../kp/availability.md). Issued products require reconstruction, not model fitting. |
+| D5 · X1+ proxy probabilities | [Flare protocol](../flare/protocol.md) | [D5 submission](../support/reproduce/bulletins.py) | [Curation](../flare/curation.md). Retain ambiguous event labels. No provider refit. |
 | D6 · F10.7 solar flux, sfu | [Decision grid](RESULTS.md#shared-bulletins) | [New forecast ledger](../records/TOOL.md) | [Archives and rights](../records/RIGHTS.md). This supplement uses a fixed direction rule, no fitted parameters. |
 
-For D4 and D5 start with [deadline commands](../../reproduce/UPDATES.md) and use the appropriate task and product. Never convert different physical units to one pooled league table.
+For D4 and D5 start with [deadline commands](../support/reproduce/UPDATES.md) and use the appropriate task and product. Never convert different physical units to one pooled league table.
 
 ## Credit and scope
 

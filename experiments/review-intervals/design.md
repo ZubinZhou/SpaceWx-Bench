@@ -13,7 +13,7 @@ The tests concern restoring a previously hidden verification with all forecasts 
 
 ## Population
 
-No new fits. Use the [75-table CPU replay](../../reproduce/VERIFY.md) and its published model outputs. Keep three competitors in the stated order and use two backups for each task.
+No new fits. Use the [75-table CPU replay](../support/reproduce/VERIFY.md) and its published model outputs. Keep three competitors in the stated order and use two backups for each task.
 
 | Panel | Competitors | Backups | Missing target interval |
 | --- | --- | --- | --- |

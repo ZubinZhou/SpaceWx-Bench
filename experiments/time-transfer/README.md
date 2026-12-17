@@ -1,6 +1,6 @@
 # Can a ranking survive a change of service?
 
-Use the [CPU replay](../../reproduce/VERIFY.md) to generate these files under `RUN/transfer`. The original four main forecast directions stay fixed. These are sensitivity tests of D3, which forecasts the radial solar-wind speed at the target spacecraft 24 hours ahead.
+Use the [CPU replay](../support/reproduce/VERIFY.md) to generate these files under `RUN/transfer`. The original four main forecast directions stay fixed. These are sensitivity tests of D3, which forecasts the radial solar-wind speed at the target spacecraft 24 hours ahead.
 
 * The [transfer plan](protocol.md) and [archive identities](lock.json) fix the two later tests, forecast rules and times. The six original Solar Orbiter and eleven PSP orbits were known in development.
 * The [recovery design](recovery-design.md) followed the first pairwise results. The [three-service design](leaderboard-design.md) followed the pairwise and recovery results. Both reuse recorded forecasts. Their new calculations were specified before computing their endpoints.
@@ -53,7 +53,7 @@ The [one-hour study](review/README.md) uses the same panels and forecasts. The o
 
 ## Inspect or rerun
 
-Use `python -B reproduce/check_winners_cli.py` for 48 analytic comparisons without downloading any observations. See [the three-entry interface](../../examples/shared-verification/README.md) to submit other methods. In a completed run the [phase and geometry figure](plot.py) can be regenerated in a separate environment with NumPy and Matplotlib.
+Use `python -B reproduce/check_winners_cli.py` for 48 analytic comparisons without downloading any observations. See [the three-entry interface](../support/examples/shared-verification/README.md) to submit other methods. In a completed run the [phase and geometry figure](plot.py) can be regenerated in a separate environment with NumPy and Matplotlib.
 
 ```sh
 python -B experiments/time-transfer/plot.py --study .replay/audit/transfer --cache .replay/audit/inputs/transfer --out .replay/figures/crossing

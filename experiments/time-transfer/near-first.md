@@ -1,6 +1,6 @@
 # How much could a first-place exclusion matter?
 
-[Analysis plan on known outcomes](near-first-design.md) · [Small example](../../examples/shared-verification/README.md#how-close-can-a-pair-get) · [Scoring interface](../../reproduce/CALENDAR.md#compare-two-fallbacks-or-several-entries) · Full pairs · Counts
+[Analysis plan on known outcomes](near-first-design.md) · [Small example](../support/examples/shared-verification/README.md#how-close-can-a-pair-get) · [Scoring interface](../support/reproduce/CALENDAR.md#compare-two-fallbacks-or-several-entries) · Full pairs · Counts
 
 In the [three-entry study](README.md), the two rules use either 400 km/s or the latest eligible speed with 400 as backup. R and S apply the same autoregression under relaxed and strict input conditions. M takes a trailing median. For each rule, nominate an entry that could win under some assignment of missing speeds. Ask how close **both** entries can get to first place using the **same** assignment. In this post hoc analysis the scores and ranking margins were known before we recorded the method for summarizing their size.
 
@@ -37,7 +37,7 @@ For an upper bound we evaluate an assignment that attains the MSE optimum. Where
 
 ## Check the calculations
 
-The full replay now includes this check. To repeat it separately, start from a completed 73- or 75-table replay with the [CPU environment](../../reproduce/VERIFY.md). Supply `--cache CACHE` if your input cache is separate. Use a fresh directory. The output includes both result tables and an independent numerical check.
+The full replay now includes this check. To repeat it separately, start from a completed 73- or 75-table replay with the [CPU environment](../support/reproduce/VERIFY.md). Supply `--cache CACHE` if your input cache is separate. Use a fresh directory. The output includes both result tables and an independent numerical check.
 
 ```sh
 python -B experiments/time-transfer/near_first.py --run .replay/audit --out .replay/extra-costs

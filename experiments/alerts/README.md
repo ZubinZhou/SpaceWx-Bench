@@ -7,7 +7,7 @@
 | Question | What the comparison tells us | Reproduce |
 |---|---|---|
 | Which observation adds more? | D2 storm presence benefits more than entry in all 28 contrasts. Both block analyses support 24, or 19 after scaling by old-forecast error. | [Paired evidence](../decisions/RESULTS.md#two-definitions-of-a-storm) |
-| Can the user rely on that gain under a loss budget? | In D6, separate lead minima miss 27 of 240 shared passes. The other 933 of 960 decisions agree. The misses occur in two of five periods. | [Full grid](../decisions/results/choices.csv) · [Exact weight viewer](../../scoring/SCORING.md) |
+| Can the user rely on that gain under a loss budget? | In D6, separate lead minima miss 27 of 240 shared passes. The other 933 of 960 decisions agree. The misses occur in two of five periods. | [Full grid](../decisions/results/choices.csv) · [Exact weight viewer](../support/scoring/SCORING.md) |
 | Would warnings improve at equal false positive rates? | In D4 the extra 31 storm days at a fixed Kp threshold shrink to 1.775 expected days at 5% FPR. No later D4 or D5 detection contrast clears both simultaneous bands. | [Scores and caveats](METHODS.md) |
 | Can the spacecraft result be stratified? | Reading updates help on both sides of 0.5 au for all six Solar Orbiter orbits. Coverage and orbital phase preclude isolating a distance effect. | [All orbit cells](results/orbit.csv) |
 

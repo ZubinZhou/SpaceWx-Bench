@@ -23,7 +23,7 @@ Use the signed differences of **mean squared errors** within each orbit. Their w
 
 ## Reproduce
 
-Use the [locked CPU environment](../../../reproduce/VERIFY.md) and the `transfer` directory from that replay. Alternatively download just groups.csv and scores.csv as raw files to the input directory. This follow-up requires no new observations. Its checksum gate accepts the two verified platform outputs. Use the published inputs if another environment differs.
+Use the [locked CPU environment](../../support/reproduce/VERIFY.md) and the `transfer` directory from that replay. Alternatively download just groups.csv and scores.csv as raw files to the input directory. This follow-up requires no new observations. Its checksum gate accepts the two verified platform outputs. Use the published inputs if another environment differs.
 
 ```sh
 python -B experiments/time-transfer/orbit-mix/check.py

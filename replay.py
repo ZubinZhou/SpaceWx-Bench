@@ -11,9 +11,53 @@ import zipfile
 ROOT = Path(__file__).resolve().parent
 
 
+import json
+import shutil
+
+SUPPORT = ROOT / "experiments/support"
+
+
+def export(destination):
+    dest = Path(destination).resolve()
+    dest.mkdir(parents=True, exist_ok=False)
+    manifest = {}
+    for row in (SUPPORT / "SHA256SUMS").read_text(encoding="utf8").splitlines():
+        digest, key = row.split("  ", 1)
+        source = (ROOT / key).resolve()
+        if not source.is_relative_to(ROOT) or not source.is_file():
+            raise ValueError(key)
+        target = key.removeprefix("experiments/support/")
+        if target in ("layout.json", "backend.py", "README.support.md"):
+            continue
+        path = (dest / target).resolve()
+        if not path.is_relative_to(dest) or target in manifest:
+            raise ValueError(target)
+        path.parent.mkdir(exist_ok=True, parents=True)
+        shutil.copyfile(source, path)
+        manifest[target] = digest
+
+    # Keep published protocol hashes valid, including those of linked Markdown.
+    edits = json.loads((SUPPORT / "layout.json").read_bytes())
+    for name, change in edits.items():
+        if name not in manifest:
+            raise ValueError(name)
+        path = dest / name
+        data = path.read_bytes()
+        for start, stop, text in change["edits"]:
+            data = data[:start] + text.encode() + data[stop:]
+        if hashlib.sha256(data).hexdigest() != change["sha256"]:
+            raise ValueError(name)
+        path.write_bytes(data)
+        manifest[name] = change["sha256"]
+    (dest / "SHA256SUMS").write_text(
+        "".join(h + "  " + k + "\n" for k, h in sorted(manifest.items())),
+        encoding="utf8", newline="\n",
+    )
+
+
 def verify():
     seen = set()
-    for line in (ROOT / "SHA256SUMS").read_text(encoding="utf8").splitlines():
+    for line in (ROOT / "experiments/support/SHA256SUMS").read_text(encoding="utf8").splitlines():
         expected, name = line.split("  ", 1)
         target = (ROOT / name).resolve(strict=True)
         if not target.is_relative_to(ROOT) or target in seen:
@@ -33,10 +77,16 @@ def execute(folder, file, *args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("task", nargs="?", choices=("demo", "linked"))
+    parser.add_argument("task", nargs="?", choices=("demo", "linked", "export"))
+    parser.add_argument("destination", nargs="?")
     args = parser.parse_args()
+    if (args.task == "export") != bool(args.destination):
+        parser.error("Only export requires a new destination")
     verify()
-    if args.task == "demo":
+    if args.task == "export":
+        export(args.destination)
+        print("Exported", args.destination)
+    elif args.task == "demo":
         with tempfile.TemporaryDirectory() as tmp:
             with zipfile.ZipFile(ROOT / "kits/SpaceWx-Bench-Decisions.zip") as z:
                 z.extractall(tmp)

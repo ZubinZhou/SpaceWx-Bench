@@ -18,6 +18,7 @@ from types import MappingProxyType
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE / "_runtime" if (HERE / "_runtime").is_dir() else HERE.parent
+SUPPORT = ROOT / "experiments/support" if (ROOT / "experiments/support/benchmark").is_dir() else ROOT
 PINS = json.loads((HERE / "data/pins.json").read_bytes())
 TASKS = {
     "KP": "D2+D4 Kp >= 5, header clock, 24/48 h",
@@ -72,7 +73,7 @@ def call(*args):
 
 def verify_protocol(task):
     folder = {"D1": "issue_grid", "D2": "dst_grid", "D3": "issue_grid/d3"}[task]
-    f = ROOT / "benchmark" / folder / "protocol.md"
+    f = SUPPORT / "benchmark" / folder / "protocol.md"
     check(
         f.exists() and sha(f) == PINS[task + "_protocol"],
         "Frozen protocol missing or changed: " + str(f),
@@ -115,7 +116,7 @@ def prepare(task, folder, source=None):
         "Install the Python 3.11 CPU lock first. See START.md. Missing: " + ", ".join(missing),
     )
     call(
-        ROOT / "reproduce/run_calendar.py",
+        SUPPORT / "reproduce/run_calendar.py",
         "replay",
         "--dataset",
         task,
@@ -125,7 +126,7 @@ def prepare(task, folder, source=None):
         *opts,
     )
     call(
-        ROOT / "reproduce/check_calendar.py",
+        SUPPORT / "reproduce/check_calendar.py",
         "--dataset",
         task,
         "--run",
@@ -174,7 +175,7 @@ class Dataset:
 
     def folds(self):
         if self.task in SCALAR:
-            sys.path.insert(0, str(ROOT / "benchmark"))
+            sys.path.insert(0, str(SUPPORT / "benchmark"))
             from folds import folds
 
             for name in SCALAR[self.task]:
@@ -212,7 +213,7 @@ def load_dataset(task, calendar=None):
 def baseline(train):
     """Return one callable per fold. D6 uses a fixed rule without fitting."""
     if hasattr(train, "x"):
-        sys.path.insert(0, str(ROOT / "examples/fit"))
+        sys.path.insert(0, str(SUPPORT / "examples/fit"))
         from train import fit
 
         return fit(train)
@@ -276,7 +277,7 @@ def export(ds, out):
             )
         for name in SCALAR[ds.task]:
             (out / (name + ".csv")).write_bytes(
-                (ROOT / "benchmark/origins" / (name + ".csv")).read_bytes()
+                (SUPPORT / "benchmark/origins" / (name + ".csv")).read_bytes()
             )
     else:
         if ds.task != "D6":
@@ -310,7 +311,7 @@ def predict(ds, fit, out, lost=()):
     lost = set(lost)
     check(not lost or task == "D6", "Only D6 supports release removal here")
     if task in SCALAR:
-        sys.path.insert(0, str(ROOT / "benchmark"))
+        sys.path.insert(0, str(SUPPORT / "benchmark"))
         from folds import predict as issue
 
         for name in SCALAR[task]:
@@ -378,7 +379,7 @@ def evaluate(ds, folder, out, lost=()):
         out.mkdir(parents=True)
         for name in SCALAR[task]:
             call(
-                ROOT / "reproduce/run_calendar.py",
+                SUPPORT / "reproduce/run_calendar.py",
                 "score",
                 "--run",
                 ds.calendar,

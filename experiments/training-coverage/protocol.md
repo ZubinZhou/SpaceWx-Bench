@@ -1,12 +1,12 @@
 # Does training on incomplete histories change the value of serving them?
 
-This is a secondary study of the [existing test calendars](../../reproduce/CALENDAR.md). We know their outcomes, the published service scores and the counts below. We have not fitted or scored the additional training policies at the time of this design. The experiment adds no evaluation year or external test. All underlying product identities and the archival cutoff of 2026-12-12 15:28:13 UTC remain unchanged. These are retrospective clocks.
+This is a secondary study of the [existing test calendars](../support/reproduce/CALENDAR.md). We know their outcomes, the published service scores and the counts below. We have not fitted or scored the additional training policies at the time of this design. The experiment adds no evaluation year or external test. All underlying product identities and the archival cutoff of 2026-12-12 15:28:13 UTC remain unchanged. These are retrospective clocks.
 
 The released control fixes a fit learned on the original training rows. It varies the issuance rule at evaluation. We now vary training support while holding the algorithm, test inputs, issuance masks, fallback values and evaluation weights fixed.
 
 ## Training sets
 
-Start from the [registered folds](../../reproduce/prepare_folds.py) and keep every training case. Earlier training sample counts below refer to overlapping fits. No test outcome enters its own fit.
+Start from the [registered folds](../support/reproduce/prepare_folds.py) and keep every training case. Earlier training sample counts below refer to overlapping fits. No test outcome enters its own fit.
 
 * **Wind and Dst.** Keep the two historical training segments separate. Span the first and last registered issues through 2019. Start again at the first registered issue from 2022 onward. Require issue + 75 h strictly before 5 December 00 UTC of the year before testing. This conservative buffer honors the legacy longest lead. No reinstatement of the 2020–21 validation gap, adjacent buffers or earlier years. Wind uses the original 48-hour phase. Dst training is hourly even though testing is every three hours. Use lags 25 through 2 hours. Add only unregistered rows with a measured target and at least one missing input. A separate sensitivity omits additions later than the last original training issue of that fold.
 * **Transfer.** Keep whole source orbits, the original distance filter, midnight clock and 1 January 2023 split. Add source dates with known target and known latest speed which fail the recent-history count test. The training set uses no labels from the target spacecraft. No additional source orbit is represented.
@@ -19,7 +19,7 @@ Start from the [registered folds](../../reproduce/prepare_folds.py) and keep eve
 | PSP | Solar Orbiter | 119 | 51 | 0 |
 | Solar Orbiter | PSP | 84 | 18 | 0 |
 
-Membership can be inspected without a new fit by running `python -B experiments/training-coverage/membership.py --run .replay/audit` after the [full replay](../../reproduce/VERIFY.md).
+Membership can be inspected without a new fit by running `python -B experiments/training-coverage/membership.py --run .replay/audit` after the [full replay](../support/reproduce/VERIFY.md).
 
 ## Fixed comparisons
 

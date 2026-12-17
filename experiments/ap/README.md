@@ -2,7 +2,7 @@
 
 These checks compare Australia's Space Weather Forecasting Centre (ASWFC) and NOAA using the same GFZ definitive planetary Ap observations. They use published error tables, matched forecast fields and block sums. They do not redownload bulletins or reconstruct the arrival time at either center.
 
-After the [CPU replay](../../reproduce/VERIFY.md), run the [scores section](../../reproduce/STUDIES.md) to verify both analyses. To run the scripts separately, use the two directories from the same [materials revision](../../companions) and Python 3.11 with NumPy 2.2.6.
+After the [CPU replay](../support/reproduce/VERIFY.md), run the [scores section](../support/reproduce/STUDIES.md) to verify both analyses. To run the scripts separately, use the two directories from the same [materials revision](../support/companions) and Python 3.11 with NumPy 2.2.6.
 
 ```sh
 python -B experiments/ap/availability.py --study PATH/companions/coverage-followup/ap --out ap-coverage.json

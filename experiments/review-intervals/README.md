@@ -1,6 +1,6 @@
 # Which single measurement could decide first place?
 
-[Plan before computing the new decisions](design.md) · [Worked example](../../examples/shared-verification/README.md#which-one-could-settle-both-rankings) · Published counts · [Try your own forecasts](../../reproduce/CALENDAR.md#prioritize-missing-verifications)
+[Plan before computing the new decisions](design.md) · [Worked example](../support/examples/shared-verification/README.md#which-one-could-settle-both-rankings) · Published counts · [Try your own forecasts](../support/reproduce/CALENDAR.md#prioritize-missing-verifications)
 
 Suppose a forecast comparison has several missing measurements. Someone can check a single record. **Is there any possible reading that would settle the winner under each of two fallback policies?** If so, which record should they look for? The answer can differ from the choice that removes the most uncertainty about numerical gaps.
 
@@ -37,7 +37,7 @@ The right panel divides by all initially unresolved windows, including those whe
 
 ## Reproduce
 
-After the [CPU workflow](../../reproduce/VERIFY.md) run this command with the same Python 3.11 environment. The study itself requires no additional downloads.
+After the [CPU workflow](../support/reproduce/VERIFY.md) run this command with the same Python 3.11 environment. The study itself requires no additional downloads.
 
 ```sh
 python -B experiments/review-intervals/run.py --run .replay/audit --out .replay/decisions --reference experiments/review-intervals/reference.json

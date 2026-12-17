@@ -37,7 +37,7 @@ RMSE in nT pools test issues before taking roots. The tree column uses the backu
 
 ## Reproduce
 
-In the [locked CPU environment](../../../../reproduce/VERIFY.md), after the main replay, run from the repository root. The table checker with `--follow-ups` runs these same two commands.
+In the [locked CPU environment](../../../support/reproduce/VERIFY.md), after the main replay, run from the repository root. The table checker with `--follow-ups` runs these same two commands.
 
 ```sh
 python -B experiments/dst-history/decision/backup/run.py all --run .replay/audit --out .replay/backup

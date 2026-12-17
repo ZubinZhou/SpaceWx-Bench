@@ -54,7 +54,7 @@ Recompute both choices using only delivered forecasts under all start positions 
 
 ## Reproduction
 
-The [single CPU command](../../../../reproduce/VERIFY.md) includes this study. To add the test to an earlier extended run, from the root use `python -B experiments/dst-history/decision/delivery/run.py --run .replay/audit`. Supply `--cache CACHE --expected REFERENCES` for external caches. Do not reuse an existing analysis output directory. For the figure, use Matplotlib and NumPy separately with `python -B experiments/dst-history/decision/delivery/plot.py --results .replay/audit/delivery --out .replay/figures/delivery`.
+The [single CPU command](../../../support/reproduce/VERIFY.md) includes this study. To add the test to an earlier extended run, from the root use `python -B experiments/dst-history/decision/delivery/run.py --run .replay/audit`. Supply `--cache CACHE --expected REFERENCES` for external caches. Do not reuse an existing analysis output directory. For the figure, use Matplotlib and NumPy separately with `python -B experiments/dst-history/decision/delivery/plot.py --results .replay/audit/delivery --out .replay/figures/delivery`.
 
 | Output | Interpretation |
 | --- | --- |

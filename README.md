@@ -2,7 +2,7 @@
 
 **Evaluate space-weather forecasts on the same schedule, with the same information available to every model.** Six tasks cover solar wind, geomagnetic activity, flares and solar radio flux. A linked Kp experiment tests what happens when multiple forecasts depend on the same bulletin.
 
-[**Download the starter**](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Start.zip) · [Task cards & splits](docs/DATASETS.md) · [Notebooks](examples/notebooks/README.md) · [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Reproduction guide](REPRODUCE.md)
+[**Download the starter**](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Start.zip) · [Task cards & splits](docs/DATASETS.md) · [Notebooks](experiments/support/examples/notebooks/README.md) · [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Reproduction guide](REPRODUCE.md)
 
 ## Get a score offline
 
@@ -18,13 +18,13 @@ Open **trial/scores/scores.csv**. Its 32 rows separate periods, timing rules, fo
 
 | Task | Forecast | Reference workflow | Data for a new score |
 |---|---|---|---|
-| [D1](examples/notebooks/D1.ipynb) | Wind magnetic field magnitude | 72 h, four annual folds | Local Wind files |
-| [D2](examples/notebooks/D2.ipynb) | Geomagnetic Dst | 24 h, three annual folds | Local OMNI2 files |
-| [D3](examples/notebooks/D3.ipynb) | Radial solar wind speed | 24 h, two spacecraft directions | Local COHO and trajectory files |
-| [D4](examples/notebooks/D4.ipynb) | Kp ≥ 5 in a three-hour bin | Four update cycles | Included |
-| [D5](examples/notebooks/D5.ipynb) | X1+ flare peak day | Four update cycles | Included |
-| [D6](examples/notebooks/D6.ipynb) | Observed F10.7 radio flux | 21, 45 and 69 h | Included |
-| [KP](examples/notebooks/KP.ipynb) | D2 classifier plus D4 bulletin | 24 and 48 h | Included for the combiner |
+| [D1](experiments/support/examples/notebooks/D1.ipynb) | Wind magnetic field magnitude | 72 h, four annual folds | Local Wind files |
+| [D2](experiments/support/examples/notebooks/D2.ipynb) | Geomagnetic Dst | 24 h, three annual folds | Local OMNI2 files |
+| [D3](experiments/support/examples/notebooks/D3.ipynb) | Radial solar wind speed | 24 h, two spacecraft directions | Local COHO and trajectory files |
+| [D4](experiments/support/examples/notebooks/D4.ipynb) | Kp ≥ 5 in a three-hour bin | Four update cycles | Included |
+| [D5](experiments/support/examples/notebooks/D5.ipynb) | X1+ flare peak day | Four update cycles | Included |
+| [D6](experiments/support/examples/notebooks/D6.ipynb) | Observed F10.7 radio flux | 21, 45 and 69 h | Included |
+| [KP](experiments/support/examples/notebooks/KP.ipynb) | D2 classifier plus D4 bulletin | 24 and 48 h | Included for the combiner |
 
 D1–D3 have [offline practice examples and preparation instructions](START.md#local-scalar-training). Official scores for new forecasts require matching local editions. [Research protocols](experiments/decisions/START.md) cover additional horizons and event targets.
 
@@ -43,7 +43,7 @@ python experiments/stressnet/replay.py --period 2026 --out outage
 |---|---|
 | Understand the training, validation and test split | [13 folds](experiments/development/manifest.csv) · [Export arrays or fit a model](docs/DATASETS.md#use-a-model) |
 | Compare predictions | [Reference scores](docs/LEADERBOARD.md) · [Neural models, seeds and CPU costs](experiments/neural/README.md) |
-| Replay the paper's first figure | [Common-list comparisons](experiments/pairs/README.md) · [Submit your own rule](examples/notebooks/Paired.ipynb) |
+| Replay the paper's first figure | [Common-list comparisons](experiments/pairs/README.md) · [Submit your own rule](experiments/support/examples/notebooks/Paired.ipynb) |
 | Check a shared outage | [Seed results and lost reports](experiments/stressnet/README.md) · [Vary candidate order](experiments/stressnet/orders/README.md) |
 | Trace a published result | [Study index](experiments/README.md) · [Paper checks](REPRODUCE.md) · [Editable source](paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) |
 
@@ -55,9 +55,11 @@ The [task cards](docs/DATASETS.md#task-cards) use D1, D2 and D3 for source ident
 
 ## Find the code
 
+[Supporting files](experiments/support/README.support.md) include the original calendars, scoring, examples, weights and reproduction scripts. For scripts that expect these folders side by side at the root, [export an offline workspace](REPRODUCE.md#portable-workspace).
+
 - [spacewx/](spacewx/README.md) contains the Python API, CLI, split logic and paired solver.
-- [examples/notebooks/](examples/notebooks/README.md) and [examples/](examples/README.md) show how to train or submit a forecast.
-- [experiments/](experiments/README.md) contains study scripts and result tables. [reproduce/](reproduce/README.md) contains archive and paper checks.
-- [examples/tests/](examples/tests/README.md) checks the starter and the research extensions. [Contributing](.github/CONTRIBUTING.md) describes what to include with a model or correction.
+- [examples/notebooks/](experiments/support/examples/notebooks/README.md) and [examples/](experiments/support/examples/README.md) show how to train or submit a forecast.
+- [experiments/](experiments/README.md) contains study scripts and result tables. [reproduce/](experiments/support/reproduce/README.md) contains archive and paper checks.
+- [examples/tests/](experiments/support/examples/tests/README.md) checks the starter and the research extensions. [Contributing](.github/CONTRIBUTING.md) describes what to include with a model or correction.
 
 Historical test periods have been examined. Real delivery logs are unavailable. Keep restricted observations, derived arrays and individual forecasts local. Report scores by task and protocol. See [data terms](SOURCES.md), [provider credits](docs/UPDATE-SOURCES.md), [paper credits](paper/CREDIT.txt), [citation](CITATION.cff) and the [code licence](LICENSE).

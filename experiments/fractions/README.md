@@ -42,7 +42,7 @@ python -IB experiments/fractions/run.py raw-out --reference FULL/companions/frac
 
 This mode refits without Dst or a previous model run. It regenerates the 6,063 scheduled physical forecasts and compares the new values with the original public projection within 2×10⁻¹⁰. After that check, the reference evaluation retains the original published floating-point values. Observation-derived fields must be restored from source. The complete extracted prediction and verification digests and grouped sums must match. A second parser computes independent solutions of the linear models from the locked observations and ephemerides.
 
-For an exact reproduction of all 49 tables, add `--registered DIRECTORY` to this command, with a new output path. This directory contains `predictions.csv` and `evaluation.csv` from the [original registered study](../../reproduce/UPDATES.md), including the unused Dst rows stored by that workflow. Only that final mode requires the historical four-task ledger. It is an additional check of byte identity, beyond the smaller raw-input reconstruction. A failure to recover a historical NASA version should be reported separately from score replay.
+For an exact reproduction of all 49 tables, add `--registered DIRECTORY` to this command, with a new output path. This directory contains `predictions.csv` and `evaluation.csv` from the [original registered study](../support/reproduce/UPDATES.md), including the unused Dst rows stored by that workflow. Only that final mode requires the historical four-task ledger. It is an additional check of byte identity, beyond the smaller raw-input reconstruction. A failure to recover a historical NASA version should be reported separately from score replay.
 
 ## Provenance and audit trail
 

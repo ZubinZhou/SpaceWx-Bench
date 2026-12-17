@@ -1,6 +1,6 @@
 # D2 observations, credit and limits
 
-The kit contains new loss statistics, decision histories, forecast specifications and checksums. Numeric parameters are in the [companion archive](../../companions/refresh). Project code uses the [MIT license](../../LICENSE). The original data stay with the providers. Their terms and acknowledgements continue to apply. Retain these notices and cite the project revision, the data products and the relevant research when reporting results.
+The kit contains new loss statistics, decision histories, forecast specifications and checksums. Numeric parameters are in the [companion archive](../support/companions/refresh). Project code uses the [MIT license](../../LICENSE). The original data stay with the providers. Their terms and acknowledgements continue to apply. Retain these notices and cite the project revision, the data products and the relevant research when reporting results.
 
 ## Providers
 

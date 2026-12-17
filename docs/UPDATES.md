@@ -2,7 +2,7 @@
 
 A scheduled update can be missing even when an older forecast for exactly the same target is available. This collection lets you compare the older forecast with a current fallback, then test how the conclusion depends on the archive. All data are historical. The unit of evaluation is one decision for a variable, location and target interval. Never add the rows of different tasks as though they were independent cases.
 
-[Source acknowledgements and terms](UPDATE-SOURCES.md) · [Template manifest](../benchmark/update-tasks.json) · [Output schema and hashes](../benchmark/update-results.json) · [Source repository](https://github.com/ZubinZhou/SpaceWx-Bench)
+[Source acknowledgements and terms](UPDATE-SOURCES.md) · [Template manifest](../experiments/support/benchmark/update-tasks.json) · [Output schema and hashes](../experiments/support/benchmark/update-results.json) · [Source repository](https://github.com/ZubinZhou/SpaceWx-Bench)
 
 ## Time and scoring rules
 
@@ -195,7 +195,7 @@ The primary service uses a current Australian dispatch, then the matching US rep
 
 ## Reading the results
 
-* The [table inventory](../benchmark/update-results.json) lists every field, row count, byte count and digest. `outputs/registered` describes linked schedules. `rolling`, `neural`, `entry`, `exceedance` and `replication` describe rolling learners and threshold events. `streams` compares paired feeds. `deadlines` aligns simulated issues to eligible bulletin times where possible.
+* The [table inventory](../experiments/support/benchmark/update-results.json) lists every field, row count, byte count and digest. `outputs/registered` describes linked schedules. `rolling`, `neural`, `entry`, `exceedance` and `replication` describe rolling learners and threshold events. `streams` compares paired feeds. `deadlines` aligns simulated issues to eligible bulletin times where possible.
 * `kp` and `kp-2026` keep periods separate. `wire` and `wait` cover duplicate sources and grace. `vintages`, `increment` and `precision` separate versions, new slots and clock resolution. `products` covers index disagreement. `calibration`, `transfer` and `from-jan3` test dated probability recalibration. `concealment` and `influence` measure sensitivity to missing runs and individual revisions. `flare`, `learning`, `shared` and `dispatch` report their named studies.
 * `continuity` reports the 51-year test. `decade` extends the daily flare verification. `seven` matches evening and twice-daily Kp paths. `evening` joins flare probabilities across both schedules. `outlook` links weekly peaks and shorter paths. The inventory also includes the masked-path, alternate-version and retrieval experiments. Each has a distinct support.
 * Point estimates use all matching observations under the stated support. Descriptive intervals use paired time blocks or complete orbits, with model fits fixed. Repeated windows, rare severe events and shared observations limit precision. An empty interval signals inadequate support under the study rule. Read counts before comparing. Some columns are counts, average losses, integer loss sums or diagnostic differences, so keep their denominators and task names.

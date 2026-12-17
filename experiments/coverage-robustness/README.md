@@ -2,11 +2,11 @@
 
 A model and its missed-forecast rule form a service. Compare direct forecasts first, then specify what the service returns when either model abstains. This extension also asks whether a full-calendar ordering persists across plausible missing outcomes and fallback choices.
 
-[Study design](protocol.md) · [Dst-only fit](d2/README.md) · [Helios transfer](external/README.md) · [Independent-input example](../../examples/calendar-external/README.md) · Paper and aggregate results
+[Study design](protocol.md) · [Dst-only fit](d2/README.md) · [Helios transfer](external/README.md) · [Independent-input example](../support/examples/calendar-external/README.md) · Paper and aggregate results
 
 ## Rebuild the paper comparisons
 
-Use the [calendar guide](../../reproduce/CALENDAR.md) first. Run these commands from the repository root with its Python 3.11 environment, a completed `.replay/calendar` and unused output paths. The core ZIP, extracted kit and exact OMNI2 inputs stay inside that run.
+Use the [calendar guide](../support/reproduce/CALENDAR.md) first. Run these commands from the repository root with its Python 3.11 environment, a completed `.replay/calendar` and unused output paths. The core ZIP, extracted kit and exact OMNI2 inputs stay inside that run.
 
 ```sh
 python -B experiments/coverage-robustness/d2/run.py --run .replay/calendar --out .replay/dst-ridge
@@ -26,7 +26,7 @@ python -B experiments/coverage-robustness/plot.py --study .replay/robustness --o
 
 ## Evaluate two new submissions
 
-Use the three-column `issue_utc,target_utc,prediction` [submission format](../../reproduce/CALENDAR.md#submit-a-forecast). Give only issued rows. Both CSVs may be partial. To add a custom rule, provide a third CSV via `--alternate` with exactly one finite forecast at **every scheduled time**. Use only information available by issue time for all three files. The scorer checks keys and scores. It cannot authenticate how a submitted forecast was generated.
+Use the three-column `issue_utc,target_utc,prediction` [submission format](../support/reproduce/CALENDAR.md#submit-a-forecast). Give only issued rows. Both CSVs may be partial. To add a custom rule, provide a third CSV via `--alternate` with exactly one finite forecast at **every scheduled time**. Use only information available by issue time for all three files. The scorer checks keys and scores. It cannot authenticate how a submitted forecast was generated.
 
 ```sh
 python -B experiments/coverage-robustness/evaluate.py --task dst-grid --run .replay/calendar --a .replay/calendar/dst-grid/examples/native_tree.csv --b .replay/calendar/dst-grid/examples/strict_tree.csv --alternate .replay/dst-ridge/ridge.csv --out .replay/new-policies.json

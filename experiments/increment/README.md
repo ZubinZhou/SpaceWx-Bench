@@ -1,6 +1,6 @@
 # Measuring conditional forecast value
 
-[Study design](protocol.md) · [Level and channel checks](stability.md) · [Coverage and timing checks](support.md) · [Result tables](../../companions/increment) · Offline archive
+[Study design](protocol.md) · [Level and channel checks](stability.md) · [Coverage and timing checks](support.md) · [Result tables](../support/companions/increment) · Offline archive
 
 Does giving a model the next forecast help? Does that translate into a better decision than carrying the latest observation forward? These can have different answers. This extension measures both on the same calendar and distinguishes access to a predicted number from access to a particular channel.
 

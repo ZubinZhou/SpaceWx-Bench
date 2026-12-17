@@ -22,7 +22,7 @@ A view `h48_24W` keeps everything from the old history and offers only wind in t
 - Output order is Dst, Kp, probability of a new entry and probability of any disturbance. `nested` flags whether the fitted probabilities respect inclusion. They are left unmodified. Values are historical model outputs with no clipping of point forecasts.
 - Python users can add `experiments/refresh` to their import path and call `forecast.Trained("models", 2024).predict(x, "h48_24W", "linear")`. Supply one or more examples of shape (batch, 5, 72). Positions correspond to `v−97` through `v−26` and the five CSV data columns. Mark missing and withheld values with NaN. The array API cannot verify the observation timestamps. Do not join data from later decisions.
 
-The seven [parameter packs](../../companions/refresh/models) contain only numerical arrays and JSON receipts (175,927,032 bytes). [weights.json](weights.json) fixes their identities. The downloader never replaces an existing file. Omit `--year` for all years, and omit `--fetch` for verification only. The reader verifies the archive hash and loads arrays without pickle. After obtaining every pack, run
+The seven [parameter packs](../support/companions/refresh/models) contain only numerical arrays and JSON receipts (175,927,032 bytes). [weights.json](weights.json) fixes their identities. The downloader never replaces an existing file. Omit `--year` for all years, and omit `--fetch` for verification only. The reader verifies the archive hash and loads arrays without pickle. After obtaining every pack, run
 
 ~~~sh
 python -B experiments/refresh/check_forecast.py --weights models --out parameter-check
