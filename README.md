@@ -24,16 +24,18 @@ Open **trial/scores/scores.csv**. Lower Brier loss is better. The 4,840 forecast
 
 [Train or submit a model](docs/DATASETS.md#use-a-model) · [Reference scores](docs/LEADERBOARD.md) · [Neural baselines and costs](experiments/neural/README.md) · [Python API](spacewx/README.md)
 
-## Compare two models on the same missing files
+## What does an interruption cost?
 
-From the checkout or [comparison kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Choice.zip) with Python 3.11 and NumPy 2.2.6, run either command. Open index.html in the output folder. No compiler is needed.
+Use Python 3.11 and NumPy 2.2.6 in this repository or the [extracted kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Choice.zip). Open index.html in either new folder. The bilingual reports work offline.
 
 ~~~sh
-python experiments/choice/entrant.py fair --out kp
-python experiments/fair/flare.py fair --out days
+python experiments/cost/profiles.py KP --out storms
+python experiments/cost/profiles.py D5 --out flares
 ~~~
 
-[Submit one or two CSV files](experiments/fair/README.md#submit-one-or-two-models) · [Validation choices](experiments/fair/tables/decision/contrasts.csv) · [Flare results](experiments/fair/tables/cross/scores.csv). The public calendar stays fixed for every submission. Results are historical stress tests.
+Change the file budget to see minimum detections, false coverage on that list and paired differences. [Submit forecasts](experiments/cost/README.md#compare-your-forecasts) · [Retrain controls](experiments/cost/README.md#rebuild-the-study) · [Fixed-budget API](experiments/fair/README.md)
+
+In the 2026 replay Linear detects more events than Base on every allowed list. On one list it detects 11 events to Base's nine, yet misses all four events peaking at Kp seven or above. Base detects two of those four. The [same-list results](experiments/cost/tables/crossplay.csv) include the false coverage and notice. These are historical tests.
 
 ## Audit a model with rankings held fixed
 

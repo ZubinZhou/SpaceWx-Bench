@@ -1,5 +1,7 @@
 # Research code by question
 
+[Explore detection curves, false coverage and outage-aware training](cost/README.md) on the same calendars.
+
 [Public Kp and D5 comparison](fair/README.md) keeps the same outages for every entry. Conditional Kp audits can change the eligible set when the protected roster changes.
 
 [First score](../START.md) · [Reproduce a figure](../REPRODUCE.md) · [Python package](../spacewx/README.md) · [Examples](support/examples/README.md)

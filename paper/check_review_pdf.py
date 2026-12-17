@@ -14,12 +14,13 @@ import re
 
 import pymupdf as pdf
 
-REF = "f1865159bf4aaf8fcfa248e81775da4dce5267955a7334c7a2f7a26103cd9506"
-TITLE = "SpaceWx-Bench: Stable Rankings Can Hide Missed Warnings"
+REF = "5f9cd4dc0331c57e53fb142623bc0be3edb78595895bfc176ebb8d69f417f09d"
+TITLE = "SpaceWx-Bench: Forecast Reliability Under Shared Outages"
 KEYS = (
     "https://github.com/zubin-zhou/SpaceWx-Bench",
     "/tree/main/experiments/choice",
     "/tree/main/experiments/fair",
+    "/tree/main/experiments/cost",
     "/blob/main/experiments/choice/CREDIT.md",
     "/blob/main/experiments/choice/DESIGN.md",
     "/blob/main/experiments/choice/EXTENSIONS.md",
@@ -79,19 +80,14 @@ def inspect(document, digest):
     body = " ".join(" ".join(pages[:headings["References"][0]-1]).split())
     body = re.sub(r"(?<=[a-z])-\s+(?=[a-z])", "", body)
     for text in (
-        "Abstract", "Actual delivery remains unknown.", "Brier (Linear)", "D5", "28 to 21", "22 to 16", "1,143", "1,171,062", "9,046,048",
-        "5%","Brier", "218,134", "294,312", "107,077", "108,598", "9,120", "27,873,721",
-        "Kp", "Linear", "Hinge", "Residual", "Trees", "MLP", "Base",
-        "python check.py", "24 settings", "Codex",
-        "Elexon Limited copyright and database right 2026",
+        "Abstract", "Actual delivery remains unknown.", "D5", "D6", "Brier", "Linear", "Base", "Hinge",
+        "Residual", "Trees", "MLP", "Burst", "Kp", "Codex", "24 settings",
+        "Elexon Limited copyright and database right 2026", "8/17", "4/15", "5%",
     ):
         need(text in body, "main content " + text)
-    # Loose typesetting anchors. Use the replay for numerical checks.
     numbers_main = (
-        "94,797,086", "45,189,129", "3,038,019", "2,435,987", "1,089,423",
-        "0.128", "0.036", "0.270", "0.039", "0.134", "0.232", "1,521",
-        "−0.407", "0.771", "−0.283", "0.515", "1,242", "1,227", "837",
-        "819", "1,920", "396", "948", "423", "26", "24", "15", "13",
+        "94,797,086", "45,189,129", "1,089,423", "3,038,019", "2,435,987", "218,134", "294,312",
+        "0.128", "0.036", "0.270", "0.039", "1,242", "837", "723", "768", "792", "825", "639", "642", "2,943", "16.96",
     )
     for number in numbers_main:
         pattern = r"(?<![0-9])" + re.escape(number) + r"(?![0-9])"
@@ -153,6 +149,8 @@ def inspect(document, digest):
                 "python entrant.py score --predictions p.csv --out mine",
                 "python entrant.py joint --predictions p.csv --out w",
                 "python experiments/fair/rebuild.py --out study",
+                "python experiments/cost/profiles.py KP --out plots",
+                "python experiments/cost/rebuild.py --out curves",
             )
         ),
         "replay commands",

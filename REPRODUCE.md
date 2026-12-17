@@ -1,5 +1,7 @@
 # Reproduce SpaceWx-Bench
 
+[Explore detection curves, false coverage and outage-aware training](experiments/cost/README.md) on the same calendars.
+
 [Public Kp and D5 comparison](experiments/fair/README.md) keeps the same outages for every entry. Conditional Kp audits can change the eligible set when the protected roster changes.
 
 [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Study index](experiments/README.md) · [Checks by component](experiments/support/examples/tests/README.md) · [Source terms](SOURCES.md)

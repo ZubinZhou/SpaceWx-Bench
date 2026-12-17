@@ -1,5 +1,7 @@
 # SpaceWx-Bench | Start here
 
+[Explore detection curves, false coverage and outage-aware training](experiments/cost/README.md) on the same calendars.
+
 Use the folder containing **spacewx/**. Start with D5 for a complete offline example, including verification. Each command that creates results expects an unused output path.
 
 | I want to | Start here | Requirements |
@@ -141,6 +143,8 @@ From the full checkout, run `python experiments/development/check_inputs.py D1` 
 [Fixed public comparison](experiments/fair/README.md) accepts your probabilities for Kp or daily flare peaks. [Conditional replay](experiments/boundary/README.md) instead preserves selected model orders.
 
 ## Local scalar training
+
+For multiple tasks, use `python experiments/development/input_plan.py --tasks D1 D2 D3 --prepare new-calendars` in the full checkout after installing the CPU environment. This runs the existing task builders in order and can access providers. Add --local-only with --d1, --d2 and --d3 paths to require matching local originals. A changed edition stops the affected build. Any earlier completed tasks remain. Choose a fresh folder for a retry.
 
 Plan all three downloads locally with `python experiments/development/input_plan.py`. This lists the preparation commands and makes no network requests. Add any of `--d1 PATH --d2 PATH --d3 PATH` to verify existing folders and `--json` for missing editions, SHA-256 and receipts. A changed provider version can prevent exact reconstruction.
 

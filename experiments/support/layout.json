@@ -15,7 +15,7 @@
     ]
   },
   "README.md": {
-    "sha256": "1cca99f9ebaab5789d2ac310d49c208ca092833e3ac66588f4e9e96bcd3c373a",
+    "sha256": "dba9a698d3c1490a4a3d33d9e2583f0921fa9cbd57f580ec72634238874161e8",
     "edits": [
       [
         1094,
@@ -30,41 +30,41 @@
     ]
   },
   "REPRODUCE.md": {
-    "sha256": "e86203c145cab27c9abe75fd6bcc463cc0b8103ac0de51939b49b51d09f8157c",
+    "sha256": "14211479da3520c310dde1960a8614e00e80642b2c1cef8b1cd49985a7968481",
     "edits": [
       [
-        12062,
-        12490,
+        12183,
+        12611,
         "The [calendar input](kits/calendar-input.zip) and [ephemerides](companions/horizons-vectors) supply fixed splits, scoring assets and spacecraft positions. The [calendar workflow](reproduce/CALENDAR.md) explains which original observations are needed for refits. Use the [locked classifier parameters](companions/refresh/models) when checking published D2 classifiers.\n"
       ],
       [
-        11369,
-        11621,
+        11490,
+        11742,
         "| [Records](kits/SpaceWx-Bench-Records.zip) and [Horizons](kits/SpaceWx-Bench-Horizons.zip) | Use the included README and check scripts for linked uses, UK electricity demand and user weights. [Scoring guide](scoring/SCORING.md). |\n"
       ],
       [
-        10980,
-        11194,
+        11101,
+        11315,
         "| [Models](kits/SpaceWx-Bench-Models.zip) | Use the study environment and run experiments/models/replay.py then experiments/models/audit.py. [Weights](weights) are grouped by evaluation year. |\n"
       ],
       [
-        10068,
-        10482,
+        10189,
+        10603,
         "The [external reader example](examples/kp-client/README.md), [interactive threshold audit](experiments/thresholds/README.md) and [figure sources](paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) are in the repository outside this small kit. The [linked study](experiments/linked/README.md) explains the two-stage participant API, changing the forecast calendar and replaying arbitrary feasible sets.\n"
       ],
       [
-        6749,
-        7368,
+        6870,
+        7489,
         ""
       ],
       [
-        5256,
-        5363,
+        5377,
+        5484,
         "| First D5 score | `python examples/tests/check_starter.py` | [Task guide](START.md) |\n"
       ],
       [
-        211,
-        402,
+        332,
+        523,
         "[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Study index](experiments/README.md) · [Checks by component](examples/tests/README.md) · [Source terms](SOURCES.md)\n"
       ]
     ]
@@ -95,46 +95,46 @@
     ]
   },
   "START.md": {
-    "sha256": "d2ccb6f8dcea13b2d3bccd1e20fa0c5593a52abfc88d4e9f47fc95775f8e9739",
+    "sha256": "85bb7b4ff8f3e88aee7d84ca58f9fcf2704c142f6259f0db81687f8a7b666dae",
     "edits": [
       [
-        15260,
-        15493,
+        15825,
+        16058,
         "With CPython 3.11 and NumPy 2.2.6, run from the extracted folder. All the inputs for these commands are included. No accelerator or network is needed. [Walk through a submission](examples/notebooks/Paired.ipynb).\n"
       ],
       [
-        6894,
-        7093,
+        7015,
+        7214,
         "[Task cards and split rules](docs/DATASETS.md) · [Notebook](examples/notebooks/Develop.ipynb) · [Reference scores](docs/LEADERBOARD.md) · [Contribute](.github/CONTRIBUTING.md)\n"
       ],
       [
-        6561,
-        6856,
+        6682,
+        6977,
         "Open a notebook from examples/notebooks/ or the repository root. See the [notebook guide](examples/notebooks/README.md). For D1–D3 follow the local **prepare** step below. The other four work with just a Python kernel. The CLI does not require Jupyter.\n"
       ],
       [
-        6164,
-        6560,
+        6285,
+        6681,
         "[D1](examples/notebooks/D1.ipynb) · [D2](examples/notebooks/D2.ipynb) · [D3](examples/notebooks/D3.ipynb) · [D4](examples/notebooks/D4.ipynb) · [D5](examples/notebooks/D5.ipynb) · [D6](examples/notebooks/D6.ipynb) · [KP](examples/notebooks/KP.ipynb)\n"
       ],
       [
-        2024,
-        2325,
+        2145,
+        2446,
         "**Reproduce the paired example in the technical guide.** [Compare models on the same missing reports](#compare-models-on-the-same-missing-reports) with NumPy. The additional [paired notebook](examples/notebooks/Paired.ipynb) accepts a forecast for every possible surviving report.\n"
       ],
       [
-        1459,
-        2023,
+        1580,
+        2144,
         "Compare **trial/scores/scores.csv** and **second/scores/scores.csv** by period, clock, cycle and label source. Lower Brier loss is better. Both use 4,840 test decisions, including repeated forecasts for the same day. The first uses the latest value with a training-rate fallback. The second fits a smoothed event rate per value bin using dated training examples. These four commands need no packages, account, model download or accelerator. For a guided example open [D5.ipynb](examples/notebooks/D5.ipynb) with a Python kernel in this folder.\n"
       ],
       [
-        1065,
-        1276,
+        1186,
+        1397,
         "For numerical checks use NumPy 2.2.6. The wheel installs the Python package. Use the extracted starter or a checkout for notebooks, experiment scripts and [checks](examples/tests/README.md).\n"
       ],
       [
-        373,
-        482,
+        494,
+        603,
         "| Work interactively | [Nine notebooks](examples/notebooks/README.md) | Jupyter kernel |\n"
       ]
     ]
@@ -530,11 +530,11 @@
     ]
   },
   "experiments/README.md": {
-    "sha256": "2c0c25bdaca9f073b9d5822ceb44a119dd2d3d070099b6467e187779c3cdf8b9",
+    "sha256": "f2c94474705a20a6a289ddadddf406a0c27ff47263956cd4a565fa7b4ed0cfc4",
     "edits": [
       [
-        201,
-        353,
+        310,
+        462,
         "[First score](../START.md) · [Reproduce a figure](../REPRODUCE.md) · [Python package](../spacewx/README.md) · [Examples](../examples/README.md)\n"
       ]
     ]

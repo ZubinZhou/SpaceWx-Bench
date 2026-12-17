@@ -1,4 +1,4 @@
-"""Plan or check D1–D3 editions together, with no downloads or file changes."""
+"""Plan D1–D3 offline. The optional --prepare command runs the task builders."""
 
 import argparse
 import json
@@ -45,8 +45,58 @@ def main():
     parser.add_argument(
         "--json", action="store_true", help="Include unresolved items and required SHA-256 values"
     )
+    parser.add_argument(
+        "--tasks", choices=["D1", "D2", "D3"], nargs="+", default=["D1", "D2", "D3"]
+    )
+    parser.add_argument(
+        "--prepare",
+        type=Path,
+        metavar="NEW_FOLDER",
+        help="Run existing version checks and builders. Supply local folders or allow provider downloads.",
+    )
+    parser.add_argument(
+        "--local-only",
+        action="store_true",
+        help="Require verified local originals for all selected tasks",
+    )
     a = parser.parse_args()
-    results = [plan(k.upper(), getattr(a, k)) for k in ("d1", "d2", "d3")]
+    if len(set(a.tasks)) != len(a.tasks):
+        parser.error("Choose each task once")
+    if a.prepare and a.json:
+        parser.error("Use --json for inspection or --prepare for building")
+    results = [plan(k, getattr(a, k.lower())) for k in a.tasks]
+    if a.local_only and not all(r["matched"] for r in results):
+        parser.error("All selected tasks need matching originals in local-only mode")
+    if a.prepare:
+        if any(r["matched"] is False for r in results):
+            parser.error("Resolve edition mismatches first. Inspect with --json.")
+        root = Path(__file__).resolve().parents[2]
+        home = a.prepare.resolve()
+        home.mkdir(parents=True)
+        for r in results:
+            cmd = [
+                sys.executable,
+                "-B",
+                "-m",
+                "spacewx",
+                "prepare",
+                r["task"],
+                "--out",
+                str(home / r["task"]),
+            ]
+            source = getattr(a, r["task"].lower())
+            if source is not None:
+                cmd.extend(["--source", str(source.resolve())])
+            print(
+                "Preparing",
+                r["task"],
+                "from verified originals" if source else "using the provider workflow",
+                flush=True,
+            )
+            done = subprocess.run(cmd, cwd=root)
+            if done.returncode:
+                return done.returncode
+        return 0
     if a.json:
         print(json.dumps(results, indent=2))
     else:
