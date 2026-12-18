@@ -1,32 +1,44 @@
 # SpaceWx-Bench
 
-**When are forecast rankings reliable under shared input outages?** Every service uses the same archive. Delete a bulletin once, follow its backups everywhere and keep all scheduled decisions. SpaceWx-Bench returns the best and worst paired margins and the file lists that produce them.
+**Which service wins when both lose the same input?** A bulletin can affect many targets, leads and models. Keep the scheduled calls, remove a version across all its uses and inspect the attainable score differences. Three tasks cover geomagnetic events, solar flare days and solar radio flux.
 
-[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Six task cards](docs/DATASETS.md) · [13 train/validation/test splits](experiments/development/manifest.csv) · [Notebooks](experiments/support/examples/notebooks/README.md) · [Reproduce](REPRODUCE.md)
+[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Enter a model](experiments/unified/README.md#bring-a-forecast) · [Evidence by figure](paper/README.md#locate-the-evidence) · [Sources](SOURCES.md)
 
-## The same missing fraction can give different rankings
+## Run all three tasks
 
-At most 5% of eligible files can disappear. With two missing runs, Residual always detects at least four more geomagnetic events than Tree in 2025. With nine runs, Tree can lead by four. The model predictions for each input option stay fixed.
+From the full checkout use Python 3.11 and NumPy 2.2.6. Both commands run offline without a compiler. Choose new output folders.
 
-![With a fixed file cap, allowing two runs, nine and four runs by year, or unlimited runs leaves 17, 6 and 2 strict hit leads out of 30. Utility leads fall from 15 to 1 to 1.](paper/runs.svg)
+~~~sh
+python benchmark.py all --out examples
+python benchmark.py matrix --out core
+~~~
 
-[Reproduce the counts](experiments/reliability/README.md) · [Find the missing files](experiments/reliability/tables/kp1/pairs.csv) · [Check the event definition](experiments/reliability/tables/audit1/states.csv)
+Open core/summary.csv for five evaluation windows and core/pairs.csv for margins and file indices. The [unified interface](experiments/unified/README.md) accepts your own option predictions for KP, D5 or D6 via prepare, compare and replay. KP calibrates on the union of negative targets alerted at either lead.
 
-| Question | Evidence |
-|---|---|
-| Does a larger model pool change the result? | [Eleven services](experiments/reliability/tables/model1/rosters.csv) give 24 strict detection leads under separate ranges and 54 under shared two-run outages, among 110 comparisons. The [time series and text results](experiments/reliability/tables/model1/intervals.csv) show no consistent gain over the matched tabular model. |
-| Does earlier screening help? | With [lists fixed in 2025](experiments/reliability/tables/audit1/transfer.csv), worst loss falls in four of 24 settings under two-run outages in 2026. All shifted-gap maxima tie. |
-| How far does the result transfer? | On [load and cyclone intensity](experiments/reliability/tables/summary/cross_counts.csv), pairing within each lead recovers 58 of the 59 strict leads established by joint evaluation at the 5% two-run budget. |
+| Evaluation | Services | Separate extremes | Shared files | Interpretation |
+|---|---:|---:|---:|---|
+| KP events | 6 | 8/30 | 9/30 | One additional strict lead |
+| KP including time series and text | 11 | 13/110 | 28/110 | Includes six core services |
+| D5 flare days | 4 | 0/12 | 0/12 | Only 22 verified positive days |
+| D6 negative MAE | 4 | 0/6 | 5/6 | Within-lead pairing recovers all five |
 
-These are retrospective checks. Calendar gaps do not establish actual delivery failures. The benchmark does not provide operational alerts.
+Each pair contributes once per window at a 5% file cap and two missing runs. The expanded KP analysis is in the [full matrix](experiments/unified/matrix/out/matrix.csv). A strict lead applies to a specified historical calendar and scoring rule.
+
+![Strict leads, possible ties and both signs for two, four or unlimited runs. Strict leads fall from 28 to 3 on expanded KP and from 5 to 2 on D6.](paper/runs.svg)
+
+[Thresholds](experiments/unified/matrix/out/alarm.csv) · [Fallback policies](experiments/unified/transfer/out/kp_changes.csv) · [Refitting and drift](experiments/unified/transfer/out/hist_rates.csv) · [Cyclone onsets](experiments/unified/transfer/out/ep_summary.csv)
+
+## Supporting datasets and controls
+
+The development splits and upstream studies below support separate experiments. The comparison kit and direct certify commands set a separate KP allowance at each lead. This control yields 17 strict leads among 30 core comparisons. Use the root entry for joint calibration.
 
 ## Start with a question
 
 | I want to… | Start here |
 |---|---|
 | Score forecasts offline | [Starter ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Start.zip) · [First score](#get-a-score-offline) |
-| Compare my model against another | [Input and CSV contract](experiments/certify/README.md#bring-a-model) · [Comparison kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Compare.zip) |
-| Check the paper's claims | [Reproduce the reliability study](experiments/reliability/README.md) · [Table map](paper/README.md#locate-the-evidence) |
+| Compare my model against another | [Input and CSV contract](experiments/unified/README.md#bring-a-forecast) · [Comparison kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Compare.zip) |
+| Check the paper's claims | [Reproduce the three-task study](experiments/unified/README.md) · [Table map](paper/README.md#locate-the-evidence) |
 
 ## Choose a track
 
@@ -34,9 +46,9 @@ These are retrospective checks. Calendar gaps do not establish actual delivery f
 |---|---|---|
 | Train on chronological splits | D1–D3 need matching upstream files. D4–D6 and linked Kp use offline records. | [Task sizes, labels and clocks](docs/DATASETS.md) · [13 splits](experiments/development/manifest.csv) |
 | Compare baselines | Ridge, tree and neural results with matched calendars | [Model guide](experiments/neural/README.md) · [Costs](experiments/neural/results/cost.csv) |
-| Replay shared outages | Kp warnings, D5 flare days and D6 radio flux | [Export features, submit a CSV and replay](experiments/certify/README.md#bring-a-model) |
+| Replay shared outages | Kp warnings, D5 flare days and D6 radio flux | [Export features, submit a CSV and replay](experiments/unified/README.md#bring-a-forecast) |
 
-## Identical forecasts can hide opposite decisions
+## Per-lead control experiments
 
 Two services issue the same probabilities on every intact Kp call. Change only what happens when an older bulletin becomes the active input. Either service can now win. At 48 false-alert hours per timely detection, their score difference ranges from **−24 to +48** equivalent hours in the 2025 window and **−18 to +93** in 2026. The sign change concerns the combined score. [Check the backup example](experiments/certify/options/README.md) or [train from versioned CSVs](experiments/certify/options/README.md#use-the-version-export-with-your-own-model).
 

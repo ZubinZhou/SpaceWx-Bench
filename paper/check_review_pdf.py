@@ -14,24 +14,25 @@ import re
 
 import pymupdf as pdf
 
-REF = "9612496da6cc265adbdfc740a1ab9bfbdb208735d3c60b571467f7468c151c24"
-TITLE = "SpaceWx-Bench: When Are Forecast Rankings Reliable under Shared Input Outages?"
+REF = "5c8360503a3a2b2f686926b8cfbb3aac111170cab904383428ccea894db70eb1"
+TITLE = "SpaceWx-Bench: Testing Forecast Rankings under Shared Input Outages"
 KEYS = (
     "https://github.com/zubin-zhou/SpaceWx-Bench",
-    "/tree/d6b0db219040dc9766d6ecd66d0964bf64b79ee3/experiments/reliability",
-    "/tree/d6b0db219040dc9766d6ecd66d0964bf64b79ee3/experiments/certify",
-    "/tree/d6b0db219040dc9766d6ecd66d0964bf64b79ee3/experiments/certify/tables",
-    "/tree/d6b0db219040dc9766d6ecd66d0964bf64b79ee3/experiments/certify/shared",
-    "/tree/d6b0db219040dc9766d6ecd66d0964bf64b79ee3/experiments/certify/replay",
-    "/tree/d6b0db219040dc9766d6ecd66d0964bf64b79ee3/experiments/certify/rosters",
-    "/tree/d6b0db219040dc9766d6ecd66d0964bf64b79ee3/experiments/certify/options",
-    "/blob/d6b0db219040dc9766d6ecd66d0964bf64b79ee3/kits/SpaceWx-Bench-Compare.zip",
-    "/blob/d6b0db219040dc9766d6ecd66d0964bf64b79ee3/experiments/choice/CREDIT.md",
-    "/blob/d6b0db219040dc9766d6ecd66d0964bf64b79ee3/experiments/pairs/DESIGN.md",
-    "/blob/d6b0db219040dc9766d6ecd66d0964bf64b79ee3/SOURCES.md",
-    "/blob/d6b0db219040dc9766d6ecd66d0964bf64b79ee3/docs/DATASETS.md",
-    "/tree/d6b0db219040dc9766d6ecd66d0964bf64b79ee3/experiments/controls",
-    "/tree/d6b0db219040dc9766d6ecd66d0964bf64b79ee3/experiments/fair/tables/decision",
+    "/tree/ec8a9c8b933472026e6393040b37463933af4ea0/experiments/unified",
+    "/tree/ec8a9c8b933472026e6393040b37463933af4ea0/experiments/reliability",
+    "/tree/ec8a9c8b933472026e6393040b37463933af4ea0/experiments/certify",
+    "/tree/ec8a9c8b933472026e6393040b37463933af4ea0/experiments/certify/tables",
+    "/tree/ec8a9c8b933472026e6393040b37463933af4ea0/experiments/certify/shared",
+    "/tree/ec8a9c8b933472026e6393040b37463933af4ea0/experiments/certify/replay",
+    "/tree/ec8a9c8b933472026e6393040b37463933af4ea0/experiments/certify/rosters",
+    "/tree/ec8a9c8b933472026e6393040b37463933af4ea0/experiments/certify/options",
+    "/blob/ec8a9c8b933472026e6393040b37463933af4ea0/kits/SpaceWx-Bench-Compare.zip",
+    "/blob/ec8a9c8b933472026e6393040b37463933af4ea0/experiments/choice/CREDIT.md",
+    "/blob/ec8a9c8b933472026e6393040b37463933af4ea0/experiments/pairs/DESIGN.md",
+    "/blob/ec8a9c8b933472026e6393040b37463933af4ea0/SOURCES.md",
+    "/blob/ec8a9c8b933472026e6393040b37463933af4ea0/docs/DATASETS.md",
+    "/tree/ec8a9c8b933472026e6393040b37463933af4ea0/experiments/controls",
+    "/tree/ec8a9c8b933472026e6393040b37463933af4ea0/experiments/fair/tables/decision",
 )
 
 
@@ -87,7 +88,7 @@ def inspect(document, digest):
                  "Base", "Hinge", "Residual", "Tree", "MLP", "Kp", "Codex",
                  "strict superiority", "Tabular", "Variable", "Patch", "0.052%",
                  "94,797,086", "45,189,129", "9,648", "7,852", "6,507", "1,765",
-                 "0.05169", "0.03542", "0.312", "91.5", "0.00026", "0.00017"):
+                 "0.05169", "0.03542", "13 to 28", "1,815", "2,943", "0.00017"):
         need(text in body, "main content " + text)
     need(all(n in " ".join(pages[9:]) for n in ("0.22596", "0.25008", "0.00017", "0.000085")), "appendix precision")
     need(len(pages) == 15, "edition length")
@@ -145,6 +146,8 @@ def inspect(document, digest):
             for cmd in (
                 "python experiments/certify/run.py demo KP --out trial",
                 "python experiments/certify/verify.py",
+                "python benchmark.py matrix --out core",
+                "python benchmark.py all --out examples",
                 "python experiments/reliability/replay.py trial-new",
                 "python experiments/certify/checks.py",
                 "python experiments/certify/reproduce.py rebuilt",
