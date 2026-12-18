@@ -1,6 +1,6 @@
 # Reproduce SpaceWx-Bench
 
-[Paper evidence and 240 Kp minimum differences](experiments/certify/shared/README.md) · [Shortlist by objective](experiments/certify/shared/gates.csv). In the full checkout run `python experiments/certify/shared/verify.py`. The base kit covers the original calendars and model interface.
+[Paper evidence and 240 Kp minimum differences](experiments/certify/shared/README.md) · [Shortlist by objective](experiments/certify/shared/gates.csv). In the full checkout or comparison kit run `python experiments/certify/shared/verify.py`. The kit includes the model interface and the structured controls.
 
 [Shared outages across KP, D5 and D6](experiments/certify/README.md#reference-results) · [Results and limits](experiments/certify/RESULTS.md). Run `python experiments/certify/verify.py` for 96 direct endpoint replays and `python experiments/certify/reproduce.py rebuilt` for the [tables](experiments/certify/tables/overview.csv).
 

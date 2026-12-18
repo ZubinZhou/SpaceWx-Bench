@@ -16,7 +16,7 @@ F counts false target hours once across leads. S counts timely hits with observe
 
 ## Verify offline
 
-Run from the root of a checkout containing this folder, with Python 3.11 and NumPy 2.2.6. The base comparison kit supplies the underlying evaluator. This folder adds the paper's structured controls.
+Run from the checkout or extracted comparison kit, with Python 3.11 and NumPy 2.2.6. The base comparison kit supplies the underlying evaluator. This folder adds the paper's structured controls.
 
 ~~~sh
 python experiments/certify/shared/test_bounds.py
