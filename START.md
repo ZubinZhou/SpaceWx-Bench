@@ -1,10 +1,16 @@
 # SpaceWx-Bench | Start here
 
+[Single-command examples for D1–D7 and R1–R3](experiments/value/README.md) · [Resource comparison](experiments/value/COMPARISON.md)
+
+Run `python benchmark.py tables --out tables` with Python alone. With NumPy 2.2.6 run `python benchmark.py audit --out review`. Open review/README.md for the results.
+
+## Detailed workflows
+
 [Task registry](docs/TASKS.md) · [Scores, outages and physical references](experiments/unified/scope/README.md)
 
 [Paper and figure guide](paper/README.md) · [Protocol sensitivity](experiments/unified/stability/README.md) · [Later decisions](experiments/unified/decision/README.md)
 
-Use the numbered tasks T1 (Kp), T2 (X1+ flare days) and T3 (F10.7) with python benchmark.py core --out numbered. T2 uses training rows matched to entrants. The core is a small example with six T1 services. Rebuild the paper's eleven-service study and the paired time analysis from the repository root in an x64 MSVC tools shell.
+Use R1 (Kp), R2 (X1+ flare days) and R3 (F10.7), stored as T1, T2 and T3, with python benchmark.py core --out numbered. T2 uses training rows matched to entrants. The core is a small example with six T1 services. Rebuild the paper's eleven-service study and the paired time analysis from the repository root in an x64 MSVC tools shell.
 
 ~~~sh
 python benchmark.py study --out scores

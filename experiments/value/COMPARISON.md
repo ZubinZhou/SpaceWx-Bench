@@ -1,0 +1,36 @@
+# What can be reconstructed at forecast time?
+
+Imagine comparing two Kp warning systems for one target bin. A later forecast for that bin may be archived alongside an earlier one. Even with the right edition in hand, a user who sees only final probabilities cannot tell which earlier bulletin would take its place, which other decisions use that file, or whether a second alert refers to the same event. These are different questions from predicting Kp accurately.
+
+## Scope of the comparison
+
+The links below identify the paper, release or interface examined. Each row describes its documented purpose and the extra records needed for the specific replay above. An omitted feature is not evidence that an entire platform lacks that feature. These are complementary resources, not a ranking of model skill.
+
+| Resource and evidence | Documented capability worth retaining | What a user would still have to supply for this replay |
+|---|---|---|
+| [SuryaBench, Data Records and application tasks](https://www.nature.com/articles/s41597-026-06552-5) · [NASA code](https://github.com/NASA-IMPACT/SuryaBench) | SDO observations, task labels and splits for six applications, including flares and solar wind | A decision calendar for issued products and a link from each permitted edition to the calls using it. Image labels alone do not identify bulletin use. |
+| [MagNet, competition objective](https://www.drivendata.org/competitions/73/noaa-magnetic-forecasting/) | Dst forecasting under operational constraints with specified real-time solar wind feeds | An inventory of product updates, service responses to missing editions and shared targets for comparing fallback policies. Operational constraints already have precedent. |
+| [Leka et al., operational flare comparison](https://arxiv.org/abs/1907.02905) · [CCMC Flare Scoreboard](https://ccmc.gsfc.nasa.gov/scoreboards/flare/) | Direct comparison of operational methods and inspection of probability histories | Input provenance behind each update, the response if an input is removed and an explicit rule for merging repeat alerts. A forecast trajectory cannot identify those responses. |
+| [SWORD Track 1, notes under both plots](https://csem.engin.umich.edu/SWORD/f107/) | F10.7 and Ap forecasts across sources. The site's own retrospective forecasts use the current data archive. It also shows saved issues of other providers where available. | Separate the archive used for a hindcast from the edition visible at a decision. Link the same report to the prediction it supplies today and the observation it supplies later. |
+| [WeatherBench-X, forecast latency](https://weatherbench-x.readthedocs.io/en/latest/how_to/forecast_latency.html) | Select the latest accessible forecast run and adjust its lead for the query | Identify an input file reused by multiple services, include alternatives, then remove the file jointly and rescore the same targets. Latency-aware selection is prior work. |
+| [ALFRED, observations by vintage](https://alfred.stlouisfed.org/help/downloaddata) · [hubData, collect_zoltar and as_of](https://hubverse-org.r-universe.dev/hubData/doc/manual.html) | Retrieve observations by historical vintage or forecast versions at a specified time in a supported backend | A forecast version and its upstream inputs are different objects. Supply the links from an input edition to every affected forecast, including backup uses. |
+| [SensorFault-Bench, evaluation protocol](https://arxiv.org/abs/2605.10822) | Controlled forecasting faults and comparison of clean and fault-time rankings | Specify which archived file is removed, all calls affected, the surviving option order and paired score bounds over common admissible lists. Fault stress testing itself is established. |
+| SpaceWx-Bench · [folds](../resource/registry.csv) · [links](../resource/bridge.csv) · [example](entry.py) | Seven development tasks use dated decisions and explicit information conditions. R1, R2 and R3 are linked evaluations of D7, D5 and D6. | Users supply predictions for eligible options. The scorer applies a common list, evaluates responses against fixed targets and returns replayable endpoint lists. Actual receiver timestamps and adaptive retraining are outside this release. |
+
+## Capabilities to compare in a paper
+
+Keep the resource type visible. Use the following checks when reviewing an implementation. Separate evidence for the check from the ability to add it in custom code.
+
+| Check | What constitutes evidence here | Scope |
+|---|---|---|
+| Which examples were scheduled? | Fold, issue, target, group and input masks, including missed calls | D1–D7, 13 splits. D1–D3 use recorded observations with simulated input lag. |
+| Which edition could be used? | Compare the scheduled and printed clocks to the query. Optionally require archive modification evidence. | Product-specific. The [R1 audit](versions.py) checks the actual file identities and probabilities. Archive time is a proxy. |
+| What changes when a file is lost? | Stable file identity, ordered surviving options, fixed terminal response, same removal list for both services | R1–R3 with enumerated states. A missing historical field can leave the current forecast intact on R3. |
+| How often is an outcome counted? | A hit is credited once across eligible leads or updates | R1 threshold episode, R2 target day. R3 scores continuous errors on complete issues. |
+| Can a ranking be checked? | Pairwise endpoints with attaining file lists. Temporal resampling is a separate analysis. | [Run a model](README.md) and inspect its report and replay. |
+
+## Suggested framing
+
+Observation benchmarks and operational forecast comparisons tell us how models score on defined samples. Vintage archives and latency-aware evaluation also make it possible to select a historical version. A further problem arises when one issued report provides several inputs. Removing that report can affect both the present forecast and a later predictor, and the two services may use different backups. SpaceWx-Bench records those dependencies on a shared decision calendar. This lets users compare models with matched information, measure the contribution of a forecast field and replay identical interruptions across services while counting each warning event once.
+
+A useful test of the distinction is the [version experiment](README.md). The deliberately invalid latest-by-target join admits future information. The extra archive check changes no selected R1 call in the studied windows. Both results matter when defining which metadata must be retained. The data establish neither live receipt nor priority over every possible implementation.

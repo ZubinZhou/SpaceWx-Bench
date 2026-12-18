@@ -1,6 +1,6 @@
 # SpaceWx-Bench
 
-[Access and Linux reproduction](docs/ACCESS.md)
+[How this differs from other resources](experiments/value/COMPARISON.md) · [Run or enter a model](experiments/value/README.md) · [Access and Linux reproduction](docs/ACCESS.md)
 
 Which information was available when a forecast was due? SpaceWx-Bench aligns archived observations, issued forecasts and verification labels across **seven development tasks**. Three reliability evaluations preserve the links between files, calls and events. The 67,028 scheduled calls include repeated targets and unverified outcomes.
 
@@ -10,16 +10,18 @@ Which information was available when a forecast was due? SpaceWx-Bench aligns ar
 
 ## Start here
 
-Use Python 3.11 with NumPy 2.2.6 in the full checkout or extracted comparison kit. Choose fresh output folders.
+From a checkout or the extracted [Compare kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Compare.zip), use Python 3.11 and new output directories. Tables use the standard library. Install NumPy 2.2.6 for the other examples.
 
 ~~~sh
-python benchmark.py catalog
-python experiments/resource/example.py flux
-python benchmark.py views --out examples
-python benchmark.py core --out core
+python benchmark.py tables --out tables
+python benchmark.py audit --out review
+python benchmark.py enter D7 --out development
+python benchmark.py enter R2 --out alerts
 ~~~
 
-The catalog checks 13 folds. The example fits two radio models and replays their most and least favorable shared interruptions. The views command compares example services on R1, R2 and R3. The core checks 48 pairs. [Enter a model](experiments/certify/README.md) · [Develop on D1–D7](docs/DATASETS.md) · [Baseline scores](experiments/resource/development.csv) · [Image-only Surya comparison](experiments/resource/surya/README.md)
+Open **review/README.md** for the version audit and replay. **tables/table3.csv** reconstructs the development table from released scores. **tables/cells.csv** identifies the source of every numeric entry. [Edit one model file](experiments/value/entry.py) and pass it with `--model my.py`. D4–D7 and R1–R3 work offline after setup. D1–D3 need a full checkout and [verified upstream editions](experiments/value/README.md#which-editions-can-i-obtain).
+
+[Task registry](docs/TASKS.md) · [All folds](experiments/resource/registry.csv) · [Image-only Surya comparison](experiments/resource/surya/README.md) · [CSV interface](experiments/certify/README.md)
 
 | Development task | Verification | Reliability evaluation |
 |---|---|---|
@@ -34,6 +36,8 @@ The catalog checks 13 folds. The example fits two radio models and replays their
 The [join table](experiments/resource/bridge.csv) maps each development decision to its test option count. R1–R3 correspond to stored codes T1–T3. D7 uses KP in the development CLI. The legacy all and matrix commands retain the wider D5 training fit.
 
 ## What changes a comparison?
+
+Choosing the last Kp update for each target without checking the issue time admits future versions on 7,841 of 9,648 R1 calls. It reverses three of twelve Brier comparisons in a four-service check. No timely-hit comparison reverses. The Brier reversals depend on the sampled dates. Requiring archive modification as well as issue eligibility changes no selected file in these two windows. [Version audit and limits](experiments/value/README.md#what-the-version-experiment-measures)
 
 ![Ridge with one more forecast field compared across dates and shared outages](paper/inputs.png)
 

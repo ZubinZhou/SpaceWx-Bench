@@ -4,6 +4,8 @@
 
 The eight-page paper separates model development on seven schedules from three evaluations of services on linked versions. The references start on page 9 and Appendices A–I cover pages 10–18.
 
+**Calendar clarification.** Table 2 of the preview gives September 2026 as the latest test month. D1 has a 14 October issue with a 17 October target. See [all fold dates](../experiments/resource/registry.csv). The benchmark calendars and scores are unchanged. [Rebuild Table 3 and check the two patch models](../experiments/value/README.md#reading-the-development-table).
+
 | Item | Reproduction inputs |
 |---|---|
 | Figure 1 and Tables 1–2 | Related resources in the bibliography, [folds](../experiments/resource/registry.csv), [test decisions](../experiments/resource/schedule.csv) and [option counts](../experiments/resource/bridge.csv) |

@@ -1,5 +1,9 @@
 # Access and reproduction
 
+[Quickstart, verified downloads and fallback paths](../experiments/value/README.md) · [Compared resources](../experiments/value/COMPARISON.md)
+
+Run `python benchmark.py inputs --json` without network access. The optional `python benchmark.py fetch --tasks D2 --out private` retrieves pinned historical files into a fresh private directory, writes audit.csv and returns a nonzero status on incomplete access.
+
 Start with a full checkout. For the environment see [setup](../START.md). Use a fresh output path for each run.
 
 ```sh

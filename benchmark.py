@@ -68,6 +68,10 @@ def matrix(out, numbered=False):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] in (["tables"], ["audit"], ["enter"]):
+        raise SystemExit(subprocess.call([sys.executable, "-B", EXP / "value/workflow.py", *sys.argv[1:]]))
+    if sys.argv[1:2] == ["fetch"]:
+        raise SystemExit(subprocess.call([sys.executable, "-B", EXP / "development/fetch.py", *sys.argv[2:]]))
     if sys.argv[1:2] == ["inputs"]:
         raise SystemExit(subprocess.call([sys.executable, EXP / "development/input_plan.py", *sys.argv[2:]]))
     if sys.argv[1:2] == ["time"]:
@@ -98,6 +102,12 @@ if __name__ == "__main__":
                                 "--out", args.out / task], check=True)
     elif len(sys.argv) == 1 or sys.argv[1] in ("--help", "-h"):
         print(__doc__)
+        print("python benchmark.py tables --out paper-tables  # standard library only")
+        print("python benchmark.py audit --out review          # version controls, R3 and tables")
+        print("python benchmark.py enter D7 --out models     # D1-D7, scalar tasks need --calendar")
+        print("python benchmark.py enter R2 --model my.py --out trial")
+        print("python benchmark.py inputs --json               # inspect D1-D3 editions")
+        print("python benchmark.py fetch --tasks D2 --out raw  # contacts data providers")
         print("python benchmark.py catalog                 # D1-D7 schedules and R1-R3 links")
         print("python benchmark.py core --out result       # R1–R3 with aligned R2 fits")
         if (EXP / "unified/scope/run_all.py").is_file():

@@ -1,0 +1,70 @@
+"""Assemble the paper tables from the released cells. No fitting or network."""
+from pathlib import Path
+import csv
+import shutil
+import sys
+
+BASE = Path(__file__).resolve().parents[1] / "resource"
+
+
+def rows(name):
+    with (BASE / (name+".csv")).open(encoding="utf8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def save(f, data):
+    with f.open("x", encoding="utf8", newline="") as h:
+        w = csv.DictWriter(h, fieldnames=list(data[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(data)
+
+
+def assemble(out):
+    out.mkdir(parents=True)
+    reg = rows("registry")
+    if len(reg)!=13 or sum(int(x["calls"]) for x in reg)!=67028:
+        raise ValueError("Invalid registry")
+    save(out / "folds.csv",reg)
+    dev = rows("development")
+    deep = {(x["panel"],x["model"]):x for x in rows("tests/deep") if x["span_days"] in ("28","0")}
+    if len(dev)!=75 or len(deep)!=12:
+        raise ValueError("Wrong model tables")
+    panels, cells, full = [], [], []
+    for x in dev:
+        t,p = x["task"],x["panel"]
+        row = dict(x)
+        row["patch_mixer"] = row.pop("patch")
+        for key in ("patch","channel"):
+            match = deep.get((p,key))
+            if match and any(match[k]!=x[k] for k in ("task","scheduled","verified","metric")):
+                raise ValueError("Inconsistent attention panel")
+            row[key+"_attention"] = match["loss"] if match else ""
+        full.append(row)
+        if t in ("D4","D5","D7") and p[4:]!={"D4":"/header/2/gfz","D5":"/header/2/edited",
+                                           "D7":"/header/24/gfz"}[t]:
+            continue
+        line = dict(task=t,panel=p)
+        for k in ("mean","rule","ridge","boost","mlp","resnet","patch_attention",
+                  "channel_attention","bolt","chronos2"):
+            v = row[k]
+            fmt = ".4f" if x["metric"]=="Brier" else ".2f"
+            line[k] = format(float(v),fmt) if v else "---"
+            if v:
+                att = k.endswith("_attention")
+                cells.append(dict(task=t,panel=p,column=k,loss=v,display=line[k],
+                    source="tests/deep.csv" if att else "development.csv",
+                    field="loss" if att else k,model=k.split("_")[0] if att else "",
+                    span_days=deep[p,k.split("_")[0]]["span_days"] if att else ""))
+        panels.append(line)
+    if len(panels)!=13 or len(cells)!=100:
+        raise ValueError(f"Unexpected table shape {len(panels)}, {len(cells)}")
+    save(out / "table3.csv",panels)
+    save(out / "cells.csv",cells)
+    save(out / "all_panels.csv",full)
+    for name in ("summary","attenuation","ci","alerts"):
+        shutil.copyfile(BASE / "tests" / (name+".csv"),out / (name+".csv"))
+    print("Table 3: 13 rows, 100 numeric cells. See cells.csv for sources.")
+
+
+if __name__ == "__main__":
+    assemble(Path(sys.argv[1]))
