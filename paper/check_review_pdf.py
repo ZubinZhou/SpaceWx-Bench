@@ -14,20 +14,21 @@ import re
 
 import pymupdf as pdf
 
-REF = "54511f485932cd3ad709fcbb4e8a32980cf7b9e452b4980c60d31509963ad619"
+REF = "3a0cea2d5d05aaf4879501cfb7a472a0f10947611e295a4ccbdd1adaedcdc2c2"
 TITLE = "SpaceWx-Bench: Which Forecast Comparisons Survive Shared Bulletin Outages?"
 KEYS = (
     "https://github.com/zubin-zhou/SpaceWx-Bench",
-    "/tree/2fdb216b639ef941f431f1bed6e2a10919a2e18c/experiments/certify",
-    "/tree/2fdb216b639ef941f431f1bed6e2a10919a2e18c/experiments/certify/tables",
-    "/tree/2fdb216b639ef941f431f1bed6e2a10919a2e18c/experiments/certify/shared",
-    "/tree/2fdb216b639ef941f431f1bed6e2a10919a2e18c/experiments/certify/replay",
-    "/tree/2fdb216b639ef941f431f1bed6e2a10919a2e18c/experiments/certify/options",
-    "/blob/2fdb216b639ef941f431f1bed6e2a10919a2e18c/kits/SpaceWx-Bench-Compare.zip",
-    "/blob/2fdb216b639ef941f431f1bed6e2a10919a2e18c/experiments/choice/CREDIT.md",
-    "/blob/2fdb216b639ef941f431f1bed6e2a10919a2e18c/experiments/pairs/DESIGN.md",
+    "/tree/2d14c233ab4972dec92380f1515b9b144d4c6cbb/experiments/certify",
+    "/tree/2d14c233ab4972dec92380f1515b9b144d4c6cbb/experiments/certify/tables",
+    "/tree/2d14c233ab4972dec92380f1515b9b144d4c6cbb/experiments/certify/shared",
+    "/tree/2d14c233ab4972dec92380f1515b9b144d4c6cbb/experiments/certify/replay",
+    "/tree/2d14c233ab4972dec92380f1515b9b144d4c6cbb/experiments/certify/rosters",
+    "/tree/2d14c233ab4972dec92380f1515b9b144d4c6cbb/experiments/certify/options",
+    "/blob/2d14c233ab4972dec92380f1515b9b144d4c6cbb/kits/SpaceWx-Bench-Compare.zip",
+    "/blob/2d14c233ab4972dec92380f1515b9b144d4c6cbb/experiments/choice/CREDIT.md",
+    "/blob/2d14c233ab4972dec92380f1515b9b144d4c6cbb/experiments/pairs/DESIGN.md",
     "/blob/main/SOURCES.md",
-    "/blob/main/docs/DATASETS.md",
+    "/blob/2d14c233ab4972dec92380f1515b9b144d4c6cbb/docs/DATASETS.md",
     "/tree/main/experiments/controls",
     "/tree/main/experiments/fair/tables/decision",
 )
@@ -104,7 +105,7 @@ def inspect(document, digest):
     numbers = Counter(int(x) for s in pages for x in re.findall(r"^\[(\d+)\]", s, re.M))
     need(numbers == Counter(range(1, 39)), "numbered references 1 to 38")
     captions = {}
-    for label, total, inside in (("Figure", 3, 3), ("Table", 7, 6)):
+    for label, total, inside in (("Figure", 3, 3), ("Table", 8, 7)):
         entries = [
             (int(x), i)
             for i, s in enumerate(pages, 1)
