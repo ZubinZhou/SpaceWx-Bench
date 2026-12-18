@@ -14,15 +14,16 @@ import re
 
 import pymupdf as pdf
 
-REF = "8910a08daca727960680c709a971f7826e76f79f8e98983afc1f63b0794845c5"
+REF = "bcb0d5ca01457109dcbc18b292e70827fed31602d4191e39712df5c414cdbd8a"
 TITLE = "SpaceWx-Bench: Which Forecast Comparisons Survive Shared Bulletin Outages?"
 KEYS = (
     "https://github.com/zubin-zhou/SpaceWx-Bench",
-    "/tree/155d1d998be19b6949f48389cb75f6aa0573716b/experiments/certify",
-    "/tree/155d1d998be19b6949f48389cb75f6aa0573716b/experiments/certify/tables",
-    "/blob/155d1d998be19b6949f48389cb75f6aa0573716b/kits/SpaceWx-Bench-Compare.zip",
-    "/blob/155d1d998be19b6949f48389cb75f6aa0573716b/experiments/choice/CREDIT.md",
-    "/blob/155d1d998be19b6949f48389cb75f6aa0573716b/experiments/pairs/DESIGN.md",
+    "/tree/8f422afa16bf7a5c723c61e034af7f6e9ac5117a/experiments/certify",
+    "/tree/8f422afa16bf7a5c723c61e034af7f6e9ac5117a/experiments/certify/tables",
+    "/tree/8f422afa16bf7a5c723c61e034af7f6e9ac5117a/experiments/certify/shared",
+    "/blob/8f422afa16bf7a5c723c61e034af7f6e9ac5117a/kits/SpaceWx-Bench-Compare.zip",
+    "/blob/8f422afa16bf7a5c723c61e034af7f6e9ac5117a/experiments/choice/CREDIT.md",
+    "/blob/8f422afa16bf7a5c723c61e034af7f6e9ac5117a/experiments/pairs/DESIGN.md",
     "/blob/main/SOURCES.md",
     "/blob/main/docs/DATASETS.md",
     "/tree/main/experiments/controls",
@@ -81,12 +82,12 @@ def inspect(document, digest):
     for text in (
         "Abstract", "Actual delivery remains unknown.", "D5", "D6", "Brier", "Linear", "Base", "Hinge",
         "Residual", "Tree", "MLP", "Kp", "Codex", "maximum regret", "strict superiority",
-        "Elexon Limited copyright and database right 2026", "5%", "greedy",
+        "Elexon Limited copyright and database right 2026", "5%", "Greedy",
     ):
         need(text in body, "main content " + text)
     numbers_main = (
         "94,797,086", "45,189,129", "1,101", "1,227", "1,242", "837", "723", "2,943",
-        "930", "900", "0.22596", "0.25008", "0.00017", "91.5",
+        "930", "900", "926", "240", "0.22596", "0.25008", "0.00017", "91.5",
     )
     for number in numbers_main:
         pattern = r"(?<![0-9])" + re.escape(number) + r"(?![0-9])"
