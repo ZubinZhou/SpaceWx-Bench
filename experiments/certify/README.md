@@ -1,6 +1,6 @@
 # Compare two forecasts under the same outages
 
-[Version-aware Kp training CSVs](options/README.md#use-the-version-export-with-your-own-model) · [Backup counterexample, learned radio forecasts and decision intervals](options/README.md)
+[Version-aware Kp training CSVs](options/README.md#use-the-version-export-with-your-own-model) · [Backup counterexample, learned radio forecasts and decision intervals](options/README.md) · [Archive replay and Top-K](replay/README.md)
 
 Use the repository root or extract the [offline kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Compare.zip). Use Python 3.11 and NumPy 2.2.6, with a fresh output directory per command. The scripts run locally with no compiler or credentials. They are distributed in source form and in this kit. The standalone scoring wheel does not include the scripts.
 
