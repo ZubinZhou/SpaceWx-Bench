@@ -41,7 +41,7 @@ When only 2025 source days are reweighted in 27-day blocks, the shared set repro
 
 ## Rebuild
 
-In the full repository use Python 3.11, NumPy 2.2.6 and an x64 MSVC tools shell. Choose a fresh directory.
+In the full repository use Python 3.11, NumPy 2.2.6 and either GCC on Linux or an x64 MSVC tools shell. Choose a fresh directory.
 
 ~~~sh
 python experiments/unified/time/run_all.py rebuilt-time

@@ -14,26 +14,27 @@ import re
 
 import pymupdf as pdf
 
-REF = "0ba36dbc7944867727c54f09d0ed7b9d94527c8fe23736ee2e5f78cda6b6dd68"
-TITLE = "SpaceWx-Bench: Evaluating Space Weather Forecasts with Time-Aligned Observations and Versioned Bulletins"
+REF = "284a0e601af41eeaedb220dc64138e9c8c110bca9a54b709ebfe1375bda63d9b"
+TITLE = "SpaceWx-Bench: A Time-Aligned, Version-Aware Benchmark for Space Weather Forecasting"
 KEYS = (
     "https://github.com/zubin-zhou/SpaceWx-Bench",
-    "/blob/3263616b41a16b257cf9a04f8ad88539cc6e3f4c/SOURCES.md",
-    "/blob/3263616b41a16b257cf9a04f8ad88539cc6e3f4c/experiments/choice/CREDIT.md",
-    "/blob/3263616b41a16b257cf9a04f8ad88539cc6e3f4c/experiments/unified/decision/out/efficiency.csv",
-    "/blob/3263616b41a16b257cf9a04f8ad88539cc6e3f4c/experiments/unified/stability/out/tracking.csv",
-    "/blob/3263616b41a16b257cf9a04f8ad88539cc6e3f4c/kits/SpaceWx-Bench-Compare.zip",
-    "/tree/3263616b41a16b257cf9a04f8ad88539cc6e3f4c/experiments/certify",
-    "/tree/3263616b41a16b257cf9a04f8ad88539cc6e3f4c/experiments/certify/replay",
-    "/tree/3263616b41a16b257cf9a04f8ad88539cc6e3f4c/experiments/certify/rosters",
-    "/tree/3263616b41a16b257cf9a04f8ad88539cc6e3f4c/experiments/certify/tables",
-    "/tree/3263616b41a16b257cf9a04f8ad88539cc6e3f4c/experiments/controls",
-    "/tree/3263616b41a16b257cf9a04f8ad88539cc6e3f4c/experiments/replication",
-    "/tree/3263616b41a16b257cf9a04f8ad88539cc6e3f4c/experiments/resource",
-    "/tree/3263616b41a16b257cf9a04f8ad88539cc6e3f4c/experiments/unified/decision",
-    "/tree/3263616b41a16b257cf9a04f8ad88539cc6e3f4c/experiments/unified/scope",
-    "/tree/3263616b41a16b257cf9a04f8ad88539cc6e3f4c/experiments/unified/stability",
-    "/tree/3263616b41a16b257cf9a04f8ad88539cc6e3f4c/experiments/unified/time",
+    "/blob/4ea0786a1a3eff3b3921d67f5d080b81d52ddf1b/SOURCES.md",
+    "/blob/4ea0786a1a3eff3b3921d67f5d080b81d52ddf1b/experiments/choice/CREDIT.md",
+    "/blob/4ea0786a1a3eff3b3921d67f5d080b81d52ddf1b/experiments/unified/decision/out/efficiency.csv",
+    "/blob/4ea0786a1a3eff3b3921d67f5d080b81d52ddf1b/experiments/unified/stability/out/tracking.csv",
+    "/blob/4ea0786a1a3eff3b3921d67f5d080b81d52ddf1b/kits/SpaceWx-Bench-Compare.zip",
+    "/tree/4ea0786a1a3eff3b3921d67f5d080b81d52ddf1b/experiments/certify",
+    "/tree/4ea0786a1a3eff3b3921d67f5d080b81d52ddf1b/experiments/certify/replay",
+    "/tree/4ea0786a1a3eff3b3921d67f5d080b81d52ddf1b/experiments/certify/rosters",
+    "/tree/4ea0786a1a3eff3b3921d67f5d080b81d52ddf1b/experiments/certify/tables",
+    "/tree/4ea0786a1a3eff3b3921d67f5d080b81d52ddf1b/experiments/controls",
+    "/tree/4ea0786a1a3eff3b3921d67f5d080b81d52ddf1b/experiments/replication",
+    "/tree/4ea0786a1a3eff3b3921d67f5d080b81d52ddf1b/experiments/resource",
+    "/tree/4ea0786a1a3eff3b3921d67f5d080b81d52ddf1b/experiments/resource/tests",
+    "/tree/4ea0786a1a3eff3b3921d67f5d080b81d52ddf1b/experiments/unified/decision",
+    "/tree/4ea0786a1a3eff3b3921d67f5d080b81d52ddf1b/experiments/unified/scope",
+    "/tree/4ea0786a1a3eff3b3921d67f5d080b81d52ddf1b/experiments/unified/stability",
+    "/tree/4ea0786a1a3eff3b3921d67f5d080b81d52ddf1b/experiments/unified/time",
 )
 
 
@@ -86,25 +87,25 @@ def inspect(document, digest):
     body = " ".join(" ".join(pages[:headings["References"][0]-1]).split())
     body = re.sub(r"(?<=[a-z])-\s+(?=[a-z])", "", body)
     for text in ("Abstract", "Actual delivery remains unknown.", "R1", "R2", "R3", "67,028", "13 chronological",
-                 "D1", "D2", "D3", "D4", "D5", "D6", "D7", "Chronos-2", "0.367", "0.270", "1,203", "0.14397",
-                 "Hinge", "MLP", "Codex", "8,844", "17,688", "248", "2,943", "0.000169"):
+                 "D1", "D2", "D3", "D4", "D5", "D6", "D7", "Chronos-2", "0.367", "0.270", "1,203", "0.144",
+                 "Hinge", "MLP", "Codex", "8,844", "17,688", "248", "2,943", "0.025", "3.21%", "0.24%", "0.342", "0.154", "980"):
         need(text in body, "main content " + text)
     need(all(n in " ".join(pages[9:]) for n in ("0.22596", "0.25008", "0.00017", "6,507", "1,765", "0.052%")), "appendix precision")
-    need("Surya 1.0" in body and all(v in pages[-1] for v in ("0.1588","0.1444","21.616","16.693","4.015","3.533","Surya")), "Surya evidence")
-    need(len(pages) == 17, "edition length")
+    need("Surya 1.0" in body and all(v in " ".join(pages[16:]) for v in ("0.1588","0.1444","21.616","16.693","4.015","3.533","Surya")), "Surya evidence")
+    need(len(pages) == 18, "edition length")
     need("https://github.com/zubin-zhou/SpaceWx-Bench" in pages[0] and any(
         k.get("uri") == KEYS[0] for k in document[0].get_links()), "visible repository on page 1")
     level1 = [(t, p) for level, t, p in document.get_toc() if level == 1]
     main = [int(t.split()[0]) for t, p in level1 if p <= 8 and re.match(r"\d+ ", t)]
     need(main == list(range(1, 9)), "main sections 1 to 8")
     appendices = [t[0] for t, p in level1 if re.match(r"[A-P] ", t)]
-    need(appendices == list("ABCDEFGH"), "appendix order A to H")
+    need(appendices == list("ABCDEFGHI"), "appendix order A to I")
     need(headings["References"] == [9], "references must start after main text")
     need([p for t, p in level1 if t.startswith("A ")] == [headings["References"][0] + 1], "appendix start")
     numbers = Counter(int(x) for s in pages for x in re.findall(r"^\[(\d+)\]", s, re.M))
     need(numbers == Counter(range(1, 43)), "numbered references 1 to 42")
     captions = {}
-    for label, total, inside in (("Figure", 4, 4), ("Table", 11, 5)):
+    for label, total, inside in (("Figure", 4, 4), ("Table", 11, 4)):
         entries = [
             (int(x), i)
             for i, s in enumerate(pages, 1)
@@ -150,7 +151,7 @@ def inspect(document, digest):
                 "python experiments/unified/decision/clean.py . demo",
                 "python benchmark.py core --out core",
                 "python benchmark.py study --out scores",
-                "python experiments/unified/time/run_all.py time-out",
+                "python benchmark.py time --out time-out",
                 "python experiments/reliability/replay.py trial-new",
                 "python experiments/certify/checks.py",
                 "python experiments/certify/reproduce.py rebuilt",

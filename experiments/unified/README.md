@@ -13,7 +13,7 @@ python benchmark.py views --out examples
 python benchmark.py core --out core
 ~~~
 
-R1 covers Kp events, R2 flare days and R3 radio flux. The numbered core uses entrant-matched R2 fits. The all and matrix commands retain the broader D5 training fit. To rebuild the expanded cross-score results use the full checkout and an MSVC x64 shell with python benchmark.py study --out rebuilt. For paired time resampling and fixed decision rules use python experiments/unified/time/run_all.py time-out.
+R1 covers Kp events, R2 flare days and R3 radio flux. The numbered core uses entrant-matched R2 fits. The all and matrix commands retain the broader D5 training fit. To rebuild the expanded cross-score results use the full checkout and GCC on Linux or x64 MSVC on Windows with python benchmark.py study --out rebuilt. For paired time resampling and fixed decision rules use python experiments/unified/time/run_all.py time-out.
 
 The first command exports options, scores two example entries and directly replays the lists for every task. Inspect examples/R1/report/summary.csv and witnesses.json. The second recomputes all 48 pairs in the six/four/four service pools, checks R1 and R3 against the [reference table](matrix/out/pairs.csv) and R2 against the [matched fits](stability/out/d5_pairs.csv) and writes summary.csv and pairs.csv. R1 expands to eleven services in the full study. These additional predictions have different training inputs.
 

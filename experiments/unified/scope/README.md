@@ -36,7 +36,7 @@ NOAA and IEM differ at the same 27 and 5 scheduled slots in the two T1 and T2 wi
 
 ## Rebuild and inspect
 
-Use the full repository, Python 3.11, NumPy 2.2.6 and the x64 MSVC tools shell. Choose a fresh output directory.
+Use the full repository, Python 3.11, NumPy 2.2.6 and either GCC on Linux or the x64 MSVC tools shell. Choose a fresh output directory.
 
 ~~~sh
 python benchmark.py study --out rebuilt

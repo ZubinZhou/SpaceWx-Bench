@@ -10,6 +10,8 @@ The first command audits all 13 test folds. The second trains history ridge and 
 
 ## Tables and units
 
+[Baseline and sample checks](tests/README.md) include additional attention models, bulletin ablations, label coverage, probability calibration and time filters.
+
 [Appendix H](surya/README.md) reports the image-only Surya comparison on matched subsets. D5 is a validation diagnostic and has no image score on the test calendar.
 
 * [Registry](registry.csv) lists inputs, target, fit sizes, test dates and the SHA-256 of each exported test CSV. [Schedule](schedule.csv) contains decision keys without outcomes. The key is task, fold, UTC issue, UTC target and group. Lead is measured to the named target time. A day label can represent a full UTC day. [Original fold manifest](manifest.csv).

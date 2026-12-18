@@ -1,20 +1,18 @@
-# SpaceWx-Bench: Evaluating Space Weather Forecasts with Time-Aligned Observations and Versioned Bulletins
+# SpaceWx-Bench: A Time-Aligned, Version-Aware Benchmark for Space Weather Forecasting
 
-[Paper](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Fixed experiment tree](https://github.com/zubin-zhou/SpaceWx-Bench/tree/3263616b41a16b257cf9a04f8ad88539cc6e3f4c) · [Task registry](../docs/TASKS.md) · [Terms](../SOURCES.md)
+[Paper](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Fixed experiment tree](https://github.com/zubin-zhou/SpaceWx-Bench/tree/4ea0786a1a3eff3b3921d67f5d080b81d52ddf1b) · [Task registry](../docs/TASKS.md) · [Terms](../SOURCES.md)
 
-The paper separates comparisons with matched histories from comparisons of complete services. Section 7 traces two calls for a single radio flux target, explains how to replay a submitted service and identifies two tests of transfer to other years and real delivery conditions.
+The eight-page paper separates model development on seven schedules from three evaluations of services on linked versions. The references start on page 9 and Appendices A–I cover pages 10–18.
 
-## Locate the evidence
-
-| Paper item | Inputs |
+| Item | Reproduction inputs |
 |---|---|
-| Figure 1 and Tables 1–2 | [13 folds](../experiments/resource/registry.csv), [test calls](../experiments/resource/schedule.csv), [version counts](../experiments/resource/bridge.csv), [coverage](../experiments/unified/scope/out/coverage.csv) |
-| Tables 3–4 | [75 panels](../experiments/resource/development.csv), [matched histories](../experiments/resource/model/metrics.csv), [reference sensitivity](../experiments/resource/alt/metrics.csv) |
-| Figure 2 | [R3 comparisons](../experiments/resource/pairs), [D6 paired intervals](../experiments/resource/model/metrics.csv) |
-| Figure 3 | [Daily Brier contributions](../experiments/resource/rare/brier.csv), [alerts](../experiments/resource/rare/alerts.csv) |
-| Figure 4 | [Warning rules](../experiments/unified/stability/out/grid.csv) |
-| Table 5 | [Paired date draws](../experiments/unified/time/out/blocks.csv), [expanded roster](../experiments/unified/scope/README.md) |
-| Appendix H, Table 11 | [Image-only Surya](../experiments/resource/surya/README.md) on matched D1 and D2 test calls and D5 validation days. |
-| Appendices | [Development splits](../docs/DATASETS.md), [service protocol](../experiments/certify/README.md), [decisions](../experiments/unified/decision/README.md), [extensions](../experiments/reliability/README.md) |
+| Figure 1 and Tables 1–2 | Related resources in the bibliography, [folds](../experiments/resource/registry.csv), [test decisions](../experiments/resource/schedule.csv) and [option counts](../experiments/resource/bridge.csv) |
+| Figure 2 | [Two reports for one target](../experiments/resource/example.py) and [forecast records](../experiments/radio/data/report.csv) |
+| Table 3 | [Development panels](../experiments/resource/development.csv), [attention models](../experiments/resource/tests/deep.csv) and [matched histories](../experiments/resource/model/metrics.csv) |
+| Figure 3 | [History comparisons](../experiments/resource/tests/summary.csv), [shared interruptions](../experiments/resource/tests/joint.csv) |
+| Figure 4 | [Paired day intervals](../experiments/resource/tests/ci.csv), [Kp warning rules](../experiments/unified/stability/out/grid.csv) |
+| Table 4 | [Date draws](../experiments/unified/time/out/blocks.csv) and [pairwise comparisons](../experiments/unified/scope/README.md) |
+| Appendices A–G | [Task definitions](../docs/DATASETS.md), [replay](../experiments/certify/README.md), [decisions](../experiments/unified/decision/README.md), [extensions](../experiments/reliability/README.md) |
+| Appendices H–I | [Surya readouts](../experiments/resource/surya/README.md) and [controls](../experiments/resource/tests/README.md) |
 
-For the exact commands see [the research guide](../experiments/resource/README.md). The source archive includes the figure script. Run it from the extracted source folder with the fixed experiment checkout. [Layout audit](layout.json) uses PyMuPDF 1.26.5. Contact information remains subject to author confirmation.
+Run python experiments/resource/tests/report.py in the full checkout for aggregate checks. The Overleaf archive contains a drawing script and compiled figures. See analysis/README.md in that archive. The [layout check](layout.json) uses PyMuPDF. Author contacts require confirmation before submission.
