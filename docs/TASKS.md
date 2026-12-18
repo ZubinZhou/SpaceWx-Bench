@@ -19,7 +19,7 @@ python benchmark.py core --out numbered
 python benchmark.py demo T2 --out example
 ~~~
 
-T1 and T3 use the KP and D6 calculations. T2 uses entrant-matched training for its learned references. D5 selects the broader fit described in the paper. Both use the same calendar. The core table has explicit code and fit columns. Reports preserve the stored keys and record the fit protocol. The matrix and all commands preserve paper reproduction. The [multi-score study](../experiments/unified/scope/README.md) expands T1 from six to eleven services and evaluates additional references separately.
+T1 and T3 use the KP and D6 calculations. T2 uses entrant-matched training for its learned references. D5 selects the broader development fit. Both use the same calendar. The core table has explicit code and fit columns. Reports preserve the stored keys and record the fit protocol. The matrix and all commands retain the development fit. The paper uses the matched T2 fit. See the [time-block study](../experiments/unified/time/README.md) for the 366 pair, score and window combinations. The [multi-score study](../experiments/unified/scope/README.md) expands T1 from six to eleven services and evaluates additional references separately.
 
 ## Development and external checks
 

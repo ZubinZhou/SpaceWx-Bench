@@ -7,7 +7,7 @@ authors:
   - name: "SpaceWx-Bench contributors"
 repository-code: "https://github.com/zubin-zhou/SpaceWx-Bench"
 license: MIT
-abstract: "SpaceWx-Bench evaluates geomagnetic warnings, flare days and solar radio flux on shared input histories. It returns attainable score differences, replays the file lists at both endpoints and tracks ranking stability across evaluation protocols."
+abstract: "SpaceWx-Bench evaluates geomagnetic warnings, flare days and solar radio flux on shared input histories. It returns attainable score differences, replays the file lists at both endpoints and tracks ranking stability across scores, warning definitions and paired time samples."
 keywords:
   - space weather
   - forecast verification

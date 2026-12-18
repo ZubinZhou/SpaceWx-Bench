@@ -1,26 +1,26 @@
 # SpaceWx-Bench
 
-[Task registry](docs/TASKS.md) · [Scores, outages and physical references](experiments/unified/scope/README.md)
+**How much of a forecast ranking survives a different warning rule or a different mix of dates?** A single missing bulletin can change multiple forecasts. SpaceWx-Bench keeps every scheduled call, removes each file across all its uses and returns the smallest and largest attainable score differences together with the lists of files that produce them.
 
-**When does a ranking survive a change in the evaluation protocol?** A single missing bulletin can affect several forecasts. Keep every scheduled call, remove the file across all its uses and compute the smallest and largest score differences on common histories. The evaluator returns an example file list for each endpoint.
+[English paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf source](paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Enter a model](experiments/unified/README.md#bring-a-forecast) · [Evidence by figure](paper/README.md#locate-the-evidence) · [Task registry](docs/TASKS.md) · [Sources](SOURCES.md)
 
-[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Enter a model](experiments/unified/README.md#bring-a-forecast) · [Evidence by figure](paper/README.md#locate-the-evidence) · [Sources](SOURCES.md)
+## One comparison from the paper
 
-## Compare the scoring rules
+In 2025 MLP detects 24 geomagnetic events and Hinge detects 20. Separate extrema suggest Hinge could win by four. With a 5% cap on missing files in at most two runs, MLP always leads by one to five events on a common history. Requiring a warning for the onset bin permits a tie. Under 27-day block resampling with the worst shared outage recomputed in every draw, the original strict lead survives **248 of 999 draws**. [Inspect the event definitions](experiments/unified/stability/README.md) and [pair frequencies](experiments/unified/time/out/blocks.csv).
 
-At a 5% file budget and two missing runs, T1 gives 28 strict hit comparisons and 39 strict Brier comparisons out of 110. Only 15 agree strictly on the same winner. T2 gives zero on hits and eight on Brier out of twelve. T3 gives five on MAE and two on MSE out of six. [Inspect each pair](experiments/unified/scope/out/contrasts.csv).
+## Change the score or the outage pattern
 
-## Follow the same comparisons
+At two runs T1 has 28 strict hit orders and 39 strict Brier orders in 110 comparisons. Only 15 agree strictly on the same winner. T2 has zero on hits and eight on Brier out of twelve. T3 has five on MAE and two on MSE out of six. [Same-pair contrasts](experiments/unified/scope/out/contrasts.csv) · [Physical references and delays](experiments/unified/scope/README.md)
 
-On geomagnetic warnings, matching outages establishes **28 strict leads instead of 13** in 110 pair-window comparisons. Of the 15 additions, 14 remain strict after changing the quiet gap, one after requiring a warning for the onset bin, and one after allowing up to four missing runs. The last two survivors are different pairs. No reference lead holds under all twelve hit protocols.
+![Counts by run limit and agreement of strict orders between two scores on each task.](paper/protocols.png)
 
-![For 15 new leads, each row follows one winner and rival through twelve protocols and a disturbance omission check.](paper/stability.png)
+## Change the time sample
 
-Each block fixes the quiet gap and alert rule. Columns limit missing runs to two, four or any number. The last column counts omissions that remove the lead. [Inspect the pairs](experiments/unified/stability/out/tracking.csv) · [Protocol definitions](experiments/unified/stability/README.md)
+![27-day retention of original orders. No T1 hit pair passes the 95% screen. Some T1 and T2 probability comparisons and T3 flux comparisons do.](paper/stability.png)
 
-**Does this help next year?** With eleven services, [shared screening and intact ranking](experiments/unified/decision/README.md) selected the same seven services for 2025 and the same four for February–September 2026 at equal list size. Both retrospective tests used previously inspected records.
+Each point follows one original strict order across paired resamples. The screen describes these historical dates. It has no simultaneous confidence interpretation. [Time study](experiments/unified/time/README.md) · [All block lengths](experiments/unified/time/out/summary.csv)
 
-[Paired time blocks and fixed decisions](experiments/unified/time/README.md) show how those conclusions depend on the dates. None of the 28 strict T1 hit orders survives at least 95% of the 27-day block draws. Voting with the shortlist loses utility against the source winner in 2025 and gains it in 2026 on intact inputs.
+**Does the shortlist help?** Shared screening and intact ranking at equal size selected the same seven services for 2025 and four for February–September 2026. Voting with the retained services lost 114 equivalent false hours of utility in the first intact window and gained 111 in the second, relative to the earlier winner. [Source lists](experiments/unified/decision/README.md) · [Decisions made before seeing the target](experiments/unified/time/out/actions.csv)
 
 ## Run all three tasks
 
@@ -31,7 +31,7 @@ python benchmark.py all --out examples
 python benchmark.py core --out core
 ~~~
 
-T1 covers Kp events, T2 flare days and T3 radio flux. The numbered core uses entrant-matched T2 fits. The all and matrix commands use the D5 fits from the paper. To rebuild the expanded cross-score results use the full checkout and an MSVC x64 shell with python benchmark.py study --out rebuilt.
+T1 covers Kp events, T2 flare days and T3 radio flux. The numbered core uses entrant-matched T2 fits. The all and matrix commands retain the broader D5 training fit. To rebuild the expanded cross-score results use the full checkout and an MSVC x64 shell with python benchmark.py study --out rebuilt. For paired time resampling and fixed decision rules use python experiments/unified/time/run_all.py time-out.
 
 Open core/summary.csv for five evaluation windows and core/pairs.csv for margins and file indices. The [unified interface](experiments/unified/README.md) accepts your own option predictions for T1, T2 or T3 via prepare, compare and replay. KP calibrates on the union of negative targets alerted at either lead.
 
@@ -42,9 +42,7 @@ Open core/summary.csv for five evaluation windows and core/pairs.csv for margins
 | T2 flare days | 4 | 0/12 | 0/12 | Only 22 verified positive days |
 | T3 negative MAE | 4 | 0/6 | 5/6 | Within-lead pairing recovers all five |
 
-Each pair contributes once per window at a 5% file cap and two missing runs. The expanded KP analysis is in the [full matrix](experiments/unified/matrix/out/matrix.csv). A strict lead applies to a specified historical calendar and scoring rule.
-
-![Strict leads, possible ties and both signs for two, four or unlimited runs. Strict leads fall from 28 to 3 on expanded KP and from 5 to 2 on D6.](paper/runs.svg)
+Each pair contributes once per window at a 5% file cap and two missing runs. The expanded T1 analysis is in the [multi-score study](experiments/unified/scope/out/summary.csv). A strict lead applies to a specified historical calendar and scoring rule.
 
 [Thresholds](experiments/unified/matrix/out/alarm.csv) · [Fallback policies](experiments/unified/transfer/out/kp_changes.csv) · [Refitting and drift](experiments/unified/transfer/out/hist_rates.csv) · [Cyclone onsets](experiments/unified/transfer/out/ep_summary.csv)
 

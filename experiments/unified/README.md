@@ -11,9 +11,9 @@ python benchmark.py all --out examples
 python benchmark.py core --out core
 ~~~
 
-T1 covers Kp events, T2 flare days and T3 radio flux. The numbered core uses entrant-matched T2 fits. The all and matrix commands use the D5 fits from the paper. To rebuild the expanded cross-score results use the full checkout and an MSVC x64 shell with python benchmark.py study --out rebuilt.
+T1 covers Kp events, T2 flare days and T3 radio flux. The numbered core uses entrant-matched T2 fits. The all and matrix commands retain the broader D5 training fit. To rebuild the expanded cross-score results use the full checkout and an MSVC x64 shell with python benchmark.py study --out rebuilt. For paired time resampling and fixed decision rules use python experiments/unified/time/run_all.py time-out.
 
-The first command exports options, scores two example entries and directly replays the lists for every task. Inspect examples/KP/report/summary.csv and witnesses.json. The second recomputes all 48 pairs in the six/four/four service pools, checks T1 and T3 against the [paper table](matrix/out/pairs.csv) and T2 against the [matched fits](stability/out/d5_pairs.csv) and writes summary.csv and pairs.csv. KP expands to eleven services in the full study. These additional predictions have different training inputs.
+The first command exports options, scores two example entries and directly replays the lists for every task. Inspect examples/KP/report/summary.csv and witnesses.json. The second recomputes all 48 pairs in the six/four/four service pools, checks T1 and T3 against the [reference table](matrix/out/pairs.csv) and T2 against the [matched fits](stability/out/d5_pairs.csv) and writes summary.csv and pairs.csv. T1 expands to eleven services in the full study. These additional predictions have different training inputs.
 
 |Task|Unit|Missing input|Validation|Core pairs|Strict, separate to shared|
 |---|---|---|---|---:|---:|
