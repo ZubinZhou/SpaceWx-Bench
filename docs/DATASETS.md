@@ -1,8 +1,10 @@
 # Train, validate and test
 
+The paper uses R1, R2 and R3 for reliability evaluations of D7, D5 and D6. Stored codes T1, T2 and T3 remain valid. Use R2 for the matched flare fit. The all and matrix commands use the wider development fit.
+
 [Task registry](../docs/TASKS.md) · [Scores, outages and physical references](../experiments/unified/scope/README.md)
 
-For shared file outages on T1, T2 or T3, use [one CSV interface](../experiments/certify/README.md#bring-a-model). It exports train, validation, test, query options and a calendar manifest. Counts below refer to the broader forecasting tasks. In the outage view each eligible issue may require several predictions for different surviving inputs.
+For shared file outages on R1, R2 or R3, use [one CSV interface](../experiments/certify/README.md#bring-a-model). It exports train, validation, test, query options and a calendar manifest. Counts below refer to the broader forecasting tasks. In the outage view each eligible issue may require several predictions for different surviving inputs.
 
 [Public Kp and D5 comparison](../experiments/fair/README.md) keeps the same outages for every entry. Conditional Kp audits can change the eligible set when the protected roster changes.
 

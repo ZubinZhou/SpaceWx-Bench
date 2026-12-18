@@ -1,4 +1,4 @@
-"""Compare T1 (Kp), T2 (flare days) and T3 (F10.7) on shared outages. KP uses joint validation calibration."""
+"""Inspect D1-D7 and compare R1 (Kp), R2 (flare days) and R3 (F10.7) on shared outages. KP uses joint validation calibration."""
 import argparse
 import csv
 import subprocess
@@ -50,14 +50,14 @@ def matrix(out, numbered=False):
                     keep.discard(b)
             if numbered:
                 for r in pairs:
-                    r.update(code=CODES[task], fit="matched-5" if task == "D5" else t.rule)
+                    r.update(code=CODES[task], view="R"+CODES[task][1], fit="matched-5" if task == "D5" else t.rule)
             rows.extend(pairs)
             windows.append(dict(task=task, period=t.period, pairs=len(pairs),
                                 independent=sum(int(p["separate"] > 0) for p in pairs),
                                 shared=sum(int(p["low"] > 0) for p in pairs),
                                 retained=" ".join(sorted(keep))))
             if numbered:
-                windows[-1].update(code=CODES[task], fit="matched-5" if task == "D5" else t.rule)
+                windows[-1].update(code=CODES[task], view="R"+CODES[task][1], fit="matched-5" if task == "D5" else t.rule)
             print({"KP": "joint-5, 12h notice, continuous events, any timely hit",
                    "D5": "5% negative days", "D6": "negative MAE"}[task],
                   "5% files, at most two runs", windows[-1], flush=True)
@@ -68,15 +68,17 @@ def matrix(out, numbered=False):
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["study"] and (EXP / "unified/scope/run_all.py").is_file():
+    if sys.argv[1:] == ["catalog"]:
+        subprocess.run([sys.executable, EXP / "resource/catalog.py"], check=True)
+    elif sys.argv[1:2] == ["study"] and (EXP / "unified/scope/run_all.py").is_file():
         parser = argparse.ArgumentParser(description="Full cross-score study with MSVC x64")
         parser.add_argument("mode")
         parser.add_argument("--out", required=True, type=Path)
         args = parser.parse_args()
         subprocess.run([sys.executable, EXP / "unified/scope/run_all.py", ROOT, args.out], check=True)
-    elif sys.argv[1:2] in (["matrix"], ["core"], ["all"]):
+    elif sys.argv[1:2] in (["matrix"], ["core"], ["views"], ["all"]):
         parser = argparse.ArgumentParser(description="Recompute core pairs or demo all tasks")
-        parser.add_argument("mode", choices=["all", "matrix", "core"])
+        parser.add_argument("mode", choices=["all", "matrix", "core", "views"])
         parser.add_argument("--out", required=True, type=Path)
         args = parser.parse_args()
         if args.out.exists():
@@ -84,18 +86,19 @@ if __name__ == "__main__":
         if args.mode in ("matrix", "core"):
             matrix(args.out, numbered=args.mode == "core")
         else:
-            for task in ("KP", "D5", "D6"):
+            for task in (("R1", "R2", "R3") if args.mode == "views" else ("KP", "D5", "D6")):
                 subprocess.run([sys.executable, __file__, "demo", task,
                                 "--out", args.out / task], check=True)
     elif len(sys.argv) == 1 or sys.argv[1] in ("--help", "-h"):
         print(__doc__)
-        print("python benchmark.py core --out result       # T1–T3 with aligned T2 fits")
+        print("python benchmark.py catalog                 # D1-D7 schedules and R1-R3 links")
+        print("python benchmark.py core --out result       # R1–R3 with aligned R2 fits")
         if (EXP / "unified/scope/run_all.py").is_file():
             print("python benchmark.py study --out study       # complete matrix, MSVC x64")
         print("KP demo/compare use joint-5 by default. Add --per-lead for separate caps.")
-        print("python benchmark.py all --out trial        # demo + replay all three")
+        print("python benchmark.py views --out trial      # demo + replay R1-R3")
         print("python benchmark.py matrix --out core      # verify 48 core pairs")
-        print("python benchmark.py {demo,prepare,example,compare,replay} {T1,T2,T3,KP,D5,D6} --help")
+        print("python benchmark.py {demo,prepare,example,compare,replay} {R1,R2,R3,T1,T2,T3,KP,D5,D6} --help")
     else:
         from run import main
         main(joint=True)
