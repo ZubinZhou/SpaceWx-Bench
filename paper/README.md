@@ -1,29 +1,31 @@
-# SpaceWx-Bench: Forecast Reliability Under Shared Outages
+# SpaceWx-Bench: Which Forecast Comparisons Survive Shared Bulletin Outages?
 
-[Supplementary comparison](../experiments/certify/RESULTS.md) · [Reproduce the bounds and candidate lists](../experiments/certify/README.md#reference-results). The exact comparison narrows the Kp shortlist in the partial 2026 window only. The PDF predates these supplementary tables.
+[English manuscript](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf source](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Offline comparison kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/155d1d998be19b6949f48389cb75f6aa0573716b/kits/SpaceWx-Bench-Compare.zip) · [Input provenance](../SOURCES.md)
 
-**Archive check.** Of two 2025 event pairs restored by a common file in the printed-time simulation, one survives training-copy screening. The 7 November example remains. [Controlled D5 replay](../experiments/controls/days.json) · [Methods](../experiments/controls/README.md)
-
-[Manuscript](SpaceWx-Bench-KDD-2027-preview.pdf) · [LaTeX source](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Reproduction kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Choice.zip) · [Offline replay](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/paper/Choice.html) · [Credits](CREDIT.txt)
-
-**Start with a shared interruption.** Run `python experiments/cost/profiles.py KP --out storms` and open `storms/index.html`. Compare the same files under two objectives. On a 2026 list Linear detects 11 events against nine for Base, yet misses all four events peaking at Kp seven or higher. Base detects two. [Use your forecasts](../experiments/cost/README.md#compare-your-forecasts) or [reproduce the paper](../REPRODUCE.md).
-
-The [offline replay](Choice.html) covers the separate ranking audit. On the 2026 panel, select Linear and compare `37 208 209 210` with `100 101 264 265`. Both keep all five rankings and every false alert unchanged. Only the second loses two detections. [Check other event rules](../experiments/boundary/README.md) · [Explore individual decisions](explorer/README.md)
+Which differences in timely detections survive every allowed interruption? The exact Kp comparison adds six strict orderings in 2025 without removing a candidate. In 2026 it removes Tree and MLP. The result depends on the event definition. The [complete table](../experiments/certify/tables/overview.csv) includes both windows, flare days and radio flux.
 
 ## Locate the evidence
 
-| Paper item | Underlying evidence |
-|---|---|
-| Figure 1 and Table 1 · the forecast calendar | [Task cards](../docs/DATASETS.md), [development scores](../docs/LEADERBOARD.md), [clocks](../experiments/choice/data/clocks.csv) and [model definitions](../experiments/choice/README.md) |
-| Figure 2 and Table 2 · public comparison | [Response curves](../experiments/cost/tables/curves.csv), [paired limits](../experiments/cost/tables/pairs.csv) and [validation choices](../experiments/cost/tables/selection.csv) |
-| Tables 3–4 · common outages and observed peaks | [Cost thresholds](../experiments/cost/tables/cost.csv), [replays](../experiments/cost/tables/crossplay.csv), [peak bands](../experiments/cost/tables/severity.csv) and [random draws](../experiments/cost/tables/sample.csv) |
-| Table 5 · training and update | [Fits](../experiments/cost/tables/training.csv), [event checks](../experiments/cost/tables/identity.csv), [historical update](../experiments/cost/tables/updated.csv), [groups](../experiments/cost/tables/groups.csv) and [time](../experiments/cost/tables/timing.csv) |
-| Figure 3 and Table 6 · conditional audit | [Constraints and witnesses](../experiments/boundary/results.json) and [loss-based screening](../experiments/fair/tables/short/screen.csv) |
-| Figure 4 and Table 7 · flare days | [File restoration](../experiments/fair/tables/cross/shared-2025.json), [first losses](../experiments/cost/tables/first.csv) and [response curves](../experiments/cost/tables/days.csv) |
-| Section 7.2 · radio flux | [Separate source and continuous score](../experiments/cost/tables/radio.csv) |
-| Appendices A–C and Table 8 | [Coverage](../experiments/choice/bank/coverage.csv), [scan costs](../experiments/choice/results/scan_cost.csv), [refit sensitivity](../experiments/choice/results/platform.csv) and [entrant interface](../experiments/choice/README.md#add-one-service-with-a-csv) |
+The [pinned analysis](https://github.com/zubin-zhou/SpaceWx-Bench/tree/155d1d998be19b6949f48389cb75f6aa0573716b/experiments/certify) uses the two-run calendar in the manuscript. From the root of the repository or extracted comparison kit, use Python 3.11 and NumPy 2.2.6.
 
-The preview has eight content pages, references on page 9 and appendices on pages 10–12. Author details await confirmation. [Layout report](layout.json) · [Layout checker](check_review_pdf.py)
+~~~sh
+python experiments/certify/verify.py
+python experiments/certify/checks.py
+python experiments/certify/reproduce.py rebuilt
+~~~
+
+| Manuscript | Files in [rebuilt](../experiments/certify/tables) |
+|---|---|
+| Figure 1 and Table 1 | Illustrative call graph and pairs.csv, one calendar per panel |
+| Table 2 and Figure 2 | pairs.csv and overview.csv. Read the opposite direction as minus the upper endpoint |
+| Table 3 | Intact hits and false coverage in pairs.csv, maximum regret in candidates.csv |
+| Figure 3 | budgets.csv and crossings.csv. Use exact for each integer cap |
+| Table 4 | timing.csv. Sum windows by task. Seconds depend on the machine |
+| Table 5 | pairs.csv for the default, sensitivity.csv for the three alternatives |
+| Table 6 | utility.csv, with scores in units of 1/48, and candidates.csv |
+| Other checks | omissions.csv, events.csv and daily.csv document group deletions, detection changes and first losses |
+
+The [input guide](../experiments/certify/README.md) explains how to submit two new services. The [analysis plan](../experiments/certify/PLAN.md) describes prior exposure to these archives. Figure sources are in the Overleaf ZIP. The review preview has a pending byline. The [layout report](layout.json) and [checker](check_review_pdf.py) flag that pending step. They do not certify authorship or scientific claims.
 
 ## Additional protocols
 

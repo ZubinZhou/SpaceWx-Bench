@@ -8,11 +8,25 @@
 
 [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Study index](experiments/README.md) · [Checks by component](experiments/support/examples/tests/README.md) · [Source terms](SOURCES.md)
 
-## Current paper · all services on the same files
+## Current paper · shared bulletin outages
 
-[Find a table or figure](paper/README.md) · [Get the choice kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Choice.zip) · [Add a model](experiments/choice/README.md#add-one-service-with-a-csv)
+[Table and figure map](paper/README.md#locate-the-evidence) · [Full comparison kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Compare.zip)
 
-**Main paper, Figure 2 and Tables 2–3.** Use the full checkout or extract the choice kit. From its root use Python 3.11 and NumPy 2.2.6. The first command directly replays all examples, including the score and backup controls. The second repeats the entire two-run search with a C++17 compiler. Use new output filenames. See the [boundary guide](experiments/boundary/README.md) to interpret [the reference output](experiments/boundary/results.json).
+Use Python 3.11 with NumPy 2.2.6 from the root of the extracted comparison kit or the checkout. The commands directly verify 96 endpoints, exercise the public interface and regenerate the tables in a fresh directory.
+
+~~~sh
+python experiments/certify/verify.py
+python experiments/certify/checks.py
+python experiments/certify/reproduce.py rebuilt
+~~~
+
+## Additional analyses on the same files
+
+The conditional audit below holds selected outcomes fixed. Its feasible lists differ from the public comparison.
+
+[Get the choice kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Choice.zip) · [Add a model](experiments/choice/README.md#add-one-service-with-a-csv)
+
+**Conditional warning audit.** Use the full checkout or extract the choice kit. From its root use Python 3.11 and NumPy 2.2.6. The first command directly replays all examples, including the score and backup controls. The second repeats the entire two-run search with a C++17 compiler. Use new output filenames. See the [boundary guide](experiments/boundary/README.md) to interpret [the reference output](experiments/boundary/results.json).
 
 ~~~sh
 python experiments/boundary/check.py --out events.json

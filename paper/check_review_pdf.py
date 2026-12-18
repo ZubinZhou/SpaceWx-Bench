@@ -14,22 +14,19 @@ import re
 
 import pymupdf as pdf
 
-REF = "50650058fb0bbe61e5e8d37627c8f3d1bd50ea9a05f30bdaf35c4abebc7d14e1"
-TITLE = "SpaceWx-Bench: Forecast Reliability Under Shared Outages"
+REF = "8910a08daca727960680c709a971f7826e76f79f8e98983afc1f63b0794845c5"
+TITLE = "SpaceWx-Bench: Which Forecast Comparisons Survive Shared Bulletin Outages?"
 KEYS = (
     "https://github.com/zubin-zhou/SpaceWx-Bench",
-    "/tree/main/experiments/choice",
-    "/tree/main/experiments/fair",
-    "/tree/main/experiments/cost",
-    "/blob/main/experiments/choice/CREDIT.md",
-    "/blob/main/experiments/choice/DESIGN.md",
-    "/blob/main/experiments/choice/EXTENSIONS.md",
-    "/blob/main/experiments/choice/OPERATING.md",
-    "/blob/main/kits/SpaceWx-Bench-Choice.zip",
-    "/blob/main/paper/Protocols.pdf",
+    "/tree/155d1d998be19b6949f48389cb75f6aa0573716b/experiments/certify",
+    "/tree/155d1d998be19b6949f48389cb75f6aa0573716b/experiments/certify/tables",
+    "/blob/155d1d998be19b6949f48389cb75f6aa0573716b/kits/SpaceWx-Bench-Compare.zip",
+    "/blob/155d1d998be19b6949f48389cb75f6aa0573716b/experiments/choice/CREDIT.md",
+    "/blob/155d1d998be19b6949f48389cb75f6aa0573716b/experiments/pairs/DESIGN.md",
     "/blob/main/SOURCES.md",
     "/blob/main/docs/DATASETS.md",
-    "/tree/main/experiments/boundary",
+    "/tree/main/experiments/controls",
+    "/tree/main/experiments/fair/tables/decision",
 )
 
 
@@ -77,17 +74,19 @@ def inspect(document, digest):
         ]
         headings[name] = hits
         need(len(hits) == 1 and hits[0] <= (9 if name == "References" else 8), name)
+    if not headings["References"]:
+        raise ValueError("missing references")
     body = " ".join(" ".join(pages[:headings["References"][0]-1]).split())
     body = re.sub(r"(?<=[a-z])-\s+(?=[a-z])", "", body)
     for text in (
         "Abstract", "Actual delivery remains unknown.", "D5", "D6", "Brier", "Linear", "Base", "Hinge",
-        "Residual", "Trees", "MLP", "Burst", "Kp", "Codex", "24 settings",
-        "Elexon Limited copyright and database right 2026", "8/17", "4/15", "5%",
+        "Residual", "Tree", "MLP", "Kp", "Codex", "maximum regret", "strict superiority",
+        "Elexon Limited copyright and database right 2026", "5%", "greedy",
     ):
         need(text in body, "main content " + text)
     numbers_main = (
-        "94,797,086", "45,189,129", "1,089,423", "3,038,019", "2,435,987", "218,134", "294,312",
-        "0.128", "0.036", "0.270", "0.039", "1,242", "837", "723", "768", "792", "825", "639", "642", "2,943", "16.96",
+        "94,797,086", "45,189,129", "1,101", "1,227", "1,242", "837", "723", "2,943",
+        "930", "900", "0.22596", "0.25008", "0.00017", "91.5",
     )
     for number in numbers_main:
         pattern = r"(?<![0-9])" + re.escape(number) + r"(?![0-9])"
@@ -102,7 +101,7 @@ def inspect(document, digest):
     numbers = Counter(int(x) for s in pages for x in re.findall(r"^\[(\d+)\]", s, re.M))
     need(numbers == Counter(range(1, 39)), "numbered references 1 to 38")
     captions = {}
-    for label, total, inside in (("Figure", 4, 4), ("Table", 8, 7)):
+    for label, total, inside in (("Figure", 3, 3), ("Table", 6, 6)):
         entries = [
             (int(x), i)
             for i, s in enumerate(pages, 1)
@@ -142,15 +141,10 @@ def inspect(document, digest):
         all(
             cmd in full
             for cmd in (
-                "python experiments/boundary/check.py --full",
-                "python replay.py --panel fixed-year25 --lost 175 535",
-                "python compare.py --case third-run",
-                "python reproduce.py --out rerun --jobs 3",
-                "python entrant.py score --predictions p.csv --out mine",
-                "python entrant.py joint --predictions p.csv --out w",
-                "python experiments/fair/rebuild.py --out study",
-                "python experiments/cost/profiles.py KP --out plots",
-                "python experiments/cost/rebuild.py --out curves",
+                "python experiments/certify/run.py demo KP --out trial",
+                "python experiments/certify/verify.py",
+                "python experiments/certify/checks.py",
+                "python experiments/certify/reproduce.py rebuilt",
             )
         ),
         "replay commands",
