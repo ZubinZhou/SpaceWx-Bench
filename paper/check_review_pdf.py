@@ -14,7 +14,7 @@ import re
 
 import pymupdf as pdf
 
-REF = "70076ae029581044096680be08e5571acf99426cef92db491b61eae7bb7b51c9"
+REF = "3ab3c5afc35846dbecbe04b41a7eba6b62337cfde8e7e4649553adf9a86932cf"
 TITLE = "SpaceWx-Bench: Which Forecast Comparisons Survive Shared Bulletin Outages?"
 KEYS = (
     "https://github.com/zubin-zhou/SpaceWx-Bench",
@@ -155,15 +155,20 @@ def inspect(document, digest):
         "replay commands",
     )
     top = pages[0].partition("Abstract")[0]
-    pending = bool(
-        digest == REF
-        or "@" not in top
-        or re.search(
-            r"authors?\s+pending|placeholder|anonymous|@example\.(org|net|com)",
-            top,
-            re.I,
-        )
-    )
+    has_contact = "@" in top
+    placeholder = bool(re.search(
+        r"authors?\s+pending|placeholder|anonymous|@example\.(org|net|com)",
+        top, re.I,
+    ))
+    pending = placeholder or not has_contact
+    if not placeholder:
+        names_expected = ("Zhibin Zhou", "Yanjie Fu", "Yunlong Li", "Ziming Zou")
+        offsets = [top.find(person) for person in names_expected]
+        need(min(offsets) >= 0 and offsets == sorted(offsets), "author order")
+        normalized = " ".join(top.split())
+        need(normalized.count("National Space Science Center, Chinese Academy of Sciences") == 3
+             and normalized.count("University of Macau") == 1, "affiliation counts")
+        need("Corresponding author" in pages[0], "corresponding author note")
     return dict(
         sha256=digest,
         reference_preview=digest == REF,
@@ -175,10 +180,11 @@ def inspect(document, digest):
         internal_destinations=len(internal),
         uri_annotations=len(urls),
         issues=issues,
-        possible_placeholder=pending,
+        possible_placeholder=placeholder,
+        contact_listed=has_contact,
         result="inspect_layout"
         if issues
-        else "complete_byline"
+        else "confirm_contact"
         if pending
         else "layout_ok",
         manual_author_confirmation_required=True,
@@ -193,7 +199,7 @@ def main():
     with pdf.open(stream=data, filetype="pdf") as document:
         result = inspect(document, sha256(data).hexdigest())
     print(json.dumps(result, indent=2))
-    return {"inspect_layout": 1, "complete_byline": 2, "layout_ok": 0}[result["result"]]
+    return {"inspect_layout": 1, "confirm_contact": 2, "layout_ok": 0}[result["result"]]
 
 
 if __name__ == "__main__":

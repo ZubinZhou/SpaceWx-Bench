@@ -37,7 +37,7 @@ python experiments/certify/reproduce.py rebuilt
 | Table 8 | timing.csv. Sum windows by task. Seconds depend on the machine |
 | Other checks | omissions.csv, events.csv and daily.csv document group deletions, detection changes and first losses |
 
-The [input guide](../experiments/certify/README.md) explains how to submit two new services. The [analysis plan](../experiments/certify/PLAN.md) describes prior exposure to these archives. Figure sources are in the Overleaf ZIP. The review preview has a pending byline. The [layout report](layout.json) and [checker](check_review_pdf.py) flag that pending step. They do not certify authorship or scientific claims.
+The [input guide](../experiments/certify/README.md) explains how to submit two new services. The [analysis plan](../experiments/certify/PLAN.md) describes prior exposure to these archives. Figure sources are in the Overleaf ZIP. The manuscript lists Zhibin Zhou, Yanjie Fu, Yunlong Li and Ziming Zou (corresponding author). Email addresses are omitted. The [layout report](layout.json) and [checker](check_review_pdf.py) flag contact details for manual review. They do not certify authorship or scientific claims.
 
 ## Additional protocols
 
