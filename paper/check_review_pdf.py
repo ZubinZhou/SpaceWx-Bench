@@ -14,16 +14,16 @@ import re
 
 import pymupdf as pdf
 
-REF = "bcb0d5ca01457109dcbc18b292e70827fed31602d4191e39712df5c414cdbd8a"
+REF = "12cb026d6ce16c669c69db17af00aa63ab87d0a5faa6eb79e89c337fb2e88b9c"
 TITLE = "SpaceWx-Bench: Which Forecast Comparisons Survive Shared Bulletin Outages?"
 KEYS = (
     "https://github.com/zubin-zhou/SpaceWx-Bench",
-    "/tree/8f422afa16bf7a5c723c61e034af7f6e9ac5117a/experiments/certify",
-    "/tree/8f422afa16bf7a5c723c61e034af7f6e9ac5117a/experiments/certify/tables",
-    "/tree/8f422afa16bf7a5c723c61e034af7f6e9ac5117a/experiments/certify/shared",
-    "/blob/8f422afa16bf7a5c723c61e034af7f6e9ac5117a/kits/SpaceWx-Bench-Compare.zip",
-    "/blob/8f422afa16bf7a5c723c61e034af7f6e9ac5117a/experiments/choice/CREDIT.md",
-    "/blob/8f422afa16bf7a5c723c61e034af7f6e9ac5117a/experiments/pairs/DESIGN.md",
+    "/tree/7488724913a79c01914b8e11c9434f244ae7d7db/experiments/certify",
+    "/tree/7488724913a79c01914b8e11c9434f244ae7d7db/experiments/certify/tables",
+    "/tree/7488724913a79c01914b8e11c9434f244ae7d7db/experiments/certify/shared",
+    "/blob/7488724913a79c01914b8e11c9434f244ae7d7db/kits/SpaceWx-Bench-Compare.zip",
+    "/blob/7488724913a79c01914b8e11c9434f244ae7d7db/experiments/choice/CREDIT.md",
+    "/blob/7488724913a79c01914b8e11c9434f244ae7d7db/experiments/pairs/DESIGN.md",
     "/blob/main/SOURCES.md",
     "/blob/main/docs/DATASETS.md",
     "/tree/main/experiments/controls",
@@ -87,7 +87,7 @@ def inspect(document, digest):
         need(text in body, "main content " + text)
     numbers_main = (
         "94,797,086", "45,189,129", "1,101", "1,227", "1,242", "837", "723", "2,943",
-        "930", "900", "926", "240", "0.22596", "0.25008", "0.00017", "91.5",
+        "930", "900", "926", "720", "0.22596", "0.25008", "0.00017", "91.5",
     )
     for number in numbers_main:
         pattern = r"(?<![0-9])" + re.escape(number) + r"(?![0-9])"
