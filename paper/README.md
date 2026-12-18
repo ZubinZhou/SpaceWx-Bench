@@ -2,6 +2,8 @@
 
 [Paper](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Fixed experiment tree](https://github.com/zubin-zhou/SpaceWx-Bench/tree/3263616b41a16b257cf9a04f8ad88539cc6e3f4c) · [Task registry](../docs/TASKS.md) · [Terms](../SOURCES.md)
 
+The paper separates comparisons with matched histories from comparisons of complete services. Section 7 traces two calls for a single radio flux target, explains how to replay a submitted service and identifies two tests of transfer to other years and real delivery conditions.
+
 ## Locate the evidence
 
 | Paper item | Inputs |

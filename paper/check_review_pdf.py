@@ -14,7 +14,7 @@ import re
 
 import pymupdf as pdf
 
-REF = "d6945ead7b5f5f4202d138fe16c95469614f2ffcf8b01c0abee1edae4fd3334b"
+REF = "48bd5de84e7397aec6ba1b52143b7a52c5e8e5464f638fea729fcab181b61bf6"
 TITLE = "SpaceWx-Bench: Evaluating Space Weather Forecasts with Time-Aligned Observations and Versioned Bulletins"
 KEYS = (
     "https://github.com/zubin-zhou/SpaceWx-Bench",
