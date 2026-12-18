@@ -2,9 +2,11 @@
 
 [English manuscript](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf source](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Offline comparison kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/2d14c233ab4972dec92380f1515b9b144d4c6cbb/kits/SpaceWx-Bench-Compare.zip) · [Input provenance](../SOURCES.md)
 
-Two services can agree on every intact forecast and still exchange ranks on warning utility under [common outages](../experiments/certify/options/README.md). Separate extrema certify 8 strict Kp detection leads and shared outages certify 17. At 48 false-alert hours per timely hit the shortlist shrinks in both windows for 10 of 24 settings. For radio flux the simpler lead bound recovers the same candidates as the full comparison in every tested window.
+SpaceWx-Bench tests forecast comparisons when services share versioned inputs. Two services can agree on every intact call and still [exchange ranks on utility](../experiments/certify/options/README.md) when they use different backups. Shared outages certify 17 of 30 strict Kp detection leads, versus eight from separate ranges. A simpler span bound finds all 17.
 
-In the [same-window comparison](../experiments/certify/rosters/README.md), the intact leaders miss all winners on a feasible outage in 11 of 48 cells, including zero at the default alarm cap. In a separate [retrospective replay](../experiments/certify/replay/README.md), a backup changes which service can be excluded. Under either timing rule the 2025 shared roster matches the same number of intact leaders. The replay provides no extra selection gain.
+**Which decision changes?** [Intact Top-K](../experiments/certify/rosters/README.md) misses every winner on some allowed outage in 11 of 48 historical settings. Ten occur at the 1% validation alarm cap and none at the default 5%. In the [later-window test](../experiments/certify/replay/README.md), both rules retain the same services.
+
+**Try a model.** Use [one CSV interface](../experiments/certify/README.md#bring-a-model) for Kp warnings, flare days and radio flux. The broader [task cards](../docs/DATASETS.md) cover six development tasks and the linked Kp forecast. D1–D3 require matching provider files. [Input access and reuse](../SOURCES.md) depend on the provider.
 
 ## Locate the evidence
 
@@ -23,16 +25,16 @@ python experiments/certify/reproduce.py rebuilt
 | Manuscript | [Base tables](../experiments/certify/tables) and [shared controls](../experiments/certify/shared) |
 |---|---|
 | Figure 1 and Table 1 | [April alert](../experiments/certify/replay/tables/trace.csv), [split counts](../experiments/development/manifest.csv) and [development results](../experiments/neural/results/scores.csv) |
-| Table 2 and Figure 2 | pairs.csv, overview.csv and [method_summary.csv](../experiments/certify/shared/method_summary.csv). Read the opposite direction as minus the upper endpoint |
+| Figure 2 | [Matched backups](../experiments/certify/options/tables/kp/backup_pairs.csv), use U and H with entry minus other |
+| Table 2 and Figure 3 | pairs.csv, overview.csv and [method_summary.csv](../experiments/certify/shared/method_summary.csv). Read the opposite direction as minus the upper endpoint |
 | Table 3 | Intact hits and false coverage in pairs.csv, maximum regret in candidates.csv |
-| Figure 3 | [Matched backups](../experiments/certify/options/tables/kp/backup_pairs.csv), use U and H with entry minus other |
-| Table 4 | timing.csv. Sum windows by task. Seconds depend on the machine |
-| Table 5 | pairs.csv for the default, sensitivity.csv for the three alternatives |
-| Table 6 | [factorial.csv](../experiments/certify/shared/factorial.csv), chain=1 for U and Uplus. Divide utility margins by 48 for hit units |
-| Trade-off intervals | [endpoints.csv](../experiments/certify/shared/endpoints.csv) and [prior_regions.csv](../experiments/certify/shared/prior_regions.csv) |
+| Table 4 | pairs.csv for the default, sensitivity.csv for the three alternatives |
+| Table 5 | [factorial.csv](../experiments/certify/shared/factorial.csv), chain=1 for U and Uplus. Divide utility margins by 48 for hit units |
+| Figure 4 | [endpoints.csv](../experiments/certify/shared/endpoints.csv) and [prior_regions.csv](../experiments/certify/shared/prior_regions.csv) |
 | Sections 6 and 7 | [Warning settings](../experiments/certify/options/tables/grid/gates.csv), [rosters](../experiments/certify/options/tables/grid/rosters.csv) and [D6](../experiments/certify/options/tables/d6/summary.csv) |
-| Table 7 | [Top-K loss](../experiments/certify/rosters/tables/summary.csv), [witness lists](../experiments/certify/rosters/tables/cells.csv) and [thresholds](../experiments/certify/rosters/tables/validation.csv) |
-| Section 7 and Table 8 | [Backup policies](../experiments/certify/replay/tables/mechanism.csv), [April alert](../experiments/certify/replay/tables/trace.csv), [omissions](../experiments/certify/replay/tables/omissions.csv) and [transfer versus Top-K](../experiments/certify/replay/tables/transfer.csv) |
+| Table 6 | [Top-K loss](../experiments/certify/rosters/tables/summary.csv), [witness lists](../experiments/certify/rosters/tables/cells.csv) and [thresholds](../experiments/certify/rosters/tables/validation.csv) |
+| Section 7 and Table 7 | [Backup policies](../experiments/certify/replay/tables/mechanism.csv), [April alert](../experiments/certify/replay/tables/trace.csv), [omissions](../experiments/certify/replay/tables/omissions.csv) and [transfer versus Top-K](../experiments/certify/replay/tables/transfer.csv) |
+| Table 8 | timing.csv. Sum windows by task. Seconds depend on the machine |
 | Other checks | omissions.csv, events.csv and daily.csv document group deletions, detection changes and first losses |
 
 The [input guide](../experiments/certify/README.md) explains how to submit two new services. The [analysis plan](../experiments/certify/PLAN.md) describes prior exposure to these archives. Figure sources are in the Overleaf ZIP. The review preview has a pending byline. The [layout report](layout.json) and [checker](check_review_pdf.py) flag that pending step. They do not certify authorship or scientific claims.

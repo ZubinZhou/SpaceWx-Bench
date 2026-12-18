@@ -14,7 +14,7 @@ import re
 
 import pymupdf as pdf
 
-REF = "3a0cea2d5d05aaf4879501cfb7a472a0f10947611e295a4ccbdd1adaedcdc2c2"
+REF = "70076ae029581044096680be08e5571acf99426cef92db491b61eae7bb7b51c9"
 TITLE = "SpaceWx-Bench: Which Forecast Comparisons Survive Shared Bulletin Outages?"
 KEYS = (
     "https://github.com/zubin-zhou/SpaceWx-Bench",
@@ -27,10 +27,10 @@ KEYS = (
     "/blob/2d14c233ab4972dec92380f1515b9b144d4c6cbb/kits/SpaceWx-Bench-Compare.zip",
     "/blob/2d14c233ab4972dec92380f1515b9b144d4c6cbb/experiments/choice/CREDIT.md",
     "/blob/2d14c233ab4972dec92380f1515b9b144d4c6cbb/experiments/pairs/DESIGN.md",
-    "/blob/main/SOURCES.md",
+    "/blob/2d14c233ab4972dec92380f1515b9b144d4c6cbb/SOURCES.md",
     "/blob/2d14c233ab4972dec92380f1515b9b144d4c6cbb/docs/DATASETS.md",
-    "/tree/main/experiments/controls",
-    "/tree/main/experiments/fair/tables/decision",
+    "/tree/2d14c233ab4972dec92380f1515b9b144d4c6cbb/experiments/controls",
+    "/tree/2d14c233ab4972dec92380f1515b9b144d4c6cbb/experiments/fair/tables/decision",
 )
 
 
@@ -85,9 +85,10 @@ def inspect(document, digest):
     for text in (
         "Abstract", "Actual delivery remains unknown.", "D5", "D6", "Brier", "Linear", "Base", "Hinge",
         "Residual", "Tree", "MLP", "Kp", "Codex", "maximum regret", "strict superiority",
-        "Elexon Limited copyright and database right 2026", "5%", "Greedy",
+        "0.0539", "0.0366", "129", "12.70%", "5%", "Greedy",
     ):
         need(text in body, "main content " + text)
+    need("BMRS" not in body and "Reviewer pilots" not in body, "unrelated material")
     numbers_main = (
         "94,797,086", "45,189,129", "1,101", "1,227", "1,242", "837", "723", "2,943",
         "930", "900", "926", "720", "0.22596", "0.25008", "0.00017", "91.5",
@@ -105,7 +106,7 @@ def inspect(document, digest):
     numbers = Counter(int(x) for s in pages for x in re.findall(r"^\[(\d+)\]", s, re.M))
     need(numbers == Counter(range(1, 39)), "numbered references 1 to 38")
     captions = {}
-    for label, total, inside in (("Figure", 3, 3), ("Table", 8, 7)):
+    for label, total, inside in (("Figure", 4, 4), ("Table", 8, 7)):
         entries = [
             (int(x), i)
             for i, s in enumerate(pages, 1)
