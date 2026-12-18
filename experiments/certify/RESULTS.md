@@ -1,5 +1,7 @@
 # How much does a shared bulletin matter?
 
+[Matched backup test and extensions](options/README.md) · Same intact probabilities and different backup rules permit either service to win on utility. Across 24 warning settings, 10 reduce both shortlists and 3 also pass the repeated-margin criterion. The tables below retain the original roster.
+
 On the two Kp calendars, separate service extrema certify 8 of 30 strict detection orderings. Charging event damage once per intersecting outage block certifies all 17 strict orderings found by exact replay. The [segment comparison](shared/README.md) also recovers the minimum margins. With 48 hours of false coverage valued as one hit, sharing the outage reduces the retrospective candidate count from three to two in 2025 and five to two in 2026.
 
 The table below describes the base evaluator. Its **basic** column combines the service, local, file and applicable lead bounds. It excludes the [span and segment controls](shared/method_summary.csv). The exact column reports the attainable minimum on a shared list.

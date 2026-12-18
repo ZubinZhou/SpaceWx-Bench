@@ -1,5 +1,7 @@
 # Research code by question
 
+[Forecast versions and matched backup interventions](certify/options/README.md) · [Radio service comparisons](certify/options/tables/d6/summary.csv) · [Preference intervals](certify/options/tables/grid/rosters.csv)
+
 [Paper evidence and 240 Kp minimum differences](../experiments/certify/shared/README.md) · [Shortlist by objective](../experiments/certify/shared/gates.csv). In the full checkout run `python experiments/certify/shared/verify.py`. The base kit covers the original calendars and model interface.
 
 [Explore detection curves, false coverage and outage-aware training](cost/README.md) on the same calendars.
