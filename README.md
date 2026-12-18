@@ -1,14 +1,29 @@
 # SpaceWx-Bench
 
-[**Compare two models under the same missing files**](experiments/certify/README.md) · [Offline kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Compare.zip) · [Which rankings survive?](experiments/certify/RESULTS.md)
+**What happens when every forecast service loses the same bulletin?** SpaceWx-Bench links each file to the forecasts that use it, including backups. Remove the file once, keep every scheduled forecast, and replay which alerts change.
 
-For KP, D5 and D6 run `python experiments/certify/run.py demo KP --out trial-kp` from the checkout or comparison kit with Python 3.11 and NumPy 2.2.6. Replace KP with D5 or D6.
+[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Six task cards](docs/DATASETS.md) · [13 train/validation/test splits](experiments/development/manifest.csv) · [Notebooks](experiments/support/examples/notebooks/README.md) · [Reproduce](REPRODUCE.md)
 
-Evaluate space-weather forecasts on a fixed schedule. Each source file has one availability state across models, lead times and backups. When a file disappears, every affected forecast still has to be issued.
+## Start with a question
 
-[**Starter ZIP**](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Start.zip) · [Task cards](docs/DATASETS.md) · [13 train/validation/test splits](experiments/development/manifest.csv) · [Notebooks](experiments/support/examples/notebooks/README.md) · [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Reproduce](REPRODUCE.md)
+| I want to… | Start here |
+|---|---|
+| Score forecasts offline | [Starter ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Start.zip) · [First score](#get-a-score-offline) |
+| Compare my model against another | [Input and CSV contract](experiments/certify/README.md#bring-a-model) · [Comparison kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Compare.zip) |
+| Check the paper's claims | [Replay a reversal and verify the bounds](experiments/certify/shared/README.md) · [Table map](paper/README.md#locate-the-evidence) |
 
-For new bulletin models, use [controlled training inputs](experiments/controls/README.md) to screen two archive dates and isolate the clock flag. [Dst history controls](experiments/episodes/replication/README.md) test whether reusing a known value outperforms adding 23 readings.
+## One outage, two ways to judge a forecast
+
+In the 2025 geomagnetic warning replay, Residual detects **29** episodes to Linear's **26**. Remove 19 shared files and that becomes **24 to 25**. Residual also spends **126 fewer hours** in false alert. The same outage changes the detection ranking and shows why the cost of false alerts matters.
+
+Give one timely hit the value of 48 false-alert hours. Comparing services on the same outage instead of allowing each its own worst or best list narrows the shortlist from **3 to 2** in 2025 and **5 to 2** in 2026. The 2025 exclusion has only six hours of margin. [Inspect other objectives and model pairs](experiments/certify/shared/gates.csv).
+
+From the checkout or extracted comparison kit, use Python 3.11 and a fresh output folder. Replace KP with D5 for flare days or D6 for radio flux.
+
+~~~sh
+python -m pip install numpy==2.2.6
+python experiments/certify/run.py demo KP --out trial-kp
+~~~
 
 ## Get a score offline
 
@@ -29,6 +44,8 @@ Open **trial/scores/scores.csv**. Lower Brier loss is better. The 4,840 forecast
 | [KP](experiments/support/examples/notebooks/KP.ipynb) | Combine a D2 classifier and D4 bulletins | Combiner inputs included |
 
 [Train or submit a model](docs/DATASETS.md#use-a-model) · [Reference scores](docs/LEADERBOARD.md) · [Neural baselines and costs](experiments/neural/README.md) · [Python API](spacewx/README.md)
+
+For bulletin models, [controlled training inputs](experiments/controls/README.md) screen two archive dates and isolate the clock flag. [Dst history controls](experiments/episodes/replication/README.md) evaluate the role of the last reading.
 
 ## What does an interruption cost?
 

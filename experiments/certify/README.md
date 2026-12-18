@@ -34,7 +34,7 @@ Replace D6 throughout to switch tasks. Replace one or both predictions with your
 
 ## Read a comparison
 
-Each row orders A and B by intact score, keeping input order on ties. **Positive favors A**. Check the names each period. The interval [low, high] contains the worst and best A minus B scores over the allowed lists. Strict superiority requires low > 0. A negative low and positive high show opposite rankings on two legal lists. A zero endpoint permits a tie. Best is the strongest tested simple lower bound.
+Each row orders A and B by intact score, keeping input order on ties. **Positive favors A**. Check the names each period. The interval [low, high] contains the worst and best A minus B scores over the allowed lists. Strict superiority requires low > 0. A negative low and positive high show opposite rankings on two legal lists. A zero endpoint permits a tie. Best combines the base evaluator’s service, local, file and applicable lead bounds. See the [structured Kp controls](shared/README.md) in the full repository for span and segment bounds.
 
 * summary.csv uses natural units. pairs.csv keeps integer scores and bounds, which must be divided by den. False coverage is already in hours (KP) or days (D5). D6 uses negative MAE in sfu, rounding each absolute error to the nearest 1e-7 before summing.
 * witnesses.json records thresholds, missing files, both services' scores, changed detections or changed D6 predictions at each endpoint. The two endpoints may use different lists. The report includes copies of submitted predictions. Keep these private if needed.

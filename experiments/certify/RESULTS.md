@@ -1,8 +1,10 @@
-# When does an exact comparison change the shortlist?
+# How much does a shared bulletin matter?
 
-With the same missing files for both services, exact bounds rule out **two additional Kp services in the partial 2026 window**. They rule out no additional service in the 2025 window or on the other two tasks. This is a retrospective statement about the specified score and calendars. It does not predict which service to deploy next year.
+On the two Kp calendars, separate service extrema certify 8 of 30 strict detection orderings. Charging event damage once per intersecting outage block certifies all 17 strict orderings found by exact replay. The [segment comparison](shared/README.md) also recovers the minimum margins. With 48 hours of false coverage valued as one hit, sharing the outage reduces the retrospective candidate count from three to two in 2025 and five to two in 2026.
 
-| Schedule | Files / cap | Units | Strict pairs, separate → best simple → exact | Retained, simple → exact |
+The table below describes the base evaluator. Its **basic** column combines the service, local, file and applicable lead bounds. It excludes the [span and segment controls](shared/method_summary.csv). The exact column reports the attainable minimum on a shared list.
+
+| Schedule | Files / cap | Units | Strict pairs, separate → basic → exact | Retained, basic → exact |
 |---|---:|---:|---:|---:|
 | KP 2025 | 662 / 33 | 64 episodes | 2 → 2 → 8 of 15 | 4 → 4 |
 | KP 2026 | 542 / 27 | 40 episodes | 6 → 6 → 9 of 15 | 4 → 2 |
