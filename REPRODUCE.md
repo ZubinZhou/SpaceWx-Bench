@@ -1,5 +1,7 @@
 # Reproduce SpaceWx-Bench
 
+[Same-window Top-K, Base and threshold checks](experiments/certify/rosters/README.md) · Run `python experiments/certify/rosters/run.py shortlist-check`.
+
 [Replay the archived gaps and compare intact Top-K](experiments/certify/replay/README.md) with `python experiments/certify/replay/run.py archive-check`.
 
 [Follow-up tables and all three commands](experiments/certify/options/README.md). Run `python experiments/certify/options/reproduce.py all trial-all` in the checkout or offline comparison kit. Use Python 3.11 and NumPy 2.2.6.
