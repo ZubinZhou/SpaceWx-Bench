@@ -2,9 +2,12 @@
 
 [English manuscript](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf source](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Offline comparison kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/2d14c233ab4972dec92380f1515b9b144d4c6cbb/kits/SpaceWx-Bench-Compare.zip) · [Input provenance](../SOURCES.md)
 
-SpaceWx-Bench tests forecast comparisons when services share versioned inputs. Two services can agree on every intact call and still [exchange ranks on utility](../experiments/certify/options/README.md) when they use different backups. Shared outages certify 17 of 30 strict Kp detection leads, versus eight from separate ranges. A simpler span bound finds all 17.
+Which comparisons survive the loss of a shared input? [Two services](../experiments/certify/options/README.md) can agree on every intact call, yet each can win when they use different backups.
 
-**Which decision changes?** [Intact Top-K](../experiments/certify/rosters/README.md) misses every winner on some allowed outage in 11 of 48 historical settings. Ten occur at the 1% validation alarm cap and none at the default 5%. In the [later-window test](../experiments/certify/replay/README.md), both rules retain the same services.
+- **Ranking.** Among 30 geomagnetic comparisons, separate ranges certify eight strict leads. Shared outages establish 17.
+- **Worst margin.** Bounding losses by the span of files affecting each event certifies all 17 leads, but gives only 19 of 30 exact margins. Accounting for two-block interactions recovers all 30 and matches the [720 utility minima](../experiments/certify/options/tables/grid/grid.csv). These results concern tightness under the tested conditions. The timing study excludes the extra bounds.
+- **Shortlist.** In [radio flux](../experiments/certify/options/tables/d6/summary.csv), sharing files within each lead gives the same candidates as a common outage across leads, even when the latter establishes an extra ordering.
+- **Decision.** [Intact Top-K](../experiments/certify/rosters/README.md) can miss every winner on a feasible outage in 11 of 48 historical settings. Ten occur at the tightest validation cap, none at the default. Both rules keep the same services in the [later-window test](../experiments/certify/replay/README.md).
 
 **Try a model.** Use [one CSV interface](../experiments/certify/README.md#bring-a-model) for Kp warnings, flare days and radio flux. The broader [task cards](../docs/DATASETS.md) cover six development tasks and the linked Kp forecast. D1–D3 require matching provider files. [Input access and reuse](../SOURCES.md) depend on the provider.
 
@@ -34,10 +37,11 @@ python experiments/certify/reproduce.py rebuilt
 | Sections 6 and 7 | [Warning settings](../experiments/certify/options/tables/grid/gates.csv), [rosters](../experiments/certify/options/tables/grid/rosters.csv) and [D6](../experiments/certify/options/tables/d6/summary.csv) |
 | Table 6 | [Top-K loss](../experiments/certify/rosters/tables/summary.csv), [witness lists](../experiments/certify/rosters/tables/cells.csv) and [thresholds](../experiments/certify/rosters/tables/validation.csv) |
 | Section 7 and Table 7 | [Backup policies](../experiments/certify/replay/tables/mechanism.csv), [April alert](../experiments/certify/replay/tables/trace.csv), [omissions](../experiments/certify/replay/tables/omissions.csv) and [transfer versus Top-K](../experiments/certify/replay/tables/transfer.csv) |
-| Table 8 | timing.csv. Sum windows by task. Seconds depend on the machine |
+| Table 8 | [Seven-service radio results](../experiments/certify/options/tables/d6/summary.csv) and [paired margins](../experiments/certify/options/tables/d6/pairs.csv) |
+| Table 9 | timing.csv. Sum windows by task. Seconds depend on the machine |
 | Other checks | omissions.csv, events.csv and daily.csv document group deletions, detection changes and first losses |
 
-The [input guide](../experiments/certify/README.md) explains how to submit two new services. The [analysis plan](../experiments/certify/PLAN.md) describes prior exposure to these archives. Figure sources are in the Overleaf ZIP. The manuscript lists Zhibin Zhou, Yanjie Fu, Yunlong Li and Ziming Zou (corresponding author). Email addresses are omitted. The [layout report](layout.json) and [checker](check_review_pdf.py) flag contact details for manual review. They do not certify authorship or scientific claims.
+The [input guide](../experiments/certify/README.md) explains how to submit two new services. The [analysis plan](../experiments/certify/PLAN.md) describes prior exposure to these archives. The current Overleaf snapshot includes main.tex, refs.bib, spacewx.bst and figure sources. Use pdfLaTeX with BibTeX. The manuscript lists Zhibin Zhou, Yanjie Fu, Yunlong Li and Ziming Zou (corresponding author). Email addresses are omitted. The [layout report](layout.json) and [checker](check_review_pdf.py) flag contact details for manual review. They do not certify authorship or scientific claims.
 
 ## Additional protocols
 

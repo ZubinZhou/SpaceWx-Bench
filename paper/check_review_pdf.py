@@ -14,7 +14,7 @@ import re
 
 import pymupdf as pdf
 
-REF = "3ab3c5afc35846dbecbe04b41a7eba6b62337cfde8e7e4649553adf9a86932cf"
+REF = "9352b677ed55900b4df04101f9ee7deb7055e9b21ee9acc5bb53aa34edf5181a"
 TITLE = "SpaceWx-Bench: Which Forecast Comparisons Survive Shared Bulletin Outages?"
 KEYS = (
     "https://github.com/zubin-zhou/SpaceWx-Bench",
@@ -91,11 +91,14 @@ def inspect(document, digest):
     need("BMRS" not in body and "Reviewer pilots" not in body, "unrelated material")
     numbers_main = (
         "94,797,086", "45,189,129", "1,101", "1,227", "1,242", "837", "723", "2,943",
-        "930", "900", "926", "720", "0.22596", "0.25008", "0.00017", "91.5",
+        "930", "900", "926", "720", "17", "19", "10/16", "0.312", "91.5",
     )
     for number in numbers_main:
         pattern = r"(?<![0-9])" + re.escape(number) + r"(?![0-9])"
         need(re.search(pattern, body.replace("-", "−")), "missing result " + number)
+    need(all(n in pages[10] for n in ("0.22596", "0.25008", "0.00017")), "D6 precision in appendix")
+    need("https://github.com/zubin-zhou/SpaceWx-Bench" in pages[0] and any(
+        k.get("uri") == KEYS[0] for k in document[0].get_links()), "visible repository on page 1")
     level1 = [(t, p) for level, t, p in document.get_toc() if level == 1]
     main = [int(t.split()[0]) for t, p in level1 if p <= 8 and re.match(r"\d+ ", t)]
     need(main == list(range(1, 9)), "main sections 1 to 8")
@@ -106,7 +109,7 @@ def inspect(document, digest):
     numbers = Counter(int(x) for s in pages for x in re.findall(r"^\[(\d+)\]", s, re.M))
     need(numbers == Counter(range(1, 39)), "numbered references 1 to 38")
     captions = {}
-    for label, total, inside in (("Figure", 4, 4), ("Table", 8, 7)):
+    for label, total, inside in (("Figure", 4, 4), ("Table", 9, 8)):
         entries = [
             (int(x), i)
             for i, s in enumerate(pages, 1)
