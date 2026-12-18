@@ -14,7 +14,7 @@ import re
 
 import pymupdf as pdf
 
-REF = "b4a26c9cb23b280c5d01e0c9a7ede6ec486fe10453a6d58d12d7af095f52257a"
+REF = "5a165d53904bf72063bedc2bdfa191180abd7c227fba4f74791df775947fe504"
 TITLE = "SpaceWx-Bench: When Are Forecast Rankings Reliable Under Shared Input Outages?"
 KEYS = (
     "https://github.com/zubin-zhou/SpaceWx-Bench",
