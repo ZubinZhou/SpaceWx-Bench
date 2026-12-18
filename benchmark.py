@@ -42,7 +42,9 @@ def matrix(out):
                                 independent=sum(int(p["separate"] > 0) for p in pairs),
                                 shared=sum(int(p["low"] > 0) for p in pairs),
                                 retained=" ".join(sorted(keep))))
-            print(windows[-1], flush=True)
+            print({"KP": "joint-5, 12h notice, continuous events, any timely hit",
+                   "D5": "5% negative days", "D6": "negative MAE"}[task],
+                  "5% files, at most two runs", windows[-1], flush=True)
     need(len(rows) == 48, "incomplete core roster")
     out.mkdir(parents=True)
     write(out / "summary.csv", windows)
@@ -65,6 +67,7 @@ if __name__ == "__main__":
                                 "--out", args.out / task], check=True)
     elif len(sys.argv) == 1 or sys.argv[1] in ("--help", "-h"):
         print(__doc__)
+        print("KP demo/compare use joint-5 by default. Add --per-lead for separate caps.")
         print("python benchmark.py all --out trial        # demo + replay all three")
         print("python benchmark.py matrix --out core      # verify 48 core pairs")
         print("python benchmark.py {demo,prepare,example,compare,replay} {KP,D5,D6} --help")

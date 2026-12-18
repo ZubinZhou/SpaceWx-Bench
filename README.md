@@ -4,9 +4,11 @@
 
 [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Enter a model](experiments/unified/README.md#bring-a-forecast) · [Evidence by figure](paper/README.md#locate-the-evidence) · [Sources](SOURCES.md)
 
+[Cross-protocol stability](experiments/unified/stability/README.md) tracks all 15 additional KP leads and checks matched D5 training inputs. None survives all twelve hit protocols.
+
 ## Run all three tasks
 
-From the full checkout use Python 3.11 and NumPy 2.2.6. Both commands run offline without a compiler. Choose new output folders.
+From the full checkout or extracted comparison kit use Python 3.11 and NumPy 2.2.6. Both commands run offline without a compiler. Choose new output folders.
 
 ~~~sh
 python benchmark.py all --out examples

@@ -1,6 +1,6 @@
 # Three tasks, one shared-outage protocol
 
-From the full repository root, use Python 3.11 and NumPy 2.2.6. The [entry point](../../benchmark.py) runs offline. Use new output directories.
+From the full repository root or the extracted comparison kit, use Python 3.11 and NumPy 2.2.6. The [entry point](../../benchmark.py) runs offline. Use new output directories.
 
 ~~~sh
 python benchmark.py all --out examples
@@ -15,6 +15,8 @@ The first command exports options, scores two example entries and directly repla
 |D5|Verified X1+ day|Remaining updates, then training frequency|5% negative days|12|0 to 0|
 |D6|Negative mean absolute error|Prior-aware rule, 100 sfu for missing current|Fixed rules|6|0 to 5|
 
+See the [protocol sensitivity study](stability/README.md) for the same-pair analysis and aligned D5 forecasts.
+
 ## Bring a forecast
 
 Replace KP with D5 or D6 throughout. The example step creates sample CSV files. Replace entry.csv with your predictions or supply a new path. Use one id,p per query. Predictions are probabilities for KP and D5 and flux in sfu for D6. Task-specific features, validation labels, data limitations, accepted reference names and input checks are in the [file contract](../certify/README.md#bring-a-model).
@@ -26,7 +28,7 @@ python benchmark.py compare KP --data data --predictions predictions/entry.csv -
 python benchmark.py replay KP --report report --out checked
 ~~~
 
-Omit --against to compare with a built-in service or use --reference NAME. The output puts the intact leader first and divides by the score denominator in summary.csv. Check a and b before interpreting the sign. Positive low means a wins on every allowed list. Zero permits a tie. Negative low and positive high mean either service can win. The witnesses file retains thresholds, file IDs and endpoint scores. Replay checks both outcomes and regenerates the report. The kit and direct experiments/certify/run.py command apply separate caps per KP lead. The root entry instead uses a shared rank with at most 5% validation negatives alerted at either lead. The prediction CSVs are interchangeable. The report records the protocol.
+Omit --against to compare with a built-in service or use --reference NAME. The output puts the intact leader first and divides by the score denominator in summary.csv. Check a and b before interpreting the sign. Positive low means a wins on every allowed list. Zero permits a tie. Negative low and positive high mean either service can win. The witnesses file retains thresholds, file IDs and endpoint scores. Replay checks both outcomes and regenerates the report. The checkout, kit and direct command default to joint-5. Add --per-lead to KP demo or compare for separate caps. Joint calibration uses a shared rank with at most 5% validation negatives alerted at either lead. The prediction CSVs are interchangeable. The report records the protocol.
 
 ## Reproduce the study
 
