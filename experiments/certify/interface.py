@@ -210,10 +210,10 @@ def details(t, ids, names):
     )
 
 
-def report(task, paths, out, reference=None, quiet=False, joint=False):
+def report(task, paths, out, reference=None, quiet=False, joint=False, matched=False):
     joint = joint and task == "KP"
     meta = dict(
-        protocol="joint-5" if joint else "shared-1",
+        protocol="matched-5" if matched else "joint-5" if joint else "shared-1",
         task=task,
         inputs=[sha(x) for x in paths],
         reference=reference,
@@ -221,7 +221,9 @@ def report(task, paths, out, reference=None, quiet=False, joint=False):
     )
     rows = []
     brief = []
-    for t in load[task](paths, **({"joint": True} if joint else {})):
+    need(not matched or task == "D5", "matched fits are for T2")
+    kwargs = {"matched": True} if matched else {"joint": True} if joint else {}
+    for t in load[task](paths, **kwargs):
         defaults = {
             "D5": ("mlp", "latest"),
             "KP": ("residual", "linear"),
@@ -288,7 +290,7 @@ def replay(task, path, out):
     verify(path, task)
     m = json.loads((path / "witnesses.json").read_bytes())
     need(
-        m["task"] == task and m["protocol"] in ("shared-1", "joint-5") and len(m["inputs"]) <= 2,
+        m["task"] == task and m["protocol"] in ("shared-1", "joint-5", "matched-5") and len(m["inputs"]) <= 2,
         "wrong report",
     )
     paths = [path / (k + ".csv") for k in ["entry", "other"][: len(m["inputs"])]]
@@ -297,7 +299,7 @@ def replay(task, path, out):
 
     with tempfile.TemporaryDirectory() as folder:
         tmp = Path(folder) / "verified"
-        report(task, paths, tmp, m["reference"], quiet=True, joint=m["protocol"] == "joint-5")
+        report(task, paths, tmp, m["reference"], quiet=True, joint=m["protocol"] == "joint-5", matched=m["protocol"] == "matched-5")
         for name in ["witnesses.json", "pairs.csv", "summary.csv"]:
             need(sha(tmp / name) == sha(path / name), "replay mismatch in " + name)
     out.mkdir(parents=True)

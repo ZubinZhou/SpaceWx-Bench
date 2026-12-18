@@ -10,7 +10,7 @@ def main(joint=True):
     subs = parser.add_subparsers(dest="action", required=True)
     for cmd in ["demo", "prepare", "example", "compare", "replay"]:
         p = subs.add_parser(cmd)
-        p.add_argument("task", type=str.upper, choices=list(load))
+        p.add_argument("task", type=str.upper, choices=[*load, "T1", "T2", "T3"])
         p.add_argument("--out", required=True, type=Path, help="new output directory")
         if cmd in ["compare", "demo"]:
             p.add_argument("--per-lead", action="store_true", help="KP only, fit separate 5% allowances")
@@ -25,6 +25,10 @@ def main(joint=True):
             p.add_argument("--report", type=Path, required=True)
     a = parser.parse_args()
     cmd, t, out = a.action, a.task, a.out
+    matched = t == "T2"
+    t = {"T1": "KP", "T2": "D5", "T3": "D6"}.get(t, t)
+    if matched and cmd in ("compare", "demo"):
+        print("T2 uses entrant-matched flare fits. D5 reproduces the broader fits.")
     if getattr(a, "per_lead", False):
         if t != "KP":
             parser.error("--per-lead applies to KP only")
@@ -49,7 +53,7 @@ def main(joint=True):
             paths = [out / "predictions" / (n + ".csv") for n in ["entry", "other"]]
             for p in paths:
                 validate(t, ids, p)
-            report(t, paths, out / "report", joint=joint)
+            report(t, paths, out / "report", joint=joint, matched=matched)
             replay(t, out / "report", out / "replay")
             return
         ids = prepare(t, a.data, verify=True)
@@ -62,7 +66,7 @@ def main(joint=True):
         paths = [p for p in [a.predictions, a.against] if p]
         for p in paths:
             validate(t, ids, p)
-        report(t, paths, out, a.reference, joint=joint)
+        report(t, paths, out, a.reference, joint=joint, matched=matched)
     except (OSError, ValueError, KeyError, csv.Error) as error:
         parser.error(str(error))
 

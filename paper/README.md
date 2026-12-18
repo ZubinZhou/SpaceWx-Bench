@@ -1,6 +1,10 @@
 # SpaceWx-Bench: When Are Forecast Rankings Reliable Under Shared Input Outages?
 
+[Task registry](../docs/TASKS.md) · [Scores, outages and physical references](../experiments/unified/scope/README.md)
+
 [English manuscript](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf source](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Model entry](../experiments/unified/README.md) · [Fixed analysis tree](https://github.com/zubin-zhou/SpaceWx-Bench/tree/6a93807af3fc8c96dc1e8d57e9c24a497fd2a984) · [Data providers](../SOURCES.md)
+
+The paper uses KP, D5 and D6 for the three outage tasks. T2 in the numbered study uses matched training rows. Use D5 and the fixed analysis tree to reproduce the paper tables.
 
 ## Three questions
 

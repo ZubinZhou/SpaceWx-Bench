@@ -1,4 +1,4 @@
-"""Compare KP, D5 and D6 on shared outages. KP uses joint validation calibration."""
+"""Compare T1 (Kp), T2 (flare days) and T3 (F10.7) on shared outages. KP uses joint validation calibration."""
 import argparse
 import csv
 import subprocess
@@ -10,7 +10,10 @@ EXP = ROOT / "experiments"
 sys.path.insert(0, str(EXP / "certify"))
 
 
-def matrix(out):
+CODES = {"KP": "T1", "D5": "T2", "D6": "T3"}
+
+
+def matrix(out, numbered=False):
     from tasks import load, need, write
     from guarantees import solve
 
@@ -23,9 +26,17 @@ def matrix(out):
             if r["protocol"] == ("joint5" if r["task"] == "KP" else "original")
             and r["metric"] in ("H", "negMAE") and r["pct"] == "5" and r["runs"] == "2"
         }
+    if numbered:
+        with (EXP / "unified/stability/out/d5_pairs.csv").open(encoding="utf8") as f:
+            for r in csv.DictReader(f):
+                if r["variant"] == "entrant" and r["metric"] == "H":
+                    lookup["D5", r["year"], frozenset([r["a"], r["b"]])] = r
     rows, windows = [], []
     for task, make in load.items():
-        for t in make(**({"joint": True} if task == "KP" else {})):
+        kwargs = {"joint": True} if task == "KP" else {}
+        if numbered and task == "D5":
+            kwargs["matched"] = True
+        for t in make(**kwargs):
             pairs = solve(t)
             keep = set(t.names)
             for pair in pairs:
@@ -37,11 +48,16 @@ def matrix(out):
                 need((lo, hi) == (pair["low"], pair["high"]), "published interval")
                 if lo > 0:
                     keep.discard(b)
+            if numbered:
+                for r in pairs:
+                    r.update(code=CODES[task], fit="matched-5" if task == "D5" else t.rule)
             rows.extend(pairs)
             windows.append(dict(task=task, period=t.period, pairs=len(pairs),
                                 independent=sum(int(p["separate"] > 0) for p in pairs),
                                 shared=sum(int(p["low"] > 0) for p in pairs),
                                 retained=" ".join(sorted(keep))))
+            if numbered:
+                windows[-1].update(code=CODES[task], fit="matched-5" if task == "D5" else t.rule)
             print({"KP": "joint-5, 12h notice, continuous events, any timely hit",
                    "D5": "5% negative days", "D6": "negative MAE"}[task],
                   "5% files, at most two runs", windows[-1], flush=True)
@@ -52,25 +68,34 @@ def matrix(out):
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] in (["matrix"], ["all"]):
+    if sys.argv[1:2] == ["study"] and (EXP / "unified/scope/run_all.py").is_file():
+        parser = argparse.ArgumentParser(description="Full cross-score study with MSVC x64")
+        parser.add_argument("mode")
+        parser.add_argument("--out", required=True, type=Path)
+        args = parser.parse_args()
+        subprocess.run([sys.executable, EXP / "unified/scope/run_all.py", ROOT, args.out], check=True)
+    elif sys.argv[1:2] in (["matrix"], ["core"], ["all"]):
         parser = argparse.ArgumentParser(description="Recompute core pairs or demo all tasks")
-        parser.add_argument("mode", choices=["all", "matrix"])
+        parser.add_argument("mode", choices=["all", "matrix", "core"])
         parser.add_argument("--out", required=True, type=Path)
         args = parser.parse_args()
         if args.out.exists():
             parser.error("choose a fresh output folder")
-        if args.mode == "matrix":
-            matrix(args.out)
+        if args.mode in ("matrix", "core"):
+            matrix(args.out, numbered=args.mode == "core")
         else:
             for task in ("KP", "D5", "D6"):
                 subprocess.run([sys.executable, __file__, "demo", task,
                                 "--out", args.out / task], check=True)
     elif len(sys.argv) == 1 or sys.argv[1] in ("--help", "-h"):
         print(__doc__)
+        print("python benchmark.py core --out result       # T1–T3 with aligned T2 fits")
+        if (EXP / "unified/scope/run_all.py").is_file():
+            print("python benchmark.py study --out study       # complete matrix, MSVC x64")
         print("KP demo/compare use joint-5 by default. Add --per-lead for separate caps.")
         print("python benchmark.py all --out trial        # demo + replay all three")
         print("python benchmark.py matrix --out core      # verify 48 core pairs")
-        print("python benchmark.py {demo,prepare,example,compare,replay} {KP,D5,D6} --help")
+        print("python benchmark.py {demo,prepare,example,compare,replay} {T1,T2,T3,KP,D5,D6} --help")
     else:
         from run import main
         main(joint=True)

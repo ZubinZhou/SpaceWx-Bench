@@ -135,8 +135,15 @@ def kp(files=(), rate=5, join=0, first=False, joint=False):
         yield t
 
 
-def days(files=()):
+def days(files=(), matched=False):
     data = flare.source()
+    if matched:
+        aligned = HERE.parent / "unified/stability/aligned"
+        for name in flare.NAMES[1:]:
+            flare.attach(data, aligned / (name + ".csv"))
+        for _, probs in flare.queries(data):
+            probs[1:] = probs[4:]
+            need(len(probs) == 4, "T2 reference layout")
     names = flare.NAMES.copy()
     for name, path in zip(["entry", "other"], files):
         flare.attach(data, path)

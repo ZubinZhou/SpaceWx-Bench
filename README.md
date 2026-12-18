@@ -1,8 +1,14 @@
 # SpaceWx-Bench
 
+[Task registry](docs/TASKS.md) · [Scores, outages and physical references](experiments/unified/scope/README.md)
+
 **When does a ranking survive a change in the evaluation protocol?** A single missing bulletin can affect several forecasts. Keep every scheduled call, remove the file across all its uses and compute the smallest and largest score differences on common histories. The evaluator returns an example file list for each endpoint.
 
 [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Enter a model](experiments/unified/README.md#bring-a-forecast) · [Evidence by figure](paper/README.md#locate-the-evidence) · [Sources](SOURCES.md)
+
+## Compare the scoring rules
+
+At a 5% file budget and two missing runs, T1 gives 28 strict hit comparisons and 39 strict Brier comparisons out of 110. Only 15 agree strictly on the same winner. T2 gives zero on hits and eight on Brier out of twelve. T3 gives five on MAE and two on MSE out of six. [Inspect each pair](experiments/unified/scope/out/contrasts.csv).
 
 ## Follow the same comparisons
 
@@ -20,17 +26,19 @@ From the full checkout or extracted comparison kit use Python 3.11 and NumPy 2.2
 
 ~~~sh
 python benchmark.py all --out examples
-python benchmark.py matrix --out core
+python benchmark.py core --out core
 ~~~
 
-Open core/summary.csv for five evaluation windows and core/pairs.csv for margins and file indices. The [unified interface](experiments/unified/README.md) accepts your own option predictions for KP, D5 or D6 via prepare, compare and replay. KP calibrates on the union of negative targets alerted at either lead.
+T1 covers Kp events, T2 flare days and T3 radio flux. The numbered core uses entrant-matched T2 fits. The all and matrix commands use the D5 fits from the paper. To rebuild the expanded cross-score results use the full checkout and an MSVC x64 shell with python benchmark.py study --out rebuilt.
+
+Open core/summary.csv for five evaluation windows and core/pairs.csv for margins and file indices. The [unified interface](experiments/unified/README.md) accepts your own option predictions for T1, T2 or T3 via prepare, compare and replay. KP calibrates on the union of negative targets alerted at either lead.
 
 | Evaluation | Services | Separate extremes | Shared files | Interpretation |
 |---|---:|---:|---:|---|
-| KP events | 6 | 8/30 | 9/30 | One additional strict lead |
-| KP including time series and text | 11 | 13/110 | 28/110 | Includes six core services |
-| D5 flare days | 4 | 0/12 | 0/12 | Only 22 verified positive days |
-| D6 negative MAE | 4 | 0/6 | 5/6 | Within-lead pairing recovers all five |
+| T1 Kp events | 6 | 8/30 | 9/30 | One additional strict lead |
+| T1 including time series and text | 11 | 13/110 | 28/110 | Includes six core services |
+| T2 flare days | 4 | 0/12 | 0/12 | Only 22 verified positive days |
+| T3 negative MAE | 4 | 0/6 | 5/6 | Within-lead pairing recovers all five |
 
 Each pair contributes once per window at a 5% file cap and two missing runs. The expanded KP analysis is in the [full matrix](experiments/unified/matrix/out/matrix.csv). A strict lead applies to a specified historical calendar and scoring rule.
 

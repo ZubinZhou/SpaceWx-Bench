@@ -1,5 +1,14 @@
 # Compare two forecasts under the same outages
 
+## Task numbers
+
+Use **T1** for Kp events, **T2** for X1+ flare days and **T3** for F10.7. The protocol is recorded in witnesses.json. The commands also accept KP, D5 and D6 as stored in file manifests. T2 loads ridge, boost and MLP references matched to the 1,062 training rows and the six masked cells available to entrants. D5 reproduces the broader fit. Both use the same query IDs. Replay reads the saved protocol, including matched-5. The radio service default uses 100 sfu on loss of the current report.
+
+~~~sh
+python benchmark.py core --out numbered
+python benchmark.py demo T2 --out example
+~~~
+
 [Version-aware Kp training CSVs](options/README.md#use-the-version-export-with-your-own-model) · [Backup counterexample, learned radio forecasts and decision intervals](options/README.md) · [Same-window Top-K](rosters/README.md) · [Later-window replay](replay/README.md)
 
 Use the repository root or extract the [offline kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Compare.zip). Use Python 3.11 and NumPy 2.2.6, with a fresh output directory per command. The scripts run locally with no compiler or credentials. They are distributed in source form and in this kit. The standalone scoring wheel does not include the scripts.
@@ -57,6 +66,6 @@ The commands check the 96 reference endpoints, test the interface and tiny calen
 ## What the inputs represent
 
 * KP uses a native upstream forecast plus bulletin Kp, at 24 and 48 hours. The 2023 training view uses the service study's time filter. If no bulletin survives, the pinned terminal prediction applies. By default the two thresholds share a rank index and the union of negative alerts is capped at 5% in validation. Pass --per-lead to demo or compare to reproduce separate allowances. The prepared input manifest uses the shared-1 file format for either choice. Read witnesses.json for the scoring protocol. A timely detection requires at least 12 hours of notice before episode onset. Negative targets count once across leads.
-* D5 uses R3+ forecasts as proxy inputs for edited X1+ flare days. Three updates are eligible before each UTC day. All-empty histories use the frozen training frequency. Unknown labels are excluded from scores. In the training export, six cells from two 27 May 2023 bulletins with uncertain early contents are blanked. Built-in learned references were trained on a broader 2,832-row view. For an entrant-matched reference use --against experiments/unified/stability/aligned/ridge.csv (also boost.csv or mlp.csv) with --predictions. These fits use the same 1,062 training rows with the same six blanks. D5 shares bulletins with KP.
+* D5 uses R3+ forecasts as proxy inputs for edited X1+ flare days. Three updates are eligible before each UTC day. All-empty histories use the frozen training frequency. Unknown labels are excluded from scores. In the training export, six cells from two 27 May 2023 bulletins with uncertain early contents are blanked. Under the D5 identifier the learned references were trained on a broader 2,832-row view. For an entrant-matched reference use --against experiments/unified/stability/aligned/ridge.csv (also boost.csv or mlp.csv) with --predictions. These fits use the same 1,062 training rows with the same six blanks. D5 shares bulletins with KP.
 * D6 uses F10.7 at +21, +45 and +69 hours. Development uses 2015–2020 targets with a 1 February 2021 label freeze and validation from 4 February 2021 through December 2022. The comparison retains 981 complete issues (2,943 targets by issue and lead, each with two input versions). These counts differ from the broader scalar benchmark.
 * The kit starts from archived derived forecasts, labels and histories. Source reconstruction and rights information are in [SOURCES](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/SOURCES.md) and [task cards](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/docs/DATASETS.md). The code license does not change source data terms. No restricted raw observations are required to run the comparisons.
