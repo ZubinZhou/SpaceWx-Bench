@@ -1,5 +1,7 @@
 # SpaceWx-Bench
 
+[Access and Linux reproduction](docs/ACCESS.md)
+
 Which information was available when a forecast was due? SpaceWx-Bench aligns archived observations, issued forecasts and verification labels across **seven development tasks**. Three reliability evaluations preserve the links between files, calls and events. The 67,028 scheduled calls include repeated targets and unverified outcomes.
 
 [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Offline comparison kit](kits/SpaceWx-Bench-Compare.zip) · [Task registry](docs/TASKS.md) · [Research tables and code](experiments/resource/README.md) · [Data terms](SOURCES.md)
@@ -35,7 +37,7 @@ The [join table](experiments/resource/bridge.csv) maps each development decision
 
 ![Ridge with one more forecast field compared across dates and shared outages](paper/inputs.png)
 
-Adding one issued forecast reduces pooled R3 MAE by 0.367 sfu. The gain stays positive under removal of up to 49 files in two runs. Either history ridge or Chronos-2 can win when both use the same short history. [Model controls](experiments/resource/model/metrics.csv) · [Shared endpoints](experiments/resource/pairs)
+On 981 complete issues, adding the issued F10.7 prediction reduces short-history ridge MAE by 0.367 sfu. With the preceding 27 days available the reduction is 0.025 sfu and its paired interval spans zero. The shared interruption test applies to the short history only. [Reproduce the comparison](experiments/resource/tests/README.md). Either history ridge or Chronos-2 can win when both use the same short history. [Model controls](experiments/resource/model/metrics.csv) · [Shared endpoints](experiments/resource/pairs)
 
 On R2, MLP gains one hit relative to the latest outlook and adds seven false days. The mean probability loss improves largely on days without X1+ peaks. [Day-level decomposition](experiments/resource/rare/brier.csv)
 

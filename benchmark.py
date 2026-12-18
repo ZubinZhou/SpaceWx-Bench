@@ -68,10 +68,17 @@ def matrix(out, numbered=False):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["inputs"]:
+        raise SystemExit(subprocess.call([sys.executable, EXP / "development/input_plan.py", *sys.argv[2:]]))
+    if sys.argv[1:2] == ["time"]:
+        parser = argparse.ArgumentParser(description="Rebuild date sensitivity tables")
+        parser.add_argument("--out", type=Path, required=True)
+        args = parser.parse_args(sys.argv[2:])
+        raise SystemExit(subprocess.call([sys.executable, EXP / "unified/time/run_all.py", args.out]))
     if sys.argv[1:] == ["catalog"]:
         subprocess.run([sys.executable, EXP / "resource/catalog.py"], check=True)
     elif sys.argv[1:2] == ["study"] and (EXP / "unified/scope/run_all.py").is_file():
-        parser = argparse.ArgumentParser(description="Full cross-score study with MSVC x64")
+        parser = argparse.ArgumentParser(description="Full cross-score study with Linux g++ or MSVC x64")
         parser.add_argument("mode")
         parser.add_argument("--out", required=True, type=Path)
         args = parser.parse_args()
@@ -94,7 +101,7 @@ if __name__ == "__main__":
         print("python benchmark.py catalog                 # D1-D7 schedules and R1-R3 links")
         print("python benchmark.py core --out result       # R1–R3 with aligned R2 fits")
         if (EXP / "unified/scope/run_all.py").is_file():
-            print("python benchmark.py study --out study       # complete matrix, MSVC x64")
+            print("python benchmark.py study --out study       # complete matrix, Linux g++ or MSVC x64")
         print("KP demo/compare use joint-5 by default. Add --per-lead for separate caps.")
         print("python benchmark.py views --out trial      # demo + replay R1-R3")
         print("python benchmark.py matrix --out core      # verify 48 core pairs")

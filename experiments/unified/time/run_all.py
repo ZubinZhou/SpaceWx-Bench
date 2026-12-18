@@ -34,7 +34,10 @@ def rebuild(d):
         sp.run(args, check=True, env=env, cwd=d)
 
     for k in ["engine", "weighted"]:
-        call("cl", "/nologo", "/O2", "/EHsc", "/LD", k + ".cpp")
+        if os.name == "nt":
+            call("cl", "/nologo", "/O2", "/EHsc", "/LD", k + ".cpp")
+        else:
+            call(os.getenv("CXX","g++"), "-std=c++17","-O3","-fPIC","-shared","-include","cmath","-D__declspec(x)=", k + ".cpp", "-o", k + ".dll")
     call(sys.executable, ex / "certify/options/export.py", "options")
     for k in ["blocks", "actions", "summary"]:
         call(sys.executable, "-u", k + ".py")

@@ -24,7 +24,7 @@ def calendar(t, year):
         rows = list(csv.DictReader(f))
 
     def slots(suffix):
-        return {datetime.fromisoformat(r["scheduled_utc"]): r["file"]
+        return {datetime.fromisoformat(r["scheduled_utc"].replace("Z","+00:00")): r["file"]
                 for r in rows if r["panel"] == "fixed-year" + year + suffix}
 
     main, wire = slots(""), slots("-wmo")

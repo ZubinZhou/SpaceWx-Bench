@@ -1,4 +1,4 @@
-"""Rebuild fixed T1 through T3 contrasts on Windows x64 in a clean output directory."""
+"""Rebuild fixed T1 through T3 contrasts on Windows x64 or Linux in a clean output directory."""
 
 from pathlib import Path
 import subprocess as sp, os, sys, shutil, hashlib
@@ -29,7 +29,10 @@ def rebuild(repo, work):
     def call(*a):
         sp.run(a, check=True, cwd=work, env=env)
 
-    call("cl", "/nologo", "/O2", "/EHsc", "/LD", "engine.cpp")
+    if os.name == "nt":
+        call("cl", "/nologo", "/O2", "/EHsc", "/LD", "engine.cpp")
+    else:
+        call(os.getenv("CXX","g++"), "-std=c++17","-O3","-fPIC","-shared","-include","cmath","-D__declspec(x)=", "engine" + ".cpp", "-o", "engine" + ".dll")
     call(sys.executable, ex / "certify/options/export.py", "options")
     call(sys.executable, "-u", "study.py")
     dest = work / "tables"
