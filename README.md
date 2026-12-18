@@ -1,8 +1,24 @@
 # SpaceWx-Bench
 
-**What happens when every forecast service loses the same bulletin?** SpaceWx-Bench links each file to the forecasts that use it, including backups. Remove the file once, keep every scheduled forecast, and replay which alerts change.
+**When are forecast rankings reliable under shared input outages?** Every service uses the same archive. Delete a bulletin once, follow its backups everywhere and keep all scheduled decisions. SpaceWx-Bench returns the best and worst paired margins and the file lists that produce them.
 
 [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Six task cards](docs/DATASETS.md) · [13 train/validation/test splits](experiments/development/manifest.csv) · [Notebooks](experiments/support/examples/notebooks/README.md) · [Reproduce](REPRODUCE.md)
+
+## The same missing fraction can give different rankings
+
+At most 5% of eligible files can disappear. With two missing runs, Residual always detects at least four more geomagnetic events than Tree in 2025. With nine runs, Tree can lead by four. The model predictions for each input option stay fixed.
+
+![With a fixed file cap, allowing two runs, nine and four runs by year, or unlimited runs leaves 17, 6 and 2 strict hit leads out of 30. Utility leads fall from 15 to 1 to 1.](paper/runs.svg)
+
+[Reproduce the counts](experiments/reliability/README.md) · [Find the missing files](experiments/reliability/tables/kp1/pairs.csv) · [Check the event definition](experiments/reliability/tables/audit1/states.csv)
+
+| Question | Evidence |
+|---|---|
+| Does a larger model pool change the result? | [Eleven services](experiments/reliability/tables/model1/rosters.csv) give 24 strict detection leads under separate ranges and 54 under shared two-run outages, among 110 comparisons. The [time series and text results](experiments/reliability/tables/model1/intervals.csv) show no consistent gain over the matched tabular model. |
+| Does earlier screening help? | With [lists fixed in 2025](experiments/reliability/tables/audit1/transfer.csv), worst loss falls in four of 24 settings under two-run outages in 2026. All shifted-gap maxima tie. |
+| How far does the result transfer? | On [load and cyclone intensity](experiments/reliability/tables/summary/cross_counts.csv), pairing within each lead recovers 58 of the 59 strict leads established by joint evaluation at the 5% two-run budget. |
+
+These are retrospective checks. Calendar gaps do not establish actual delivery failures. The benchmark does not provide operational alerts.
 
 ## Start with a question
 
@@ -10,7 +26,7 @@
 |---|---|
 | Score forecasts offline | [Starter ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Start.zip) · [First score](#get-a-score-offline) |
 | Compare my model against another | [Input and CSV contract](experiments/certify/README.md#bring-a-model) · [Comparison kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Compare.zip) |
-| Check the paper's claims | [Replay a reversal and verify the bounds](experiments/certify/shared/README.md) · [Table map](paper/README.md#locate-the-evidence) |
+| Check the paper's claims | [Reproduce the reliability study](experiments/reliability/README.md) · [Table map](paper/README.md#locate-the-evidence) |
 
 ## Choose a track
 
@@ -28,7 +44,7 @@ Two services issue the same probabilities on every intact Kp call. Change only w
 
 **When does intact ranking miss every winner?** At equal list size, Top-K loses on at least one legal list in 11 of 48 historical settings. Ten occur at the strictest validation cap and none at the default 5%. Five persist without Base as a candidate. [Check the same-window comparison and threshold controls](experiments/certify/rosters/README.md).
 
-In a separate [archive replay](experiments/certify/replay/README.md), using a backup changes which services survive screening. The 2025 shortlist matches intact Top-K and offers no extra selection gain in 2026.
+When screening on [shifts of archive gaps](experiments/certify/replay/README.md), using a backup changes which services survive screening. This control uses archive shifts for selection as well as evaluation. Its 2025 shortlist matches intact Top-K.
 
 ## One outage, two ways to judge a forecast
 

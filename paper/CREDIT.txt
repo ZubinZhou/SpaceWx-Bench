@@ -1,4 +1,4 @@
-SpaceWx-Bench: Stable Rankings Can Hide Missed Warnings
+SpaceWx-Bench: When Are Forecast Rankings Reliable under Shared Input Outages?
 For the paper, case explorer and reproducibility package, see https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/experiments/choice/CREDIT.md .
 
 Credit GFZ Helmholtz Centre for Geosciences, GFZ Data Services, J. Matzka and colleagues and contributing observatories. Kp at https://doi.org/10.5880/Kp.0001 is licensed under https://creativecommons.org/licenses/by/4.0/ . We convert Kp values into scheduled three-hour bins, events and derived warning measures. Credit NOAA SWPC, NCEI and the Iowa Environmental Mesonet at Iowa State University for forecasts and archive evidence, NASA SPDF and OMNI data suppliers and WDC for Geomagnetism, Kyoto for upstream inputs. The derived alerts do not represent official warnings.
@@ -13,3 +13,5 @@ SpaceWx-Bench, scientific use. Belgian fields from SIDC, RWC Belgium, Royal Obse
 Study and data source terms are separate. See https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/experiments/support/scoring/RIGHTS.md and https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/SOURCES.md. Retain the source and attribution records.
 
 For the linked study, see https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/experiments/linked/CREDIT.md .
+
+Additional comparisons use New York Independent System Operator load forecasts and integrated actual load, and NOAA National Hurricane Center official eastern Pacific forecasts and best tracks. See the full source register at https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/SOURCES.md for attribution, access conditions and historical versions.

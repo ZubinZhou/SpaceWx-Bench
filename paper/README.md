@@ -1,19 +1,34 @@
-# SpaceWx-Bench: Which Forecast Comparisons Survive Shared Bulletin Outages?
+# SpaceWx-Bench: When Are Forecast Rankings Reliable under Shared Input Outages?
 
-[English manuscript](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf source](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Offline comparison kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/2d14c233ab4972dec92380f1515b9b144d4c6cbb/kits/SpaceWx-Bench-Compare.zip) · [Input provenance](../SOURCES.md)
+[English manuscript](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf source](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Offline comparison kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/d6b0db219040dc9766d6ecd66d0964bf64b79ee3/kits/SpaceWx-Bench-Compare.zip) · [Input provenance](../SOURCES.md)
 
-Which comparisons survive the loss of a shared input? [Two services](../experiments/certify/options/README.md) can agree on every intact call, yet each can win when they use different backups.
-
-- **Ranking.** Among 30 geomagnetic comparisons, separate ranges certify eight strict leads. Shared outages establish 17.
-- **Worst margin.** Bounding losses by the span of files affecting each event certifies all 17 leads, but gives only 19 of 30 exact margins. Accounting for two-block interactions recovers all 30 and matches the [720 utility minima](../experiments/certify/options/tables/grid/grid.csv). These results concern tightness under the tested conditions. The timing study excludes the extra bounds.
-- **Shortlist.** In [radio flux](../experiments/certify/options/tables/d6/summary.csv), sharing files within each lead gives the same candidates as a common outage across leads, even when the latter establishes an extra ordering.
-- **Decision.** [Intact Top-K](../experiments/certify/rosters/README.md) can miss every winner on a feasible outage in 11 of 48 historical settings. Ten occur at the tightest validation cap, none at the default. Both rules keep the same services in the [later-window test](../experiments/certify/replay/README.md).
-
-**Try a model.** Use [one CSV interface](../experiments/certify/README.md#bring-a-model) for Kp warnings, flare days and radio flux. The broader [task cards](../docs/DATASETS.md) cover six development tasks and the linked Kp forecast. D1–D3 require matching provider files. [Input access and reuse](../SOURCES.md) depend on the provider.
+The paper asks which service leads on every legal outage, how that conclusion changes with the event definition and whether it helps to choose models in advance. The same file state applies to every use. Kp combines both leads before counting timely hits. A positive worst paired difference establishes a strict lead.
 
 ## Locate the evidence
 
-The [pinned analysis](https://github.com/zubin-zhou/SpaceWx-Bench/tree/2d14c233ab4972dec92380f1515b9b144d4c6cbb/experiments/certify) uses the two-run calendar in the manuscript. From the root of the repository or extracted comparison kit, use Python 3.11 and NumPy 2.2.6.
+[Fixed analysis snapshot](https://github.com/zubin-zhou/SpaceWx-Bench/tree/d6b0db219040dc9766d6ecd66d0964bf64b79ee3) · [New model interface](../experiments/certify/README.md#bring-a-model) · [Full reproduction](../REPRODUCE.md)
+
+| In the paper | Source and check |
+|---|---|
+| Figure 1 | [April warning](../experiments/certify/replay/tables/trace.csv) with and without an eligible backup |
+| Figure 2 | [Intact ties](../experiments/certify/options/tables/kp/backup_pairs.csv) and signed margins under shared lists |
+| Figure 3 | [Outage shapes](../experiments/reliability/tables/kp1/summary.csv), any credit, budget rows with file caps 33 and 27 |
+| Figure 4 | [Signed hit differences](../experiments/reliability/tables/audit1/states.csv) for Base (fallback) against Hinge and Tree, 2025, continuous-any-5 and quiet24-any-5 |
+| Table 1 | [Version export](../experiments/certify/options/README.md) and [coverage check](../experiments/reliability/validate.py). The development splits have their own calendars. |
+| Table 2 | [Roster sizes and leads](../experiments/reliability/tables/model1/rosters.csv), continuous-any-5, H. Count names in the last two columns. |
+| Table 3 | [Seed-zero Brier](../experiments/reliability/tables/model1/brier.csv), [intact alerts](../experiments/reliability/tables/model1/alerts.csv), [paired intervals](../experiments/reliability/tables/model1/intervals.csv) |
+| Table 4 | [Fixed earlier lists](../experiments/reliability/tables/audit1/transfer.csv), [differences in maximum loss](../experiments/reliability/tables/audit1/delta.csv) and [per-scenario losses](../experiments/reliability/tables/audit1/cases.csv) |
+| Table 5 | [External counts](../experiments/reliability/tables/summary/cross_counts.csv), 5%, two runs, [refit and coverage](../experiments/reliability/README.md) |
+| Appendices A–B | [Development splits](../experiments/development/manifest.csv), [model specification](../experiments/reliability/models/train.py), [bounds and validation](../experiments/certify/shared/README.md) |
+| Appendices C–E | [Event and regret checks](../experiments/certify/tables), [equal-size lists](../experiments/certify/rosters/README.md), [shift-based selection](../experiments/certify/replay/README.md), [radio comparisons](../experiments/certify/options/README.md) |
+
+Run from the full checkout with Python 3.11 and NumPy 2.2.6 in a fresh output directory.
+
+~~~sh
+python experiments/reliability/replay.py trial-reliability
+~~~
+
+This uses archived Kp predictions and external pair tables. See [refit instructions](../experiments/reliability/README.md) for the optional provider inputs. Only the original comparison commands below also work from the smaller offline comparison kit.
 
 ~~~sh
 python experiments/certify/shared/verify.py
@@ -25,23 +40,9 @@ python experiments/certify/checks.py
 python experiments/certify/reproduce.py rebuilt
 ~~~
 
-| Manuscript | [Base tables](../experiments/certify/tables) and [shared controls](../experiments/certify/shared) |
-|---|---|
-| Figure 1 and Table 1 | [April alert](../experiments/certify/replay/tables/trace.csv), [split counts](../experiments/development/manifest.csv) and [development results](../experiments/neural/results/scores.csv) |
-| Figure 2 | [Matched backups](../experiments/certify/options/tables/kp/backup_pairs.csv), use U and H with entry minus other |
-| Table 2 and Figure 3 | pairs.csv, overview.csv and [method_summary.csv](../experiments/certify/shared/method_summary.csv). Read the opposite direction as minus the upper endpoint |
-| Table 3 | Intact hits and false coverage in pairs.csv, maximum regret in candidates.csv |
-| Table 4 | pairs.csv for the default, sensitivity.csv for the three alternatives |
-| Table 5 | [factorial.csv](../experiments/certify/shared/factorial.csv), chain=1 for U and Uplus. Divide utility margins by 48 for hit units |
-| Figure 4 | [endpoints.csv](../experiments/certify/shared/endpoints.csv) and [prior_regions.csv](../experiments/certify/shared/prior_regions.csv) |
-| Sections 6 and 7 | [Warning settings](../experiments/certify/options/tables/grid/gates.csv), [rosters](../experiments/certify/options/tables/grid/rosters.csv) and [D6](../experiments/certify/options/tables/d6/summary.csv) |
-| Table 6 | [Top-K loss](../experiments/certify/rosters/tables/summary.csv), [witness lists](../experiments/certify/rosters/tables/cells.csv) and [thresholds](../experiments/certify/rosters/tables/validation.csv) |
-| Section 7 and Table 7 | [Backup policies](../experiments/certify/replay/tables/mechanism.csv), [April alert](../experiments/certify/replay/tables/trace.csv), [omissions](../experiments/certify/replay/tables/omissions.csv) and [transfer versus Top-K](../experiments/certify/replay/tables/transfer.csv) |
-| Table 8 | [Seven-service radio results](../experiments/certify/options/tables/d6/summary.csv) and [paired margins](../experiments/certify/options/tables/d6/pairs.csv) |
-| Table 9 | timing.csv. Sum windows by task. Seconds depend on the machine |
-| Other checks | omissions.csv, events.csv and daily.csv document group deletions, detection changes and first losses |
+## Typesetting and reuse
 
-The [input guide](../experiments/certify/README.md) explains how to submit two new services. The [analysis plan](../experiments/certify/PLAN.md) describes prior exposure to these archives. The current Overleaf snapshot includes main.tex, refs.bib, spacewx.bst and figure sources. Use pdfLaTeX with BibTeX. The manuscript lists Zhibin Zhou, Yanjie Fu, Yunlong Li and Ziming Zou (corresponding author). Email addresses are omitted. The [layout report](layout.json) and [checker](check_review_pdf.py) flag contact details for manual review. They do not certify authorship or scientific claims.
+The source ZIP includes the ACM class, bibliography, vector figures and drawing code. Use pdfLaTeX, BibTeX and two more pdfLaTeX runs. Main text including disclosures ends on page 8. References occupy page 9 and appendices A–E occupy pages 10–15. The [layout check](check_review_pdf.py) uses PyMuPDF and returns status 2 for the [preview](layout.json) because contact details are omitted. The draft is unsubmitted.
 
 ## Additional protocols
 

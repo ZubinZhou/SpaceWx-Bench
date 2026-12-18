@@ -1,5 +1,7 @@
 # Reproduce SpaceWx-Bench
 
+[Ranking reliability, additional services, event definitions and external tasks](experiments/reliability/README.md). From the full repository root run `python experiments/reliability/replay.py trial-reliability` with Python 3.11 and NumPy 2.2.6. This uses archived predictions and external pair tables. The linked instructions describe separate refits and required data versions. The comparison ZIP supports the original evaluator.
+
 [Same-window Top-K, Base and threshold checks](experiments/certify/rosters/README.md) · Run `python experiments/certify/rosters/run.py shortlist-check`.
 
 [Replay the archived gaps and compare intact Top-K](experiments/certify/replay/README.md) with `python experiments/certify/replay/run.py archive-check`.

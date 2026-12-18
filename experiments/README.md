@@ -1,5 +1,7 @@
 # Research code by question
 
+[Ranking reliability, additional services, event definitions and external tasks](reliability/README.md). From the full repository root run `python experiments/reliability/replay.py trial-reliability` with Python 3.11 and NumPy 2.2.6. This uses archived predictions and external pair tables. The linked instructions describe separate refits and required data versions. The comparison ZIP supports the original evaluator.
+
 [Forecast versions and matched backup interventions](certify/options/README.md) · [Radio service comparisons](certify/options/tables/d6/summary.csv) · [Preference intervals](certify/options/tables/grid/rosters.csv)
 
 [Paper evidence and 240 Kp minimum differences](../experiments/certify/shared/README.md) · [Shortlist by objective](../experiments/certify/shared/gates.csv). In the full checkout run `python experiments/certify/shared/verify.py`. The base kit covers the original calendars and model interface.

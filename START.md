@@ -1,5 +1,7 @@
 # SpaceWx-Bench | Start here
 
+[Ranking reliability, additional services, event definitions and external tasks](experiments/reliability/README.md). From the full repository root run `python experiments/reliability/replay.py trial-reliability` with Python 3.11 and NumPy 2.2.6. This uses archived predictions and external pair tables. The linked instructions describe separate refits and required data versions. The comparison ZIP supports the original evaluator.
+
 **Compare two models on KP, D5 or D6.** [Prepare, submit and replay](experiments/certify/README.md) from the repository or [comparison kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Compare.zip). Use `python experiments/certify/run.py demo D5 --out trial-days` with NumPy 2.2.6.
 
 [Explore detection curves, false coverage and outage-aware training](experiments/cost/README.md) on the same calendars.
