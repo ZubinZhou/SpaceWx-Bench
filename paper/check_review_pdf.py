@@ -14,16 +14,18 @@ import re
 
 import pymupdf as pdf
 
-REF = "12cb026d6ce16c669c69db17af00aa63ab87d0a5faa6eb79e89c337fb2e88b9c"
+REF = "54511f485932cd3ad709fcbb4e8a32980cf7b9e452b4980c60d31509963ad619"
 TITLE = "SpaceWx-Bench: Which Forecast Comparisons Survive Shared Bulletin Outages?"
 KEYS = (
     "https://github.com/zubin-zhou/SpaceWx-Bench",
-    "/tree/7488724913a79c01914b8e11c9434f244ae7d7db/experiments/certify",
-    "/tree/7488724913a79c01914b8e11c9434f244ae7d7db/experiments/certify/tables",
-    "/tree/7488724913a79c01914b8e11c9434f244ae7d7db/experiments/certify/shared",
-    "/blob/7488724913a79c01914b8e11c9434f244ae7d7db/kits/SpaceWx-Bench-Compare.zip",
-    "/blob/7488724913a79c01914b8e11c9434f244ae7d7db/experiments/choice/CREDIT.md",
-    "/blob/7488724913a79c01914b8e11c9434f244ae7d7db/experiments/pairs/DESIGN.md",
+    "/tree/2fdb216b639ef941f431f1bed6e2a10919a2e18c/experiments/certify",
+    "/tree/2fdb216b639ef941f431f1bed6e2a10919a2e18c/experiments/certify/tables",
+    "/tree/2fdb216b639ef941f431f1bed6e2a10919a2e18c/experiments/certify/shared",
+    "/tree/2fdb216b639ef941f431f1bed6e2a10919a2e18c/experiments/certify/replay",
+    "/tree/2fdb216b639ef941f431f1bed6e2a10919a2e18c/experiments/certify/options",
+    "/blob/2fdb216b639ef941f431f1bed6e2a10919a2e18c/kits/SpaceWx-Bench-Compare.zip",
+    "/blob/2fdb216b639ef941f431f1bed6e2a10919a2e18c/experiments/choice/CREDIT.md",
+    "/blob/2fdb216b639ef941f431f1bed6e2a10919a2e18c/experiments/pairs/DESIGN.md",
     "/blob/main/SOURCES.md",
     "/blob/main/docs/DATASETS.md",
     "/tree/main/experiments/controls",
@@ -102,7 +104,7 @@ def inspect(document, digest):
     numbers = Counter(int(x) for s in pages for x in re.findall(r"^\[(\d+)\]", s, re.M))
     need(numbers == Counter(range(1, 39)), "numbered references 1 to 38")
     captions = {}
-    for label, total, inside in (("Figure", 3, 3), ("Table", 6, 6)):
+    for label, total, inside in (("Figure", 3, 3), ("Table", 7, 6)):
         entries = [
             (int(x), i)
             for i, s in enumerate(pages, 1)
