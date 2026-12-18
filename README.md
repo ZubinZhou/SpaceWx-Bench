@@ -1,50 +1,47 @@
 # SpaceWx-Bench
 
-**How much of a forecast ranking survives a different warning rule or a different mix of dates?** A single missing bulletin can change multiple forecasts. SpaceWx-Bench keeps every scheduled call, removes each file across all its uses and returns the smallest and largest attainable score differences together with the lists of files that produce them.
+Which information was available when a forecast was due? SpaceWx-Bench aligns archived observations, issued forecasts and verification labels across **seven development tasks**. Three reliability evaluations preserve the links between files, calls and events. The 67,028 scheduled calls include repeated targets and unverified outcomes.
 
-[English paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf source](paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Enter a model](experiments/unified/README.md#bring-a-forecast) · [Evidence by figure](paper/README.md#locate-the-evidence) · [Task registry](docs/TASKS.md) · [Sources](SOURCES.md)
+[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Offline comparison kit](kits/SpaceWx-Bench-Compare.zip) · [Task registry](docs/TASKS.md) · [Research tables and code](experiments/resource/README.md) · [Data terms](SOURCES.md)
 
-## One comparison from the paper
+![Seven development tasks and three linked evaluations](paper/atlas.png)
 
-In 2025 MLP detects 24 geomagnetic events and Hinge detects 20. Separate extrema suggest Hinge could win by four. With a 5% cap on missing files in at most two runs, MLP always leads by one to five events on a common history. Requiring a warning for the onset bin permits a tie. Under 27-day block resampling with the worst shared outage recomputed in every draw, the original strict lead survives **248 of 999 draws**. [Inspect the event definitions](experiments/unified/stability/README.md) and [pair frequencies](experiments/unified/time/out/blocks.csv).
+## Start here
 
-## Change the score or the outage pattern
-
-At two runs T1 has 28 strict hit orders and 39 strict Brier orders in 110 comparisons. Only 15 agree strictly on the same winner. T2 has zero on hits and eight on Brier out of twelve. T3 has five on MAE and two on MSE out of six. [Same-pair contrasts](experiments/unified/scope/out/contrasts.csv) · [Physical references and delays](experiments/unified/scope/README.md)
-
-![Counts by run limit and agreement of strict orders between two scores on each task.](paper/protocols.png)
-
-## Change the time sample
-
-![27-day retention of original orders. No T1 hit pair passes the 95% screen. Some T1 and T2 probability comparisons and T3 flux comparisons do.](paper/stability.png)
-
-Each point follows one original strict order across paired resamples. The screen describes these historical dates. It has no simultaneous confidence interpretation. [Time study](experiments/unified/time/README.md) · [All block lengths](experiments/unified/time/out/summary.csv)
-
-**Does the shortlist help?** Shared screening and intact ranking at equal size selected the same seven services for 2025 and four for February–September 2026. Voting with the retained services lost 114 equivalent false hours of utility in the first intact window and gained 111 in the second, relative to the earlier winner. [Source lists](experiments/unified/decision/README.md) · [Decisions made before seeing the target](experiments/unified/time/out/actions.csv)
-
-## Run all three tasks
-
-From the full checkout or extracted comparison kit use Python 3.11 and NumPy 2.2.6. Both commands run offline without a compiler. Choose new output folders.
+Use Python 3.11 with NumPy 2.2.6 in the full checkout or extracted comparison kit. Choose fresh output folders.
 
 ~~~sh
-python benchmark.py all --out examples
+python benchmark.py catalog
+python experiments/resource/example.py flux
+python benchmark.py views --out examples
 python benchmark.py core --out core
 ~~~
 
-T1 covers Kp events, T2 flare days and T3 radio flux. The numbered core uses entrant-matched T2 fits. The all and matrix commands retain the broader D5 training fit. To rebuild the expanded cross-score results use the full checkout and an MSVC x64 shell with python benchmark.py study --out rebuilt. For paired time resampling and fixed decision rules use python experiments/unified/time/run_all.py time-out.
+The catalog checks 13 folds. The example fits two radio models and replays their most and least favorable shared interruptions. The views command compares example services on R1, R2 and R3. The core checks 48 pairs. [Enter a model](experiments/certify/README.md) · [Develop on D1–D7](docs/DATASETS.md) · [Baseline scores](experiments/resource/development.csv)
 
-Open core/summary.csv for five evaluation windows and core/pairs.csv for margins and file indices. The [unified interface](experiments/unified/README.md) accepts your own option predictions for T1, T2 or T3 via prepare, compare and replay. KP calibrates on the union of negative targets alerted at either lead.
+| Development task | Verification | Reliability evaluation |
+|---|---|---|
+| D1 Wind field magnitude | RMSE at 72 h | — |
+| D2 Dst | RMSE at 24 h | — |
+| D3 Cross-spacecraft speed | Orbit-weighted RMSE in each direction | — |
+| D4 Kp bulletin updates | Brier by cycle, clock and label | — |
+| D5 Flare outlooks | Daily X1+ probability | R2 merges three updates and uses matched training rows |
+| D6 F10.7 | MAE at 21, 45 and 69 h | R3 keeps complete issues |
+| D7 Combined Kp | Brier at 24 and 48 h | R1 pairs leads and counts one hit per event |
 
-| Evaluation | Services | Separate extremes | Shared files | Interpretation |
-|---|---:|---:|---:|---|
-| T1 Kp events | 6 | 8/30 | 9/30 | One additional strict lead |
-| T1 including time series and text | 11 | 13/110 | 28/110 | Includes six core services |
-| T2 flare days | 4 | 0/12 | 0/12 | Only 22 verified positive days |
-| T3 negative MAE | 4 | 0/6 | 5/6 | Within-lead pairing recovers all five |
+The [join table](experiments/resource/bridge.csv) maps each development decision to its test option count. R1–R3 correspond to stored codes T1–T3. D7 uses KP in the development CLI. The legacy all and matrix commands retain the wider D5 training fit.
 
-Each pair contributes once per window at a 5% file cap and two missing runs. The expanded T1 analysis is in the [multi-score study](experiments/unified/scope/out/summary.csv). A strict lead applies to a specified historical calendar and scoring rule.
+## What changes a comparison?
 
-[Thresholds](experiments/unified/matrix/out/alarm.csv) · [Fallback policies](experiments/unified/transfer/out/kp_changes.csv) · [Refitting and drift](experiments/unified/transfer/out/hist_rates.csv) · [Cyclone onsets](experiments/unified/transfer/out/ep_summary.csv)
+![Ridge with one more forecast field compared across dates and shared outages](paper/inputs.png)
+
+Adding one issued forecast reduces pooled R3 MAE by 0.367 sfu. The gain stays positive under removal of up to 49 files in two runs. Either history ridge or Chronos-2 can win when both use the same short history. [Model controls](experiments/resource/model/metrics.csv) · [Shared endpoints](experiments/resource/pairs)
+
+On R2, MLP gains one hit relative to the latest outlook and adds seven false days. The mean probability loss improves largely on days without X1+ peaks. [Day-level decomposition](experiments/resource/rare/brier.csv)
+
+On R1, the MLP leads Hinge by one to five timely detections in 2025 under shared removal. A stricter onset rule permits a tie. The strict advantage survives 248 of 999 paired 27-day draws after optimizing the outage within each draw. [Full protocol study](experiments/unified/README.md) · [Time sensitivity](experiments/unified/time/README.md)
+
+Results concern historical records. Archive clocks do not establish operational delivery times. Independent model retraining on D1–D3 requires matching upstream editions. Provider terms apply.
 
 ## Supporting datasets and controls
 
