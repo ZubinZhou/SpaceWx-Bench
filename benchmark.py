@@ -68,6 +68,8 @@ def matrix(out, numbered=False):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["validate"]:
+        raise SystemExit(subprocess.call([sys.executable, "-B", EXP / "validation/validate.py", *sys.argv[2:]]))
     if sys.argv[1:2] in (["tables"], ["audit"], ["enter"]):
         raise SystemExit(subprocess.call([sys.executable, "-B", EXP / "value/workflow.py", *sys.argv[1:]]))
     if sys.argv[1:2] == ["fetch"]:
@@ -102,6 +104,7 @@ if __name__ == "__main__":
                                 "--out", args.out / task], check=True)
     elif len(sys.argv) == 1 or sys.argv[1] in ("--help", "-h"):
         print(__doc__)
+        print("python benchmark.py validate --out checks   # replay R1 events, R2 and D6 contrasts")
         print("python benchmark.py tables --out paper-tables  # standard library only")
         print("python benchmark.py audit --out review          # version controls, R3 and tables")
         print("python benchmark.py enter D7 --out models     # D1-D7, scalar tasks need --calendar")

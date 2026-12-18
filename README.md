@@ -10,6 +10,8 @@ Which information was available when a forecast was due? SpaceWx-Bench aligns ar
 
 ## Start here
 
+[Data card](docs/DATA_CARD.md) · [Metadata](docs/dataset.jsonld) · [Event timelines and statistical checks](experiments/validation/README.md)
+
 From a checkout or the extracted [Compare kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Compare.zip), use Python 3.11 and new output directories. Tables use the standard library. Install NumPy 2.2.6 for the other examples.
 
 ~~~sh
@@ -48,6 +50,14 @@ On R2, MLP gains one hit relative to the latest outlook and adds seven false day
 On R1, the MLP leads Hinge by one to five timely detections in 2025 under shared removal. A stricter onset rule permits a tie. The strict advantage survives 248 of 999 paired 27-day draws after optimizing the outage within each draw. [Full protocol study](experiments/unified/README.md) · [Time sensitivity](experiments/unified/time/README.md)
 
 Results concern historical records. Archive clocks do not establish operational delivery times. Independent model retraining on D1–D3 requires matching upstream editions. Provider terms apply.
+
+## How much notice did the forecast give?
+
+Two episodes reached the same maximum Kp. Linear and MLP gave 42 hours of notice for one and only 3 hours for the other. A lead of 24 hours to a later bin can be too late for a 12-hour warning before onset. The [paired checks](experiments/validation/README.md) also show how a longer history changes the contribution of the forecast field across model families.
+
+![Two peak events and paired radio model checks](experiments/validation/findings.png)
+
+Run `python benchmark.py validate --out checks` offline. The optional `--nonlinear` flag requires scikit-learn. See checks/contrasts.csv and checks/events/timeline.csv.
 
 ## Supporting datasets and controls
 

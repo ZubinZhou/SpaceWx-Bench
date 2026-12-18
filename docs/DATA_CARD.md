@@ -1,0 +1,47 @@
+# SpaceWx-Bench data card
+
+[Dataset metadata](dataset.jsonld) · [Access by task](access.json) · [Folds and exclusions](../experiments/resource/manifest.csv) · [Edition checks](../experiments/value/availability.md) · [Attribution](../SOURCES.md)
+
+## Intended use
+
+Compare forecasts made at specified times, isolate the information a predictor receives and test shared dependence on archived files. Seven development tasks produce 67,028 scheduled calls across 13 chronological splits. Separate verification clocks, products and repeated updates can refer to one physical outcome. These counts measure workload. Do not use them as the sample size for independent statistical tests.
+
+## What is included
+
+| Task | Source and target | Access and credit | Evaluation unit |
+|---|---|---|---|
+| D1 | Wind MFI and plasma, field magnitude at 72 h | 219 pinned files, NASA SPDF and instrument teams | Scheduled issue, RMSE in nT |
+| D2 | OMNI2 and Kyoto Dst at 24 h | 16 pinned annual files, [D2 sources](../experiments/refresh/sources.md) | Scheduled issue, RMSE in nT |
+| D3 | PSP and Solar Orbiter radial speed at 24 h, both directions | 14 annual files and 2 preserved [JPL vector tables](../experiments/support/companions/horizons-vectors/README.md). Credit both missions and JPL. | Average squared error within each verified orbit, weight orbits equally, then take the square root |
+| D4 | SWPC Kp updates, GFZ or DGD verification | Packaged, [update sources](UPDATE-SOURCES.md) | Brier per clock, cycle and label |
+| D5 | SWPC outlook, X1+ flare peak in UTC day | Packaged, [update sources](UPDATE-SOURCES.md) | Brier by update and label |
+| D6 | SWPC F10.7 reports, observed daily flux | Packaged, [radio sources](../experiments/radio/sources.md) | MAE in sfu by lead |
+| D7 | Native Kp probabilities and SWPC updates, GFZ Kp | Packaged, [input and label credits](../experiments/choice/CREDIT.md) | Brier at 24 and 48 h |
+
+D1–D3 require prepared calendars in a full checkout. D4–D7 can run offline after setup. D7 is stored as KP. The [access inventory](access.json) records data terms and file requirements separately from the MIT software license. Source terms remain in force. For GFZ Kp, see the [source attribution and transformation notes](../SOURCES.md). Keep upstream files, receipts with local paths and individual predictions private. The published material is an evaluation resource with derived records and reconstructible calendars. It does not relicense all provider data.
+
+## How to interpret a row
+
+Use [schedule.csv](../experiments/resource/schedule.csv) and the composite key task, fold, issue_utc, target_utc and group. A day-level target identifies a UTC day. A lead to a nominal timestamp and notice before the start of an episode measure different intervals. Check [registry.csv](../experiments/resource/registry.csv) for targets, information sets, external dependencies and test CSV hashes. The [manifest](../experiments/resource/manifest.csv) records first issue and last target for train, validation and test. JSON-LD contains the exact last test issue as well. The scheduled date range varies by task and D1 extends through 17 October 2026.
+
+At each issue, the model may use only the eligible inputs for that row. Archived observation tasks use specified simulated lags. The training screens remove uncertain cells on D4, D5 and D7. A missing input, an absent submitted prediction and a missing label have different meanings. Keep the scheduled call, use the specified input fallback and exclude unknown truth only from the relevant score. A local scorer can verify identities and completeness, but it cannot prevent deliberate test-label access by user code.
+
+## What the three replays add
+
+[bridge.csv](../experiments/resource/bridge.csv) links development keys to counts of issued input options, including zeros. The prepare command exports the options and file calendars.
+
+| View | Parent | Exposure and default interpretation |
+|---|---|---|
+| R1 | D7 | 9,648 paired calls, 64 and 40 adjacent Kp threshold episodes in two partial windows. Each event gets one timely hit at most. The 5% validation allowance applies to the union of negative bins alerted at either lead. |
+| R2 | D5 | Three updates per UTC day. The matched fit uses 1,062 training calls. The edited labels cover 598 of 605 test days with 22 positives. The science labels add seven days and share the 598 other days. |
+| R3 | D6 | 981 complete issues and three leads each. Long-history ablations use intact inputs. The exact outage replay enumerates the short-history input options only. |
+
+Two services receive the same missing-file list. The default 5% file cap with up to two runs is a stress test. It is separate from the validation alert allowance. Archive clocks do not measure operator receipt. Forecasts are retrospective and must not be used as safety alerts. Outcomes and source overlap across views. Performance over these dates does not imply transfer to other solar cycles. See [sensitivity checks](../experiments/validation/README.md).
+
+## Maintenance and reproducibility
+
+The data consist of historical physical observations, issued numerical forecasts and derived scores. The tasks do not require personal records. Public inputs may still have attribution or reuse conditions. Preserve the [credits](../SOURCES.md) and the original providers' terms when creating derivatives.
+
+Record the exact Git commit, [citation metadata](../CITATION.cff), fold hashes, calendar digest, input editions, model code and thresholds. The JSON-LD distribution links follow the main branch. Resolve a fixed snapshot by substituting the recorded commit for main and comparing the file hashes. The primary [checksum inventory](https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/experiments/support/SHA256SUMS) covers the repository files other than itself. An extracted kit has its own SHA256SUMS.
+
+The repository maintainers review corrections through [issues](https://github.com/zubin-zhou/SpaceWx-Bench/issues). Report the commit, task, fold, command, expected result and observed checksum. Do not attach restricted files. A change to the eligible information, calendar, label, metric or fallback requires a new evaluation identity and a separate comparison. Preserve the earlier commit. Update the fold manifest, access records and metadata together, then rerun the audit and validation commands. There is no automatic rolling update, guaranteed response time or independent archival DOI for this release.
