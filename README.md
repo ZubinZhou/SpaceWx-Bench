@@ -20,6 +20,8 @@ Each block fixes the quiet gap and alert rule. Columns limit missing runs to two
 
 **Does this help next year?** With eleven services, [shared screening and intact ranking](experiments/unified/decision/README.md) selected the same seven services for 2025 and the same four for February–September 2026 at equal list size. Both retrospective tests used previously inspected records.
 
+[Paired time blocks and fixed decisions](experiments/unified/time/README.md) show how those conclusions depend on the dates. None of the 28 strict T1 hit orders survives at least 95% of the 27-day block draws. Voting with the shortlist loses utility against the source winner in 2025 and gains it in 2026 on intact inputs.
+
 ## Run all three tasks
 
 From the full checkout or extracted comparison kit use Python 3.11 and NumPy 2.2.6. Both commands run offline without a compiler. Choose new output folders.
