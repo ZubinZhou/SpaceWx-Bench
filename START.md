@@ -1,5 +1,7 @@
 # SpaceWx-Bench | Start here
 
+**Compare two models on KP, D5 or D6.** [Prepare, submit and replay](experiments/certify/README.md) from the repository or [comparison kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Compare.zip). Use `python experiments/certify/run.py demo D5 --out trial-days` with NumPy 2.2.6.
+
 [Explore detection curves, false coverage and outage-aware training](experiments/cost/README.md) on the same calendars.
 
 Use the folder containing **spacewx/**. Start with D5 for a complete offline example, including verification. Each command that creates results expects an unused output path.

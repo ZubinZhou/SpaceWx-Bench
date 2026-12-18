@@ -1,5 +1,7 @@
 # Warning losses by outage budget
 
+[Compare your forecasts across KP, D5 and D6](../certify/README.md) · [Simple bounds, joint scores and candidate lists](../certify/RESULTS.md).
+
 A single upstream file can affect several models, forecasts and backups. Compare them on the same calendar. The cap is a **maximum**, including zero. Each run has a strict 12-hour step (24 hours for D6). At most two runs may be missing. The public comparison allows ranks and false alarms to change. Use the [conditional audit](../boundary/README.md) to hold them fixed.
 
 ## Explore offline

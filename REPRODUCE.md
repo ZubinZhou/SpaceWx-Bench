@@ -1,5 +1,7 @@
 # Reproduce SpaceWx-Bench
 
+[Shared outages across KP, D5 and D6](experiments/certify/README.md#reference-results) · [Results and limits](experiments/certify/RESULTS.md). Run `python experiments/certify/verify.py` for 96 direct endpoint replays and `python experiments/certify/reproduce.py rebuilt` for the [tables](experiments/certify/tables/overview.csv).
+
 [Explore detection curves, false coverage and outage-aware training](experiments/cost/README.md) on the same calendars.
 
 [Public Kp and D5 comparison](experiments/fair/README.md) keeps the same outages for every entry. Conditional Kp audits can change the eligible set when the protected roster changes.

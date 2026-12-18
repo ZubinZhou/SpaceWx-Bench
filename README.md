@@ -1,5 +1,9 @@
 # SpaceWx-Bench
 
+[**Compare two models under the same missing files**](experiments/certify/README.md) · [Offline kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Compare.zip) · [Which rankings survive?](experiments/certify/RESULTS.md)
+
+For KP, D5 and D6 run `python experiments/certify/run.py demo KP --out trial-kp` from the checkout or comparison kit with Python 3.11 and NumPy 2.2.6. Replace KP with D5 or D6.
+
 Evaluate space-weather forecasts on a fixed schedule. Each source file has one availability state across models, lead times and backups. When a file disappears, every affected forecast still has to be issued.
 
 [**Starter ZIP**](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Start.zip) · [Task cards](docs/DATASETS.md) · [13 train/validation/test splits](experiments/development/manifest.csv) · [Notebooks](experiments/support/examples/notebooks/README.md) · [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Reproduce](REPRODUCE.md)

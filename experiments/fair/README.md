@@ -1,5 +1,7 @@
 # Compare warnings on a fixed calendar
 
+[Common KP, D5 and D6 workflow](../certify/README.md) accepts the fixed id,p submissions described here and provides an independent witness replay.
+
 [Explore detection curves, false coverage and outage-aware training](../cost/README.md) on the same calendars.
 
 **Which service retains more warnings if both experience the same interruption?** Choose Kp or flare days. The public comparison uses every allowed list, including the intact record. Changing the forecasts cannot change that set. The [conditional audit](../boundary/README.md) instead asks what can happen while preserving rankings or specific false alerts. Do not compare conditional minima from different rosters as public scores.

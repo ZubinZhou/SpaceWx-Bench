@@ -1,5 +1,7 @@
 # SpaceWx-Bench: Forecast Reliability Under Shared Outages
 
+[Supplementary comparison](../experiments/certify/RESULTS.md) · [Reproduce the bounds and candidate lists](../experiments/certify/README.md#reference-results). The exact comparison narrows the Kp shortlist in the partial 2026 window only. The PDF predates these supplementary tables.
+
 **Archive check.** Of two 2025 event pairs restored by a common file in the printed-time simulation, one survives training-copy screening. The 7 November example remains. [Controlled D5 replay](../experiments/controls/days.json) · [Methods](../experiments/controls/README.md)
 
 [Manuscript](SpaceWx-Bench-KDD-2027-preview.pdf) · [LaTeX source](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Reproduction kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Choice.zip) · [Offline replay](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/paper/Choice.html) · [Credits](CREDIT.txt)
