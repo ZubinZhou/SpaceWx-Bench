@@ -14,6 +14,7 @@ The paper separates comparisons with matched histories from comparisons of compl
 | Figure 3 | [Daily Brier contributions](../experiments/resource/rare/brier.csv), [alerts](../experiments/resource/rare/alerts.csv) |
 | Figure 4 | [Warning rules](../experiments/unified/stability/out/grid.csv) |
 | Table 5 | [Paired date draws](../experiments/unified/time/out/blocks.csv), [expanded roster](../experiments/unified/scope/README.md) |
+| Appendix H, Table 11 | [Image-only Surya](../experiments/resource/surya/README.md) on matched D1 and D2 test calls and D5 validation days. |
 | Appendices | [Development splits](../docs/DATASETS.md), [service protocol](../experiments/certify/README.md), [decisions](../experiments/unified/decision/README.md), [extensions](../experiments/reliability/README.md) |
 
 For the exact commands see [the research guide](../experiments/resource/README.md). The source archive includes the figure script. Run it from the extracted source folder with the fixed experiment checkout. [Layout audit](layout.json) uses PyMuPDF 1.26.5. Contact information remains subject to author confirmation.

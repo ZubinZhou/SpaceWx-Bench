@@ -17,7 +17,7 @@ python benchmark.py views --out examples
 python benchmark.py core --out core
 ~~~
 
-The catalog checks 13 folds. The example fits two radio models and replays their most and least favorable shared interruptions. The views command compares example services on R1, R2 and R3. The core checks 48 pairs. [Enter a model](experiments/certify/README.md) · [Develop on D1–D7](docs/DATASETS.md) · [Baseline scores](experiments/resource/development.csv)
+The catalog checks 13 folds. The example fits two radio models and replays their most and least favorable shared interruptions. The views command compares example services on R1, R2 and R3. The core checks 48 pairs. [Enter a model](experiments/certify/README.md) · [Develop on D1–D7](docs/DATASETS.md) · [Baseline scores](experiments/resource/development.csv) · [Image-only Surya comparison](experiments/resource/surya/README.md)
 
 | Development task | Verification | Reliability evaluation |
 |---|---|---|

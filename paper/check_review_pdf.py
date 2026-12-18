@@ -14,7 +14,7 @@ import re
 
 import pymupdf as pdf
 
-REF = "48bd5de84e7397aec6ba1b52143b7a52c5e8e5464f638fea729fcab181b61bf6"
+REF = "0ba36dbc7944867727c54f09d0ed7b9d94527c8fe23736ee2e5f78cda6b6dd68"
 TITLE = "SpaceWx-Bench: Evaluating Space Weather Forecasts with Time-Aligned Observations and Versioned Bulletins"
 KEYS = (
     "https://github.com/zubin-zhou/SpaceWx-Bench",
@@ -90,6 +90,7 @@ def inspect(document, digest):
                  "Hinge", "MLP", "Codex", "8,844", "17,688", "248", "2,943", "0.000169"):
         need(text in body, "main content " + text)
     need(all(n in " ".join(pages[9:]) for n in ("0.22596", "0.25008", "0.00017", "6,507", "1,765", "0.052%")), "appendix precision")
+    need("Surya 1.0" in body and all(v in pages[-1] for v in ("0.1588","0.1444","21.616","16.693","4.015","3.533","Surya")), "Surya evidence")
     need(len(pages) == 17, "edition length")
     need("https://github.com/zubin-zhou/SpaceWx-Bench" in pages[0] and any(
         k.get("uri") == KEYS[0] for k in document[0].get_links()), "visible repository on page 1")
@@ -97,13 +98,13 @@ def inspect(document, digest):
     main = [int(t.split()[0]) for t, p in level1 if p <= 8 and re.match(r"\d+ ", t)]
     need(main == list(range(1, 9)), "main sections 1 to 8")
     appendices = [t[0] for t, p in level1 if re.match(r"[A-P] ", t)]
-    need(appendices == list("ABCDEFG"), "appendix order A to G")
+    need(appendices == list("ABCDEFGH"), "appendix order A to H")
     need(headings["References"] == [9], "references must start after main text")
     need([p for t, p in level1 if t.startswith("A ")] == [headings["References"][0] + 1], "appendix start")
     numbers = Counter(int(x) for s in pages for x in re.findall(r"^\[(\d+)\]", s, re.M))
     need(numbers == Counter(range(1, 43)), "numbered references 1 to 42")
     captions = {}
-    for label, total, inside in (("Figure", 4, 4), ("Table", 10, 5)):
+    for label, total, inside in (("Figure", 4, 4), ("Table", 11, 5)):
         entries = [
             (int(x), i)
             for i, s in enumerate(pages, 1)

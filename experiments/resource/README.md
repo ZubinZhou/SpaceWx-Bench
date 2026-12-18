@@ -10,6 +10,8 @@ The first command audits all 13 test folds. The second trains history ridge and 
 
 ## Tables and units
 
+[Appendix H](surya/README.md) reports the image-only Surya comparison on matched subsets. D5 is a validation diagnostic and has no image score on the test calendar.
+
 * [Registry](registry.csv) lists inputs, target, fit sizes, test dates and the SHA-256 of each exported test CSV. [Schedule](schedule.csv) contains decision keys without outcomes. The key is task, fold, UTC issue, UTC target and group. Lead is measured to the named target time. A day label can represent a full UTC day. [Original fold manifest](manifest.csv).
 * [Development scores](development.csv) report 75 panels. Do not sum panels over verification products or clocks. Smaller is better. Blank entries are unscored. Rule is persistence, a bulletin rule or the native Kp model. Classic and neural use validation selection. Patch applies to hourly histories. The two frozen models use the target series only. No event probability adapter is fitted.
 * [Option join](bridge.csv) retains every D7, D5 and D6 key and the number of test prediction options. Zero may mean an ineligible call or an automatic fallback. Apply the [reliability calendars](calendars) before scoring. Group by both issue and target. Reusing an option for a different vintage leaks information. R1, R2 and R3 have legacy codes T1, T2 and T3. R2 fits 1,062 screened training rows. The D5 development fit is different.
