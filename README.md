@@ -6,6 +6,8 @@
 
 [Cross-protocol stability](experiments/unified/stability/README.md) tracks all 15 additional KP leads and checks matched D5 training inputs. None survives all twelve hit protocols.
 
+[Past-year screening](experiments/unified/decision/README.md) compares equal-size lists at two annual cutoffs. On the eleven-service pool, shared screening and intact ranking selected the same members both times.
+
 ## Run all three tasks
 
 From the full checkout or extracted comparison kit use Python 3.11 and NumPy 2.2.6. Both commands run offline without a compiler. Choose new output folders.
