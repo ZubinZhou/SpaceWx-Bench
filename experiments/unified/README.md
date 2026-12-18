@@ -1,6 +1,6 @@
 # Three tasks, one shared-outage protocol
 
-[Decision study](decision/README.md) · [Losses and witnesses](decision/out/rosters.csv) · [Endpoint error and cost](decision/out/efficiency.csv)
+[Paper and figure guide](../../paper/README.md) · [Ranking stability](stability/README.md) · [Decision study](decision/README.md) · [Losses and witnesses](decision/out/rosters.csv) · [Endpoint error and cost](decision/out/efficiency.csv)
 
 From the full repository root or the extracted comparison kit, use Python 3.11 and NumPy 2.2.6. The [entry point](../../benchmark.py) runs offline. Use new output directories.
 

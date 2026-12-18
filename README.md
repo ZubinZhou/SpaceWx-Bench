@@ -1,12 +1,18 @@
 # SpaceWx-Bench
 
-**Which service wins when both lose the same input?** A bulletin can affect many targets, leads and models. Keep the scheduled calls, remove a version across all its uses and inspect the attainable score differences. Three tasks cover geomagnetic events, solar flare days and solar radio flux.
+**When does a ranking survive a change in the evaluation protocol?** A single missing bulletin can affect several forecasts. Keep every scheduled call, remove the file across all its uses and compute the smallest and largest score differences on common histories. The evaluator returns an example file list for each endpoint.
 
 [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Enter a model](experiments/unified/README.md#bring-a-forecast) · [Evidence by figure](paper/README.md#locate-the-evidence) · [Sources](SOURCES.md)
 
-[Cross-protocol stability](experiments/unified/stability/README.md) tracks all 15 additional KP leads and checks matched D5 training inputs. None survives all twelve hit protocols.
+## Follow the same comparisons
 
-[Past-year screening](experiments/unified/decision/README.md) compares equal-size lists at two annual cutoffs. On the eleven-service pool, shared screening and intact ranking selected the same members both times.
+On geomagnetic warnings, matching outages establishes **28 strict leads instead of 13** in 110 pair-window comparisons. Of the 15 additions, 14 remain strict after changing the quiet gap, one after requiring a warning for the onset bin, and one after allowing up to four missing runs. The last two survivors are different pairs. No reference lead holds under all twelve hit protocols.
+
+![For 15 new leads, each row follows one winner and rival through twelve protocols and a disturbance omission check.](paper/stability.png)
+
+Each block fixes the quiet gap and alert rule. Columns limit missing runs to two, four or any number. The last column counts omissions that remove the lead. [Inspect the pairs](experiments/unified/stability/out/tracking.csv) · [Protocol definitions](experiments/unified/stability/README.md)
+
+**Does this help next year?** With eleven services, [shared screening and intact ranking](experiments/unified/decision/README.md) selected the same seven services for 2025 and the same four for February–September 2026 at equal list size. Both retrospective tests used previously inspected records.
 
 ## Run all three tasks
 
@@ -34,7 +40,7 @@ Each pair contributes once per window at a 5% file cap and two missing runs. The
 
 ## Supporting datasets and controls
 
-The development splits and upstream studies below support separate experiments. The comparison kit and direct certify commands set a separate KP allowance at each lead. This control yields 17 strict leads among 30 core comparisons. Use the root entry for joint calibration.
+The development splits and upstream studies below support separate experiments. Use --per-lead with KP demo or compare for a separate allowance at each lead. This control yields 17 strict leads among 30 core comparisons. Joint calibration is the default in the repository and comparison kit.
 
 ## Start with a question
 

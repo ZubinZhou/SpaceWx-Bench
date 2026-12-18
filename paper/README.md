@@ -1,19 +1,39 @@
-# SpaceWx-Bench: Testing Forecast Rankings under Shared Input Outages
+# SpaceWx-Bench: When Are Forecast Rankings Reliable Under Shared Input Outages?
 
-[English manuscript](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf source](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Model entry](../experiments/unified/README.md) · [Fixed analysis tree](https://github.com/zubin-zhou/SpaceWx-Bench/tree/ec8a9c8b933472026e6393040b37463933af4ea0) · [Data providers](../SOURCES.md)
+[English manuscript](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf source](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Model entry](../experiments/unified/README.md) · [Fixed analysis tree](https://github.com/zubin-zhou/SpaceWx-Bench/tree/6a93807af3fc8c96dc1e8d57e9c24a497fd2a984) · [Data providers](../SOURCES.md)
+
+## Three questions
+
+1. Which rankings can a shared file history resolve? KP gains 15 strict hit leads. D5 has only 22 positive days and no strict lead. Within-lead pairing already recovers the five strict D6 comparisons.
+2. Which of these leads survive changes in verification and outage rules? Follow a fixed pair and direction. A zero endpoint permits a tie. Both signs permit either service to win.
+3. Can the comparison improve later choices? The eleven-service tests show no list advantage over intact ranking at equal size. A list gets credit for its best member after seeing the outage. A fixed service does not have that freedom.
 
 ## Locate the evidence
 
 | Paper | Data and computation |
 |---|---|
-| Figure 1 and Table 1 | [Calls](../experiments/unified/matrix/out/intact.csv), [routing](../experiments/certify/tasks.py) |
-| Figure 2 and Table 2 | [Intervals](../experiments/unified/matrix/out/pairs.csv), [windows](../experiments/unified/matrix/out/summary.csv). Use KP joint5 and D5/D6 original, 5% and two runs. Figure 2 reverses the stored Hinge minus MLP orientation. |
-| Figure 3 | [Run limits](../experiments/unified/matrix/out/matrix.csv). KP uses eleven services. |
-| Table 3 | [Search and sampling](../experiments/unified/matrix/out/benchmark.csv). Six KP services with per-lead calibration. |
-| Table 4 | [Brier scores](../experiments/reliability/tables/model1/brier.csv) and intact KP joint5 alerts |
-| Table 5 | [Terminal policies](../experiments/unified/transfer/out/kp_summary.csv), rotations −1 and 0 |
-| Figure 4 | [Matched policies](../experiments/unified/transfer/out/hist_services.csv), joint rule on three 2026 panels |
-| Transfer | [Per-lead selection](../experiments/reliability/tables/audit1/transfer.csv), [additive tasks](../experiments/reliability/tables/cross3/pairs.csv), [cyclone onsets](../experiments/unified/transfer/out/ep_coverage.csv) |
-| Appendices | [Study reproduction](../experiments/unified/README.md), [model fitting](../experiments/reliability/README.md), [controls](../experiments/certify/README.md) |
+| Figure 1 and Table 1 | [Calendars and calls](../experiments/unified/matrix/out/intact.csv) and [routing](../experiments/certify/tasks.py). The diagram is schematic. |
+| Figure 2 | [Intervals](../experiments/unified/stability/out/grid.csv). Reverse Hinge minus MLP in 2025 with group 3, two runs, costs 0 and 48. |
+| Figure 3 | [Reference pairs](../experiments/unified/stability/out/edges.csv) with extra = 1, [directions](../experiments/unified/stability/out/tracking.csv) at cost 0 and [omissions](../experiments/unified/stability/out/omit.csv). |
+| Figure 4 | [Archive layouts](../experiments/unified/stability/out/layouts.csv) and [annual choices](../experiments/unified/decision/out/rosters.csv) with pool 11 and block full. Panel B starts in February in each year. |
+| Table 2 | [Windows](../experiments/unified/matrix/out/summary.csv) with KP joint5, D5 and D6 original, 5% and two runs. Use eleven KP services here. The offline core includes six. |
+| Table 3 | [Efficiency](../experiments/unified/decision/out/efficiency.csv), [sampling](../experiments/unified/stability/out/samples.csv) and [isolated timing](../experiments/unified/decision/out/isolated.csv) |
+| Tables 4 and 5 | [Brier errors](../experiments/reliability/tables/model1/brier.csv), [intact predictions](../experiments/unified/matrix/out/intact.csv) and [development splits](../experiments/development/manifest.csv) |
+| Table 6 | [Protocol grid](../experiments/unified/stability/out/summary.csv). Counts of strict leads and counts retaining the original direction have different denominators. |
+| Tables 7 and 8 | [Terminal policies](../experiments/unified/transfer/out/kp_summary.csv) and [radio flux controls](../experiments/certify/options/tables/d6/summary.csv) |
+| Other checks | [Matched D5 fits](../experiments/unified/stability/out/d5_pairs.csv), [recovery](../experiments/unified/decision/out/backup.csv), [cyclone onsets](../experiments/unified/transfer/out/ep_coverage.csv) and [external tasks](../experiments/reliability/README.md) |
+
+## Reproduce
+
+Use the full analysis tree linked above with Python 3.11 and NumPy 2.2.6. Choose fresh output folders.
+
+~~~sh
+python benchmark.py all --out examples
+python benchmark.py matrix --out core
+python experiments/unified/stability/check_lists.py .
+python experiments/unified/decision/clean.py . demo
+~~~
+
+The first two commands also work in the [comparison kit](../kits/SpaceWx-Bench-Compare.zip). The third replays 10,560 endpoints and 851 omission witnesses. The fourth tests the packaged core and an example entrant. For numerical rebuilds see [stability](../experiments/unified/stability/README.md) and [decision](../experiments/unified/decision/README.md).
 
 From the extracted source root run `python analysis/draw.py EXPERIMENTS` with ReportLab 5.0.1. EXPERIMENTS is the experiments directory of the fixed tree. Figures are included. Typeset main.tex with pdfLaTeX and BibTeX. The optional PDF inspector uses PyMuPDF 1.26.5. Exit 2 flags the omitted contact address for author confirmation. This is a research draft.

@@ -1,10 +1,12 @@
 # Reproduce SpaceWx-Bench
 
-**Start with the [three-task evaluator](experiments/unified/README.md).** From the full repository root use Python 3.11 and NumPy 2.2.6. Run `python benchmark.py all --out examples` to compare and replay two sample submissions on KP, D5 and D6. Run `python benchmark.py matrix --out core` to verify all 48 core pairs. The root evaluator uses joint KP calibration. The comparison kit uses per-lead caps.
+[Paper and figure guide](paper/README.md) · [Protocol sensitivity](experiments/unified/stability/README.md) · [Later decisions](experiments/unified/decision/README.md)
+
+**Start with the [three-task evaluator](experiments/unified/README.md).** From the full repository root use Python 3.11 and NumPy 2.2.6. Run `python benchmark.py all --out examples` to compare and replay two sample submissions on KP, D5 and D6. Run `python benchmark.py matrix --out core` to verify all 48 core pairs. The checkout and current comparison kit use joint KP calibration. KP demo and compare accept --per-lead for separate caps.
 
 ## Additional studies and tools
 
-[Ranking reliability, additional services, event definitions and external tasks](experiments/reliability/README.md). From the full repository root run `python experiments/reliability/replay.py trial-reliability` with Python 3.11 and NumPy 2.2.6. This uses archived predictions and external pair tables. The linked instructions describe separate refits and required data versions. The comparison ZIP supports the original evaluator.
+[Ranking reliability, additional services, event definitions and external tasks](experiments/reliability/README.md). From the full repository root run `python experiments/reliability/replay.py trial-reliability` with Python 3.11 and NumPy 2.2.6. This uses archived predictions and external pair tables. The linked instructions describe separate refits and required data versions. Use the full repository for the protocol sweep and annual decision tests.
 
 [Same-window Top-K, Base and threshold checks](experiments/certify/rosters/README.md) · Run `python experiments/certify/rosters/run.py shortlist-check`.
 
@@ -22,7 +24,7 @@
 
 [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Study index](experiments/README.md) · [Checks by component](experiments/support/examples/tests/README.md) · [Source terms](SOURCES.md)
 
-## Current paper · shared bulletin outages
+## Base tables and interface checks
 
 [Table and figure map](paper/README.md#locate-the-evidence) · [Full comparison kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Compare.zip)
 

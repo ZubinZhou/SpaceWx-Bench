@@ -14,25 +14,28 @@ import re
 
 import pymupdf as pdf
 
-REF = "5c8360503a3a2b2f686926b8cfbb3aac111170cab904383428ccea894db70eb1"
-TITLE = "SpaceWx-Bench: Testing Forecast Rankings under Shared Input Outages"
+REF = "b4a26c9cb23b280c5d01e0c9a7ede6ec486fe10453a6d58d12d7af095f52257a"
+TITLE = "SpaceWx-Bench: When Are Forecast Rankings Reliable Under Shared Input Outages?"
 KEYS = (
     "https://github.com/zubin-zhou/SpaceWx-Bench",
-    "/tree/ec8a9c8b933472026e6393040b37463933af4ea0/experiments/unified",
-    "/tree/ec8a9c8b933472026e6393040b37463933af4ea0/experiments/reliability",
-    "/tree/ec8a9c8b933472026e6393040b37463933af4ea0/experiments/certify",
-    "/tree/ec8a9c8b933472026e6393040b37463933af4ea0/experiments/certify/tables",
-    "/tree/ec8a9c8b933472026e6393040b37463933af4ea0/experiments/certify/shared",
-    "/tree/ec8a9c8b933472026e6393040b37463933af4ea0/experiments/certify/replay",
-    "/tree/ec8a9c8b933472026e6393040b37463933af4ea0/experiments/certify/rosters",
-    "/tree/ec8a9c8b933472026e6393040b37463933af4ea0/experiments/certify/options",
-    "/blob/ec8a9c8b933472026e6393040b37463933af4ea0/kits/SpaceWx-Bench-Compare.zip",
-    "/blob/ec8a9c8b933472026e6393040b37463933af4ea0/experiments/choice/CREDIT.md",
-    "/blob/ec8a9c8b933472026e6393040b37463933af4ea0/experiments/pairs/DESIGN.md",
-    "/blob/ec8a9c8b933472026e6393040b37463933af4ea0/SOURCES.md",
-    "/blob/ec8a9c8b933472026e6393040b37463933af4ea0/docs/DATASETS.md",
-    "/tree/ec8a9c8b933472026e6393040b37463933af4ea0/experiments/controls",
-    "/tree/ec8a9c8b933472026e6393040b37463933af4ea0/experiments/fair/tables/decision",
+    "/blob/6a93807af3fc8c96dc1e8d57e9c24a497fd2a984/SOURCES.md",
+    "/blob/6a93807af3fc8c96dc1e8d57e9c24a497fd2a984/docs/DATASETS.md",
+    "/blob/6a93807af3fc8c96dc1e8d57e9c24a497fd2a984/experiments/choice/CREDIT.md",
+    "/blob/6a93807af3fc8c96dc1e8d57e9c24a497fd2a984/experiments/development/manifest.csv",
+    "/blob/6a93807af3fc8c96dc1e8d57e9c24a497fd2a984/experiments/pairs/DESIGN.md",
+    "/blob/6a93807af3fc8c96dc1e8d57e9c24a497fd2a984/experiments/unified/decision/out/efficiency.csv",
+    "/blob/6a93807af3fc8c96dc1e8d57e9c24a497fd2a984/experiments/unified/stability/out/tracking.csv",
+    "/blob/6a93807af3fc8c96dc1e8d57e9c24a497fd2a984/kits/SpaceWx-Bench-Compare.zip",
+    "/tree/6a93807af3fc8c96dc1e8d57e9c24a497fd2a984/experiments/certify",
+    "/tree/6a93807af3fc8c96dc1e8d57e9c24a497fd2a984/experiments/certify/replay",
+    "/tree/6a93807af3fc8c96dc1e8d57e9c24a497fd2a984/experiments/certify/rosters",
+    "/tree/6a93807af3fc8c96dc1e8d57e9c24a497fd2a984/experiments/certify/tables",
+    "/tree/6a93807af3fc8c96dc1e8d57e9c24a497fd2a984/experiments/controls",
+    "/tree/6a93807af3fc8c96dc1e8d57e9c24a497fd2a984/experiments/replication",
+    "/tree/6a93807af3fc8c96dc1e8d57e9c24a497fd2a984/experiments/unified",
+    "/tree/6a93807af3fc8c96dc1e8d57e9c24a497fd2a984/experiments/unified/decision",
+    "/tree/6a93807af3fc8c96dc1e8d57e9c24a497fd2a984/experiments/unified/stability",
+    "/tree/6a93807af3fc8c96dc1e8d57e9c24a497fd2a984/kits",
 )
 
 
@@ -84,19 +87,19 @@ def inspect(document, digest):
         raise ValueError("missing references")
     body = " ".join(" ".join(pages[:headings["References"][0]-1]).split())
     body = re.sub(r"(?<=[a-z])-\s+(?=[a-z])", "", body)
-    for text in ("Abstract", "Actual delivery remains unknown.", "D5", "D6", "Brier",
+    for text in ("Abstract", "Actual delivery remains unknown.", "D5", "D6",
                  "Base", "Hinge", "Residual", "Tree", "MLP", "Kp", "Codex",
-                 "strict superiority", "Tabular", "Variable", "Patch", "0.052%",
-                 "94,797,086", "45,189,129", "9,648", "7,852", "6,507", "1,765",
-                 "0.05169", "0.03542", "13 to 28", "1,815", "2,943", "0.00017"):
+                 "Tabular", "Variable", "Patch", "5,280", "10,560", "851",
+                 "94,797,086", "45,189,129", "13 to 28", "1,815", "2,943",
+                 "0.00017", "357", "195", "twelve protocols"):
         need(text in body, "main content " + text)
-    need(all(n in " ".join(pages[9:]) for n in ("0.22596", "0.25008", "0.00017", "0.000085")), "appendix precision")
+    need(all(n in " ".join(pages[9:]) for n in ("0.22596", "0.25008", "0.00017", "6,507", "1,765", "0.052%")), "appendix precision")
     need(len(pages) == 15, "edition length")
     need("https://github.com/zubin-zhou/SpaceWx-Bench" in pages[0] and any(
         k.get("uri") == KEYS[0] for k in document[0].get_links()), "visible repository on page 1")
     level1 = [(t, p) for level, t, p in document.get_toc() if level == 1]
     main = [int(t.split()[0]) for t, p in level1 if p <= 8 and re.match(r"\d+ ", t)]
-    need(main == list(range(1, 9)), "main sections 1 to 8")
+    need(main == list(range(1, 10)), "main sections 1 to 9")
     appendices = [t[0] for t, p in level1 if re.match(r"[A-P] ", t)]
     need(appendices == list("ABCDE"), "appendix order A to E")
     need(headings["References"] == [9], "references must start after main text")
@@ -104,7 +107,7 @@ def inspect(document, digest):
     numbers = Counter(int(x) for s in pages for x in re.findall(r"^\[(\d+)\]", s, re.M))
     need(numbers == Counter(range(1, 43)), "numbered references 1 to 42")
     captions = {}
-    for label, total, inside in (("Figure", 4, 4), ("Table", 13, 5)):
+    for label, total, inside in (("Figure", 4, 4), ("Table", 8, 3)):
         entries = [
             (int(x), i)
             for i, s in enumerate(pages, 1)
@@ -146,6 +149,8 @@ def inspect(document, digest):
             for cmd in (
                 "python experiments/certify/run.py demo KP --out trial",
                 "python experiments/certify/verify.py",
+                "python experiments/unified/stability/check_lists.py .",
+                "python experiments/unified/decision/clean.py . demo",
                 "python benchmark.py matrix --out core",
                 "python benchmark.py all --out examples",
                 "python experiments/reliability/replay.py trial-new",

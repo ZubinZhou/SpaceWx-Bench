@@ -1,5 +1,5 @@
 {
-  "sha256": "5c8360503a3a2b2f686926b8cfbb3aac111170cab904383428ccea894db70eb1",
+  "sha256": "b4a26c9cb23b280c5d01e0c9a7ede6ec486fe10453a6d58d12d7af095f52257a",
   "reference_preview": true,
   "pages": 15,
   "headings": {
@@ -22,14 +22,14 @@
       "in_main": 4
     },
     "Table": {
-      "total": 13,
-      "in_main": 5
+      "total": 8,
+      "in_main": 3
     }
   },
   "references": 42,
   "font_objects": 26,
-  "internal_destinations": 82,
-  "uri_annotations": 86,
+  "internal_destinations": 77,
+  "uri_annotations": 84,
   "issues": [],
   "possible_placeholder": false,
   "contact_listed": false,
