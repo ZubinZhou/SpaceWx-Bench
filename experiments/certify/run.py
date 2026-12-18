@@ -5,7 +5,7 @@ from pathlib import Path
 from interface import prepare, example, report, replay, validate, need, load
 
 
-def main():
+def main(joint=False):
     parser = argparse.ArgumentParser(description=__doc__)
     subs = parser.add_subparsers(dest="action", required=True)
     for cmd in ["demo", "prepare", "example", "compare", "replay"]:
@@ -36,7 +36,7 @@ def main():
             paths = [out / "predictions" / (n + ".csv") for n in ["entry", "other"]]
             for p in paths:
                 validate(t, ids, p)
-            report(t, paths, out / "report")
+            report(t, paths, out / "report", joint=joint)
             replay(t, out / "report", out / "replay")
             return
         ids = prepare(t, a.data, verify=True)
@@ -49,7 +49,7 @@ def main():
         paths = [p for p in [a.predictions, a.against] if p]
         for p in paths:
             validate(t, ids, p)
-        report(t, paths, out, a.reference)
+        report(t, paths, out, a.reference, joint=joint)
     except (OSError, ValueError, KeyError, csv.Error) as error:
         parser.error(str(error))
 

@@ -65,14 +65,34 @@ def finish(
     )
 
 
-def kp(files=(), rate=5, join=0, first=False):
+def joint_cut(d, rate=5):
+    """Largest common rank whose union of validation negatives is feasible."""
+    scores = d.p[:, 0].reshape(2, d.t, d.m)[:, d.y[:d.t] == 0]
+    n = scores.shape[1]
+    ranked = np.sort(scores, axis=1)[:, ::-1]
+    q = []
+    for j in range(d.m):
+        left, right = 0, n
+        while right > left + 1:
+            mid = (left + right) // 2
+            alarm = scores[:, :, j] > ranked[:, mid:mid+1, j]
+            if alarm.any(0).sum() <= n * rate // 100:
+                left = mid
+            else:
+                right = mid
+        q.append(ranked[:, left, j])
+    return np.asarray(q).T
+
+
+def kp(files=(), rate=5, join=0, first=False, joint=False):
     data = [panel(BANK, n) for n in entrant.PANELS]
     for name, path in zip(["entry", "other"], files):
         scores, _ = entrant.issue(path)
         for d, t in zip(data, scores, strict=True):
             need(d.name == t.name and np.array_equal(d.ids, t.ids), "KP input mismatch")
             append(d, name, t.p[:, :, -1])
-    q = fit(outcomes(data[0]), rate, False)
+    v = outcomes(data[0])
+    q = joint_cut(v, rate) if joint else fit(v, rate, False)
     for raw in data[1:]:
         d = outcomes(raw)
         ev = Events(Study(d, q), join, first)
@@ -109,7 +129,7 @@ def kp(files=(), rate=5, join=0, first=False):
             units,
             direct,
             q.tolist(),
-            f"{ev.tag}-{rate}",
+            f"{ev.tag}-{rate}" + ("-joint" if joint else ""),
         )
         t.events = ev
         yield t

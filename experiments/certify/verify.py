@@ -10,7 +10,7 @@ def verify(path, task=None):
     meta = json.loads((path / "witnesses.json").read_bytes()) if task else None
     inputs = []
     if meta:
-        need(meta["task"] == task and meta["protocol"] == "shared-1", "task")
+        need(meta["task"] == task and meta["protocol"] in ("shared-1", "joint-5"), "task")
         inputs = [
             path / (n + ".csv") for n in ["entry", "other"][: len(meta["inputs"])]
         ]
@@ -19,7 +19,9 @@ def verify(path, task=None):
         rows = list(csv.DictReader(f))
     count = 0
     for k in [task] if task else load:
-        for t in load[k](inputs):
+        joint = meta and meta["protocol"] == "joint-5"
+        need(not joint or k == "KP", "invalid protocol")
+        for t in load[k](inputs, **({"joint": True} if joint else {})):
             group = [r for r in rows if (r["task"], r["period"]) == (k, t.period)]
             if meta:
                 need(len(group) == 1, "one pair")
