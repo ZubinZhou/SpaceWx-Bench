@@ -1,6 +1,6 @@
 # SpaceWx-Bench: Evaluating Space Weather Forecasts from Measurements to Warnings
 
-[Paper](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf source](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Fixed analysis checkout](https://github.com/zubin-zhou/SpaceWx-Bench/tree/68f18248d409d220af68e381669f4410e5d1dc79) · [Offline starter](../kits/SpaceWx-Bench-Start.zip) · [Sources and usage terms](../SOURCES.md)
+[Paper](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf source](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Fixed analysis checkout](https://github.com/zubin-zhou/SpaceWx-Bench/tree/705ece8326306d88e5c72734ab24a5ec484ed7ba) · [Offline starter](../kits/SpaceWx-Bench-Start.zip) · [Sources and usage terms](../SOURCES.md)
 
 ## Reproduce the main results
 
@@ -30,3 +30,18 @@ python analysis/matched/replay.py ../warnings
 ~~~
 
 These reconstruct the two reference comparisons and count the missing file sets for both periods. Use the [guide](../analysis/matched/README.md) to audit the D1–D3 rebuild, prepare the D6 adaptation or regenerate the figures. Follow the [scoring example](../analysis/README.md) for a new prediction file. Compile main.tex with pdfLaTeX and BibTeX. The [layout report](layout.json) covers this PDF.
+
+## Find the supporting evidence
+
+Read the paper's nine appendix pages for the evidence behind the primary results. The [technical reference and code index](https://github.com/zubin-zhou/SpaceWx-Bench/tree/705ece8326306d88e5c72734ab24a5ec484ed7ba/docs/technical) links the extended checks to scripts and data. A [PDF](../docs/technical/SpaceWx-Bench-Technical-Reference.pdf) and [compilable source](../docs/technical/Technical-Reference-Source.zip) are included.
+
+| Appendix | Question | Printed evidence |
+| --- | --- | --- |
+| A | What could be used at the deadline? | Development and replay calendars, file access and fallbacks |
+| B | Which scores are comparable? | Panel losses, paired tests and the image-only diagnostic |
+| C | Which cases and inputs explain the difference? | D2 coverage and direct contrast, D3 missing inputs and D6 lead-specific errors |
+| D | Which storms change? | Intact services, calibration and alert rule sensitivity |
+| E | Which comparisons survive shared file loss? | Recurrence, proof, exact counts and time resampling |
+| F | How can I check a result or score my model? | Offline commands, two scoring routes and provider rebuild receipts |
+
+From the repository root run **python docs/technical/verify.py** to check the aggregate values for Tables 12–17. This uses the Python standard library. For D1–D3, distinguish these receipts from a new measurement download.
