@@ -1,4 +1,5 @@
-"""Reconcile Table 14, Figure 4 and the event overlap in Table 4.
+"""Cross-check the input comparisons and the Native fallback diagnostic.
+For the calibrated Always Native comparison, run analysis/audit.py warnings.
 
 Usage: python reconcile.py CHECKOUT R1_OUTPUT [--csv NEW_FILE]
 Use the paper's pinned checkout, Python 3.11 and NumPy 2.2.6. First run
@@ -36,7 +37,7 @@ def contrasts(exp):
     mixed = [(r["task"], r["panel"]) for r in data
              if float(r["info_ridge_gain"]) * float(r["info_tree_gain"]) < 0]
     assert Counter(k for k, _ in mixed) == {"D1": 1, "D3": 1, "D4": 2, "D5": 1}
-    print("Table 14: both improve 7, opposite 5, both worsen 1", mixed)
+    print("Table 4: both improve 7, opposite 5, both worsen 1", mixed)
     windows = {(r["task"], r["model"]): r for r in rows(exp / "comparisons/windows.csv")
                if r["contrast"] == "restore_freshness_18" and r["year"] == "all"}
     for task, expected in [("D1", (.019, .011)), ("D2", (.930, .882))]:
@@ -46,7 +47,7 @@ def contrasts(exp):
         if task == "D2":
             start, alternative = [float(v["before"]) for v in values]
             assert round(start, 3) == 23.403 and round(start - alternative, 3) == .552
-            print("Figure 4: D2 from %.3f, fresher ridge %.3f, tree on old inputs %.3f"
+            print("Input window check: D2 from %.3f, fresher ridge %.3f, tree on old inputs %.3f"
                   % (start, gains[0], start - alternative))
 
 

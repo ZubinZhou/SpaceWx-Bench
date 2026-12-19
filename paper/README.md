@@ -1,41 +1,33 @@
-# SpaceWx-Bench: Auditing Model Comparisons from Forecast Schedules to Storm Warnings
+# SpaceWx-Bench: Evaluating Space Weather Forecasts from Measurements to Warnings
 
-[Paper](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Fixed experiments](https://github.com/zubin-zhou/SpaceWx-Bench/tree/e9319282a0339f86adf24443e679b204014e115c) · [Reproduction guide](../experiments/forecast-audit/README.md) · [Provider terms](../SOURCES.md)
+[Paper](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Fixed code and inputs](https://github.com/zubin-zhou/SpaceWx-Bench/tree/bd665ded067840e132a06c43406c8a391f41d5b9) · [Scoring guide](../analysis/README.md) · [Source terms](../SOURCES.md)
 
-The eight main pages contain four figures and four tables. References start on page 9. Appendices A–O cover pages 10–25.
+The main paper spans eight pages, with two figures and seven tables. References start on page 9. Appendices A–O follow on pages 10–25.
 
-## Follow the evidence
+## Reproduce the primary comparisons
 
-| Paper | Data and code |
-|---|---|
-| Figure 1, Tables 1 and 2 | [Task calendars](../experiments/resource/registry.csv), [development to replay keys](../experiments/resource/bridge.csv), [version checks](../experiments/comparisons/README.md) |
-| Figure 2, Section 5.1 | [Nested samples](../experiments/forecast-audit/controls/selection_d2_groups.csv), [paired intervals](../experiments/forecast-audit/controls/selection_d2_ci.csv), [external values](../experiments/comparisons/external/substitute.csv) |
-| Figure 3, Table 3 | [Fixed reference predictions](../experiments/comparisons/modern.csv), [matched preprocessing](../experiments/forecast-audit/controls/selection_d3_scores.csv), [training](../experiments/forecast-audit/matched.py) |
-| Figure 4 and Section 6 | [Recency and history length](../experiments/comparisons/windows.csv), [matched D7 information](../experiments/comparisons/kp.csv), [flux histories](../experiments/comparisons/history_gain.csv) |
-| Table 4 and Section 7 | [Three alert services](../experiments/forecast-audit/controls/selection_r1_scores.csv), [paired differences](../experiments/forecast-audit/controls/selection_r1_changes.csv), [replay code](../experiments/forecast-audit/warning.py) |
-| Tables 7 and 8 | [Stability across samples and protocols](../experiments/unified/README.md), [shared file losses](../experiments/certify/README.md) |
-| Tables 13 and 14 | [102 scores](../experiments/findings/matrix.csv), [inputs and samples](../experiments/comparisons/matrix.csv) |
-| Appendix O | [Historical and diagnostic controls](../experiments/forecast-audit/controls/index.json), [scope of the checks](../experiments/forecast-audit/README.md) |
-
-## From a full checkout
+From the root of the [fixed checkout](https://github.com/zubin-zhou/SpaceWx-Bench/tree/bd665ded067840e132a06c43406c8a391f41d5b9) run the following commands. The first uses the standard library. Use Python 3.11 with NumPy 2.2.6 for the other two. Choose a fresh output directory outside the checkout.
 
 ~~~sh
-python experiments/forecast-audit/run.py
-python experiments/forecast-audit/run.py R1 --out ../warnings
+python analysis/audit.py
+python analysis/audit.py intervals
+python analysis/audit.py warnings --out ../warnings
 ~~~
 
-The first command checks the published tables. The second rebuilds Table 4 and its paired intervals from the repository. For Figure 2 and Table 3, see the [calendar preparation and refit commands](../experiments/forecast-audit/README.md). The starter's file tables/table3.csv contains the 102 baseline scores now displayed in Table 13.
+The [starter kit](../kits/SpaceWx-Bench-Start.zip) supports the first two checks and accepts new predictions for D4 through D7. For D1 through D3 obtain matching provider inputs using the [access guide](../docs/ACCESS.md). [Try a forecast or replay adapter](../analysis/README.md).
 
-[Try a new model](../START-HERE.md) · [Data and access](../docs/DATA_CARD.md) · [Numerical checks](../REPRODUCE.md)
+| Paper | Inputs and interpretation |
+| --- | --- |
+| Tables 1–2 | [Primary panels](../analysis/primary/results/panels.csv), [coverage](../analysis/primary/results/support.csv) and [absolute losses](../analysis/primary/results/primary.csv) |
+| Table 3 | [Loss totals](../analysis/primary/results/blocks.csv) and [paired resampling](../analysis/primary/intervals.py). The D6 test concerns direct levels. [Flux changes](../analysis/primary/results/d6_change.csv) give a separate sensitivity check. |
+| Figure 2 and Tables 4–5 | [Retained cases](../analysis/policy/results/d2_scores.csv), [input windows by year](../analysis/primary/results/d2_windows.csv), [input comparisons](../experiments/comparisons/matrix.csv) and [matching the preprocessing](../experiments/forecast-audit/README.md) |
+| Figure 1 and Table 6 | [Policies](../analysis/policy/results/r1_scores.csv) and [event patterns](../analysis/policy/results/r1_event_sets.csv). Select available. Compare Combined with Always_cal at the same validation budget. |
+| Table 7 and Table 9 | [Paired ranges](../analysis/primary/results/gap_margins.csv), [intact services](../analysis/primary/results/gap_services.csv) and [exact joint replay](../experiments/certify/README.md) |
 
 ## Check individual events
 
-After the R1 command above, run the following from the same checkout with Python 3.11 and NumPy 2.2.6. Choose a new CSV filename.
+The warnings command regenerates the base replay under ../warnings/base and the calibrated policy comparison under ../warnings/paired. Use r1_event_sets.csv in the latter to verify 16 gains, 19 losses and five shared detections. Bulletin covers 15 of the gains. At 48 false hours per detection, the 2026 comparison improves by 111 hours. Relative to silence, Combined scores −36 and the separate Linear service scores +84.
 
-~~~sh
-python paper/reconcile.py . ../warnings --csv ../events.csv
-~~~
+For the additional fallback diagnostic, run **python paper/reconcile.py . ../warnings/base --csv ../events.csv** from this checkout. It compares Combined with Native, which changes route on missing bulletins. Expect 18 gains and eight losses. These are different policies from the main comparison.
 
-[The script](reconcile.py) reconstructs event boundaries from archived Kp observations and checks the three services' notice times against individual predictions. Combined retains three of Native's 11 detections and gains 18, of which Bulletin also detects 17 using an eligible issue. Zero notice means no alert at least 12 hours before onset. The script also verifies the 13 paired comparisons in Table 14, the starting point for Figure 4, the historical gap patterns and the [shared bulletin counts](../experiments/comparisons/external/latency.csv). The paper source includes the same script under analysis/ for use with the fixed experiments.
-
-The Overleaf project includes four vector figures, code to redraw them and the aggregate verification script. Use main.tex with pdfLaTeX and BibTeX. See [layout checks](layout.json) for this PDF.
+Compile main.tex in the Overleaf source with pdfLaTeX and BibTeX. The source contains the aggregate evidence and figure generator. See the [layout report](layout.json) for this PDF.
