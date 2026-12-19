@@ -13,6 +13,8 @@ Run `python experiments/comparisons/check.py` from the checkout with standard Py
 
 Positive gains mean less error. The modern file reports reference minus model. In matched_fm, delta is TimesFM minus the original history regression. That reference differs from the task ridge with its own missing data handling. Matrix signs follow the windows column. The full Kp calendar has 9,664 calls, 9,656 with a D4 target and 9,648 in lead pairs. Counts of file references in links.csv differ from counts of unique files. R2 filename overlap there uses verified days only. In backup.csv, first_only means the first preference, the newest eligible edition. Flare cycles start at zero. In transfer.csv solo and psp are destination probes, 26 marks the later segment, h2 is the historical Helios 2 check. These follow-ups use known historical data.
 
+[Test the effect of external coverage and reconstruct edition choices](external/README.md).
+
 ## Rebuild from released inputs
 
 From an empty working directory run the following with Python 3.11 and NumPy 2.2.6. Replace CODE with the absolute path to this directory's code subfolder. Outputs go to results. These scripts use the full checkout, need no provider downloads and leave source data unchanged.
