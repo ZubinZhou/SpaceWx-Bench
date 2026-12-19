@@ -28,6 +28,10 @@ Catalog lists the development splits. Core replays stored predictions. Inputs in
 
 [Machine-readable split and access data](access.json) · [Source notices](../SOURCES.md) · [Forecast updates](UPDATE-SOURCES.md) · [Scoring terms](../experiments/support/scoring/RIGHTS.md). These notices govern source use. The code license does not cover third-party data. Keep originals and individual predictions local.
 
+## Reproduce the Dst coverage analysis
+
+Start with the [coverage and substitution guide](../experiments/comparisons/external/README.md). Run python evidence.py from the checkout for the arithmetic check. Rebuilding the models also requires 16 annual OMNI2 files containing Dst, a verified SuryaBench release, and LightGBM. No GPU is needed. The commands below build calendars, not the model fits. Keep the working directory outside Git.
+
 ## Prepare a scalar task
 
 ```sh

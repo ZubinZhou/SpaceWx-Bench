@@ -1,5 +1,18 @@
 # SpaceWx-Bench | Compare two forecasts
 
+## Check the paper before running a model
+
+Open **Evidence.html** locally and choose an issue year. The report compares forecast coverage with the share of severe storm times retained. The archive panel keeps the warning rule fixed. All values are embedded. To recalculate the differences from the included aggregates with standard Python 3.9 or later, run
+
+~~~sh
+python evidence.py
+python evidence.py --json
+~~~
+
+Expect a pooled Dst gap reduction of 0.603 nT and nine timely detections in each archive on shared 2024 slots. Check 2023 separately. For a source-level Dst refit, use the [full comparison guide](https://github.com/zubin-zhou/SpaceWx-Bench/tree/main/experiments/comparisons/external). The full refit needs provider data. The tables in this kit contain aggregate outputs only.
+
+## Compare warning policies
+
 Open **Explore.html** locally. Switch between hits and a score that includes false alarms. The services use the same files in each stress scenario. The archive column separately removes NCEI issues missing in IEM. All results are embedded.
 
 With Python 3.9+ and no extra packages, run these from the extracted starter.

@@ -9,6 +9,29 @@
 3. Repeat the sample check on the external wind speed target, using a separate historical speed model. [Annual results](speed.csv) · [Row offsets](clock.csv). The release calendar is retrospective. Missingness may depend on later information.
 4. Give the [WeatherBench-X latency selector](https://weatherbench-x.readthedocs.io/en/latest/how_to/forecast_latency.html) target-specific editions and a printed-time gate. Repeating selection after each removal reproduces 21,557 links, including 12,539 alternatives. [Shared bulletin deletions by model pair](pairs.csv). The column both counts deletions affecting both R1 alert outcomes and R2 daily alerts. both_backup changes the R1 contrast to ordered backups versus direct fallback after removal. Each scenario removes a single file.
 
+## Fast path for the paper figures
+
+| Goal | What to run | Requirements |
+|---|---|---|
+| See the two coverage controls | Open [Evidence.html](../../../Evidence.html) locally | Browser only |
+| Recompute gaps and archive differences | Run python evidence.py from the project root | Standard Python, released aggregates |
+| Score your own model | Follow [START-HERE](../../../START-HERE.md) | Python 3.11 and NumPy 2.2.6 for the offline tasks |
+| Check the original speed target | Run the speed-only commands below | Two published tables, Python and NumPy |
+| Refit Figure 1 and Table 13 | Use the command below in a full checkout | 16 verified annual files or a prepared D2 calendar, external wind release and CPU LightGBM |
+
+### Full D2 run from the checkout root
+
+Use a fresh private output directory outside the checkout and an environment with Python 3.11, numpy==2.2.6, scipy==1.15.3 and lightgbm==4.6.0. Read the [access conditions](../../../docs/ACCESS.md). Inspect input hashes before fetching. The original files stay local. Provider editions can change.
+
+~~~sh
+python benchmark.py inputs --tasks D2 --json
+python experiments/comparisons/external/reproduce_dst.py --originals RAW_D2 --download-wind --out ../dst-run
+~~~
+
+RAW_D2 is the directory of annual files. To request the matching provider editions, use python benchmark.py fetch --tasks D2 --out ../raw-run and check its audit before proceeding. Alternatively replace --originals RAW_D2 with --prepared PATH_TO_LOCAL_D2 to use a trusted, prepared calendar containing dst-grid and folds. Replace --download-wind with --wind WIND_DIR for fully offline execution using the pinned train.csv, test.csv and README.md. Hash mismatches stop the run.
+
+The runner uses the same verified input loader and evaluation code as the separate commands. It compares seven output tables against the published aggregates, including counts, paired intervals, the substitution check and the wind-speed example. Inspect dst.csv, uncertainty.csv and substitute.csv in external-results. Printed wall time depends on the host and download route. If a check fails, keep the failed directory for inspection and choose a new output directory on retry.
+
 ## Reproduce
 
 Use a clean working directory outside the checkout. Set CODE to the absolute path of this external folder. Use Python 3.11 with NumPy 2.2.6. Outputs go to external-results in the working directory. Fetch checks [pinned source hashes](sources.json) and requires network access unless the files are cached. The wind tables are from [NASA-IMPACT](https://huggingface.co/datasets/nasa-impact/Surya-bench-solarwind/tree/20547a25cbd3aaa359e9cda18be913b94c225e7b), CC BY 4.0 per the data card. WeatherBench-X uses Apache 2.0. Review downloaded code before importing it.
