@@ -14,7 +14,7 @@ Start at the repository root or extract the [Compare kit](https://raw.githubuser
 
 Only **audit** and **enter** in this table need NumPy (`python -m pip install numpy==2.2.6`). All five examples run offline after setup. Tables are assembled from published losses. Audit verifies the calendar, recomputes the R1 version experiment and refits short-history ridge on R3 with direct replay. It reads the existing R1 outage extrema, date resamples and R2 loss breakdown. It does not retrain the full roster. Running the complete eleven-service study separately requires a compiler and a full checkout.
 
-[Input audit](availability.md) · The [fold registry](../resource/registry.csv) gives the exact cutoff for each task. The September 2026 upper bound in the preview's Table 2 applies to D4–D7. D1 ends with the 14 October issue and 17 October target. D2 and D3 end in 2025. Forecast calls include repeated targets.
+[Input audit](availability.md) · The [fold registry](../resource/registry.csv) gives the exact cutoff for each task. Table 2 spans the first issue through the last target for each task. D4–D7 end in September 2026. D1 ends with the 14 October issue and 17 October target. D2 and D3 end in 2025. Forecast calls include repeated targets.
 
 ## Use your own model
 

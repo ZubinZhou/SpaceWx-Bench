@@ -1,6 +1,6 @@
 # SpaceWx-Bench | Start here
 
-[Data card](docs/DATA_CARD.md) · [Event cases and validation](experiments/validation/README.md) · Use `python benchmark.py validate --out checks` with Python 3.11 and NumPy 2.2.6.
+[Paper and figure sources](paper/README.md) · [Data card](docs/DATA_CARD.md) · [Event cases and validation](experiments/validation/README.md) · Use `python benchmark.py validate --out checks` with Python 3.11 and NumPy 2.2.6.
 
 [Single-command examples for D1–D7 and R1–R3](experiments/value/README.md) · [Resource comparison](experiments/value/COMPARISON.md)
 

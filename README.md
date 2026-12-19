@@ -2,7 +2,7 @@
 
 [How this differs from other resources](experiments/value/COMPARISON.md) · [Run or enter a model](experiments/value/README.md) · [Access and Linux reproduction](docs/ACCESS.md)
 
-Which information was available when a forecast was due? SpaceWx-Bench aligns archived observations, issued forecasts and verification labels across **seven development tasks**. Three reliability evaluations preserve the links between files, calls and events. The 67,028 scheduled calls include repeated targets and unverified outcomes.
+Which information was available when a forecast was due? SpaceWx-Bench aligns archived observations, issued forecasts and verification labels across **seven development tasks**. Three reliability evaluations preserve the links between files, calls and events. The 67,028 test calls include repeated targets and unverified outcomes. The links preserve 33,935 alternative prediction options across 17,516 D5–D7 decisions, including keys with no eligible option.
 
 [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Offline comparison kit](kits/SpaceWx-Bench-Compare.zip) · [Task registry](docs/TASKS.md) · [Research tables and code](experiments/resource/README.md) · [Data terms](SOURCES.md)
 
@@ -41,11 +41,13 @@ The [join table](experiments/resource/bridge.csv) maps each development decision
 
 Choosing the last Kp update for each target without checking the issue time admits future versions on 7,841 of 9,648 R1 calls. It reverses three of twelve Brier comparisons in a four-service check. No timely-hit comparison reverses. The Brier reversals depend on the sampled dates. Requiring archive modification as well as issue eligibility changes no selected file in these two windows. [Version audit and limits](experiments/value/README.md#what-the-version-experiment-measures)
 
-![Ridge with one more forecast field compared across dates and shared outages](paper/inputs.png)
+![Two roles for one flux report and the timing of Kp editions](paper/backup.png)
 
 On 981 complete issues, adding the issued F10.7 prediction reduces short-history ridge MAE by 0.367 sfu. With the preceding 27 days available the reduction is 0.025 sfu and its paired interval spans zero. The shared interruption test applies to the short history only. [Reproduce the comparison](experiments/resource/tests/README.md). Either history ridge or Chronos-2 can win when both use the same short history. [Model controls](experiments/resource/model/metrics.csv) · [Shared endpoints](experiments/resource/pairs)
 
-On R2, MLP gains one hit relative to the latest outlook and adds seven false days. The mean probability loss improves largely on days without X1+ peaks. [Day-level decomposition](experiments/resource/rare/brier.csv)
+On R2, MLP gains one hit relative to the latest outlook and adds seven false days. The mean Brier difference is uncertain. On the 22 X1+ days, MLP loss exceeds the latest outlook by 0.144 (95% interval 0.029 to 0.259). [Day-level decomposition](experiments/resource/rare/brier.csv)
+
+![Forecast gains by history and flare loss by target day](paper/inputs.png)
 
 On R1, the MLP leads Hinge by one to five timely detections in 2025 under shared removal. A stricter onset rule permits a tie. The strict advantage survives 248 of 999 paired 27-day draws after optimizing the outage within each draw. [Full protocol study](experiments/unified/README.md) · [Time sensitivity](experiments/unified/time/README.md)
 
@@ -55,7 +57,7 @@ Results concern historical records. Archive clocks do not establish operational 
 
 Two episodes reached the same maximum Kp. Linear and MLP gave 42 hours of notice for one and only 3 hours for the other. A lead of 24 hours to a later bin can be too late for a 12-hour warning before onset. The [paired checks](experiments/validation/README.md) also show how a longer history changes the contribution of the forecast field across model families.
 
-![Two peak events and paired radio model checks](experiments/validation/findings.png)
+![Peak events and ordering under alternate protocols](paper/flare.png)
 
 Run `python benchmark.py validate --out checks` offline. The optional `--nonlinear` flag requires scikit-learn. See checks/contrasts.csv and checks/events/timeline.csv.
 
@@ -83,7 +85,7 @@ The development splits and upstream studies below support separate experiments. 
 
 Two services issue the same probabilities on every intact Kp call. Change only what happens when an older bulletin becomes the active input. Either service can now win. At 48 false-alert hours per timely detection, their score difference ranges from **−24 to +48** equivalent hours in the 2025 window and **−18 to +93** in 2026. The sign change concerns the combined score. [Check the backup example](experiments/certify/options/README.md) or [train from versioned CSVs](experiments/certify/options/README.md#use-the-version-export-with-your-own-model).
 
-**Which comparisons survive?** Separate score ranges certify 8 of 30 strict detection leads. Accounting for the [files each event depends on](experiments/certify/shared/method_summary.csv) recovers all 17 found under shared outages, but only 19 of 30 exact worst margins. [Read the paper and check each table](paper/README.md#locate-the-evidence).
+**Per-lead thresholds, six services.** Separate score ranges certify 8 of 30 strict detection leads. Accounting for the [files each event depends on](experiments/certify/shared/method_summary.csv) recovers all 17 found under shared outages, but only 19 of 30 exact worst margins. [Read the paper and check each table](paper/README.md#locate-the-evidence).
 
 **When does intact ranking miss every winner?** At equal list size, Top-K loses on at least one legal list in 11 of 48 historical settings. Ten occur at the strictest validation cap and none at the default 5%. Five persist without Base as a candidate. [Check the same-window comparison and threshold controls](experiments/certify/rosters/README.md).
 
