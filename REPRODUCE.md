@@ -1,5 +1,7 @@
 # Reproduce SpaceWx-Bench
 
+To check the two opening examples, open [Evidence.html](Evidence.html) locally or run python evidence.py from the checkout or the extracted starter. For training from provider data see the [Dst reproduction guide](experiments/comparisons/external/README.md). These checks use different inputs.
+
 [External coverage and latency checks](experiments/comparisons/external/README.md) · [Audit model and input gains](experiments/comparisons/README.md) · [Compare warning services](Explore.html) · [Rebuild the paper results](experiments/findings/README.md) · [Use your own model](START-HERE.md)
 
 [Run the starter](START-HERE.md) · [Notebook](walkthrough.ipynb) · [Versions and credit](docs/RELEASE.md) · [Paper and reproduction map](paper/README.md) · [Historical checks](experiments/atlas/README.md)
@@ -8,7 +10,7 @@
 
 [Paper and figure guide](paper/README.md) · [Protocol sensitivity](experiments/unified/stability/README.md) · [Later decisions](experiments/unified/decision/README.md)
 
-Use the numbered tasks T1 (Kp), T2 (X1+ flare days) and T3 (F10.7) with python benchmark.py core --out numbered. T2 uses training rows matched to entrants. The core is a small example with six T1 services. Rebuild the paper's eleven-service study and the paired time analysis from the repository root in an x64 MSVC tools shell.
+The small example uses six R1 services. Its stored identifiers T1, T2 and T3 map to R1, R2 and R3. R2 uses training rows matched to entrants. The full study uses eleven R1 services. For the commands below use the repository root and an x64 MSVC tools shell or Linux with GCC.
 
 ~~~sh
 python benchmark.py study --out scores
@@ -213,3 +215,17 @@ The [calendar input](kits/calendar-input.zip) and [ephemerides](experiments/supp
 - [SpaceWx-Bench-Stream.zip](kits/SpaceWx-Bench-Stream.zip)
 - [SpaceWx-Bench-Transfer.zip](kits/SpaceWx-Bench-Transfer.zip)
 - [SpaceWx-Bench-Value.zip](kits/SpaceWx-Bench-Value.zip)
+
+## Additional replay commands
+
+Use the full checkout, Python 3.11 and NumPy 2.2.6. Run from the repository root with fresh destination names. These commands cover the service demos, stability and decision checks, and archive replay.
+
+~~~sh
+python experiments/certify/run.py demo KP --out trial
+python experiments/certify/verify.py
+python experiments/unified/stability/check_lists.py .
+python experiments/unified/decision/clean.py . demo
+python experiments/reliability/replay.py trial-new
+python experiments/certify/checks.py
+python experiments/certify/reproduce.py rebuilt
+~~~

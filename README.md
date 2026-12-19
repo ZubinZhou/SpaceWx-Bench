@@ -2,52 +2,33 @@
 
 [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Get the offline starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Task registry](docs/TASKS.md) · [Data terms](SOURCES.md)
 
-**What changed the model score?** A full day of solar wind observations in the SuryaBench release covers 74.5% of the overlapping Dst forecasts but only 43.1% of severe storm times. On those calls the LightGBM advantage over ridge drops from 0.610 to 0.007 nT with all predictions held fixed. Exchanging the three common input fields on the retained calls changes either RMSE by less than 0.001 nT. Most of the shift occurs in 2024. The filtering rule is our downstream test.
-
-SpaceWx-Bench aligns 67,028 forecast requests across seven tasks with the inputs available at issue time and the outcomes used for scoring. Three linked evaluations reuse those records to score warnings and track fallback choices. The linked calendars record 33,935 options for 17,516 decision keys.
-
-![Dst forecast coverage and the model gap under four history requirements](paper/atlas.png)
-
-[Reproduce this test](experiments/comparisons/external/README.md) · [Compare models and inputs](experiments/comparisons/README.md) · [Coverage and model effects](experiments/comparisons/matrix.csv) · [Rebuild a Kp lookup](experiments/comparisons/code/links.py)
+SpaceWx-Bench links 67,028 scheduled space weather forecasts across seven tasks to the inputs available at each deadline and the observations used for verification. Three linked evaluations follow file updates into warning decisions and backup choices.
 
 ## Start here
 
-**No Python needed to explore the results.** Extract the starter and open **Explore.html**, or save [the standalone viewer](Explore.html) locally. Try Tree and Variable in 2025. Switch from counting hits to crediting each hit with 48 hours of false alarms. The two services exchange places. [Inspect the calculation](experiments/findings/README.md).
+[Download the offline starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/8f1c48ed7e6309f5d7bab8690328fe5b29a3c28c/kits/SpaceWx-Bench-Start.zip) and extract it. Use a fresh directory for each run.
 
-
-
-Four development tasks and three service evaluations run offline after setup. Extract the [pinned starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/d4f01b51bf1f0b830b77b38828dd7f6145172faf/kits/SpaceWx-Bench-Start.zip) or use this checkout with Python 3.11 and NumPy 2.2.6. Run from the directory containing start.py. Choose a fresh output path.
-
-~~~sh
-python start.py --inspect
-python start.py --out first
-~~~
+| Goal | First step | Requirements |
+|---|---|---|
+| See what changes a score | Open [Evidence.html](Evidence.html) locally and switch years | Browser, no network |
+| Check the numbers | Run python evidence.py | Python 3.9+, included tables |
+| Score a forecast | Run python start.py --out first | Python 3.11, NumPy 2.2.6 |
+| Compare two services | Open [Explore.html](Explore.html) locally and change the credit per hit | Browser, no network |
+| Fit the Dst models | Follow the [Figure 1 guide](experiments/comparisons/external/README.md) | Full checkout, verified D2 data, wind series and LightGBM |
 
 Open **first/scores.csv**. D7 measures probability error. R1 counts extra timely detections relative to Linear. In 2025 the default example ties on the intact archive. Depending on which files are missing, the difference ranges from −2 to +5 hits.
 
-| Goal | Start here |
-|---|---|
-| Trace that range to the files and events behind it | [Walkthrough notebook](walkthrough.ipynb) or [command line](START-HERE.md#try-a-second-adapter) |
-| Enter a model | Edit a copy of [guide_model.py](guide_model.py) for D7 and R1, or [example.py](example.py) for the other tasks |
-| Rebuild D1–D3 | Use a full checkout and [edition-checked upstream inputs](docs/ACCESS.md) |
-| Identify the release and data terms | [Versioning, attribution and corrections](docs/RELEASE.md) |
+[Submit a model](START-HERE.md) · [Notebook](walkthrough.ipynb) · [Prepare observations](docs/ACCESS.md) · [Versions and attribution](docs/RELEASE.md)
 
-## Reproduce the results
+## Two checks on coverage
 
-[Paper guide](paper/README.md) · [Seven-task results](experiments/resource/README.md) · [Added baselines and earlier windows](experiments/atlas/README.md) · [Data card](docs/DATA_CARD.md) · [Metadata](docs/dataset.jsonld)
+**Hold the forecasts fixed.** Requiring a complete day of external solar wind history retains 74.5% of the overlapping Dst calls and 43.1% of severe times. The LightGBM advantage over ridge falls from 0.610 to 0.007 nT. On the selected calls, substituting the three common fields changes each RMSE by less than 0.001 nT. The shift concentrates in 2024. This history rule belongs to our downstream Dst test.
 
-Use fresh output directories. Extracting tables needs only the standard library.
+![Forecast coverage and model gaps](paper/atlas.png)
 
-~~~sh
-python benchmark.py tables --out tables
-python benchmark.py audit --out review
-python benchmark.py enter D7 --out development
-python benchmark.py enter R2 --out alerts
-~~~
+**Hold the warning rule fixed.** A bulletin-only rule calibrated in 2023 detects 9 of 36 storms in 2024 using NOAA records and 15 with Iowa Environmental Mesonet records. On eligible issue slots shared by both archives, each detects nine storms with 498 false alarm hours. In 2025 some shared values differ. [Yearly contrasts](experiments/atlas/archive/common.csv) · [Archive methods](experiments/atlas/archive/README.md)
 
-For a new service, inspect **alerts/report/summary.csv** and replay a limiting case from **alerts/report/witnesses.json**. The scorer applies the same file losses and alert rules to both services.
-
-Open **review/README.md** for the version audit and replay. **tables/table3.csv** reconstructs the 13 displayed panels and 102 numeric entries of Table 3. **tables/cells.csv** identifies the source of each entry. In **tables/matrix.csv**, compare history with TimesFM, bolt and chronos2 on the same available target history. The other ridge can use all allowed task predictors. [Edit one model file](experiments/value/entry.py) and pass it with `--model my.py`. D4–D7 and R1–R3 work offline after setup. D1–D3 need a full checkout and [verified upstream editions](experiments/value/README.md#which-editions-can-i-obtain).
+## Seven development tasks and three service evaluations
 
 [Task registry](docs/TASKS.md) · [All folds](experiments/resource/registry.csv) · [Image-only Surya comparison](experiments/resource/surya/README.md) · [CSV interface](experiments/certify/README.md)
 
@@ -85,6 +66,30 @@ The newest eligible outlook accounts for most of the gain over the native Kp mod
 
 For flare days the [missing forecast rule](experiments/comparisons/zero_rule.csv) changes mean Brier loss in different directions in the two windows. For radio flux, neglecting later uses of the same file changes first place for 10,715 of 287,840 two-run placements in a seven-service check. The [average cost](experiments/comparisons/regret.csv) is just 0.000148 sfu.
 
+## Reproduce the results
+
+[Figure and table map](paper/README.md) · [Verification and refits](REPRODUCE.md) · [Training guide](START.md) · [Guided checks](experiments/comparisons/README.md) · [Task notebooks](docs/DATASETS.md) · [All experiments](experiments/README.md)
+
+The starter includes the reported aggregates and four offline development tasks plus all three replays. D1–D3 need matching provider files to score new predictions. Keep original observations and individual predictions private. The software license applies to the code. [Source notices and terms](SOURCES.md) govern the datasets.
+
+<details>
+<summary>Additional studies and diagnostic commands</summary>
+
+[Paper guide](paper/README.md) · [Seven-task results](experiments/resource/README.md) · [Added baselines and earlier windows](experiments/atlas/README.md) · [Data card](docs/DATA_CARD.md) · [Metadata](docs/dataset.jsonld)
+
+Use fresh output directories. Extracting tables needs only the standard library.
+
+~~~sh
+python benchmark.py tables --out tables
+python benchmark.py audit --out review
+python benchmark.py enter D7 --out development
+python benchmark.py enter R2 --out alerts
+~~~
+
+For a new service, inspect **alerts/report/summary.csv** and replay a limiting case from **alerts/report/witnesses.json**. The scorer applies the same file losses and alert rules to both services.
+
+Open **review/README.md** for the version audit and replay. **tables/table3.csv** reconstructs the 13 displayed panels and 102 numeric entries of Table 3. **tables/cells.csv** identifies the source of each entry. In **tables/matrix.csv**, compare history with TimesFM, bolt and chronos2 on the same available target history. The other ridge can use all allowed task predictors. [Edit one model file](experiments/value/entry.py) and pass it with `--model my.py`. D4–D7 and R1–R3 work offline after setup. D1–D3 need a full checkout and [verified upstream editions](experiments/value/README.md#which-editions-can-i-obtain).
+
 ## Which rankings hold?
 
 For R1, 28 of 110 hit comparisons stay strict across the default interruptions. None retains the original direction in 95% of 999 resamples of 27-day blocks. Removing unmatched bulletin slots on their actual dates reverses only one hit comparison. Those slots describe archive differences. No receiver logs are available to estimate outage frequencies.
@@ -96,22 +101,6 @@ Holding the validation false-alert count fixed while changing the lead allocatio
 ## Supporting datasets and controls
 
 The development splits and upstream studies below support separate experiments. Use --per-lead with KP demo or compare for a separate allowance at each lead. This control yields 17 strict leads among 30 core comparisons. Joint calibration is the default in the repository and comparison kit.
-
-## Start with a question
-
-| I want to… | Start here |
-|---|---|
-| Score forecasts offline | [Starter ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Start.zip) · [First score](#get-a-score-offline) |
-| Compare my model against another | [Input and CSV contract](experiments/unified/README.md#bring-a-forecast) · [Comparison kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) |
-| Check the paper's claims | [Reproduce the three-task study](experiments/unified/README.md) · [Table map](paper/README.md#locate-the-evidence) |
-
-## Choose a track
-
-| Goal | Inputs | Where to begin |
-|---|---|---|
-| Train on chronological splits | D1–D3 need matching upstream files. D4–D6 and linked Kp use offline records. | [Task sizes, labels and clocks](docs/DATASETS.md) · [13 splits](experiments/development/manifest.csv) |
-| Compare baselines | Ridge, tree and neural results with matched calendars | [Model guide](experiments/neural/README.md) · [Costs](experiments/neural/results/cost.csv) |
-| Replay shared outages | Kp warnings, D5 flare days and D6 radio flux | [Export features, submit a CSV and replay](experiments/unified/README.md#bring-a-forecast) |
 
 ## Per-lead control experiments
 
@@ -138,16 +127,6 @@ python experiments/certify/run.py demo KP --out trial-kp
 
 Read `trial-kp/report/summary.csv` for the margins and `trial-kp/report/witnesses.json` for the files and alerts. Run `python experiments/certify/shared/verify.py` to check the 240 published Kp minima.
 
-## Get a score offline
-
-Extract the starter, or clone this repository. In the folder containing `spacewx/`, run this flare example with Python 3.11. It needs only the standard library and a fresh output folder.
-
-~~~sh
-python -m spacewx demo D5 --out trial
-~~~
-
-Open **trial/scores/scores.csv**. Lower Brier loss is better. The 4,840 forecasts concern 605 target days. Compare rows with the same period, timing rule and label source.
-
 ## Datasets
 
 | Tasks | Forecast | Data for new scores |
@@ -167,3 +146,5 @@ For bulletin models, [controlled training inputs](experiments/controls/README.md
 - [Other protocols and studies](experiments/README.md) use their own calendars and eligibility rules.
 
 The [paper guide](paper/README.md) maps figures to data. The [study index](experiments/README.md) covers other comparisons. Keep restricted inputs local and follow [source terms](SOURCES.md). [Citation](CITATION.cff) · [Code licence](LICENSE) · [Contributing](.github/CONTRIBUTING.md)
+
+</details>

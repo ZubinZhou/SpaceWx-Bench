@@ -1,5 +1,7 @@
 # Reusing a SpaceWx-Bench result
 
+To check the two opening examples, open [Evidence.html](../Evidence.html) locally or run python evidence.py from the checkout or the extracted starter. For training from provider data see the [Dst reproduction guide](../experiments/comparisons/external/README.md). These checks use different inputs.
+
 [External coverage and latency checks](../experiments/comparisons/external/README.md) · [Audit model and input gains](../experiments/comparisons/README.md) · [Compare warning services](../Explore.html) · [Rebuild the paper results](../experiments/findings/README.md) · [Use your own model](../START-HERE.md)
 
 [First run](../START-HERE.md) · [Task definitions](TASKS.md) · [Data card](DATA_CARD.md) · [Access inventory](access.json) · [Credits](../SOURCES.md)

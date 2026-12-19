@@ -1,15 +1,16 @@
 # SpaceWx-Bench: A Space Weather Benchmark for Separating Model and Data Effects
 
-[Paper](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Fixed experiment tree](https://github.com/zubin-zhou/SpaceWx-Bench/tree/d4f01b51bf1f0b830b77b38828dd7f6145172faf) · [Task registry](../docs/TASKS.md) · [Terms](../SOURCES.md)
+[Paper](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Fixed experiment tree](https://github.com/zubin-zhou/SpaceWx-Bench/tree/8f1c48ed7e6309f5d7bab8690328fe5b29a3c28c) · [Task registry](../docs/TASKS.md) · [Terms](../SOURCES.md)
 
-The eight main pages contain four figures and four tables. References start on page 9. Appendices A–N cover pages 10–23. [Try a new model](../START-HERE.md) · [Data and access](../docs/DATA_CARD.md)
+The eight main pages contain four figures and four tables. References start on page 9. Appendices A–N cover pages 10–22. [Try a new model](../START-HERE.md) · [Data and access](../docs/DATA_CARD.md)
 
 ## Locate the evidence
 
 | Paper | Reproduce or inspect |
 |---|---|
-| Introduction, Figure 1 and Appendix N | [Coverage and measurement checks](../experiments/comparisons/external/README.md), [annual Dst gaps](../experiments/comparisons/external/dst.csv), [substitution](../experiments/comparisons/external/substitute.csv) and [repeated selection](../experiments/comparisons/external/latency.csv) |
+| Figure 1 and Appendix N | [Coverage and measurement checks](../experiments/comparisons/external/README.md), [annual Dst gaps](../experiments/comparisons/external/dst.csv), [substitution](../experiments/comparisons/external/substitute.csv) and [repeated selection](../experiments/comparisons/external/latency.csv) |
 | Figure 2 | [Complete inputs versus all verified calls](../experiments/comparisons/modern.csv), [weighting](../experiments/comparisons/pooling.csv) and [other transfers](../experiments/comparisons/transfer.csv) |
+| Introduction and Section 7 | [NOAA and IEM by year](../experiments/atlas/archive/common.csv), [archive design](../experiments/atlas/archive/README.md) and [offline evidence guide](../Evidence.html) |
 | Table 1 | [Direct external controls](../experiments/comparisons/external/README.md), [related resources](../experiments/value/COMPARISON.md) and [operational flare rule](../experiments/comparisons/zero_rule.csv) |
 | Table 2 | [Schedule](../experiments/resource/registry.csv) and [options per call](../experiments/resource/bridge.csv) |
 | Table 3 | [102 scores](../experiments/findings/matrix.csv) and [baseline definitions](../experiments/findings/code/README.md) |
@@ -21,6 +22,7 @@ The eight main pages contain four figures and four tables. References start on p
 ## From a full checkout
 
 ~~~sh
+python evidence.py
 python experiments/comparisons/check.py
 python start.py --out first
 python benchmark.py tables --out tables
