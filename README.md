@@ -2,13 +2,13 @@
 
 [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Get the offline starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Task registry](docs/TASKS.md) · [Data terms](SOURCES.md)
 
-**Would the same model win if we kept every verified forecast?** On Solar Orbiter, PatchTST beats ridge by 5.53 km/s on all 419 verified targets. On the 304 with complete histories, ridge wins by 3.61 km/s. The predictions are identical across the two evaluations. [Inspect both directions](experiments/comparisons/modern.csv).
+**What changed the model score?** A full day of solar wind observations in the SuryaBench release covers 74.5% of the overlapping Dst forecasts but only 43.1% of severe storm times. On those calls the LightGBM advantage over ridge drops from 0.610 to 0.007 nT with all predictions held fixed. Exchanging the three common input fields on the retained calls changes either RMSE by less than 0.001 nT. Most of the shift occurs in 2024. The filtering rule is our downstream test.
 
 SpaceWx-Bench aligns 67,028 forecast requests across seven tasks with the inputs available at issue time and the outcomes used for scoring. Three linked evaluations reuse those records to score warnings and track fallback choices. The linked calendars record 33,935 options for 17,516 decision keys.
 
-![Seven forecast tasks and their three linked evaluations](paper/atlas.png)
+![Dst forecast coverage and the model gap under four history requirements](paper/atlas.png)
 
-[Recompute the new comparisons](experiments/comparisons/README.md) · [Coverage and model effects](experiments/comparisons/matrix.csv) · [Rebuild a Kp lookup](experiments/comparisons/code/links.py)
+[Reproduce this test](experiments/comparisons/external/README.md) · [Compare models and inputs](experiments/comparisons/README.md) · [Coverage and model effects](experiments/comparisons/matrix.csv) · [Rebuild a Kp lookup](experiments/comparisons/code/links.py)
 
 ## Start here
 
@@ -16,7 +16,7 @@ SpaceWx-Bench aligns 67,028 forecast requests across seven tasks with the inputs
 
 
 
-Four development tasks and three service evaluations run offline after setup. Extract the [pinned starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/13de984c3989fdda28e42c0e2b9628d5b3ef9802/kits/SpaceWx-Bench-Start.zip) or use this checkout with Python 3.11 and NumPy 2.2.6. Run from the directory containing start.py. Choose a fresh output path.
+Four development tasks and three service evaluations run offline after setup. Extract the [pinned starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/d4f01b51bf1f0b830b77b38828dd7f6145172faf/kits/SpaceWx-Bench-Start.zip) or use this checkout with Python 3.11 and NumPy 2.2.6. Run from the directory containing start.py. Choose a fresh output path.
 
 ~~~sh
 python start.py --inspect
@@ -65,6 +65,8 @@ The [join table](experiments/resource/bridge.csv) maps each development decision
 
 ## Which cases entered the score?
 
+On Solar Orbiter, PatchTST beats ridge by 5.53 km/s on all 419 verified targets. Among the 304 with complete histories, ridge wins by 3.61 km/s. [Inspect both directions](experiments/comparisons/modern.csv).
+
 The [transfer comparison](experiments/comparisons/transfer.csv) retains every scheduled request. Unverified outcomes stay out of the loss. Missing inputs remain in the primary evaluation. The reversal on Solar Orbiter persists under equal weight per row. None of the three time-series models switches sides in the reverse transfer.
 
 ![Ridge advantage changes with sample selection and transfer direction](paper/backup.png)
@@ -77,7 +79,7 @@ For Dst, making the 18-hour history six hours more recent reduces ridge and Ligh
 
 ## What happens to the warnings?
 
-The newest eligible outlook accounts for most of the gain over the native Kp model. Adding it yields 10 extra detections and 423 extra false hours across two windows. A single file can also replace another issue. We reconstruct all 21,557 ordered Kp links, including 12,539 backup references. [Check the file counts](experiments/comparisons/links.csv) · [Compare scores, hits and false hours](experiments/comparisons/translation.csv)
+The newest eligible outlook accounts for most of the gain over the native Kp model. Adding it yields 10 extra detections and 423 extra false hours across two windows. A single file can also replace another issue. Given the target and printed-time filters, the [WeatherBench-X selector](experiments/comparisons/external/replay.py) recovers all 21,557 ordered Kp links, including 12,539 backup references. [Check the file counts](experiments/comparisons/links.csv) · [Compare scores, hits and false hours](experiments/comparisons/translation.csv)
 
 ![Kp input contrasts and their warning costs](paper/flare.png)
 

@@ -1,6 +1,6 @@
 # Reproduce SpaceWx-Bench
 
-[Audit model and input gains](experiments/comparisons/README.md) · [Compare warning services](Explore.html) · [Rebuild the paper results](experiments/findings/README.md) · [Use your own model](START-HERE.md)
+[External coverage and latency checks](experiments/comparisons/external/README.md) · [Audit model and input gains](experiments/comparisons/README.md) · [Compare warning services](Explore.html) · [Rebuild the paper results](experiments/findings/README.md) · [Use your own model](START-HERE.md)
 
 [Run the starter](START-HERE.md) · [Notebook](walkthrough.ipynb) · [Versions and credit](docs/RELEASE.md) · [Paper and reproduction map](paper/README.md) · [Historical checks](experiments/atlas/README.md)
 

@@ -1,16 +1,17 @@
 # SpaceWx-Bench: A Space Weather Benchmark for Separating Model and Data Effects
 
-[Paper](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Fixed experiment tree](https://github.com/zubin-zhou/SpaceWx-Bench/tree/13de984c3989fdda28e42c0e2b9628d5b3ef9802) · [Task registry](../docs/TASKS.md) · [Terms](../SOURCES.md)
+[Paper](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Fixed experiment tree](https://github.com/zubin-zhou/SpaceWx-Bench/tree/d4f01b51bf1f0b830b77b38828dd7f6145172faf) · [Task registry](../docs/TASKS.md) · [Terms](../SOURCES.md)
 
-The eight main pages contain four figures and four tables. References start on page 9. Appendices A–M cover pages 10–22. [Try a new model](../START-HERE.md) · [Data and access](../docs/DATA_CARD.md)
+The eight main pages contain four figures and four tables. References start on page 9. Appendices A–N cover pages 10–23. [Try a new model](../START-HERE.md) · [Data and access](../docs/DATA_CARD.md)
 
 ## Locate the evidence
 
 | Paper | Reproduce or inspect |
 |---|---|
-| Introduction and Figure 2 | [Complete inputs versus all verified calls](../experiments/comparisons/modern.csv), [weighting](../experiments/comparisons/pooling.csv) and [other transfers](../experiments/comparisons/transfer.csv) |
-| Table 1 | [Related resources](../experiments/value/COMPARISON.md) and [operational flare rule](../experiments/comparisons/zero_rule.csv) |
-| Figure 1 and Table 2 | [Schedule](../experiments/resource/registry.csv) and [options per call](../experiments/resource/bridge.csv) |
+| Introduction, Figure 1 and Appendix N | [Coverage and measurement checks](../experiments/comparisons/external/README.md), [annual Dst gaps](../experiments/comparisons/external/dst.csv), [substitution](../experiments/comparisons/external/substitute.csv) and [repeated selection](../experiments/comparisons/external/latency.csv) |
+| Figure 2 | [Complete inputs versus all verified calls](../experiments/comparisons/modern.csv), [weighting](../experiments/comparisons/pooling.csv) and [other transfers](../experiments/comparisons/transfer.csv) |
+| Table 1 | [Direct external controls](../experiments/comparisons/external/README.md), [related resources](../experiments/value/COMPARISON.md) and [operational flare rule](../experiments/comparisons/zero_rule.csv) |
+| Table 2 | [Schedule](../experiments/resource/registry.csv) and [options per call](../experiments/resource/bridge.csv) |
 | Table 3 | [102 scores](../experiments/findings/matrix.csv) and [baseline definitions](../experiments/findings/code/README.md) |
 | Table 4 and Figure 3 | [Coverage and input changes](../experiments/comparisons/matrix.csv), [history contrasts](../experiments/comparisons/windows.csv) and [annual results](../experiments/comparisons/time.csv) |
 | Figure 4 | [Matched Kp deadlines](../experiments/comparisons/kp.csv), [service comparison](../experiments/comparisons/translation.csv) and [fallback policy](../experiments/comparisons/backup.csv) |
