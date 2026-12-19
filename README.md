@@ -1,6 +1,6 @@
 # SpaceWx-Bench
 
-[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Get the offline starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Task registry](docs/TASKS.md) · [Data terms](SOURCES.md)
+[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Get the offline starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Technical reference](docs/technical/README.md) · [Task registry](docs/TASKS.md) · [Data terms](SOURCES.md)
 
 SpaceWx-Bench links 67,028 scheduled space weather forecasts across seven tasks (23,489 verified primary rows) to the inputs available at each deadline and the observations used for verification. Three linked evaluations follow file updates into warning decisions and backup choices.
 
@@ -49,7 +49,7 @@ Open **first/scores.csv**. D7 measures probability error. R1 counts extra timely
 
 ## Seven development tasks and three service evaluations
 
-[Task registry](docs/TASKS.md) · [All folds](experiments/resource/registry.csv) · [Image-only Surya comparison](experiments/resource/surya/README.md) · [CSV interface](experiments/certify/README.md)
+[Technical reference](docs/technical/README.md) · [Task registry](docs/TASKS.md) · [All folds](experiments/resource/registry.csv) · [Image-only Surya comparison](experiments/resource/surya/README.md) · [CSV interface](experiments/certify/README.md)
 
 | Development task | Verification | Reliability evaluation |
 |---|---|---|
