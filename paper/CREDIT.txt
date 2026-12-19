@@ -1,4 +1,4 @@
-SpaceWx-Bench: A Version-Aware Benchmark for Space Weather Forecasting and Evaluation
+SpaceWx-Bench: A Space Weather Benchmark for Separating Model and Data Effects
 For the paper, case explorer and reproducibility package, see https://github.com/zubin-zhou/SpaceWx-Bench/blob/main/experiments/choice/CREDIT.md .
 
 Credit GFZ Helmholtz Centre for Geosciences, GFZ Data Services, J. Matzka and colleagues and contributing observatories. Kp at https://doi.org/10.5880/Kp.0001 is licensed under https://creativecommons.org/licenses/by/4.0/ . We convert Kp values into scheduled three-hour bins, events and derived warning measures. Credit NOAA SWPC, NCEI and the Iowa Environmental Mesonet at Iowa State University for forecasts and archive evidence, NASA SPDF and OMNI data suppliers and WDC for Geomagnetism, Kyoto for upstream inputs. The derived alerts do not represent official warnings.

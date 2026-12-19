@@ -14,34 +14,34 @@ import re
 
 import pymupdf as pdf
 
-REF = "d062aa11ce5a21f21c15a34c64d7e6662d6c1d2e9ce60addb2bb57a8c6736889"
-TITLE = "SpaceWx-Bench: A Version-Aware Benchmark for Space Weather Forecasting and Evaluation"
+REF = "bed3420f6b59ed77d40ec707d10df50767e557f1066f1ae6b707ed0e669b46b3"
+TITLE = "SpaceWx-Bench: A Space Weather Benchmark for Separating Model and Data Effects"
 KEYS = (
     "https://github.com/zubin-zhou/SpaceWx-Bench",
-    "/blob/2ef6385e15325d8a9d5cda5ab8ccbbd6d4d928ec/SOURCES.md",
-    "/blob/2ef6385e15325d8a9d5cda5ab8ccbbd6d4d928ec/docs/DATA_CARD.md",
-    "/blob/2ef6385e15325d8a9d5cda5ab8ccbbd6d4d928ec/experiments/choice/CREDIT.md",
-    "/blob/2ef6385e15325d8a9d5cda5ab8ccbbd6d4d928ec/experiments/unified/decision/out/efficiency.csv",
-    "/blob/2ef6385e15325d8a9d5cda5ab8ccbbd6d4d928ec/experiments/unified/stability/out/tracking.csv",
-    "/blob/2ef6385e15325d8a9d5cda5ab8ccbbd6d4d928ec/kits/SpaceWx-Bench-Start.zip",
-    "/tree/2ef6385e15325d8a9d5cda5ab8ccbbd6d4d928ec",
-    "/tree/2ef6385e15325d8a9d5cda5ab8ccbbd6d4d928ec/experiments/atlas/archive",
-    "/tree/2ef6385e15325d8a9d5cda5ab8ccbbd6d4d928ec/experiments/atlas/models",
-    "/tree/2ef6385e15325d8a9d5cda5ab8ccbbd6d4d928ec/experiments/certify",
-    "/tree/2ef6385e15325d8a9d5cda5ab8ccbbd6d4d928ec/experiments/certify/replay",
-    "/tree/2ef6385e15325d8a9d5cda5ab8ccbbd6d4d928ec/experiments/certify/rosters",
-    "/tree/2ef6385e15325d8a9d5cda5ab8ccbbd6d4d928ec/experiments/certify/tables",
-    "/tree/2ef6385e15325d8a9d5cda5ab8ccbbd6d4d928ec/experiments/controls",
-    "/tree/2ef6385e15325d8a9d5cda5ab8ccbbd6d4d928ec/experiments/findings",
-    "/tree/2ef6385e15325d8a9d5cda5ab8ccbbd6d4d928ec/experiments/replication",
-    "/tree/2ef6385e15325d8a9d5cda5ab8ccbbd6d4d928ec/experiments/resource",
-    "/tree/2ef6385e15325d8a9d5cda5ab8ccbbd6d4d928ec/experiments/resource/tests",
-    "/tree/2ef6385e15325d8a9d5cda5ab8ccbbd6d4d928ec/experiments/unified/decision",
-    "/tree/2ef6385e15325d8a9d5cda5ab8ccbbd6d4d928ec/experiments/unified/scope",
-    "/tree/2ef6385e15325d8a9d5cda5ab8ccbbd6d4d928ec/experiments/unified/stability",
-    "/tree/2ef6385e15325d8a9d5cda5ab8ccbbd6d4d928ec/experiments/unified/time",
-    "/tree/2ef6385e15325d8a9d5cda5ab8ccbbd6d4d928ec/experiments/validation",
-    "/tree/2ef6385e15325d8a9d5cda5ab8ccbbd6d4d928ec/experiments/value",
+    "/blob/13de984c3989fdda28e42c0e2b9628d5b3ef9802/SOURCES.md",
+    "/blob/13de984c3989fdda28e42c0e2b9628d5b3ef9802/docs/DATA_CARD.md",
+    "/blob/13de984c3989fdda28e42c0e2b9628d5b3ef9802/experiments/choice/CREDIT.md",
+    "/blob/13de984c3989fdda28e42c0e2b9628d5b3ef9802/experiments/unified/decision/out/efficiency.csv",
+    "/blob/13de984c3989fdda28e42c0e2b9628d5b3ef9802/experiments/unified/stability/out/tracking.csv",
+    "/blob/13de984c3989fdda28e42c0e2b9628d5b3ef9802/kits/SpaceWx-Bench-Start.zip",
+    "/tree/13de984c3989fdda28e42c0e2b9628d5b3ef9802/experiments/atlas/archive",
+    "/tree/13de984c3989fdda28e42c0e2b9628d5b3ef9802/experiments/atlas/models",
+    "/tree/13de984c3989fdda28e42c0e2b9628d5b3ef9802/experiments/certify",
+    "/tree/13de984c3989fdda28e42c0e2b9628d5b3ef9802/experiments/certify/replay",
+    "/tree/13de984c3989fdda28e42c0e2b9628d5b3ef9802/experiments/certify/rosters",
+    "/tree/13de984c3989fdda28e42c0e2b9628d5b3ef9802/experiments/certify/tables",
+    "/tree/13de984c3989fdda28e42c0e2b9628d5b3ef9802/experiments/comparisons",
+    "/tree/13de984c3989fdda28e42c0e2b9628d5b3ef9802/experiments/controls",
+    "/tree/13de984c3989fdda28e42c0e2b9628d5b3ef9802/experiments/findings",
+    "/tree/13de984c3989fdda28e42c0e2b9628d5b3ef9802/experiments/replication",
+    "/tree/13de984c3989fdda28e42c0e2b9628d5b3ef9802/experiments/resource",
+    "/tree/13de984c3989fdda28e42c0e2b9628d5b3ef9802/experiments/resource/tests",
+    "/tree/13de984c3989fdda28e42c0e2b9628d5b3ef9802/experiments/unified/decision",
+    "/tree/13de984c3989fdda28e42c0e2b9628d5b3ef9802/experiments/unified/scope",
+    "/tree/13de984c3989fdda28e42c0e2b9628d5b3ef9802/experiments/unified/stability",
+    "/tree/13de984c3989fdda28e42c0e2b9628d5b3ef9802/experiments/unified/time",
+    "/tree/13de984c3989fdda28e42c0e2b9628d5b3ef9802/experiments/validation",
+    "/tree/13de984c3989fdda28e42c0e2b9628d5b3ef9802/experiments/value",
 )
 
 
@@ -98,7 +98,7 @@ def inspect(document, digest):
         raise ValueError("missing references")
     body = " ".join(" ".join(pages[:headings["References"][0]-1]).split())
     body = re.sub(r"(?<=[a-z])-\s+(?=[a-z])", "", body)
-    for text in ("Abstract","67,028","13 chronological","D1","D2","D3","D4","D5","D6","D7","R1","R2","R3","1,203","9,648","7,841","17,516","33,935","Codex","8,844","17,688","2,943","TimesFM","DLinear","PatchTST","CatBoost","104","980","287,840","10,715","3.72%","27-day","WeatherBench-X","1.50","0.74","498","771","12 retain","95%","0.144","0.367","0.025","117 to 492"):
+    for text in ("Abstract","67,028","13 chronological","D1","D2","D3","D4","D5","D6","D7","R1","R2","R3","1,203","9,648","7,841","17,516","33,935","Codex","8,844","17,688","2,943","TimesFM","DLinear","PatchTST","CatBoost","104","9,656","12,539","6,602","287,840","10,715","3.72%","27-day","WeatherBench-X","1.50","0.74","498","771","12 retain","95%","0.930","0.882","5.53","3.61","0.000148"):
         need(text in body, "main content " + text)
     need(all(n in " ".join(pages[9:]) for n in ("0.22596", "0.25008", "0.00017", "6,507", "1,765", "0.052%")), "appendix precision")
     need("Surya 1.0" in body and all(v in " ".join(pages[16:]) for v in ("0.1588","0.1444","21.616","16.693","4.015","3.533","Surya")), "Surya evidence")
@@ -109,13 +109,13 @@ def inspect(document, digest):
     main = [int(t.split()[0]) for t, p in level1 if p <= 8 and re.match(r"\d+ ", t)]
     need(main == list(range(1, 9)), "main sections 1 to 8")
     appendices = [t[0] for t, p in level1 if re.match(r"[A-P] ", t)]
-    need(appendices == list("ABCDEFGHIJKL"), "appendix order A to L")
+    need(appendices == list("ABCDEFGHIJKLM"), "appendix order A to M")
     need(headings["References"] == [9], "references must start after main text")
     need([p for t, p in level1 if t.startswith("A ")] == [headings["References"][0] + 1], "appendix start")
     numbers = Counter(int(x) for s in pages for x in re.findall(r"^\[(\d+)\]", s, re.M))
     need(numbers == Counter(range(1, 45)), "numbered references 1 to 44")
     captions = {}
-    for label, total, inside in (("Figure", 4, 4), ("Table", 11, 3)):
+    for label, total, inside in (("Figure", 4, 4), ("Table", 12, 4)):
         entries = [
             (int(x), i)
             for i, s in enumerate(pages, 1)

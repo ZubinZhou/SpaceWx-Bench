@@ -2,11 +2,13 @@
 
 [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Get the offline starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Task registry](docs/TASKS.md) · [Data terms](SOURCES.md)
 
-**Would the same model give the same warning score if the archive changed?** SpaceWx-Bench links observations, available bulletin editions and verification labels across seven space weather tasks. Its 67,028 scheduled test calls include repeated targets and unverified outcomes. For three tasks, 17,516 decision keys link to 33,935 input options, including backups.
+**Would the same model win if we kept every verified forecast?** On Solar Orbiter, PatchTST beats ridge by 5.53 km/s on all 419 verified targets. On the 304 with complete histories, ridge wins by 3.61 km/s. The predictions are identical across the two evaluations. [Inspect both directions](experiments/comparisons/modern.csv).
 
-In 2024 one rule detected 9 of 36 geomagnetic events with one archive and 15 with another. Restricting both to the same available bulletin slots gave 9 hits and 498 false hours in both. [Replay the comparison](experiments/atlas/README.md) or [compare the records with other benchmarks](experiments/value/COMPARISON.md).
+SpaceWx-Bench aligns 67,028 forecast requests across seven tasks with the inputs available at issue time and the outcomes used for scoring. Three linked evaluations reuse those records to score warnings and track fallback choices. The linked calendars record 33,935 options for 17,516 decision keys.
 
-![How one report supplies two decisions](paper/atlas.png)
+![Seven forecast tasks and their three linked evaluations](paper/atlas.png)
+
+[Recompute the new comparisons](experiments/comparisons/README.md) · [Coverage and model effects](experiments/comparisons/matrix.csv) · [Rebuild a Kp lookup](experiments/comparisons/code/links.py)
 
 ## Start here
 
@@ -14,7 +16,7 @@ In 2024 one rule detected 9 of 36 geomagnetic events with one archive and 15 wit
 
 
 
-Four development tasks and three service evaluations run offline after setup. Extract the [pinned starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/2ef6385e15325d8a9d5cda5ab8ccbbd6d4d928ec/kits/SpaceWx-Bench-Start.zip) or use this checkout with Python 3.11 and NumPy 2.2.6. Run from the directory containing start.py. Choose a fresh output path.
+Four development tasks and three service evaluations run offline after setup. Extract the [pinned starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/13de984c3989fdda28e42c0e2b9628d5b3ef9802/kits/SpaceWx-Bench-Start.zip) or use this checkout with Python 3.11 and NumPy 2.2.6. Run from the directory containing start.py. Choose a fresh output path.
 
 ~~~sh
 python start.py --inspect
@@ -54,34 +56,32 @@ Open **review/README.md** for the version audit and replay. **tables/table3.csv*
 | D1 Wind field magnitude | RMSE at 72 h | — |
 | D2 Dst | RMSE at 24 h | — |
 | D3 Cross-spacecraft speed | Orbit-weighted RMSE in each direction | — |
-| D4 Kp bulletin updates | Brier by cycle, clock and label | — |
+| D4 Kp bulletin updates | Brier by cycle, clock and label | Supplies the outlook matched to D7 |
 | D5 Flare outlooks | Daily X1+ probability | R2 merges three updates and uses matched training rows |
 | D6 F10.7 | MAE at 21, 45 and 69 h | R3 keeps complete issues |
 | D7 Combined Kp | Brier at 24 and 48 h | R1 pairs leads and counts one hit per event |
 
 The [join table](experiments/resource/bridge.csv) maps each development decision to its test option count. R1–R3 correspond to stored codes T1–T3. D7 uses KP in the development CLI. The legacy all and matrix commands retain the wider D5 training fit.
 
-## What changes a comparison?
+## Which cases entered the score?
 
-Choosing the last Kp update for each target without checking the issue time admits future versions on 7,841 of 9,648 R1 calls. It reverses three of twelve Brier comparisons in a four-service check. No timely-hit comparison reverses. The Brier reversals depend on the sampled dates. Requiring archive modification as well as issue eligibility changes no selected file in these two windows. [Version audit and limits](experiments/value/README.md#what-the-version-experiment-measures)
+The [transfer comparison](experiments/comparisons/transfer.csv) retains every scheduled request. Unverified outcomes stay out of the loss. Missing inputs remain in the primary evaluation. The reversal on Solar Orbiter persists under equal weight per row. None of the three time-series models switches sides in the reverse transfer.
 
-A 24-hour lead to a disturbed bin can still leave only three hours before onset. In 2025 MLP had four more timely hits than Hinge and 39 additional false hours. On shared file losses the difference in hits ranges from one to five.
+![Ridge advantage changes with sample selection and transfer direction](paper/backup.png)
 
-A report can supply both the latest measurement and a later lag. On R3 we compared row deletion with tracking all uses of the same reports across seven services. Under two specified runs of 24 and 25 missing files, the winner changes in 10,715 of 287,840 placements. Across the full stress budget the same 14 of 21 pairs remain strict. [Replay evidence](experiments/findings/links.csv)
+## More information or a better model?
 
-![Matching two archives and tracing missing reports](paper/backup.png)
+For Dst, making the 18-hour history six hours more recent reduces ridge and LightGBM errors by 0.930 and 0.882 nT. Both improve in all three years. For the Wind magnetic field, extending the history from six to 24 hours changes which model leads. [Input windows and intervals](experiments/comparisons/windows.csv) · [Reference losses](experiments/findings/matrix.csv)
 
-## Comparing models and histories
+![Paired RMSE changes on the Wind and Dst tasks](paper/inputs.png)
 
-[Full model matrix](experiments/findings/matrix.csv) · [Paired intervals](experiments/findings/contrasts.csv) · [Rebuild the analyses](experiments/findings/code/README.md)
+## What happens to the warnings?
 
-DLinear improves on persistence in the Solar Orbiter to Parker Solar Probe direction. The reverse comparison has a wider interval around zero. Frozen TimesFM 2.5 has higher error than history ridge on six of seven continuous panels. On D6 a 27-day linear model improves over a two-measurement ridge in two windows. Its advantage shrinks when ridge also gets longer histories.
+The newest eligible outlook accounts for most of the gain over the native Kp model. Adding it yields 10 extra detections and 423 extra false hours across two windows. A single file can also replace another issue. We reconstruct all 21,557 ordered Kp links, including 12,539 backup references. [Check the file counts](experiments/comparisons/links.csv) · [Compare scores, hits and false hours](experiments/comparisons/translation.csv)
 
-![Directional transfer and solar flux history](paper/inputs.png)
+![Kp input contrasts and their warning costs](paper/flare.png)
 
-On R2 the MLP has higher Brier loss than the bulletin on X1+ days and lower loss on other days. This split recurs on 39 event days in 2024 and 22 across the main windows. The earlier period was previously used for calibration. [Training and coverage checks](experiments/atlas/models/README.md)
-
-On 981 complete R3 issues, an issued forecast reduces ridge MAE by 0.367 sfu with two observations and by 0.025 with 27 days of history. In a separate 331-issue window, the 95% interval for the difference in gains includes zero. [Inspect the temporal replication](experiments/atlas/models/flux.csv). The shared-loss test applies to the short history only.
+For flare days the [missing forecast rule](experiments/comparisons/zero_rule.csv) changes mean Brier loss in different directions in the two windows. For radio flux, neglecting later uses of the same file changes first place for 10,715 of 287,840 two-run placements in a seven-service check. The [average cost](experiments/comparisons/regret.csv) is just 0.000148 sfu.
 
 ## Which rankings hold?
 
@@ -89,7 +89,7 @@ For R1, 28 of 110 hit comparisons stay strict across the default interruptions. 
 
 Holding the validation false-alert count fixed while changing the lead allocation preserves 12 of the 28 comparisons under all three settings. At 48 false hours per hit, 18 agree with hit order, nine become unresolved and one reverses. [Matched comparisons](experiments/findings/matched.csv) · [False alarm tradeoffs](experiments/findings/costs.csv)
 
-![Strict comparisons under file loss and date resampling](paper/flare.png)
+[Inspect the archive comparison](experiments/atlas/archive/common.csv) · [Comparison with prior resources](experiments/value/COMPARISON.md)
 
 ## Supporting datasets and controls
 
