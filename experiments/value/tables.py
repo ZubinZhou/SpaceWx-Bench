@@ -100,12 +100,52 @@ def assemble(out):
         panels.append(line)
     if len(panels)!=13 or len(cells)!=105:
         raise ValueError(f"Unexpected table shape {len(panels)}, {len(cells)}")
-    save(out / "table3.csv",panels)
-    save(out / "cells.csv",cells)
+# Display the matched paper panels.
+    save(out / "reference_cells.csv",cells)
+    pool={(z["task"],z["panel"],z["column"]):z for z in cells}
+    more=rows("../findings/scores")
+    fits={(z["task"],z["panel"],z["model"]):z for z in more if z["subset"]=="all"}
+    matrix=rows("../findings/matrix")
+    if [(r["task"],r["panel"]) for r in matrix]!=[(r["task"],r["panel"]) for r in panels]:
+        raise ValueError("Mismatched table calendars")
+    columns="rule history DLinear PatchTST TimesFM ridge LightGBM CatBoost iTransformer channel_attention MagNetAdapt boost mlp Direct27 Direct81".split()
+    display=[]
+    evidence=[]
+    for r in matrix:
+        t,p=r["task"],r["panel"]
+        selected=(columns[:11] if t in ("D1","D2","D3") else
+                  "rule history TimesFM ridge LightGBM CatBoost Direct27 Direct81".split() if t=="D6" else
+                  "rule ridge boost mlp LightGBM CatBoost".split())
+        line=dict(task=t,panel=p,**{m:"" for m in columns})
+        for m in selected:
+            if not r[m]:
+                if m=="MagNetAdapt" and t=="D3":
+                    continue
+                raise ValueError((t,p,m))
+            old=pool.get((t,p,{"LightGBM":"lightgbm","history":"history_ridge"}.get(m,m)))
+            if old:
+                a=dict(old,column=m)
+            else:
+                q=fits[t,p,m]
+                if r["verified"]!=q["verified"] or r["metric"]!=q["metric"]:
+                    raise ValueError((t,p,m))
+                a=dict(task=t,panel=p,column=m,loss=q["loss"],source="../findings/scores.csv",
+                       field="loss",model=m,span_days=q["span_days"])
+            if abs(float(a["loss"])-float(r[m]))>1e-7:
+                raise ValueError((t,p,m))
+            line[m]=a["display"]=format(float(r[m]),".4f" if r["metric"]=="Brier" else ".2f")
+            evidence.append(a)
+        display.append(line)
+    if len(evidence)!=102:
+        raise ValueError(len(evidence))
+    save(out / "table3.csv",display)
+    save(out / "cells.csv",evidence)
+    save(out / "matrix.csv",matrix)
+
     save(out / "all_panels.csv",full)
     for name in ("summary","attenuation","ci","alerts"):
         shutil.copyfile(BASE / "tests" / (name+".csv"),out / (name+".csv"))
-    print("Table 3: 13 rows, 105 numeric cells. See cells.csv for sources.")
+    print("Table 3: 13 rows, 102 numeric cells. See cells.csv for sources.")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,17 @@
-# SpaceWx-Bench · Run a model locally
+# SpaceWx-Bench | Compare two forecasts
+
+Open **Explore.html** locally. Switch between hits and a score that includes false alarms. The services use the same files in each stress scenario. The archive column separately removes NCEI issues missing in IEM. All results are embedded.
+
+With Python 3.9+ and no extra packages, run these from the extracted starter.
+
+    python quick.py --verify
+    python quick.py --year 2025 --a tree --b invert --cost 0
+    python quick.py --year 2025 --a tree --b invert --cost 48
+    python benchmark.py tables --out tables
+
+The first command verifies the ZIP members after extraction. In a full checkout omit --verify and use experiments/support/SHA256SUMS for repository integrity. The next two commands compare the same pair by timely hits and at 48 false hours per hit. The last rebuilds Table 3 from released scores. To evaluate your own predictions use the adapter below.
+
+## Run a model locally
 
 Use a full checkout or extract the Start ZIP. Work beside start.py. Use Python 3.11 with NumPy 2.2.6. The examples run locally with no network after setup.
 

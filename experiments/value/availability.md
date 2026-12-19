@@ -17,7 +17,7 @@ The two unsuccessful live requests were Horizons queries. The cause of the netwo
 
 * **D1–D3** were scored on Linux using the existing prepared calendars after checking the historical originals. Fetch was tested separately. These timings do not include a second full calendar build.
 * **D4–D7 and R1–R3** ran from a fresh kit in a Python 3.11 environment on Windows with NumPy 2.2.6. We also tested a separate training-mean R2 adapter. Default ridge predictions on all seven development tasks reproduced [all 75 losses](results/ridge.csv) within 1e-9. These are overlapping evaluation panels.
-* The table command ran without site packages. We checked all 100 displayed numeric cells of Table 3. Assembly from released scores and re-estimation of the ridge column are separate tests.
+* The table command ran without site packages. We checked all 102 displayed numeric cells of Table 3. Assembly from released scores and re-estimation of the ridge column are separate tests.
 * The review command verified two R3 endpoint lists. The core command checked 48 reference pairs in the smaller roster. The version audit uses the published 11-service outage extrema for its separate comparison. It does not rerun the entire optimizer.
 
 For the exact commands see the [guide](README.md). If an edition cannot be obtained, the affected official development task requires a matching historical copy. The other tasks and offline results remain available.
