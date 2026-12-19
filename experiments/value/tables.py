@@ -29,6 +29,10 @@ def assemble(out):
     deep = {(x["panel"],x["model"]):x for x in rows("tests/deep") if x["span_days"] in ("28","0")}
     if len(dev)!=75 or len(deep)!=12:
         raise ValueError("Wrong model tables")
+    extra = rows("../atlas/models/scores")
+    fits = {(r["task"], r["panel"], r["model"]): r for r in extra}
+    if len(fits) != len(extra):
+        raise ValueError("Duplicate fit")
     panels, cells, full = [], [], []
     for x in dev:
         t,p = x["task"],x["panel"]
@@ -39,31 +43,43 @@ def assemble(out):
             if match and any(match[k]!=x[k] for k in ("task","scheduled","verified","metric")):
                 raise ValueError("Inconsistent attention panel")
             row[key+"_attention"] = match["loss"] if match else ""
+        for model in ("lightgbm", "gru", "coupled", "delta"):
+            fit = fits.get((t, p, model))
+            if fit and (any(fit[k] != x[k] for k in ("scheduled", "verified", "metric"))
+                        or abs(float(fit["ridge"]) - float(x["ridge"])) > 1e-8):
+                raise ValueError(f"Inconsistent {model} calendar on {t} {p}")
+            row[model] = fit["loss"] if fit else ""
         full.append(row)
         if t in ("D4","D5","D7") and p[4:]!={"D4":"/header/2/gfz","D5":"/header/2/edited",
                                            "D7":"/header/24/gfz"}[t]:
             continue
         line = dict(task=t,panel=p)
-        for k in ("mean","rule","ridge","boost","mlp","resnet","patch_attention",
+        for k in ("mean","rule","ridge","boost","lightgbm","mlp","gru",
                   "channel_attention","bolt","chronos2"):
             v = row[k]
             fmt = ".4f" if x["metric"]=="Brier" else ".2f"
             line[k] = format(float(v),fmt) if v else "---"
             if v:
                 att = k.endswith("_attention")
+                added = k in ("lightgbm", "gru")
+                if added:
+                    cells.append(dict(task=t,panel=p,column=k,loss=v,display=line[k],
+                        source="../atlas/models/scores.csv",field="loss",model=k,
+                        span_days=fits[t,p,k]["span_days"]))
+                    continue
                 cells.append(dict(task=t,panel=p,column=k,loss=v,display=line[k],
                     source="tests/deep.csv" if att else "development.csv",
                     field="loss" if att else k,model=k.split("_")[0] if att else "",
                     span_days=deep[p,k.split("_")[0]]["span_days"] if att else ""))
         panels.append(line)
-    if len(panels)!=13 or len(cells)!=100:
+    if len(panels)!=13 or len(cells)!=98:
         raise ValueError(f"Unexpected table shape {len(panels)}, {len(cells)}")
     save(out / "table3.csv",panels)
     save(out / "cells.csv",cells)
     save(out / "all_panels.csv",full)
     for name in ("summary","attenuation","ci","alerts"):
         shutil.copyfile(BASE / "tests" / (name+".csv"),out / (name+".csv"))
-    print("Table 3: 13 rows, 100 numeric cells. See cells.csv for sources.")
+    print("Table 3: 13 rows, 98 numeric cells. See cells.csv for sources.")
 
 
 if __name__ == "__main__":

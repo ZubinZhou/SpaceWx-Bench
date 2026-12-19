@@ -1,6 +1,6 @@
 # Inspect, reproduce or add a model
 
-Start at the repository root or extract the [Compare kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Compare.zip). Use Python 3.11, fresh output directories and local storage for originals and predictions. The [comparison with existing resources](COMPARISON.md) explains why the file links matter.
+Start at the repository root or extract the [Starter kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip). Use Python 3.11, fresh output directories and local storage for originals and predictions. The [comparison with existing resources](COMPARISON.md) explains why the file links matter.
 
 ## Choose one command
 
@@ -65,4 +65,4 @@ In a separate eleven-service analysis the two systems either face individually c
 
 ## Reading the development table
 
-The wide output has 75 panels. Table 3 selects 13 rows, distinct from the 13 chronological folds. For D4 and D5 the third update has index 2. For D7 the featured lead is 24 h. Column names separate the patch mixer in development.csv from patch attention in tests/deep.csv. Only attention is in the preview's Patch column. Blank cells have no evaluated model. Do not average ranks across targets or compare a complete service with an observation-only forecast as a pure architecture effect.
+The wide output has 75 panels. Table 3 selects 13 rows, distinct from the 13 chronological folds. For D4 and D5 the third update has index 2. For D7 the featured lead is 24 h. Column names separate the patch mixer in development.csv from patch attention in tests/deep.csv. Channel is variable attention. LightGBM in Table 3 uses direct predictions. The wide output retains both targets, the plain GRU, its D2 coupling variant, residual MLP and patch attention. Resolve cell source paths relative to experiments/resource. Blank cells have no evaluated model. Do not average ranks across targets or compare a complete service with an observation-only forecast as a pure architecture effect.
