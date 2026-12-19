@@ -4,27 +4,34 @@
 
 SpaceWx-Bench links 67,028 scheduled space weather forecasts across seven tasks to the inputs available at each deadline and the observations used for verification. Three linked evaluations follow file updates into warning decisions and backup choices.
 
+**Which forecasts explain a model’s lead?** For Dst the gain over ridge falls from 0.610 to 0.007 nT with the same prediction files. For Kp a public outlook supplies the extra warnings attributed to a combined forecast. [Rebuild the comparisons](experiments/forecast-audit/README.md) or [read the paper](paper/README.md).
+
+![From scheduled calls to decisions](paper/schedule.png)
+
 ## Start here
 
-[Download the offline starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/8f1c48ed7e6309f5d7bab8690328fe5b29a3c28c/kits/SpaceWx-Bench-Start.zip) and extract it. Use a fresh directory for each run.
+[Download the offline starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/e9319282a0339f86adf24443e679b204014e115c/kits/SpaceWx-Bench-Start.zip) and extract it. Use a fresh directory for each run.
 
 | Goal | First step | Requirements |
 |---|---|---|
 | See what changes a score | Open [Evidence.html](Evidence.html) locally and switch years | Browser, no network |
-| Check the numbers | Run python evidence.py | Python 3.9+, included tables |
+| Check the three main comparisons | Run python experiments/forecast-audit/run.py | Full checkout, standard Python 3.9+ |
+| Check coverage and archive effects | Run python evidence.py | Python 3.9+, included tables |
 | Score a forecast | Run python start.py --out first | Python 3.11, NumPy 2.2.6 |
 | Compare two services | Open [Explore.html](Explore.html) locally and change the credit per hit | Browser, no network |
-| Fit the Dst models | Follow the [Figure 1 guide](experiments/comparisons/external/README.md) | Full checkout, verified D2 data, wind series and LightGBM |
+| Fit the Dst models | Follow the [Figure 2 guide](experiments/comparisons/external/README.md) | Full checkout, verified D2 data, wind series and LightGBM |
 
 Open **first/scores.csv**. D7 measures probability error. R1 counts extra timely detections relative to Linear. In 2025 the default example ties on the intact archive. Depending on which files are missing, the difference ranges from −2 to +5 hits.
 
 [Submit a model](START-HERE.md) · [Notebook](walkthrough.ipynb) · [Prepare observations](docs/ACCESS.md) · [Versions and attribution](docs/RELEASE.md)
 
-## Two checks on coverage
+## What changes a model comparison?
 
-**Hold the forecasts fixed.** Requiring a complete day of external solar wind history retains 74.5% of the overlapping Dst calls and 43.1% of severe times. The LightGBM advantage over ridge falls from 0.610 to 0.007 nT. On the selected calls, substituting the three common fields changes each RMSE by less than 0.001 nT. The shift concentrates in 2024. This history rule belongs to our downstream Dst test.
+**Hold the forecasts fixed.** Requiring a complete day of external solar wind history retains 74.5% of the overlapping Dst calls and 43.1% of severe times. The LightGBM lead over ridge is 0.610 nT overall and 0.506 nT with complete native inputs. The external condition leaves 0.007 nT. On the selected calls, substituting the three common fields changes each RMSE by less than 0.001 nT. The shift concentrates in 2024. This history rule belongs to our downstream Dst test.
 
 ![Forecast coverage and model gaps](paper/atlas.png)
+
+**Compare the inputs separately.** The combined service detects ten more storms than the native forecast and incurs 423 more false alarm hours. Against the bulletin service it detects one fewer and saves 57 false hours. Run **python experiments/forecast-audit/run.py R1 --out ../warnings** from a full checkout to replay 104 events offline.
 
 **Hold the warning rule fixed.** A bulletin-only rule calibrated in 2023 detects 9 of 36 storms in 2024 using NOAA records and 15 with Iowa Environmental Mesonet records. On eligible issue slots shared by both archives, each detects nine storms with 498 false alarm hours. In 2025 some shared values differ. [Yearly contrasts](experiments/atlas/archive/common.csv) · [Archive methods](experiments/atlas/archive/README.md)
 
@@ -88,7 +95,7 @@ python benchmark.py enter R2 --out alerts
 
 For a new service, inspect **alerts/report/summary.csv** and replay a limiting case from **alerts/report/witnesses.json**. The scorer applies the same file losses and alert rules to both services.
 
-Open **review/README.md** for the version audit and replay. **tables/table3.csv** reconstructs the 13 displayed panels and 102 numeric entries of Table 3. **tables/cells.csv** identifies the source of each entry. In **tables/matrix.csv**, compare history with TimesFM, bolt and chronos2 on the same available target history. The other ridge can use all allowed task predictors. [Edit one model file](experiments/value/entry.py) and pass it with `--model my.py`. D4–D7 and R1–R3 work offline after setup. D1–D3 need a full checkout and [verified upstream editions](experiments/value/README.md#which-editions-can-i-obtain).
+Open **review/README.md** for the version audit and replay. **tables/table3.csv** reconstructs the 13 displayed panels and 102 numeric entries of Table 13. **tables/cells.csv** identifies the source of each entry. In **tables/matrix.csv**, compare history with TimesFM, bolt and chronos2 on the same available target history. The other ridge can use all allowed task predictors. [Edit one model file](experiments/value/entry.py) and pass it with `--model my.py`. D4–D7 and R1–R3 work offline after setup. D1–D3 need a full checkout and [verified upstream editions](experiments/value/README.md#which-editions-can-i-obtain).
 
 ## Which rankings hold?
 

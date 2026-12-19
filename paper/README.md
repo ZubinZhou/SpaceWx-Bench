@@ -1,35 +1,31 @@
-# SpaceWx-Bench: A Space Weather Benchmark for Separating Model and Data Effects
+# SpaceWx-Bench: Auditing Model Comparisons from Forecast Schedules to Storm Warnings
 
-[Paper](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Fixed experiment tree](https://github.com/zubin-zhou/SpaceWx-Bench/tree/8f1c48ed7e6309f5d7bab8690328fe5b29a3c28c) · [Task registry](../docs/TASKS.md) · [Terms](../SOURCES.md)
+[Paper](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Fixed experiments](https://github.com/zubin-zhou/SpaceWx-Bench/tree/e9319282a0339f86adf24443e679b204014e115c) · [Reproduction guide](../experiments/forecast-audit/README.md) · [Provider terms](../SOURCES.md)
 
-The eight main pages contain four figures and four tables. References start on page 9. Appendices A–N cover pages 10–22. [Try a new model](../START-HERE.md) · [Data and access](../docs/DATA_CARD.md)
+The eight main pages contain four figures and four tables. References start on page 9. Appendices A–O cover pages 10–25.
 
-## Locate the evidence
+## Follow the evidence
 
-| Paper | Reproduce or inspect |
+| Paper | Data and code |
 |---|---|
-| Figure 1 and Appendix N | [Coverage and measurement checks](../experiments/comparisons/external/README.md), [annual Dst gaps](../experiments/comparisons/external/dst.csv), [substitution](../experiments/comparisons/external/substitute.csv) and [repeated selection](../experiments/comparisons/external/latency.csv) |
-| Figure 2 | [Complete inputs versus all verified calls](../experiments/comparisons/modern.csv), [weighting](../experiments/comparisons/pooling.csv) and [other transfers](../experiments/comparisons/transfer.csv) |
-| Introduction and Section 7 | [NOAA and IEM by year](../experiments/atlas/archive/common.csv), [archive design](../experiments/atlas/archive/README.md) and [offline evidence guide](../Evidence.html) |
-| Table 1 | [Direct external controls](../experiments/comparisons/external/README.md), [related resources](../experiments/value/COMPARISON.md) and [operational flare rule](../experiments/comparisons/zero_rule.csv) |
-| Table 2 | [Schedule](../experiments/resource/registry.csv) and [options per call](../experiments/resource/bridge.csv) |
-| Table 3 | [102 scores](../experiments/findings/matrix.csv) and [baseline definitions](../experiments/findings/code/README.md) |
-| Table 4 and Figure 3 | [Coverage and input changes](../experiments/comparisons/matrix.csv), [history contrasts](../experiments/comparisons/windows.csv) and [annual results](../experiments/comparisons/time.csv) |
-| Figure 4 | [Matched Kp deadlines](../experiments/comparisons/kp.csv), [service comparison](../experiments/comparisons/translation.csv) and [fallback policy](../experiments/comparisons/backup.csv) |
-| Sections 7 and 8 | [Storm alerts and costs](../experiments/findings/README.md), [radio flux histories](../experiments/comparisons/history_gain.csv), [starter](../START-HERE.md) |
-| Appendices | [Model and service checks](../experiments/README.md), [Surya](../experiments/resource/surya/README.md) and [new comparisons](../experiments/comparisons/README.md) |
+| Figure 1, Tables 1 and 2 | [Task calendars](../experiments/resource/registry.csv), [development to replay keys](../experiments/resource/bridge.csv), [version checks](../experiments/comparisons/README.md) |
+| Figure 2, Section 5.1 | [Nested samples](../experiments/forecast-audit/controls/selection_d2_groups.csv), [paired intervals](../experiments/forecast-audit/controls/selection_d2_ci.csv), [external values](../experiments/comparisons/external/substitute.csv) |
+| Figure 3, Table 3 | [Fixed reference predictions](../experiments/comparisons/modern.csv), [matched preprocessing](../experiments/forecast-audit/controls/selection_d3_scores.csv), [training](../experiments/forecast-audit/matched.py) |
+| Figure 4 and Section 6 | [Recency and history length](../experiments/comparisons/windows.csv), [matched D7 information](../experiments/comparisons/kp.csv), [flux histories](../experiments/comparisons/history_gain.csv) |
+| Table 4 and Section 7 | [Three alert services](../experiments/forecast-audit/controls/selection_r1_scores.csv), [paired differences](../experiments/forecast-audit/controls/selection_r1_changes.csv), [replay code](../experiments/forecast-audit/warning.py) |
+| Tables 7 and 8 | [Stability across samples and protocols](../experiments/unified/README.md), [shared file losses](../experiments/certify/README.md) |
+| Tables 13 and 14 | [102 scores](../experiments/findings/matrix.csv), [inputs and samples](../experiments/comparisons/matrix.csv) |
+| Appendix O | [Historical and diagnostic controls](../experiments/forecast-audit/controls/index.json), [scope of the checks](../experiments/forecast-audit/README.md) |
 
 ## From a full checkout
 
 ~~~sh
-python evidence.py
-python experiments/comparisons/check.py
-python start.py --out first
-python benchmark.py tables --out tables
-python benchmark.py audit --out review
-python benchmark.py validate --out checks
+python experiments/forecast-audit/run.py
+python experiments/forecast-audit/run.py R1 --out ../warnings
 ~~~
 
-The tables command rebuilds Table 3 and its 102 source values. Audit recomputes the edition control and short-history radio comparison. Validate replays the Kp cases and checks the paired contrasts and metadata. For model fitting and the full search, see [the workflow](../experiments/value/README.md). D1–D3 require provider data for retraining.
+The first command checks the published tables. The second rebuilds Table 4 and its paired intervals from the repository. For Figure 2 and Table 3, see the [calendar preparation and refit commands](../experiments/forecast-audit/README.md). The starter's file tables/table3.csv contains the 102 baseline scores now displayed in Table 13.
 
-The Overleaf project includes the four vector figures, the drawing program and a pinned experiment commit. Use main.tex with pdfLaTeX and BibTeX. The [layout report](layout.json) separates typesetting checks from author confirmation.
+[Try a new model](../START-HERE.md) · [Data and access](../docs/DATA_CARD.md) · [Numerical checks](../REPRODUCE.md)
+
+The Overleaf project includes four vector figures, code to redraw them and the aggregate verification script. Use main.tex with pdfLaTeX and BibTeX. See [layout checks](layout.json) for this PDF.

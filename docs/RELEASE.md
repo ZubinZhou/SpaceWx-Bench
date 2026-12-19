@@ -1,6 +1,6 @@
 # Reusing a SpaceWx-Bench result
 
-To check the two opening examples, open [Evidence.html](../Evidence.html) locally or run python evidence.py from the checkout or the extracted starter. For training from provider data see the [Dst reproduction guide](../experiments/comparisons/external/README.md). These checks use different inputs.
+See the [three reproduction paths](../experiments/forecast-audit/README.md). To check the coverage and archive examples, open [Evidence.html](../Evidence.html) locally or run python evidence.py from the checkout or the extracted starter. For training from provider data see the [Dst reproduction guide](../experiments/comparisons/external/README.md). These checks use different inputs.
 
 [External coverage and latency checks](../experiments/comparisons/external/README.md) · [Audit model and input gains](../experiments/comparisons/README.md) · [Compare warning services](../Explore.html) · [Rebuild the paper results](../experiments/findings/README.md) · [Use your own model](../START-HERE.md)
 
@@ -41,7 +41,7 @@ Follow [source notices](../SOURCES.md), [forecast and verification terms](UPDATE
 ## Version and correction policy
 
 - Changes to the target, eligible editions, split, score, backup rule or event definition create a new comparison. Preserve the prior commit and identify affected keys. Rebuild the calendar, version inventory and reference results together. Keep results under different protocols separate.
-- For documentation and adapter revisions, verify the reference table and example when rebuilding the starter. Use the Start kit for the current Table 3. The older Compare kit retains the previous columns.
+- For documentation and adapter revisions, verify the reference table and example when rebuilding the starter. Use the Start kit for the baseline matrix in Table 13. The older Compare kit retains the previous columns.
 - To report a problem in the [issue tracker](https://github.com/zubin-zhou/SpaceWx-Bench/issues), include the commit, operating system, Python and NumPy versions, task, command and a redacted error. If a provider has replaced a file, report expected and actual digests. Keep the original version requirement.
 
 This is a fixed historical release. The Git commit identifies the version. There is no independent archival DOI, rolling update schedule or guarantee of continued upstream availability.
