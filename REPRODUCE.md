@@ -1,6 +1,8 @@
 # Reproduce SpaceWx-Bench
 
-[Rebuild Figure 2, Table 3 and Table 4](experiments/forecast-audit/README.md). Run python experiments/forecast-audit/run.py for the 19-table check. Append R1 --out ../warnings to fit the three warning services offline. The D2 and D3 runs use prepared provider calendars.
+[Primary scores, paired intervals and warning policies](analysis/README.md). Run **python analysis/audit.py** from the checkout root. For the Table 3 tests add **intervals**. For Table 6 add **warnings --out ../warnings**.
+
+[Rebuild the sample selection, imputation and fallback controls](experiments/forecast-audit/README.md).
 
 To explore the coverage and bulletin examples, open [Evidence.html](Evidence.html) locally or run python evidence.py from the checkout or the extracted starter. For training from provider data see the [Dst reproduction guide](experiments/comparisons/external/README.md). These checks use different inputs.
 
