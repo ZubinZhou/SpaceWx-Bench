@@ -1,6 +1,6 @@
 # SpaceWx-Bench: A Space Weather Benchmark Linking Forecasts to Input Versions and Warning Events
 
-[Paper](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Fixed experiment tree](https://github.com/zubin-zhou/SpaceWx-Bench/tree/e6302591c954e9e0c6979fd10cbf14efea1f7df5) · [Task registry](../docs/TASKS.md) · [Terms](../SOURCES.md)
+[Paper](SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Fixed experiment tree](https://github.com/zubin-zhou/SpaceWx-Bench/tree/0110195a4556a3e5cd72bff02b1558ecf609287b) · [Task registry](../docs/TASKS.md) · [Terms](../SOURCES.md)
 
 The paper links seven development tasks to three reliability evaluations. The eight main pages contain four figures and four tables. Page 9 lists the references. Appendices A–J occupy pages 10–19. The [data card](../docs/DATA_CARD.md) describes the version, license and access rules for each source.
 
@@ -8,7 +8,9 @@ The paper links seven development tasks to three reliability evaluations. The ei
 
 | Item | Reproduction inputs |
 |---|---|
-| Figure 1, Tables 1 and 2 | [Resource comparison](../experiments/value/COMPARISON.md), [13 folds](../experiments/resource/registry.csv), [test decisions](../experiments/resource/schedule.csv) and [option counts](../experiments/resource/bridge.csv) |
+| Introduction | [Same primary and terminal forecasts](../experiments/certify/options/README.md), [file lists and scores](../experiments/certify/options/tables/kp/backup_pairs.csv) and [event timelines](../experiments/validation/results/timeline.csv) |
+| Table 1 | [Capabilities and sources for the cited examples](../experiments/value/COMPARISON.md) |
+| Figure 1 and Table 2 | [13 folds](../experiments/resource/registry.csv), [test decisions](../experiments/resource/schedule.csv) and [option counts](../experiments/resource/bridge.csv) |
 | Figure 2 | [Flux reports](../experiments/radio/data/report.csv), [forecast fields](../experiments/radio/data/values.csv), [edition lookup](../experiments/value/results/coverage.csv) and [paired date draws](../experiments/value/results/blocks.csv) |
 | Table 3 | [All panels](../experiments/resource/development.csv), [attention models](../experiments/resource/tests/deep.csv) and [how to rebuild the displayed cells](../experiments/value/README.md#reading-the-development-table) |
 | Figure 3 | [Bulletin gain by model and history](../experiments/validation/results/radio_checks.csv), [target-day contrasts](../experiments/validation/results/flare.csv) and [paired checks](../experiments/validation/README.md) |
@@ -18,6 +20,8 @@ The paper links seven development tasks to three reliability evaluations. The ei
 | Appendices H–J | [Surya](../experiments/resource/surya/README.md), [model controls](../experiments/resource/tests/README.md), [edition audit](../experiments/value/README.md) and [statistical checks](../experiments/validation/README.md) |
 
 ## Reproduce the paper
+
+To add a predictor, see the [model adapter](../experiments/value/README.md#use-your-own-model). The evaluator reuses the calendar and event definitions.
 
 Use the [offline kit](../kits/SpaceWx-Bench-Compare.zip) or a checkout with Python 3.11 and NumPy 2.2.6. Choose new output directories.
 

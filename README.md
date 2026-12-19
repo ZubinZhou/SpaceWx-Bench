@@ -6,6 +6,8 @@ Which information was available when a forecast was due? SpaceWx-Bench aligns ar
 
 [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Offline comparison kit](kits/SpaceWx-Bench-Compare.zip) · [Task registry](docs/TASKS.md) · [Research tables and code](experiments/resource/README.md) · [Data terms](SOURCES.md)
 
+Two warning services can issue identical alerts on every intact forecast. When the newest bulletin disappears, which service detects more events for the same false-alarm cost? The [backup comparison](experiments/certify/options/README.md) varies how the services treat an older edition. [Table 1 and source notes](experiments/value/COMPARISON.md) explain which records make the replay possible.
+
 ![Seven development tasks and three linked evaluations](paper/atlas.png)
 
 ## Start here
@@ -20,6 +22,8 @@ python benchmark.py audit --out review
 python benchmark.py enter D7 --out development
 python benchmark.py enter R2 --out alerts
 ~~~
+
+For a new service, inspect **alerts/report/summary.csv** and replay a limiting case from **alerts/report/witnesses.json**. The scorer applies the same file losses and alert rules to both services.
 
 Open **review/README.md** for the version audit and replay. **tables/table3.csv** reconstructs the development table from released scores. **tables/cells.csv** identifies the source of every numeric entry. [Edit one model file](experiments/value/entry.py) and pass it with `--model my.py`. D4–D7 and R1–R3 work offline after setup. D1–D3 need a full checkout and [verified upstream editions](experiments/value/README.md#which-editions-can-i-obtain).
 

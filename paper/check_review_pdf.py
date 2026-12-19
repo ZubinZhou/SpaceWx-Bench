@@ -14,30 +14,30 @@ import re
 
 import pymupdf as pdf
 
-REF = "21a2f202362bc63803064e22ce75d9768f0e0eb78efd749d7191ac0b2cea1c6b"
+REF = "e25ea420f703c699c85d741dbea80546d87aa3a095923b7eeb4caedaf4d13428"
 TITLE = "SpaceWx-Bench: A Space Weather Benchmark Linking Forecasts to Input Versions and Warning Events"
 KEYS = (
     "https://github.com/zubin-zhou/SpaceWx-Bench",
-    "/blob/e6302591c954e9e0c6979fd10cbf14efea1f7df5/SOURCES.md",
-    "/blob/e6302591c954e9e0c6979fd10cbf14efea1f7df5/docs/DATA_CARD.md",
-    "/blob/e6302591c954e9e0c6979fd10cbf14efea1f7df5/experiments/choice/CREDIT.md",
-    "/blob/e6302591c954e9e0c6979fd10cbf14efea1f7df5/experiments/unified/decision/out/efficiency.csv",
-    "/blob/e6302591c954e9e0c6979fd10cbf14efea1f7df5/experiments/unified/stability/out/tracking.csv",
-    "/blob/e6302591c954e9e0c6979fd10cbf14efea1f7df5/kits/SpaceWx-Bench-Compare.zip",
-    "/tree/e6302591c954e9e0c6979fd10cbf14efea1f7df5/experiments/certify",
-    "/tree/e6302591c954e9e0c6979fd10cbf14efea1f7df5/experiments/certify/replay",
-    "/tree/e6302591c954e9e0c6979fd10cbf14efea1f7df5/experiments/certify/rosters",
-    "/tree/e6302591c954e9e0c6979fd10cbf14efea1f7df5/experiments/certify/tables",
-    "/tree/e6302591c954e9e0c6979fd10cbf14efea1f7df5/experiments/controls",
-    "/tree/e6302591c954e9e0c6979fd10cbf14efea1f7df5/experiments/replication",
-    "/tree/e6302591c954e9e0c6979fd10cbf14efea1f7df5/experiments/resource",
-    "/tree/e6302591c954e9e0c6979fd10cbf14efea1f7df5/experiments/resource/tests",
-    "/tree/e6302591c954e9e0c6979fd10cbf14efea1f7df5/experiments/unified/decision",
-    "/tree/e6302591c954e9e0c6979fd10cbf14efea1f7df5/experiments/unified/scope",
-    "/tree/e6302591c954e9e0c6979fd10cbf14efea1f7df5/experiments/unified/stability",
-    "/tree/e6302591c954e9e0c6979fd10cbf14efea1f7df5/experiments/unified/time",
-    "/tree/e6302591c954e9e0c6979fd10cbf14efea1f7df5/experiments/validation",
-    "/tree/e6302591c954e9e0c6979fd10cbf14efea1f7df5/experiments/value",
+    "/blob/0110195a4556a3e5cd72bff02b1558ecf609287b/SOURCES.md",
+    "/blob/0110195a4556a3e5cd72bff02b1558ecf609287b/docs/DATA_CARD.md",
+    "/blob/0110195a4556a3e5cd72bff02b1558ecf609287b/experiments/choice/CREDIT.md",
+    "/blob/0110195a4556a3e5cd72bff02b1558ecf609287b/experiments/unified/decision/out/efficiency.csv",
+    "/blob/0110195a4556a3e5cd72bff02b1558ecf609287b/experiments/unified/stability/out/tracking.csv",
+    "/blob/0110195a4556a3e5cd72bff02b1558ecf609287b/kits/SpaceWx-Bench-Compare.zip",
+    "/tree/0110195a4556a3e5cd72bff02b1558ecf609287b/experiments/certify",
+    "/tree/0110195a4556a3e5cd72bff02b1558ecf609287b/experiments/certify/replay",
+    "/tree/0110195a4556a3e5cd72bff02b1558ecf609287b/experiments/certify/rosters",
+    "/tree/0110195a4556a3e5cd72bff02b1558ecf609287b/experiments/certify/tables",
+    "/tree/0110195a4556a3e5cd72bff02b1558ecf609287b/experiments/controls",
+    "/tree/0110195a4556a3e5cd72bff02b1558ecf609287b/experiments/replication",
+    "/tree/0110195a4556a3e5cd72bff02b1558ecf609287b/experiments/resource",
+    "/tree/0110195a4556a3e5cd72bff02b1558ecf609287b/experiments/resource/tests",
+    "/tree/0110195a4556a3e5cd72bff02b1558ecf609287b/experiments/unified/decision",
+    "/tree/0110195a4556a3e5cd72bff02b1558ecf609287b/experiments/unified/scope",
+    "/tree/0110195a4556a3e5cd72bff02b1558ecf609287b/experiments/unified/stability",
+    "/tree/0110195a4556a3e5cd72bff02b1558ecf609287b/experiments/unified/time",
+    "/tree/0110195a4556a3e5cd72bff02b1558ecf609287b/experiments/validation",
+    "/tree/0110195a4556a3e5cd72bff02b1558ecf609287b/experiments/value",
 )
 
 
@@ -91,7 +91,7 @@ def inspect(document, digest):
     body = re.sub(r"(?<=[a-z])-\s+(?=[a-z])", "", body)
     for text in ("Abstract", "Actual delivery remains unknown.", "R1", "R2", "R3", "67,028", "13 chronological",
                  "D1", "D2", "D3", "D4", "D5", "D6", "D7", "Chronos-2", "0.367", "0.270", "1,203", "0.144",
-                 "Hinge", "MLP", "Codex", "8,844", "17,688", "248", "2,943", "0.025", "7,841", "81.27%", "17,516", "33,935", "0.492", "0.259", "42 and 3", "0.342", "0.154", "980"):
+                 "Hinge", "MLP", "Codex", "8,844", "17,688", "248", "2,943", "0.025", "7,841", "81.27%", "17,516", "33,935", "0.492", "0.259", "26 events", "Ordered backups", "SpaceWx-Bench", "0.342", "0.154", "980"):
         need(text in body, "main content " + text)
     need(all(n in " ".join(pages[9:]) for n in ("0.22596", "0.25008", "0.00017", "6,507", "1,765", "0.052%")), "appendix precision")
     need("Surya 1.0" in body and all(v in " ".join(pages[16:]) for v in ("0.1588","0.1444","21.616","16.693","4.015","3.533","Surya")), "Surya evidence")

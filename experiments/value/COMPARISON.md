@@ -1,6 +1,26 @@
 # What can be reconstructed at forecast time?
 
-Imagine comparing two Kp warning systems for one target bin. A later forecast for that bin may be archived alongside an earlier one. Even with the right edition in hand, a user who sees only final probabilities cannot tell which earlier bulletin would take its place, which other decisions use that file, or whether a second alert refers to the same event. These are different questions from predicting Kp accurately.
+The [paper](../../paper/SpaceWx-Bench-KDD-2027-preview.pdf) compares documented operations in Table 1. A dash means the cited example does not document that operation.
+
+| Resource | Timing or version rule | Input change tracked | Replacement rule | Evaluation unit |
+|---|---|---|---|---|
+| [SuryaBench](https://github.com/NASA-IMPACT/SuryaBench) | Observation windows | — | — | Target window |
+| [MagNet](https://www.drivendata.org/competitions/73/noaa-magnetic-forecasting/) | Real-time feed | — | — | Hourly Dst |
+| [Leka et al.](https://arxiv.org/abs/1907.02905) | Common forecast periods | — | — | Flare forecast |
+| [SWORD](https://csem.engin.umich.edu/SWORD/f107/) | Saved issues for some series | — | — | Forecast by date |
+| [WeatherBench-X](https://weatherbench-x.readthedocs.io/en/latest/how_to/forecast_latency.html) | Run release latency | Delayed runs | Latest available run | Forecast by lead |
+| [ALFRED](https://fred.stlouisfed.org/docs/api/fred/realtime_period.html) | As-of date | Revised observation | — | — |
+| [SensorFault-Bench](https://arxiv.org/abs/2605.10822) | Input history | Sensor faults | — | Scenario error |
+| **SpaceWx-Bench (R1–R3)** | Eligible input editions | File loss across calls | Ordered backups | Event, day or report |
+
+## Reproduce the opening comparison
+
+The same primary forecast and the same terminal fallback can conceal different responses to an older bulletin. Read [the paired file lists](../certify/options/tables/kp/backup_pairs.csv), selecting period 2025, key U and chain 1. This control uses per-lead calibration and values a hit at 48 false-alert hours.
+
+* The low endpoint gives both systems 26 hits. Using bulletin age reduces false-alert hours from 1,245 to 1,221.
+* The high endpoint gives the simpler system 25 hits against 24 with equal false-alert hours. The utility difference changes sign. The hit difference ranges from zero to one.
+
+The [controlled replay](../certify/options/README.md) isolates the backup response. Use [the adapter](README.md#use-your-own-model) to score a new predictor under the standard rules, then inspect the score margins and the files that produced them.
 
 ## Scope of the comparison
 
@@ -17,7 +37,7 @@ The links below identify the paper, release or interface examined. Each row desc
 | [SensorFault-Bench, evaluation protocol](https://arxiv.org/abs/2605.10822) | Controlled forecasting faults and comparison of clean and fault-time rankings | Specify which archived file is removed, all calls affected, the surviving option order and paired score bounds over common admissible lists. Fault stress testing itself is established. |
 | SpaceWx-Bench · [folds](../resource/registry.csv) · [links](../resource/bridge.csv) · [example](entry.py) | Seven development tasks use dated decisions and explicit information conditions. R1, R2 and R3 are linked evaluations of D7, D5 and D6. | Users supply predictions for eligible options. The scorer applies a common list, evaluates responses against fixed targets and returns replayable endpoint lists. Actual receiver timestamps and adaptive retraining are outside this release. |
 
-## Capabilities to compare in a paper
+## Check the released records
 
 Keep the resource type visible. Use the following checks when reviewing an implementation. Separate evidence for the check from the ability to add it in custom code.
 
@@ -29,7 +49,7 @@ Keep the resource type visible. Use the following checks when reviewing an imple
 | How often is an outcome counted? | A hit is credited once across eligible leads or updates | R1 threshold episode, R2 target day. R3 scores continuous errors on complete issues. |
 | Can a ranking be checked? | Pairwise endpoints with attaining file lists. Temporal resampling is a separate analysis. | [Run a model](README.md) and inspect its report and replay. |
 
-## Suggested framing
+## Interpreting an edition audit
 
 Observation benchmarks and operational forecast comparisons tell us how models score on defined samples. Vintage archives and latency-aware evaluation also make it possible to select a historical version. A further problem arises when one issued report provides several inputs. Removing that report can affect both the present forecast and a later predictor, and the two services may use different backups. SpaceWx-Bench records those dependencies on a shared decision calendar. This lets users compare models with matched information, measure the contribution of a forecast field and replay identical interruptions across services while counting each warning event once.
 
