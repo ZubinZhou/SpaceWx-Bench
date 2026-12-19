@@ -1,0 +1,43 @@
+# Reusing a SpaceWx-Bench result
+
+[First run](../START-HERE.md) · [Task definitions](TASKS.md) · [Data card](DATA_CARD.md) · [Access inventory](access.json) · [Credits](../SOURCES.md)
+
+## Record the comparison
+
+Keep the Git commit or the SHA-256 of the downloaded Start ZIP, the adapter, run.json and scores.csv. Use git rev-parse HEAD in a Git checkout. For the starter, check the ZIP digest against experiments/support/SHA256SUMS at the commit linked in the paper. To verify an extracted kit before editing, run the following from the directory containing start.py.
+
+~~~python
+from pathlib import Path
+from hashlib import sha256
+
+for line in Path("SHA256SUMS").read_text(encoding="utf8").splitlines():
+    expected, name = line.split("  ", 1)
+    if sha256(Path(name).read_bytes()).hexdigest() != expected:
+        raise ValueError(name)
+print("All listed files match.")
+~~~
+
+The companion_for field in run.json identifies the underlying input release. The model and CLI hashes describe the local run. Report the task and split, target clock, label source, coverage, metric and comparator. For replay, include notice, calibration and file budgets, fallback and decision grouping. Report both endpoints alongside the intact score. Specify the subtraction order. Keep the original order when reading witness lists.
+
+## Access and credit by task
+
+The MIT license covers software. Provider-specific terms apply to data and derived records.
+
+| Task | Distribution | Source and credit |
+|---|---|---|
+| D1 | Full checkout, 219 files | Wind MFI and plasma investigators, NASA SPDF. Check edition hashes. |
+| D2 | Full checkout, 16 annual files | NASA OMNI and contributing instruments, WDC for Geomagnetism, Kyoto. Review Kyoto scientific-use conditions. |
+| D3 | Full checkout, 14 files and two trajectory tables | PSP and Solar Orbiter teams and providers, JPL Horizons. Keep vector receipts and orbit keys. |
+| D4, D7 and R1 | Packaged evaluation records | SWPC outlooks and archive credits, GFZ Kp under CC BY 4.0. Identify derived bins, thresholds and merged events. Retain native model credits for D7 and R1. |
+| D5 and R2 | Packaged evaluation records | SWPC outlooks, edited and scientific flare catalogs. Specify the label source. |
+| D6 and R3 | Packaged evaluation records | SWPC radio reports and observation providers. Preserve measurement and forecast attribution. |
+
+Follow [source notices](../SOURCES.md), [forecast and verification terms](UPDATE-SOURCES.md) and [task-specific records](access.json) before redistributing. Keep restricted files and local paths private.
+
+## Version and correction policy
+
+- Changes to the target, eligible editions, split, score, backup rule or event definition create a new comparison. Preserve the prior commit and identify affected keys. Rebuild the calendar, version inventory and reference results together. Keep results under different protocols separate.
+- For documentation and adapter revisions, verify the reference table and example when rebuilding the starter. Use the Start kit for the current Table 3. The older Compare kit retains the previous columns.
+- To report a problem in the [issue tracker](https://github.com/zubin-zhou/SpaceWx-Bench/issues), include the commit, operating system, Python and NumPy versions, task, command and a redacted error. If a provider has replaced a file, report expected and actual digests. Keep the original version requirement.
+
+This is a fixed historical release. The Git commit identifies the version. There is no independent archival DOI, rolling update schedule or guarantee of continued upstream availability.

@@ -33,6 +33,17 @@ def assemble(out):
     fits = {(r["task"], r["panel"], r["model"]): r for r in extra}
     if len(fits) != len(extra):
         raise ValueError("Duplicate fit")
+    # All three models below see the same target history for these seven panels.
+    matched = {}
+    for x in rows("model/metrics"):
+        if x["subset"] != "all" or x["model"] not in ("matched", "bolt", "chronos2"):
+            continue
+        key = (x["task"], x["panel"], x["model"])
+        if key in matched:
+            raise ValueError(f"Repeated history control {key}")
+        matched[key] = x
+    if len(matched) != 21:
+        raise ValueError("Expected three history controls on seven panels")
     panels, cells, full = [], [], []
     for x in dev:
         t,p = x["task"],x["panel"]
@@ -49,19 +60,34 @@ def assemble(out):
                         or abs(float(fit["ridge"]) - float(x["ridge"])) > 1e-8):
                 raise ValueError(f"Inconsistent {model} calendar on {t} {p}")
             row[model] = fit["loss"] if fit else ""
+        row["history_ridge"] = ""
+        if row["bolt"] or row["chronos2"]:
+            for name in ("matched", "bolt", "chronos2"):
+                item = matched[t,p,name]
+                if any(item[k] != x[k] for k in ("scheduled","verified","metric")):
+                    raise ValueError(f"Unmatched history panel {t} {p}")
+                if name == "matched":
+                    row["history_ridge"] = item["loss"]
+                elif abs(float(row[name]) - float(item["loss"])) > 1e-9:
+                    raise ValueError(f"Inconsistent frozen forecast {t} {p}")
         full.append(row)
         if t in ("D4","D5","D7") and p[4:]!={"D4":"/header/2/gfz","D5":"/header/2/edited",
                                            "D7":"/header/24/gfz"}[t]:
             continue
         line = dict(task=t,panel=p)
         for k in ("mean","rule","ridge","boost","lightgbm","mlp","gru",
-                  "channel_attention","bolt","chronos2"):
+                  "channel_attention","history_ridge","bolt","chronos2"):
             v = row[k]
             fmt = ".4f" if x["metric"]=="Brier" else ".2f"
             line[k] = format(float(v),fmt) if v else "---"
             if v:
                 att = k.endswith("_attention")
                 added = k in ("lightgbm", "gru")
+                if k == "history_ridge":
+                    cells.append(dict(task=t,panel=p,column=k,loss=v,display=line[k],
+                        source="model/metrics.csv",field="loss",model="matched",
+                        span_days=matched[t,p,"matched"]["span_days"]))
+                    continue
                 if added:
                     cells.append(dict(task=t,panel=p,column=k,loss=v,display=line[k],
                         source="../atlas/models/scores.csv",field="loss",model=k,
@@ -72,14 +98,14 @@ def assemble(out):
                     field="loss" if att else k,model=k.split("_")[0] if att else "",
                     span_days=deep[p,k.split("_")[0]]["span_days"] if att else ""))
         panels.append(line)
-    if len(panels)!=13 or len(cells)!=98:
+    if len(panels)!=13 or len(cells)!=105:
         raise ValueError(f"Unexpected table shape {len(panels)}, {len(cells)}")
     save(out / "table3.csv",panels)
     save(out / "cells.csv",cells)
     save(out / "all_panels.csv",full)
     for name in ("summary","attenuation","ci","alerts"):
         shutil.copyfile(BASE / "tests" / (name+".csv"),out / (name+".csv"))
-    print("Table 3: 13 rows, 98 numeric cells. See cells.csv for sources.")
+    print("Table 3: 13 rows, 105 numeric cells. See cells.csv for sources.")
 
 
 if __name__ == "__main__":

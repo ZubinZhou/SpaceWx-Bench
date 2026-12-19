@@ -122,6 +122,11 @@ def main():
    with (out/'scores.csv').open('x',newline='',encoding='utf8') as f:
     w=csv.DictWriter(f,fieldnames=entries[0].keys(),lineterminator='\n')
     w.writeheader();w.writerows(entries)
-   print('scores.csv: lower is better for D. R margins above zero favor your entry, even for negative MAE.')
+   print('scores.csv: smaller D losses are better. Positive R margins favor your entry.')
+   for row in entries:
+    if row['task'].startswith('R'):
+     print(row['task'],row['panel'],row['metric'],'intact',row['score'],'range',[row['low'],row['high']])
+   if any(row['task'].startswith('R') for row in entries):
+    print('Endpoint file lists are in each R task folder under report/witnesses.json.')
  return 0 if ok else 2
 if __name__=='__main__':sys.exit(main())

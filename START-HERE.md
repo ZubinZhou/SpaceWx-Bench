@@ -1,6 +1,10 @@
 # SpaceWx-Bench · Run a model locally
 
-Unpack this directory. Use Python 3.11 and NumPy 2.2.6. The starter keeps the original release intact, with a small additional launcher, editable example and guide.
+Use a full checkout or extract the Start ZIP. Work beside start.py. Use Python 3.11 with NumPy 2.2.6. The examples run locally with no network after setup.
+
+[Try the notebook](walkthrough.ipynb) · [Read the model](guide_model.py) · [Change tasks](#bring-an-adapter) · [Check versions and attribution](docs/RELEASE.md)
+
+## First result
 
 ~~~sh
 python start.py --inspect
@@ -8,6 +12,21 @@ python start.py --out first
 ~~~
 
 The default runs D7 (geomagnetic prediction) and R1 (event warnings under shared file losses). Open first/scores.csv. The first rows are Brier losses by year and lead. The R1 rows are your hit count minus the reference service's. Each retains the original scoring report and the lists of files attaining the two endpoints. The bundled model demonstrates the interface.
+
+## Try a second adapter
+
+[guide_model.py](guide_model.py) adds a training-frequency candidate for D7 and exposes the R1 rule in a short Python file. Run this command from the same directory. Jupyter is optional.
+
+~~~sh
+python start.py --tasks D7 R1 --model guide_model.py --note "D7 training only. R1 fixed blend." --out trial
+~~~
+
+| R1 hit difference vs Linear | Intact | Lowest | Highest |
+|---|---:|---:|---:|
+| 2025 | 0 | −2 | +5 |
+| 2026 | −5 | −6 | −1 |
+
+In 2025 the intact services tie. At the lower endpoint the entrant detects 20 events and Linear detects 22. Inspect trial/R1/report/witnesses.json under periods, 2025, low. Both lose the files listed under missing. The models section gives hits, false hours and changes by event. In 2026 the raw report lists Linear first, so its high endpoint supplies the entrant's low. The [notebook](walkthrough.ipynb) resolves both orientations and checks the arithmetic.
 
 ## Read a score
 
@@ -19,7 +38,7 @@ The default runs D7 (geomagnetic prediction) and R1 (event warnings under shared
 | R1, R2 | Extra timely events or flare days versus the reference | Worst and best margins over the same allowed file losses |
 | R3 | Reference MAE minus your MAE | Positive margins favor your entry |
 
-Low above zero means your service leads throughout the pressure test. A range with both signs means the order can change. These are paired scenario ranges on fixed dates, not confidence intervals or frequencies. The original report may present the opposite subtraction order. The launcher always puts your entry first. D and R answer different questions and should not be averaged.
+Low above zero means your service leads throughout the pressure test. A range with both signs means the order can change. These ranges describe possible differences on fixed dates. They give no probability for the scenarios. The original report may present the opposite subtraction order. The launcher always puts your entry first. D and R answer different questions and should not be averaged.
 
 ## Bring an adapter
 
