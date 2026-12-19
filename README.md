@@ -4,7 +4,7 @@
 
 SpaceWx-Bench links 67,028 scheduled space weather forecasts across seven tasks to the inputs available at each deadline and the observations used for verification. Three linked evaluations follow file updates into warning decisions and backup choices.
 
-**Which forecasts explain a model’s lead?** For Dst the gain over ridge falls from 0.610 to 0.007 nT with the same prediction files. For Kp a public outlook supplies the extra warnings attributed to a combined forecast. [Rebuild the comparisons](experiments/forecast-audit/README.md) or [read the paper](paper/README.md).
+**Which forecasts explain a model’s lead?** For Dst the gain over ridge falls from 0.610 to 0.007 nT with the same prediction files. Across seven tasks, adding inputs moves the errors of ridge and LightGBM in opposite directions in five of 13 comparisons. For Kp, a bulletin service also detects 17 of the 18 storms gained by adding the bulletin to the native forecast. [Rebuild the comparisons](experiments/forecast-audit/README.md) or [read the paper](paper/README.md).
 
 ![From scheduled calls to decisions](paper/schedule.png)
 
@@ -31,7 +31,7 @@ Open **first/scores.csv**. D7 measures probability error. R1 counts extra timely
 
 ![Forecast coverage and model gaps](paper/atlas.png)
 
-**Compare the inputs separately.** The combined service detects ten more storms than the native forecast and incurs 423 more false alarm hours. Against the bulletin service it detects one fewer and saves 57 false hours. Run **python experiments/forecast-audit/run.py R1 --out ../warnings** from a full checkout to replay 104 events offline.
+**Compare the inputs separately.** Of 104 storms, the combined service detects 18 that the native forecast misses, loses eight detections and retains three. The ten net detections cost 423 extra false alarm hours. Against the bulletin service it detects one fewer and saves 57 false hours. Run **python experiments/forecast-audit/run.py R1 --out ../warnings** from a full checkout to replay 104 events offline. [Check the event overlap](paper/README.md#check-individual-events) against the original Kp bins.
 
 **Hold the warning rule fixed.** A bulletin-only rule calibrated in 2023 detects 9 of 36 storms in 2024 using NOAA records and 15 with Iowa Environmental Mesonet records. On eligible issue slots shared by both archives, each detects nine storms with 498 false alarm hours. In 2025 some shared values differ. [Yearly contrasts](experiments/atlas/archive/common.csv) · [Archive methods](experiments/atlas/archive/README.md)
 

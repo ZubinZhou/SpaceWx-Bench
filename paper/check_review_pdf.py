@@ -14,7 +14,7 @@ import re
 
 import pymupdf as pdf
 
-REF = "e66022bac45d05f56fff7439fb577e102cca7f3ac99949bf00cacdf1e9b6e72f"
+REF = "ac2fa660998434be31719eab7fe2728262b2ea07d264d525730b9c40ca6fe1e8"
 TITLE = "SpaceWx-Bench: Auditing Model Comparisons from Forecast Schedules to Storm Warnings"
 KEYS = (
     "https://github.com/zubin-zhou/SpaceWx-Bench",
@@ -99,7 +99,7 @@ def inspect(document, digest):
         raise ValueError("missing references")
     body = " ".join(" ".join(pages[:headings["References"][0]-1]).split())
     body = re.sub(r"(?<=[a-z])-\s+(?=[a-z])", "", body)
-    for text in ("Abstract","67,028","13 chronological","D1","D2","D3","D4","D5","D6","D7","R1","R2","R3","1,203","9,648","7,841","17,516","33,935","Codex","507","756","747","0.111","0.469","2,196","3.88","104.92","108.10","109.27","1,321","27-day","999","17,688","57 more false hours","2,943","TimesFM","DLinear","PatchTST","CatBoost","104","9,656","12,539","6,602","287,840","10,715","3.72%","27-day","WeatherBench-X","1.50","0.74","498","771","423","210","492","432","324","321","123","95%","0.930","0.882","5.53","3.61","0.000148","0.610","0.506","5,328","0.499","0.007","4,353","5,841","0.603","0.175","0.943","SuryaBench"):
+    for text in ("Abstract","67,028","13 chronological","D1","D2","D3","D4","D5","D6","D7","R1","R2","R3","1,203","9,648","7,841","17,516","33,935","Codex","507","756","747","0.111","0.469","2,196","3.88","104.92","108.10","109.27","1,321","27-day","999","17,688","57 false hours","0.552","23.403","1,192","263","Gained / lost","Overlap","18 / 8","17 of the 18","five of 13","287,840","2,943","TimesFM","DLinear","PatchTST","CatBoost","104","9,656","12,539","6,602","287,840","10,715","3.72%","27-day","WeatherBench-X","1.50","0.74","498","771","423","210","492","432","324","321","123","95%","0.930","0.882","5.53","3.61","0.000148","0.610","0.506","5,328","0.499","0.007","4,353","5,841","0.603","0.175","0.943","SuryaBench"):
         need(text in body, "main content " + text)
     need(all(n in " ".join(pages[9:]) for n in ("8,844","17,688","0.22596", "0.25008", "0.00017", "6,507", "1,765", "0.052%")), "appendix precision")
     need("Surya 1.0" in body and all(v in " ".join(pages[16:]) for v in ("0.1588","0.1444","21.616","16.693","4.015","3.533","Surya")), "Surya evidence")

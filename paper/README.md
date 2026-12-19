@@ -28,4 +28,14 @@ The first command checks the published tables. The second rebuilds Table 4 and i
 
 [Try a new model](../START-HERE.md) · [Data and access](../docs/DATA_CARD.md) · [Numerical checks](../REPRODUCE.md)
 
+## Check individual events
+
+After the R1 command above, run the following from the same checkout with Python 3.11 and NumPy 2.2.6. Choose a new CSV filename.
+
+~~~sh
+python paper/reconcile.py . ../warnings --csv ../events.csv
+~~~
+
+[The script](reconcile.py) reconstructs event boundaries from archived Kp observations and checks the three services' notice times against individual predictions. Combined retains three of Native's 11 detections and gains 18, of which Bulletin also detects 17 using an eligible issue. Zero notice means no alert at least 12 hours before onset. The script also verifies the 13 paired comparisons in Table 14, the starting point for Figure 4, the historical gap patterns and the [shared bulletin counts](../experiments/comparisons/external/latency.csv). The paper source includes the same script under analysis/ for use with the fixed experiments.
+
 The Overleaf project includes four vector figures, code to redraw them and the aggregate verification script. Use main.tex with pdfLaTeX and BibTeX. See [layout checks](layout.json) for this PDF.

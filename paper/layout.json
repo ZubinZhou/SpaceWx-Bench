@@ -1,5 +1,5 @@
 {
-  "sha256": "e66022bac45d05f56fff7439fb577e102cca7f3ac99949bf00cacdf1e9b6e72f",
+  "sha256": "ac2fa660998434be31719eab7fe2728262b2ea07d264d525730b9c40ca6fe1e8",
   "reference_preview": true,
   "pages": 25,
   "headings": {
@@ -28,8 +28,8 @@
   },
   "references": 44,
   "font_objects": 27,
-  "internal_destinations": 126,
-  "uri_annotations": 110,
+  "internal_destinations": 130,
+  "uri_annotations": 109,
   "issues": [],
   "possible_placeholder": false,
   "contact_listed": false,
