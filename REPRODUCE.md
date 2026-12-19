@@ -1,5 +1,7 @@
 # Reproduce SpaceWx-Bench
 
+[Compare warning services](Explore.html) · [Rebuild the paper results](experiments/findings/README.md) · [Use your own model](START-HERE.md)
+
 [Run the starter](START-HERE.md) · [Notebook](walkthrough.ipynb) · [Versions and credit](docs/RELEASE.md) · [Paper and reproduction map](paper/README.md) · [Historical checks](experiments/atlas/README.md)
 
 [Task registry](docs/TASKS.md) · [Scores, outages and physical references](experiments/unified/scope/README.md)
@@ -111,7 +113,7 @@ Run from a clean root with CPython 3.11. For the NumPy examples use 2.2.6. In th
 | Result to verify | Command | Evidence |
 |---|---|---|
 | First D5 score | `python experiments/support/examples/tests/check_starter.py` | [Task guide](START.md) |
-| Figure 1 and Table 5 | `python -m spacewx paper --out study` then `python -m spacewx replay study` | [Shared reports](experiments/pairs/README.md) |
+| Protocol manual, Figure 1 and Table 5 | `python -m spacewx paper --out study` then `python -m spacewx replay study` | [Shared reports](experiments/pairs/README.md) |
 | Appendix O, full checkout | `python -B experiments/checks/verify.py` | [Inputs and checks](experiments/checks/README.md) |
 | Appendix P, full checkout | `python -B experiments/pairs/verify.py` | [All pairs](experiments/pairs/results/ranges.csv) |
 | Training and validation | `python experiments/development/board.py --offline --out board` | [Splits](docs/DATASETS.md) · [Scores](docs/LEADERBOARD.md) |

@@ -1,5 +1,7 @@
 # SpaceWx-Bench | Start here
 
+[Compare warning services](Explore.html) · [Rebuild the paper results](experiments/findings/README.md) · [Use your own model](START-HERE.md)
+
 [Run the starter](START-HERE.md) · [Notebook](walkthrough.ipynb) · [Versions and credit](docs/RELEASE.md) · [Paper and reproduction map](paper/README.md) · [Historical checks](experiments/atlas/README.md)
 
 [Paper and figure sources](paper/README.md) · [Data card](docs/DATA_CARD.md) · [Event cases and validation](experiments/validation/README.md) · Use `python benchmark.py validate --out checks` with Python 3.11 and NumPy 2.2.6.

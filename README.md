@@ -2,15 +2,19 @@
 
 [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Get the offline starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Task registry](docs/TASKS.md) · [Data terms](SOURCES.md)
 
-**Which forecasts could a model have issued, and which warnings would have reached their target in time?** SpaceWx-Bench links observations, available bulletin editions and verification labels across seven space weather tasks. Its 67,028 scheduled test calls include repeated targets and unverified outcomes. For three tasks, 17,516 decision keys link to 33,935 input options, including backups.
+**Would the same model give the same warning score if the archive changed?** SpaceWx-Bench links observations, available bulletin editions and verification labels across seven space weather tasks. Its 67,028 scheduled test calls include repeated targets and unverified outcomes. For three tasks, 17,516 decision keys link to 33,935 input options, including backups.
 
 In 2024 one rule detected 9 of 36 geomagnetic events with one archive and 15 with another. Restricting both to the same available bulletin slots gave 9 hits and 498 false hours in both. [Replay the comparison](experiments/atlas/README.md) or [compare the records with other benchmarks](experiments/value/COMPARISON.md).
 
-![Seven tasks and their three linked evaluations](paper/atlas.png)
+![How one report supplies two decisions](paper/atlas.png)
 
 ## Start here
 
-Four development tasks and three service evaluations run offline after setup. Extract the [pinned starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/a6846c7855b6b54ca9c455c133c13b8210fdc198/kits/SpaceWx-Bench-Start.zip) or use this checkout with Python 3.11 and NumPy 2.2.6. Run from the directory containing start.py. Choose a fresh output path.
+**No Python needed to explore the results.** Extract the starter and open **Explore.html**, or save [the standalone viewer](Explore.html) locally. Try Tree and Variable in 2025. Switch from counting hits to crediting each hit with 48 hours of false alarms. The two services exchange places. [Inspect the calculation](experiments/findings/README.md).
+
+
+
+Four development tasks and three service evaluations run offline after setup. Extract the [pinned starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/2ef6385e15325d8a9d5cda5ab8ccbbd6d4d928ec/kits/SpaceWx-Bench-Start.zip) or use this checkout with Python 3.11 and NumPy 2.2.6. Run from the directory containing start.py. Choose a fresh output path.
 
 ~~~sh
 python start.py --inspect
@@ -41,7 +45,7 @@ python benchmark.py enter R2 --out alerts
 
 For a new service, inspect **alerts/report/summary.csv** and replay a limiting case from **alerts/report/witnesses.json**. The scorer applies the same file losses and alert rules to both services.
 
-Open **review/README.md** for the version audit and replay. **tables/table3.csv** reconstructs the 13 displayed panels and 105 numeric entries of Table 3. **tables/cells.csv** identifies the source of each entry. To compare frozen models on matched histories, use history_ridge, bolt and chronos2. The other ridge can use all allowed task predictors. [Edit one model file](experiments/value/entry.py) and pass it with `--model my.py`. D4–D7 and R1–R3 work offline after setup. D1–D3 need a full checkout and [verified upstream editions](experiments/value/README.md#which-editions-can-i-obtain).
+Open **review/README.md** for the version audit and replay. **tables/table3.csv** reconstructs the 13 displayed panels and 102 numeric entries of Table 3. **tables/cells.csv** identifies the source of each entry. In **tables/matrix.csv**, compare history with TimesFM, bolt and chronos2 on the same available target history. The other ridge can use all allowed task predictors. [Edit one model file](experiments/value/entry.py) and pass it with `--model my.py`. D4–D7 and R1–R3 work offline after setup. D1–D3 need a full checkout and [verified upstream editions](experiments/value/README.md#which-editions-can-i-obtain).
 
 [Task registry](docs/TASKS.md) · [All folds](experiments/resource/registry.csv) · [Image-only Surya comparison](experiments/resource/surya/README.md) · [CSV interface](experiments/certify/README.md)
 
@@ -63,17 +67,27 @@ Choosing the last Kp update for each target without checking the issue time admi
 
 A 24-hour lead to a disturbed bin can still leave only three hours before onset. In 2025 MLP had four more timely hits than Hinge and 39 additional false hours. On shared file losses the difference in hits ranges from one to five.
 
-![Notice relative to onset and shared file endpoints](paper/backup.png)
+A report can supply both the latest measurement and a later lag. On R3 we compared row deletion with tracking all uses of the same reports across seven services. Under two specified runs of 24 and 25 missing files, the winner changes in 10,715 of 287,840 placements. Across the full stress budget the same 14 of 21 pairs remain strict. [Replay evidence](experiments/findings/links.csv)
+
+![Matching two archives and tracing missing reports](paper/backup.png)
+
+## Comparing models and histories
+
+[Full model matrix](experiments/findings/matrix.csv) · [Paired intervals](experiments/findings/contrasts.csv) · [Rebuild the analyses](experiments/findings/code/README.md)
+
+DLinear improves on persistence in the Solar Orbiter to Parker Solar Probe direction. The reverse comparison has a wider interval around zero. Frozen TimesFM 2.5 has higher error than history ridge on six of seven continuous panels. On D6 a 27-day linear model improves over a two-measurement ridge in two windows. Its advantage shrinks when ridge also gets longer histories.
+
+![Directional transfer and solar flux history](paper/inputs.png)
 
 On R2 the MLP has higher Brier loss than the bulletin on X1+ days and lower loss on other days. This split recurs on 39 event days in 2024 and 22 across the main windows. The earlier period was previously used for calibration. [Training and coverage checks](experiments/atlas/models/README.md)
-
-![Archive matching and Brier loss differences](paper/inputs.png)
 
 On 981 complete R3 issues, an issued forecast reduces ridge MAE by 0.367 sfu with two observations and by 0.025 with 27 days of history. In a separate 331-issue window, the 95% interval for the difference in gains includes zero. [Inspect the temporal replication](experiments/atlas/models/flux.csv). The shared-loss test applies to the short history only.
 
 ## Which rankings hold?
 
 For R1, 28 of 110 hit comparisons stay strict across the default interruptions. None retains the original direction in 95% of 999 resamples of 27-day blocks. Removing unmatched bulletin slots on their actual dates reverses only one hit comparison. Those slots describe archive differences. No receiver logs are available to estimate outage frequencies.
+
+Holding the validation false-alert count fixed while changing the lead allocation preserves 12 of the 28 comparisons under all three settings. At 48 false hours per hit, 18 agree with hit order, nine become unresolved and one reverses. [Matched comparisons](experiments/findings/matched.csv) · [False alarm tradeoffs](experiments/findings/costs.csv)
 
 ![Strict comparisons under file loss and date resampling](paper/flare.png)
 

@@ -1,5 +1,7 @@
 # Reusing a SpaceWx-Bench result
 
+[Compare warning services](../Explore.html) · [Rebuild the paper results](../experiments/findings/README.md) · [Use your own model](../START-HERE.md)
+
 [First run](../START-HERE.md) · [Task definitions](TASKS.md) · [Data card](DATA_CARD.md) · [Access inventory](access.json) · [Credits](../SOURCES.md)
 
 ## Record the comparison
