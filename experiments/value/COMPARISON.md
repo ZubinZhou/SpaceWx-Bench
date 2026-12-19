@@ -15,6 +15,12 @@ The [paper](../../paper/SpaceWx-Bench-KDD-2027-preview.pdf) compares documented 
 
 ## Reproduce the opening comparison
 
+[Match eligible bulletin slots](../atlas/README.md) within each scheduled call. Keep all verification events, including those with no available input. In the 2024 R1 comparison, 8,177 shared links agree in value. The two archives give the same hit count and false hours once restricted to those slots. They differ in coverage on the original calendars. The [common-slot file](../atlas/archive/common.csv) also includes 2025 and 2026. Equal issue times alone do not guarantee equal values.
+
+The [common-file stress test](../atlas/archive/summary.csv) asks a different question. It keeps a single archive and removes all uses of a file together. Compare this to the [controlled backup intervention](../atlas/archive/control.csv) before attributing a gain to recovery logic.
+
+## Earlier controlled example
+
 The same primary forecast and the same terminal fallback can conceal different responses to an older bulletin. Read [the paired file lists](../certify/options/tables/kp/backup_pairs.csv), selecting period 2025, key U and chain 1. This control uses per-lead calibration and values a hit at 48 false-alert hours.
 
 * The low endpoint gives both systems 26 hits. Using bulletin age reduces false-alert hours from 1,245 to 1,221.

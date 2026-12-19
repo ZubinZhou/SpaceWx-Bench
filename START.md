@@ -1,5 +1,7 @@
 # SpaceWx-Bench | Start here
 
+[Run the new starter](START-HERE.md) · [Paper and reproduction map](paper/README.md) · [Historical checks](experiments/atlas/README.md)
+
 [Paper and figure sources](paper/README.md) · [Data card](docs/DATA_CARD.md) · [Event cases and validation](experiments/validation/README.md) · Use `python benchmark.py validate --out checks` with Python 3.11 and NumPy 2.2.6.
 
 [Single-command examples for D1–D7 and R1–R3](experiments/value/README.md) · [Resource comparison](experiments/value/COMPARISON.md)
@@ -27,7 +29,7 @@ python experiments/unified/time/run_all.py time-out
 
 [Ranking reliability, additional services, event definitions and external tasks](experiments/reliability/README.md). From the full repository root run `python experiments/reliability/replay.py trial-reliability` with Python 3.11 and NumPy 2.2.6. This uses archived predictions and external pair tables. The linked instructions describe separate refits and required data versions. Use the full repository for the protocol sweep and annual decision tests.
 
-**Compare two models on KP, D5 or D6.** [Prepare, submit and replay](experiments/certify/README.md) from the repository or [comparison kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Compare.zip). Use `python experiments/certify/run.py demo D5 --out trial-days` with NumPy 2.2.6.
+**Compare two models on KP, D5 or D6.** [Prepare, submit and replay](experiments/certify/README.md) from the repository or [comparison kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip). Use `python experiments/certify/run.py demo D5 --out trial-days` with NumPy 2.2.6.
 
 [Explore detection curves, false coverage and outage-aware training](experiments/cost/README.md) on the same calendars.
 

@@ -1,5 +1,7 @@
 # Reproduce SpaceWx-Bench
 
+[Run the new starter](START-HERE.md) · [Paper and reproduction map](paper/README.md) · [Historical checks](experiments/atlas/README.md)
+
 [Task registry](docs/TASKS.md) · [Scores, outages and physical references](experiments/unified/scope/README.md)
 
 [Paper and figure guide](paper/README.md) · [Protocol sensitivity](experiments/unified/stability/README.md) · [Later decisions](experiments/unified/decision/README.md)
@@ -37,7 +39,7 @@ python experiments/unified/time/run_all.py time-out
 
 ## Base tables and interface checks
 
-[Table and figure map](paper/README.md#locate-the-evidence) · [Full comparison kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Compare.zip)
+[Table and figure map](paper/README.md#locate-the-evidence) · [Full comparison kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip)
 
 Use Python 3.11 with NumPy 2.2.6 from the root of the extracted comparison kit or the checkout. The commands directly verify 96 endpoints, exercise the public interface and regenerate the tables in a fresh directory.
 

@@ -1,20 +1,29 @@
 # SpaceWx-Bench
 
-[How this differs from other resources](experiments/value/COMPARISON.md) · [Run or enter a model](experiments/value/README.md) · [Access and Linux reproduction](docs/ACCESS.md)
+[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Get the offline starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Task registry](docs/TASKS.md) · [Data terms](SOURCES.md)
 
-Which information was available when a forecast was due? SpaceWx-Bench aligns archived observations, issued forecasts and verification labels across **seven development tasks**. Three reliability evaluations preserve the links between files, calls and events. The 67,028 test calls include repeated targets and unverified outcomes. The links preserve 33,935 alternative prediction options across 17,516 D5–D7 decisions, including keys with no eligible option.
+**Which forecasts could a model have issued, and which warnings would have reached their target in time?** SpaceWx-Bench links observations, available bulletin editions and verification labels across seven space weather tasks. Its 67,028 scheduled test calls include repeated targets and unverified outcomes. For three tasks, 17,516 decision keys link to 33,935 input options, including backups.
 
-[Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Offline comparison kit](kits/SpaceWx-Bench-Compare.zip) · [Task registry](docs/TASKS.md) · [Research tables and code](experiments/resource/README.md) · [Data terms](SOURCES.md)
+In 2024 one rule detected 9 of 36 geomagnetic events with one archive and 15 with another. Restricting both to the same available bulletin slots gave 9 hits and 498 false hours in both. [Replay the comparison](experiments/atlas/README.md) or [compare the records with other benchmarks](experiments/value/COMPARISON.md).
 
-Two warning services can issue identical alerts on every intact forecast. When the newest bulletin disappears, which service detects more events for the same false-alarm cost? The [backup comparison](experiments/certify/options/README.md) varies how the services treat an older edition. [Table 1 and source notes](experiments/value/COMPARISON.md) explain which records make the replay possible.
-
-![Seven development tasks and three linked evaluations](paper/atlas.png)
+![Seven tasks and their three linked evaluations](paper/atlas.png)
 
 ## Start here
 
-[Data card](docs/DATA_CARD.md) · [Metadata](docs/dataset.jsonld) · [Event timelines and statistical checks](experiments/validation/README.md)
+Extract the starter or use this checkout. With Python 3.11 and NumPy 2.2.6, choose a new output path.
 
-From a checkout or the extracted [Compare kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Compare.zip), use Python 3.11 and new output directories. Tables use the standard library. Install NumPy 2.2.6 for the other examples.
+~~~sh
+python start.py --inspect
+python start.py --out first
+~~~
+
+Open **first/scores.csv** to compare a D7 model and an R1 warning service. Use [the adapter guide](START-HERE.md) to score your own model, check versions and run multiple tasks. D4–D7 and R1–R3 work offline. D1–D3 require the full checkout and [verified source files](docs/ACCESS.md).
+
+## Reproduce the results
+
+[Paper guide](paper/README.md) · [Seven-task results](experiments/resource/README.md) · [Added baselines and earlier windows](experiments/atlas/README.md) · [Data card](docs/DATA_CARD.md) · [Metadata](docs/dataset.jsonld)
+
+Use fresh output directories. Extracting tables needs only the standard library.
 
 ~~~sh
 python benchmark.py tables --out tables
@@ -25,7 +34,7 @@ python benchmark.py enter R2 --out alerts
 
 For a new service, inspect **alerts/report/summary.csv** and replay a limiting case from **alerts/report/witnesses.json**. The scorer applies the same file losses and alert rules to both services.
 
-Open **review/README.md** for the version audit and replay. **tables/table3.csv** reconstructs the development table from released scores. **tables/cells.csv** identifies the source of every numeric entry. [Edit one model file](experiments/value/entry.py) and pass it with `--model my.py`. D4–D7 and R1–R3 work offline after setup. D1–D3 need a full checkout and [verified upstream editions](experiments/value/README.md#which-editions-can-i-obtain).
+Open **review/README.md** for the version audit and replay. **tables/table3.csv** reconstructs the 13 displayed panels and 98 numeric entries of Table 3. **tables/cells.csv** identifies the source of every numeric entry. [Edit one model file](experiments/value/entry.py) and pass it with `--model my.py`. D4–D7 and R1–R3 work offline after setup. D1–D3 need a full checkout and [verified upstream editions](experiments/value/README.md#which-editions-can-i-obtain).
 
 [Task registry](docs/TASKS.md) · [All folds](experiments/resource/registry.csv) · [Image-only Surya comparison](experiments/resource/surya/README.md) · [CSV interface](experiments/certify/README.md)
 
@@ -45,25 +54,21 @@ The [join table](experiments/resource/bridge.csv) maps each development decision
 
 Choosing the last Kp update for each target without checking the issue time admits future versions on 7,841 of 9,648 R1 calls. It reverses three of twelve Brier comparisons in a four-service check. No timely-hit comparison reverses. The Brier reversals depend on the sampled dates. Requiring archive modification as well as issue eligibility changes no selected file in these two windows. [Version audit and limits](experiments/value/README.md#what-the-version-experiment-measures)
 
-![Two roles for one flux report and the timing of Kp editions](paper/backup.png)
+A 24-hour lead to a disturbed bin can still leave only three hours before onset. In 2025 MLP had four more timely hits than Hinge and 39 additional false hours. On shared file losses the difference in hits ranges from one to five.
 
-On 981 complete issues, adding the issued F10.7 prediction reduces short-history ridge MAE by 0.367 sfu. With the preceding 27 days available the reduction is 0.025 sfu and its paired interval spans zero. The shared interruption test applies to the short history only. [Reproduce the comparison](experiments/resource/tests/README.md). Either history ridge or Chronos-2 can win when both use the same short history. [Model controls](experiments/resource/model/metrics.csv) · [Shared endpoints](experiments/resource/pairs)
+![Notice relative to onset and shared file endpoints](paper/backup.png)
 
-On R2, MLP gains one hit relative to the latest outlook and adds seven false days. The mean Brier difference is uncertain. On the 22 X1+ days, MLP loss exceeds the latest outlook by 0.144 (95% interval 0.029 to 0.259). [Day-level decomposition](experiments/resource/rare/brier.csv)
+On R2 the MLP has higher Brier loss than the bulletin on X1+ days and lower loss on other days. This split recurs on 39 event days in 2024 and 22 across the main windows. The earlier period was previously used for calibration. [Training and coverage checks](experiments/atlas/models/README.md)
 
-![Forecast gains by history and flare loss by target day](paper/inputs.png)
+![Archive matching and Brier loss differences](paper/inputs.png)
 
-On R1, the MLP leads Hinge by one to five timely detections in 2025 under shared removal. A stricter onset rule permits a tie. The strict advantage survives 248 of 999 paired 27-day draws after optimizing the outage within each draw. [Full protocol study](experiments/unified/README.md) · [Time sensitivity](experiments/unified/time/README.md)
+On 981 complete R3 issues, an issued forecast reduces ridge MAE by 0.367 sfu with two observations and by 0.025 with 27 days of history. In a separate 331-issue window, the 95% interval for the difference in gains includes zero. [Inspect the temporal replication](experiments/atlas/models/flux.csv). The shared-loss test applies to the short history only.
 
-Results concern historical records. Archive clocks do not establish operational delivery times. Independent model retraining on D1–D3 requires matching upstream editions. Provider terms apply.
+## Which rankings hold?
 
-## How much notice did the forecast give?
+For R1, 28 of 110 hit comparisons stay strict across the default interruptions. None retains the original direction in 95% of 999 resamples of 27-day blocks. Removing unmatched bulletin slots on their actual dates reverses only one hit comparison. Those slots describe archive differences. No receiver logs are available to estimate outage frequencies.
 
-Two episodes reached the same maximum Kp. Linear and MLP gave 42 hours of notice for one and only 3 hours for the other. A lead of 24 hours to a later bin can be too late for a 12-hour warning before onset. The [paired checks](experiments/validation/README.md) also show how a longer history changes the contribution of the forecast field across model families.
-
-![Peak events and ordering under alternate protocols](paper/flare.png)
-
-Run `python benchmark.py validate --out checks` offline. The optional `--nonlinear` flag requires scikit-learn. See checks/contrasts.csv and checks/events/timeline.csv.
+![Strict comparisons under file loss and date resampling](paper/flare.png)
 
 ## Supporting datasets and controls
 
@@ -74,7 +79,7 @@ The development splits and upstream studies below support separate experiments. 
 | I want to… | Start here |
 |---|---|
 | Score forecasts offline | [Starter ZIP](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Start.zip) · [First score](#get-a-score-offline) |
-| Compare my model against another | [Input and CSV contract](experiments/unified/README.md#bring-a-forecast) · [Comparison kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Compare.zip) |
+| Compare my model against another | [Input and CSV contract](experiments/unified/README.md#bring-a-forecast) · [Comparison kit](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) |
 | Check the paper's claims | [Reproduce the three-task study](experiments/unified/README.md) · [Table map](paper/README.md#locate-the-evidence) |
 
 ## Choose a track
