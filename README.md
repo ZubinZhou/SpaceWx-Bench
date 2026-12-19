@@ -31,7 +31,7 @@ Compare demo/primary.csv with checked/primary.csv. Expect 9,664 scheduled predic
 | Check coverage and archive effects | Run python evidence.py | Python 3.9+, included tables |
 | Score a forecast | Run python start.py --out first | Python 3.11, NumPy 2.2.6 |
 | Compare two services | Open [Explore.html](Explore.html) locally and change the credit per hit | Browser, no network |
-| Fit the Dst models | Follow the [Figure 2 guide](experiments/comparisons/external/README.md) | Full checkout, verified D2 data, wind series and LightGBM |
+| Fit the Dst models | Follow the [D2 selection guide](experiments/comparisons/external/README.md) | Full checkout, verified D2 data, wind series and LightGBM |
 
 Open **first/scores.csv**. D7 measures probability error. R1 counts extra timely detections relative to Linear. In 2025 the default example ties on the intact archive. Depending on which files are missing, the difference ranges from −2 to +5 hits.
 
