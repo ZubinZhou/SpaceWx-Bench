@@ -1,11 +1,12 @@
 # SpaceWx-Bench | Score a forecast or reproduce a result
 
-Use a fresh output path for each run. Start at the root of the full checkout or extracted SpaceWx-Bench-Start kit. The paper source alone also supports the first two checks. Use normal Python with assertions enabled. No account, key or network connection is needed after setup.
+Use a fresh output path for each run. Start at the root of the full checkout or extracted SpaceWx-Bench-Start kit. The paper source alone also supports the first three checks. Use normal Python with assertions enabled. No account, key or network connection is needed after setup.
 
 | Goal | Command from the root | What to expect |
 | --- | --- | --- |
 | Check scores and events | python analysis/audit.py | Standard library. Seven scores, 16 gains, 19 losses, 5 shared hits and two utility comparisons |
 | Rebuild Table 3 | python analysis/audit.py intervals | Python 3.11 and NumPy 2.2.6. Seven paired intervals, adjusted p-values and detectable shifts |
+| Recompute the matched comparisons | python analysis/audit.py matched | D2 paired contrasts, D6 validation choices, R1 event sets, exact file counts and provider rebuild receipts. [Guide and full replay](matched/README.md) |
 | Rebuild Table 6 | python analysis/audit.py warnings --out ../warnings | Full checkout, same Python and NumPy. Reconstruct the policies and event counts from repository inputs |
 
 Install the numerical dependency in a clean Python 3.11 environment with **python -m pip install numpy==2.2.6**.

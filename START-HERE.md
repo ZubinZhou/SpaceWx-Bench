@@ -7,11 +7,12 @@ Run these commands from this directory with Python 3.11 and NumPy 2.2.6. Use a n
 ~~~sh
 python analysis/audit.py
 python analysis/audit.py intervals
+python analysis/audit.py matched
 python analysis/primary/bench.py example --tasks D7 --out demo
 python analysis/primary/bench.py score D7 --csv demo/D7/calls.csv --out checked
 ~~~
 
-Compare demo/primary.csv with checked/primary.csv. Expect 9,664 scheduled predictions and 4,840 verified 24-hour forecasts. [Score your own CSV or replay alternative inputs](analysis/README.md). The first command requires only standard Python. Rebuilding the warning policies requires the [full checkout](https://github.com/zubin-zhou/SpaceWx-Bench).
+Compare demo/primary.csv with checked/primary.csv. Expect 9,664 scheduled predictions and 4,840 verified 24-hour forecasts. [Score your own CSV or replay alternative inputs](analysis/README.md). [Check the input comparisons, storm overlap and outage counts](analysis/matched/README.md). The first command requires only standard Python. Rebuilding the warning policies requires the [full checkout](https://github.com/zubin-zhou/SpaceWx-Bench).
 
 ## Check the paper before running a model
 

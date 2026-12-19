@@ -86,13 +86,15 @@ def warnings(out):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action", nargs="?", choices=("check","intervals","warnings"), default="check")
+    p.add_argument("action", nargs="?", choices=("check","intervals","warnings","matched"), default="check")
     p.add_argument("--out", type=Path, help="New directory outside the checkout for warnings")
     a = p.parse_args()
     if not __debug__ or (a.action=="warnings") != (a.out is not None):
         p.error("Use normal Python. Supply --out only for warnings, where it is required.")
     if a.action == "intervals":
         run(HERE / "primary/intervals.py")
+    elif a.action == "matched":
+        run(HERE / "matched/verify.py")
     elif a.action == "warnings":
         warnings(a.out)
     else:
@@ -103,4 +105,3 @@ if __name__ == "__main__":
         main()
     except (OSError, ValueError, subprocess.CalledProcessError) as e:
         sys.exit(str(e))
-

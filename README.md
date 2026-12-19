@@ -2,9 +2,9 @@
 
 [Paper](paper/SpaceWx-Bench-KDD-2027-preview.pdf) · [Overleaf](paper/SpaceWx-Bench-KDD-2027-Overleaf.zip) · [Get the offline starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/main/kits/SpaceWx-Bench-Start.zip) · [Task registry](docs/TASKS.md) · [Data terms](SOURCES.md)
 
-SpaceWx-Bench links 67,028 scheduled space weather forecasts across seven tasks to the inputs available at each deadline and the observations used for verification. Three linked evaluations follow file updates into warning decisions and backup choices.
+SpaceWx-Bench links 67,028 scheduled space weather forecasts across seven tasks (23,489 verified primary rows) to the inputs available at each deadline and the observations used for verification. Three linked evaluations follow file updates into warning decisions and backup choices.
 
-**Which forecasts explain a model’s lead?** For Dst the gain over ridge falls from 0.610 to 0.007 nT with the same prediction files. Across seven tasks, adding inputs moves the errors of ridge and LightGBM in opposite directions in five of 13 comparisons. For Kp, adding a bulletin changes which 35 storms are detected even though the net difference is only three. [Rebuild the comparisons](analysis/README.md) or [read the paper](paper/README.md).
+**Which forecasts explain a model’s lead?** For Dst the gain over ridge falls from 0.610 to 0.007 nT with the same prediction files. Across seven tasks, adding inputs moves the errors of ridge and LightGBM in opposite directions in five of 13 comparisons. Combining measurements with an outlook changes the detection status of 35 storms relative to measurements alone, but only three relative to the bulletin service. [Rebuild the comparisons](analysis/README.md) or [read the paper](paper/README.md).
 
 [Download and extract the offline starter](kits/SpaceWx-Bench-Start.zip) or use the full checkout.
 
@@ -15,11 +15,12 @@ Run these commands from this directory with Python 3.11 and NumPy 2.2.6. Use a n
 ~~~sh
 python analysis/audit.py
 python analysis/audit.py intervals
+python analysis/audit.py matched
 python analysis/primary/bench.py example --tasks D7 --out demo
 python analysis/primary/bench.py score D7 --csv demo/D7/calls.csv --out checked
 ~~~
 
-Compare demo/primary.csv with checked/primary.csv. Expect 9,664 scheduled predictions and 4,840 verified 24-hour forecasts. [Score your own CSV or replay alternative inputs](analysis/README.md). The first command requires only standard Python. Rebuilding the warning policies requires the [full checkout](https://github.com/zubin-zhou/SpaceWx-Bench).
+Compare demo/primary.csv with checked/primary.csv. Expect 9,664 scheduled predictions and 4,840 verified 24-hour forecasts. [Score your own CSV or replay alternative inputs](analysis/README.md). [Check the input comparisons, storm overlap and outage counts](analysis/matched/README.md). The first command requires only standard Python. Rebuilding the warning policies requires the [full checkout](https://github.com/zubin-zhou/SpaceWx-Bench).
 
 ## More ways to start
 
@@ -42,7 +43,7 @@ Open **first/scores.csv**. D7 measures probability error. R1 counts extra timely
 
 ![Forecast coverage and model gaps](paper/atlas.png)
 
-**Compare at the same validation budget.** Combined catches 16 storms missed by Always Native, loses 19 and shares five. It saves 318 false hours. Bulletin also catches 15 of the 16 gains. In the full checkout run **python analysis/audit.py warnings --out ../warnings** to rebuild the 104-event comparison. [Read the event counts](analysis/policy/results/r1_event_sets.csv).
+**Compare at the same validation budget.** Combined catches 16 storms missed by Always Native, loses 19 and shares five. It saves 318 false hours. Against Bulletin, Combined gains one storm, loses two and saves 57 false hours. In the full checkout run **python analysis/audit.py warnings --out ../warnings** to rebuild the 104-event comparison. [Read the event counts](analysis/policy/results/r1_event_sets.csv).
 
 **Hold the warning rule fixed.** A bulletin-only rule calibrated in 2023 detects 9 of 36 storms in 2024 using NOAA records and 15 with Iowa Environmental Mesonet records. On eligible issue slots shared by both archives, each detects nine storms with 498 false alarm hours. In 2025 some shared values differ. [Yearly contrasts](experiments/atlas/archive/common.csv) · [Archive methods](experiments/atlas/archive/README.md)
 
@@ -72,7 +73,7 @@ The [transfer comparison](experiments/comparisons/transfer.csv) retains every sc
 
 ## More information or a better model?
 
-For Dst, making the 18-hour history six hours more recent reduces ridge and LightGBM errors by 0.930 and 0.882 nT. Both improve in all three years. In 2024 the gain for ridge was 0.698 nT, below the 0.823 nT from switching to LightGBM on the older inputs. For the Wind magnetic field, extending the history from six to 24 hours changes which model leads. [Input windows and intervals](experiments/comparisons/windows.csv) · [Reference losses](experiments/findings/matrix.csv)
+For Dst, making the 18-hour history six hours more recent reduces ridge and LightGBM errors by 0.930 and 0.882 nT. Both improve in all three years. The advantage over switching models is 0.378 nT for ridge (95% paired interval −0.024 to 0.747). In 2024 the gain for ridge was 0.698 nT, below the 0.823 nT from switching to LightGBM on the older inputs. For the Wind magnetic field, extending the history from six to 24 hours changes which model leads. [Input windows and intervals](experiments/comparisons/windows.csv) · [Reference losses](experiments/findings/matrix.csv)
 
 ![Paired RMSE changes on the Wind and Dst tasks](paper/inputs.png)
 
@@ -80,7 +81,7 @@ For Dst, making the 18-hour history six hours more recent reduces ridge and Ligh
 
 At 48 false hours per hit, Combined gains 111 hours against Always Native in 2026 but scores −36 against silence. A different logistic service, Linear, scores +84. [Compare information, alert policies and service choices](analysis/README.md). A single file can also replace another issue. Given the target and printed-time filters, the [WeatherBench-X selector](experiments/comparisons/external/replay.py) recovers all 21,557 ordered Kp links, including 12,539 backup references. [Check the file counts](experiments/comparisons/links.csv) · [Compare scores, hits and false hours](experiments/comparisons/translation.csv)
 
-**Why store backups?** Even two services with identical first choices and terminal forecasts can change order under shared interruptions. The exact audit returns the files responsible. In the eleven-service comparison, shared failures identify 28 strict hit orderings across 110 comparisons, up from 13 with separate bounds.
+**Why store backups?** Even two services with identical first choices and terminal forecasts can change order under shared interruptions. The exact audit returns the files responsible. In the eleven-service comparison, shared failures identify 28 strict hit orderings across 110 comparisons, up from 13 with separate bounds. These apply to the observed storms. None of the 28 directions held in 95% of time resamples.
 
 For flare days the [missing forecast rule](experiments/comparisons/zero_rule.csv) changes mean Brier loss in different directions in the two windows. For radio flux, neglecting later uses of the same file changes first place for 10,715 of 287,840 two-run placements in a seven-service check. The [average cost](experiments/comparisons/regret.csv) is just 0.000148 sfu.
 
