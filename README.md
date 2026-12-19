@@ -10,14 +10,21 @@ In 2024 one rule detected 9 of 36 geomagnetic events with one archive and 15 wit
 
 ## Start here
 
-Extract the starter or use this checkout. With Python 3.11 and NumPy 2.2.6, choose a new output path.
+Four development tasks and three service evaluations run offline after setup. Extract the [pinned starter](https://raw.githubusercontent.com/zubin-zhou/SpaceWx-Bench/a6846c7855b6b54ca9c455c133c13b8210fdc198/kits/SpaceWx-Bench-Start.zip) or use this checkout with Python 3.11 and NumPy 2.2.6. Run from the directory containing start.py. Choose a fresh output path.
 
 ~~~sh
 python start.py --inspect
 python start.py --out first
 ~~~
 
-Open **first/scores.csv** to compare a D7 model and an R1 warning service. Use [the adapter guide](START-HERE.md) to score your own model, check versions and run multiple tasks. D4–D7 and R1–R3 work offline. D1–D3 require the full checkout and [verified source files](docs/ACCESS.md).
+Open **first/scores.csv**. D7 measures probability error. R1 counts extra timely detections relative to Linear. In 2025 the default example ties on the intact archive. Depending on which files are missing, the difference ranges from −2 to +5 hits.
+
+| Goal | Start here |
+|---|---|
+| Trace that range to the files and events behind it | [Walkthrough notebook](walkthrough.ipynb) or [command line](START-HERE.md#try-a-second-adapter) |
+| Enter a model | Edit a copy of [guide_model.py](guide_model.py) for D7 and R1, or [example.py](example.py) for the other tasks |
+| Rebuild D1–D3 | Use a full checkout and [edition-checked upstream inputs](docs/ACCESS.md) |
+| Identify the release and data terms | [Versioning, attribution and corrections](docs/RELEASE.md) |
 
 ## Reproduce the results
 
@@ -34,7 +41,7 @@ python benchmark.py enter R2 --out alerts
 
 For a new service, inspect **alerts/report/summary.csv** and replay a limiting case from **alerts/report/witnesses.json**. The scorer applies the same file losses and alert rules to both services.
 
-Open **review/README.md** for the version audit and replay. **tables/table3.csv** reconstructs the 13 displayed panels and 98 numeric entries of Table 3. **tables/cells.csv** identifies the source of every numeric entry. [Edit one model file](experiments/value/entry.py) and pass it with `--model my.py`. D4–D7 and R1–R3 work offline after setup. D1–D3 need a full checkout and [verified upstream editions](experiments/value/README.md#which-editions-can-i-obtain).
+Open **review/README.md** for the version audit and replay. **tables/table3.csv** reconstructs the 13 displayed panels and 105 numeric entries of Table 3. **tables/cells.csv** identifies the source of each entry. To compare frozen models on matched histories, use history_ridge, bolt and chronos2. The other ridge can use all allowed task predictors. [Edit one model file](experiments/value/entry.py) and pass it with `--model my.py`. D4–D7 and R1–R3 work offline after setup. D1–D3 need a full checkout and [verified upstream editions](experiments/value/README.md#which-editions-can-i-obtain).
 
 [Task registry](docs/TASKS.md) · [All folds](experiments/resource/registry.csv) · [Image-only Surya comparison](experiments/resource/surya/README.md) · [CSV interface](experiments/certify/README.md)
 

@@ -1,6 +1,6 @@
 # Reproduce SpaceWx-Bench
 
-[Run the new starter](START-HERE.md) · [Paper and reproduction map](paper/README.md) · [Historical checks](experiments/atlas/README.md)
+[Run the starter](START-HERE.md) · [Notebook](walkthrough.ipynb) · [Versions and credit](docs/RELEASE.md) · [Paper and reproduction map](paper/README.md) · [Historical checks](experiments/atlas/README.md)
 
 [Task registry](docs/TASKS.md) · [Scores, outages and physical references](experiments/unified/scope/README.md)
 

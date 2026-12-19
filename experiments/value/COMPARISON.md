@@ -1,17 +1,12 @@
-# What can be reconstructed at forecast time?
+# What do we need to replay a missing bulletin?
 
-The [paper](../../paper/SpaceWx-Bench-KDD-2027-preview.pdf) compares documented operations in Table 1. A dash means the cited example does not document that operation.
+[Table 1](../../paper/SpaceWx-Bench-KDD-2027-preview.pdf) compares the records available for a specific experiment. Suppose the 00:30 bulletin disappears. Keep the verification calendar unchanged. Which calls lose a primary forecast or an older observation? Which backup does each service use? Does the same disturbance still receive a timely warning?
 
-| Resource | Timing or version rule | Input change tracked | Replacement rule | Evaluation unit |
-|---|---|---|---|---|
-| [SuryaBench](https://github.com/NASA-IMPACT/SuryaBench) | Observation windows | — | — | Target window |
-| [MagNet](https://www.drivendata.org/competitions/73/noaa-magnetic-forecasting/) | Real-time feed | — | — | Hourly Dst |
-| [Leka et al.](https://arxiv.org/abs/1907.02905) | Common forecast periods | — | — | Flare forecast |
-| [SWORD](https://csem.engin.umich.edu/SWORD/f107/) | Saved issues for some series | — | — | Forecast by date |
-| [WeatherBench-X](https://weatherbench-x.readthedocs.io/en/latest/how_to/forecast_latency.html) | Run release latency | Delayed runs | Latest available run | Forecast by lead |
-| [ALFRED](https://fred.stlouisfed.org/docs/api/fred/realtime_period.html) | As-of date | Revised observation | — | — |
-| [SensorFault-Bench](https://arxiv.org/abs/2605.10822) | Input history | Sensor faults | — | Scenario error |
-| **SpaceWx-Bench (R1–R3)** | Eligible input editions | File loss across calls | Ordered backups | Event, day or report |
+Three complementary capabilities matter.
+
+1. A schedule or a latency rule identifies the eligible issue at each decision.
+2. Reverse links identify every use of a given file, even when it serves as a backup for another call.
+3. Predictions for eligible alternatives and an event definition let the evaluator rescore both services with a single missing-file list. The [notebook](../../walkthrough.ipynb) reads such a list and checks both services against it.
 
 ## Reproduce the opening comparison
 
@@ -28,9 +23,9 @@ The same primary forecast and the same terminal fallback can conceal different r
 
 The [controlled replay](../certify/options/README.md) isolates the backup response. Use [the adapter](README.md#use-your-own-model) to score a new predictor under the standard rules, then inspect the score margins and the files that produced them.
 
-## Scope of the comparison
+## Table 1 and source notes
 
-The links below identify the paper, release or interface examined. Each row describes its documented purpose and the extra records needed for the specific replay above. An omitted feature is not evidence that an entire platform lacks that feature. These are complementary resources, not a ranking of model skill.
+The links below identify the paper, release or interface examined. The last column describes the extra records required for this replay given the documented example. A custom implementation could add them. This table makes no claim about every use of a platform.
 
 | Resource and evidence | Documented capability worth retaining | What a user would still have to supply for this replay |
 |---|---|---|
