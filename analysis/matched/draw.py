@@ -2,18 +2,28 @@
 from pathlib import Path
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.colors import HexColor
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+import reportlab
 import csv,sys
+for k,suffix in [('Text',''),('Strong','Bd')]:
+ pdfmetrics.registerFont(TTFont(k,str(Path(reportlab.__file__).parent/'fonts'/('Vera'+suffix+'.ttf'))))
 root=Path(__file__).resolve().parent
 out=Path(sys.argv[1]);out.mkdir(exist_ok=True,parents=True)
 def rows(f):return list(csv.DictReader((root/'results'/(f+'.csv')).read_text(encoding='utf8').splitlines()))
 navy='#132F46';blue='#255784';teal='#006E67';amber='#A44513';dark='#344E60';grey='#C4D0D8';pale='#EFF4F6';light='#E1F3EF';sand='#FCECE0'
 def begin(name,w,h):
  global c,H
- H=h;c=Canvas(str(out/(name+'.pdf')),pagesize=(w,h),invariant=1)
+ H=h;c=Canvas(str(out/(name+'.pdf')),pagesize=(w,h),invariant=1,initialFontName='Text')
  c.setTitle(name.replace('-',' ').title());c.setAuthor('SpaceWx-Bench')
 def s(x,y,t,z=8,col=navy,b=False,align=0):
- c.setFont('Helvetica-Bold' if b else 'Helvetica',z);c.setFillColor(HexColor(col))
- [c.drawString,c.drawCentredString,c.drawRightString][align](x,H-y,str(t))
+ font='Strong' if b else 'Text'
+ width=pdfmetrics.stringWidth(str(t),font,z)
+ target=pdfmetrics.stringWidth(str(t),'Helvetica-Bold' if b else 'Helvetica',z)
+ c.saveState();c.translate(x,H-y);c.scale(min(1,target/width),1)
+ c.setFont(font,z);c.setFillColor(HexColor(col))
+ [c.drawString,c.drawCentredString,c.drawRightString][align](0,0,str(t))
+ c.restoreState()
 def l(x,y,x2,y2,col=grey,w=.55):
  c.setLineWidth(w);c.setStrokeColor(HexColor(col));c.line(x,H-y,x2,H-y2)
 def rect(x,y,w,h,col):c.setFillColor(HexColor(col));c.rect(x,H-y-h,w,h,stroke=0,fill=1)
@@ -28,14 +38,14 @@ groups.sort(key=lambda r:(-int(r['n']),-int(r['Always_cal']),-int(r['Bulletin'])
 assert [int(r['n']) for r in groups]==[18,15,5,1,1,1]
 g=61
 for j,r in enumerate(groups):
- n=int(r['n']);width=[33,29,17,9,9,9][j]
+ n=int(r['n']);width=16.8
  s(g+width/2,21,n,8,navy,True,1)
  for i,k in enumerate(['Always_cal','Bulletin','Combined']):
   y=25+i*15
   rect(g,y,width,11,[blue,amber,teal][i] if int(r[k]) else pale)
   if int(r[k]):
    x=g+width/2
-   l(x-2,y+5,x-.5,y+7,'#FFFFFF',1.15);l(x-.5,y+7,x+2.6,y+3.6,'#FFFFFF',1.15)
+   l(x-3,y+5,x-.7,y+7.4,'#FFFFFF',1.25);l(x-.7,y+7.4,x+3.1,y+3.1,'#FFFFFF',1.25)
  g+=width+1
 for j,r in enumerate(rows('r1_summary')[:3]):
  y=33+j*15;cl=[blue,amber,teal][j]
@@ -94,8 +104,8 @@ for v in [0,10,20,30,40]:
 for j,k in enumerate(['ridge','lstm','cnn']):
  y=44+j*21;s(259,y+3,['Ridge','LSTM','CNN-LSTM'][j],8.3,navy,True)
  a,b=[float(r[k+'_'+t]) for t in ('level','change')]
- l(x(a),y,x(b),y,grey,2.5);rect(x(a)-3,y-3,6,6,amber);circ(x(b),y,3.2,teal)
- if j==0:rect(x(a)-2.9,y-6,5.8,5.8,amber);circ(x(b),y+2.5,3.2,teal)
+ if j==0:rect(x(a)-2.9,y-6,5.8,5.8,amber);circ(x(b),y+3.2,3.2,teal)
+ else:l(x(a),y,x(b),y,grey,2.5);rect(x(a)-3,y-3,6,6,amber);circ(x(b),y,3.2,teal)
  s(x(b)-6,y+2.8,'%.2f'%b,8,teal,True,2);s(x(a)+6,y+2.8,'%.2f'%a,8,amber,True)
 rect(261,21,6,6,amber);s(271,27,'Predict the level',8.2,amber,True);circ(362,24,3.2,teal);s(369,27,'Predict the change',8.2,teal,True)
 c.save()
