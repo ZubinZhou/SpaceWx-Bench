@@ -1,6 +1,8 @@
 # Reproduce SpaceWx-Bench
 
-To check the two opening examples, open [Evidence.html](Evidence.html) locally or run python evidence.py from the checkout or the extracted starter. For training from provider data see the [Dst reproduction guide](experiments/comparisons/external/README.md). These checks use different inputs.
+[Rebuild Figure 2, Table 3 and Table 4](experiments/forecast-audit/README.md). Run python experiments/forecast-audit/run.py for the 19-table check. Append R1 --out ../warnings to fit the three warning services offline. The D2 and D3 runs use prepared provider calendars.
+
+To explore the coverage and bulletin examples, open [Evidence.html](Evidence.html) locally or run python evidence.py from the checkout or the extracted starter. For training from provider data see the [Dst reproduction guide](experiments/comparisons/external/README.md). These checks use different inputs.
 
 [External coverage and latency checks](experiments/comparisons/external/README.md) · [Audit model and input gains](experiments/comparisons/README.md) · [Compare warning services](Explore.html) · [Rebuild the paper results](experiments/findings/README.md) · [Use your own model](START-HERE.md)
 

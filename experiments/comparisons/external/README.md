@@ -9,6 +9,8 @@
 3. Repeat the sample check on the external wind speed target, using a separate historical speed model. [Annual results](speed.csv) · [Row offsets](clock.csv). The release calendar is retrospective. Missingness may depend on later information.
 4. Give the [WeatherBench-X latency selector](https://weatherbench-x.readthedocs.io/en/latest/how_to/forecast_latency.html) target-specific editions and a printed-time gate. Repeating selection after each removal reproduces 21,557 links, including 12,539 alternatives. [Shared bulletin deletions by model pair](pairs.csv). The column both counts deletions affecting both R1 alert outcomes and R2 daily alerts. both_backup changes the R1 contrast to ordered backups versus direct fallback after removal. Each scenario removes a single file.
 
+For Figure 2 including the native-complete sample, see the [storm comparison](../../forecast-audit/README.md).
+
 ## Fast path for the paper figures
 
 | Goal | What to run | Requirements |
@@ -17,7 +19,7 @@
 | Recompute gaps and archive differences | Run python evidence.py from the project root | Standard Python, released aggregates |
 | Score your own model | Follow [START-HERE](../../../START-HERE.md) | Python 3.11 and NumPy 2.2.6 for the offline tasks |
 | Check the original speed target | Run the speed-only commands below | Two published tables, Python and NumPy |
-| Refit Figure 1 and Table 13 | Use the command below in a full checkout | 16 verified annual files or a prepared D2 calendar, external wind release and CPU LightGBM |
+| Refit the external coverage and measurement controls | Use the command below in a full checkout | 16 verified annual files or a prepared D2 calendar, external wind release and CPU LightGBM |
 
 ### Full D2 run from the checkout root
 
